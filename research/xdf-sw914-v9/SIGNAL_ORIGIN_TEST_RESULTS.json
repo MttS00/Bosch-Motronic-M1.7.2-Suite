@@ -1,0 +1,20 @@
+{
+  "status": "passed",
+  "profile_sha256": "defae62c6a917e3383346219a8ac76e8f3253178429f01fb1c8768e3f2cb790a",
+  "projection_opcode_cases": 65536,
+  "linear_domain_cases": 6394,
+  "linear_formula": "RAM40 = floor(164 * (256*RAM41 + RAM42) / 4096), only for word 0..6393",
+  "exact_all_word_formula": "P=164*word; RAM40=swap8((((P>>8)&0xF0)+(P>>16))&255)",
+  "first_outside_domain_counterexample": {
+    "RAM41_42": 6394,
+    "RAM40": 1,
+    "truncated_linear_byte": 0
+  },
+  "RAM3B_posthelper_cases": 131072,
+  "internal_helper_emulated": false,
+  "RAM3B_posthelper_rule": "status A==0: RAM3B=R7; otherwise RAM3B=255",
+  "startup_RAM41_42": 1000,
+  "startup_RAM40": 40,
+  "physical_conversion_validated": false,
+  "original_unchanged": true
+}

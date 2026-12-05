@@ -1,0 +1,113 @@
+{
+  "input_sha256": "defae62c6a917e3383346219a8ac76e8f3253178429f01fb1c8768e3f2cb790a",
+  "external_rollback_cases": 131072,
+  "store_boundary_cases": 65536,
+  "literal_load_candidates": [
+    {
+      "code": "86B6",
+      "register": "R0"
+    },
+    {
+      "code": "8E09",
+      "register": "R0"
+    },
+    {
+      "code": "8FA5",
+      "register": "R0"
+    },
+    {
+      "code": "8FD6",
+      "register": "R0"
+    },
+    {
+      "code": "760C",
+      "register": "R0"
+    },
+    {
+      "code": "76C4",
+      "register": "R0"
+    },
+    {
+      "code": "76D6",
+      "register": "R0"
+    },
+    {
+      "code": "770C",
+      "register": "R0"
+    },
+    {
+      "code": "772A",
+      "register": "R0"
+    },
+    {
+      "code": "7772",
+      "register": "R0"
+    },
+    {
+      "code": "77B0",
+      "register": "R0"
+    },
+    {
+      "code": "77D3",
+      "register": "R0"
+    },
+    {
+      "code": "7812",
+      "register": "R0"
+    },
+    {
+      "code": "7860",
+      "register": "R0"
+    },
+    {
+      "code": "7880",
+      "register": "R0"
+    },
+    {
+      "code": "78D7",
+      "register": "R0"
+    },
+    {
+      "code": "78F1",
+      "register": "R0"
+    },
+    {
+      "code": "7905",
+      "register": "R0"
+    },
+    {
+      "code": "7919",
+      "register": "R0"
+    },
+    {
+      "code": "795C",
+      "register": "R0"
+    },
+    {
+      "code": "7997",
+      "register": "R0"
+    },
+    {
+      "code": "79D3",
+      "register": "R0"
+    },
+    {
+      "code": "79EA",
+      "register": "R0"
+    },
+    {
+      "code": "79FE",
+      "register": "R0"
+    },
+    {
+      "code": "7A12",
+      "register": "R0"
+    }
+  ],
+  "scope": "Byte-pattern inventory only; not a complete writer/control-flow proof. Internal 0AF2/0B92 not executed.",
+  "configuration_read": {
+    "CODE75EA_75EF_file4455": 12
+  },
+  "status": "passed",
+  "xdf_metadata_only_check": "passed: 180 tables, 37 constants, 1 checksum; all definitions except 16 descriptions unchanged"
+}

@@ -1,0 +1,2080 @@
+{
+  "original_sha256": "defae62c6a917e3383346219a8ac76e8f3253178429f01fb1c8768e3f2cb790a",
+  "method": "Static decoding under the address model in inspect_sw914.py",
+  "listings": {
+    "20E0": [
+      {
+        "code": "20E0",
+        "file_offset": "20E0",
+        "bytes": "02 60 00",
+        "instruction": "LJMP 6000",
+        "target": 24576
+      }
+    ],
+    "6000": [
+      {
+        "code": "6000",
+        "file_offset": "6000",
+        "bytes": "d2 be",
+        "instruction": "SETB bit BE",
+        "target": null
+      },
+      {
+        "code": "6002",
+        "file_offset": "6002",
+        "bytes": "d2 de",
+        "instruction": "SETB bit DE",
+        "target": null
+      },
+      {
+        "code": "6004",
+        "file_offset": "6004",
+        "bytes": "75 83 a0",
+        "instruction": "MOV direct 83,#A0",
+        "target": null
+      },
+      {
+        "code": "6007",
+        "file_offset": "6007",
+        "bytes": "75 82 81",
+        "instruction": "MOV direct 82,#81",
+        "target": null
+      },
+      {
+        "code": "600A",
+        "file_offset": "600A",
+        "bytes": "74 01",
+        "instruction": "opcode 74 01",
+        "target": null
+      },
+      {
+        "code": "600C",
+        "file_offset": "600C",
+        "bytes": "f0",
+        "instruction": "MOVX @DPTR,A",
+        "target": null
+      },
+      {
+        "code": "600D",
+        "file_offset": "600D",
+        "bytes": "75 82 10",
+        "instruction": "MOV direct 82,#10",
+        "target": null
+      },
+      {
+        "code": "6010",
+        "file_offset": "6010",
+        "bytes": "74 81",
+        "instruction": "opcode 74 81",
+        "target": null
+      },
+      {
+        "code": "6012",
+        "file_offset": "6012",
+        "bytes": "f0",
+        "instruction": "MOVX @DPTR,A",
+        "target": null
+      },
+      {
+        "code": "6013",
+        "file_offset": "6013",
+        "bytes": "a3",
+        "instruction": "INC DPTR",
+        "target": null
+      },
+      {
+        "code": "6014",
+        "file_offset": "6014",
+        "bytes": "74 11",
+        "instruction": "opcode 74 11",
+        "target": null
+      },
+      {
+        "code": "6016",
+        "file_offset": "6016",
+        "bytes": "f0",
+        "instruction": "MOVX @DPTR,A",
+        "target": null
+      },
+      {
+        "code": "6017",
+        "file_offset": "6017",
+        "bytes": "75 82 40",
+        "instruction": "MOV direct 82,#40",
+        "target": null
+      },
+      {
+        "code": "601A",
+        "file_offset": "601A",
+        "bytes": "74 ff",
+        "instruction": "opcode 74 ff",
+        "target": null
+      },
+      {
+        "code": "601C",
+        "file_offset": "601C",
+        "bytes": "f0",
+        "instruction": "MOVX @DPTR,A",
+        "target": null
+      },
+      {
+        "code": "601D",
+        "file_offset": "601D",
+        "bytes": "a3",
+        "instruction": "INC DPTR",
+        "target": null
+      },
+      {
+        "code": "601E",
+        "file_offset": "601E",
+        "bytes": "74 ff",
+        "instruction": "opcode 74 ff",
+        "target": null
+      },
+      {
+        "code": "6020",
+        "file_offset": "6020",
+        "bytes": "f0",
+        "instruction": "MOVX @DPTR,A",
+        "target": null
+      },
+      {
+        "code": "6021",
+        "file_offset": "6021",
+        "bytes": "75 82 02",
+        "instruction": "MOV direct 82,#02",
+        "target": null
+      },
+      {
+        "code": "6024",
+        "file_offset": "6024",
+        "bytes": "74 00",
+        "instruction": "opcode 74 00",
+        "target": null
+      },
+      {
+        "code": "6026",
+        "file_offset": "6026",
+        "bytes": "f0",
+        "instruction": "MOVX @DPTR,A",
+        "target": null
+      },
+      {
+        "code": "6027",
+        "file_offset": "6027",
+        "bytes": "a3",
+        "instruction": "INC DPTR",
+        "target": null
+      },
+      {
+        "code": "6028",
+        "file_offset": "6028",
+        "bytes": "74 00",
+        "instruction": "opcode 74 00",
+        "target": null
+      },
+      {
+        "code": "602A",
+        "file_offset": "602A",
+        "bytes": "f0",
+        "instruction": "MOVX @DPTR,A",
+        "target": null
+      },
+      {
+        "code": "602B",
+        "file_offset": "602B",
+        "bytes": "a3",
+        "instruction": "INC DPTR",
+        "target": null
+      },
+      {
+        "code": "602C",
+        "file_offset": "602C",
+        "bytes": "74 00",
+        "instruction": "opcode 74 00",
+        "target": null
+      },
+      {
+        "code": "602E",
+        "file_offset": "602E",
+        "bytes": "f0",
+        "instruction": "MOVX @DPTR,A",
+        "target": null
+      },
+      {
+        "code": "602F",
+        "file_offset": "602F",
+        "bytes": "a3",
+        "instruction": "INC DPTR",
+        "target": null
+      },
+      {
+        "code": "6030",
+        "file_offset": "6030",
+        "bytes": "74 00",
+        "instruction": "opcode 74 00",
+        "target": null
+      },
+      {
+        "code": "6032",
+        "file_offset": "6032",
+        "bytes": "f0",
+        "instruction": "MOVX @DPTR,A",
+        "target": null
+      },
+      {
+        "code": "6033",
+        "file_offset": "6033",
+        "bytes": "75 82 08",
+        "instruction": "MOV direct 82,#08",
+        "target": null
+      },
+      {
+        "code": "6036",
+        "file_offset": "6036",
+        "bytes": "74 00",
+        "instruction": "opcode 74 00",
+        "target": null
+      },
+      {
+        "code": "6038",
+        "file_offset": "6038",
+        "bytes": "f0",
+        "instruction": "MOVX @DPTR,A",
+        "target": null
+      },
+      {
+        "code": "6039",
+        "file_offset": "6039",
+        "bytes": "a3",
+        "instruction": "INC DPTR",
+        "target": null
+      },
+      {
+        "code": "603A",
+        "file_offset": "603A",
+        "bytes": "74 00",
+        "instruction": "opcode 74 00",
+        "target": null
+      },
+      {
+        "code": "603C",
+        "file_offset": "603C",
+        "bytes": "f0",
+        "instruction": "MOVX @DPTR,A",
+        "target": null
+      },
+      {
+        "code": "603D",
+        "file_offset": "603D",
+        "bytes": "75 82 21",
+        "instruction": "MOV direct 82,#21",
+        "target": null
+      },
+      {
+        "code": "6040",
+        "file_offset": "6040",
+        "bytes": "74 c7",
+        "instruction": "opcode 74 c7",
+        "target": null
+      },
+      {
+        "code": "6042",
+        "file_offset": "6042",
+        "bytes": "f0",
+        "instruction": "MOVX @DPTR,A",
+        "target": null
+      },
+      {
+        "code": "6043",
+        "file_offset": "6043",
+        "bytes": "75 82 20",
+        "instruction": "MOV direct 82,#20",
+        "target": null
+      },
+      {
+        "code": "6046",
+        "file_offset": "6046",
+        "bytes": "74 ff",
+        "instruction": "opcode 74 ff",
+        "target": null
+      },
+      {
+        "code": "6048",
+        "file_offset": "6048",
+        "bytes": "f0",
+        "instruction": "MOVX @DPTR,A",
+        "target": null
+      },
+      {
+        "code": "6049",
+        "file_offset": "6049",
+        "bytes": "90 01 62",
+        "instruction": "MOV DPTR,#0162",
+        "target": null
+      },
+      {
+        "code": "604C",
+        "file_offset": "604C",
+        "bytes": "74 c7",
+        "instruction": "opcode 74 c7",
+        "target": null
+      },
+      {
+        "code": "604E",
+        "file_offset": "604E",
+        "bytes": "f0",
+        "instruction": "MOVX @DPTR,A",
+        "target": null
+      },
+      {
+        "code": "604F",
+        "file_offset": "604F",
+        "bytes": "02 7b b2",
+        "instruction": "LJMP 7BB2",
+        "target": 31666
+      }
+    ],
+    "6052": [
+      {
+        "code": "6052",
+        "file_offset": "6052",
+        "bytes": "75 a0 00",
+        "instruction": "MOV direct A0,#00",
+        "target": null
+      },
+      {
+        "code": "6055",
+        "file_offset": "6055",
+        "bytes": "78 00",
+        "instruction": "opcode 78 00",
+        "target": null
+      },
+      {
+        "code": "6057",
+        "file_offset": "6057",
+        "bytes": "e2",
+        "instruction": "opcode e2",
+        "target": null
+      },
+      {
+        "code": "6058",
+        "file_offset": "6058",
+        "bytes": "b4 55 1a",
+        "instruction": "CJNE 55 ->6075",
+        "target": 24693
+      },
+      {
+        "code": "605B",
+        "file_offset": "605B",
+        "bytes": "f4",
+        "instruction": "opcode f4",
+        "target": null
+      },
+      {
+        "code": "605C",
+        "file_offset": "605C",
+        "bytes": "f5 f0",
+        "instruction": "MOV direct,A F0",
+        "target": null
+      },
+      {
+        "code": "605E",
+        "file_offset": "605E",
+        "bytes": "75 a0 01",
+        "instruction": "MOV direct A0,#01",
+        "target": null
+      },
+      {
+        "code": "6061",
+        "file_offset": "6061",
+        "bytes": "78 5a",
+        "instruction": "opcode 78 5a",
+        "target": null
+      },
+      {
+        "code": "6063",
+        "file_offset": "6063",
+        "bytes": "e2",
+        "instruction": "opcode e2",
+        "target": null
+      },
+      {
+        "code": "6064",
+        "file_offset": "6064",
+        "bytes": "b5 f0 0e",
+        "instruction": "CJNE f0 ->6075",
+        "target": 24693
+      },
+      {
+        "code": "6067",
+        "file_offset": "6067",
+        "bytes": "75 a0 01",
+        "instruction": "MOV direct A0,#01",
+        "target": null
+      },
+      {
+        "code": "606A",
+        "file_offset": "606A",
+        "bytes": "78 5b",
+        "instruction": "opcode 78 5b",
+        "target": null
+      },
+      {
+        "code": "606C",
+        "file_offset": "606C",
+        "bytes": "e2",
+        "instruction": "opcode e2",
+        "target": null
+      },
+      {
+        "code": "606D",
+        "file_offset": "606D",
+        "bytes": "04",
+        "instruction": "opcode 04",
+        "target": null
+      },
+      {
+        "code": "606E",
+        "file_offset": "606E",
+        "bytes": "70 02",
+        "instruction": "JNZ ->6072",
+        "target": 24690
+      },
+      {
+        "code": "6070",
+        "file_offset": "6070",
+        "bytes": "74 ff",
+        "instruction": "opcode 74 ff",
+        "target": null
+      },
+      {
+        "code": "6072",
+        "file_offset": "6072",
+        "bytes": "f2",
+        "instruction": "opcode f2",
+        "target": null
+      },
+      {
+        "code": "6073",
+        "file_offset": "6073",
+        "bytes": "80 07",
+        "instruction": "SJMP ->607C",
+        "target": 24700
+      },
+      {
+        "code": "6075",
+        "file_offset": "6075",
+        "bytes": "75 a0 01",
+        "instruction": "MOV direct A0,#01",
+        "target": null
+      },
+      {
+        "code": "6078",
+        "file_offset": "6078",
+        "bytes": "78 5b",
+        "instruction": "opcode 78 5b",
+        "target": null
+      },
+      {
+        "code": "607A",
+        "file_offset": "607A",
+        "bytes": "e4",
+        "instruction": "opcode e4",
+        "target": null
+      },
+      {
+        "code": "607B",
+        "file_offset": "607B",
+        "bytes": "f2",
+        "instruction": "opcode f2",
+        "target": null
+      },
+      {
+        "code": "607C",
+        "file_offset": "607C",
+        "bytes": "75 a0 00",
+        "instruction": "MOV direct A0,#00",
+        "target": null
+      },
+      {
+        "code": "607F",
+        "file_offset": "607F",
+        "bytes": "75 a0 01",
+        "instruction": "MOV direct A0,#01",
+        "target": null
+      },
+      {
+        "code": "6082",
+        "file_offset": "6082",
+        "bytes": "78 5b",
+        "instruction": "opcode 78 5b",
+        "target": null
+      },
+      {
+        "code": "6084",
+        "file_offset": "6084",
+        "bytes": "e2",
+        "instruction": "opcode e2",
+        "target": null
+      },
+      {
+        "code": "6085",
+        "file_offset": "6085",
+        "bytes": "70 0e",
+        "instruction": "JNZ ->6095",
+        "target": 24725
+      },
+      {
+        "code": "6087",
+        "file_offset": "6087",
+        "bytes": "75 a0 02",
+        "instruction": "MOV direct A0,#02",
+        "target": null
+      },
+      {
+        "code": "608A",
+        "file_offset": "608A",
+        "bytes": "78 0b",
+        "instruction": "opcode 78 0b",
+        "target": null
+      },
+      {
+        "code": "608C",
+        "file_offset": "608C",
+        "bytes": "e4",
+        "instruction": "opcode e4",
+        "target": null
+      },
+      {
+        "code": "608D",
+        "file_offset": "608D",
+        "bytes": "f2",
+        "instruction": "opcode f2",
+        "target": null
+      },
+      {
+        "code": "608E",
+        "file_offset": "608E",
+        "bytes": "78 0c",
+        "instruction": "opcode 78 0c",
+        "target": null
+      },
+      {
+        "code": "6090",
+        "file_offset": "6090",
+        "bytes": "74 aa",
+        "instruction": "opcode 74 aa",
+        "target": null
+      },
+      {
+        "code": "6092",
+        "file_offset": "6092",
+        "bytes": "f2",
+        "instruction": "opcode f2",
+        "target": null
+      },
+      {
+        "code": "6093",
+        "file_offset": "6093",
+        "bytes": "80 06",
+        "instruction": "SJMP ->609B",
+        "target": 24731
+      },
+      {
+        "code": "6095",
+        "file_offset": "6095",
+        "bytes": "75 a0 02",
+        "instruction": "MOV direct A0,#02",
+        "target": null
+      },
+      {
+        "code": "6098",
+        "file_offset": "6098",
+        "bytes": "78 0c",
+        "instruction": "opcode 78 0c",
+        "target": null
+      },
+      {
+        "code": "609A",
+        "file_offset": "609A",
+        "bytes": "e2",
+        "instruction": "opcode e2",
+        "target": null
+      },
+      {
+        "code": "609B",
+        "file_offset": "609B",
+        "bytes": "b4 55 04",
+        "instruction": "CJNE 55 ->60A2",
+        "target": 24738
+      },
+      {
+        "code": "609E",
+        "file_offset": "609E",
+        "bytes": "c2 fa",
+        "instruction": "CLR bit FA",
+        "target": null
+      },
+      {
+        "code": "60A0",
+        "file_offset": "60A0",
+        "bytes": "80 02",
+        "instruction": "SJMP ->60A4",
+        "target": 24740
+      },
+      {
+        "code": "60A2",
+        "file_offset": "60A2",
+        "bytes": "d2 fa",
+        "instruction": "SETB bit FA",
+        "target": null
+      },
+      {
+        "code": "60A4",
+        "file_offset": "60A4",
+        "bytes": "75 a0 00",
+        "instruction": "MOV direct A0,#00",
+        "target": null
+      },
+      {
+        "code": "60A7",
+        "file_offset": "60A7",
+        "bytes": "75 7d 44",
+        "instruction": "MOV direct 7D,#44",
+        "target": null
+      },
+      {
+        "code": "60AA",
+        "file_offset": "60AA",
+        "bytes": "75 6d 31",
+        "instruction": "MOV direct 6D,#31",
+        "target": null
+      },
+      {
+        "code": "60AD",
+        "file_offset": "60AD",
+        "bytes": "12 20 e8",
+        "instruction": "LCALL 20E8",
+        "target": 8424
+      },
+      {
+        "code": "60B0",
+        "file_offset": "60B0",
+        "bytes": "12 75 a5",
+        "instruction": "LCALL 75A5",
+        "target": 30117
+      },
+      {
+        "code": "60B3",
+        "file_offset": "60B3",
+        "bytes": "75 a8 a0",
+        "instruction": "MOV direct A8,#A0",
+        "target": null
+      },
+      {
+        "code": "60B6",
+        "file_offset": "60B6",
+        "bytes": "75 b8 00",
+        "instruction": "MOV direct B8,#00",
+        "target": null
+      },
+      {
+        "code": "60B9",
+        "file_offset": "60B9",
+        "bytes": "75 c1 01",
+        "instruction": "MOV direct C1,#01",
+        "target": null
+      },
+      {
+        "code": "60BC",
+        "file_offset": "60BC",
+        "bytes": "75 90 ff",
+        "instruction": "MOV direct 90,#FF",
+        "target": null
+      },
+      {
+        "code": "60BF",
+        "file_offset": "60BF",
+        "bytes": "75 b0 ff",
+        "instruction": "MOV direct B0,#FF",
+        "target": null
+      },
+      {
+        "code": "60C2",
+        "file_offset": "60C2",
+        "bytes": "75 e8 ff",
+        "instruction": "MOV direct E8,#FF",
+        "target": null
+      },
+      {
+        "code": "60C5",
+        "file_offset": "60C5",
+        "bytes": "30 fa 05",
+        "instruction": "JNB fa ->60CD",
+        "target": 24781
+      },
+      {
+        "code": "60C8",
+        "file_offset": "60C8",
+        "bytes": "75 f8 ff",
+        "instruction": "MOV direct F8,#FF",
+        "target": null
+      },
+      {
+        "code": "60CB",
+        "file_offset": "60CB",
+        "bytes": "80 03",
+        "instruction": "SJMP ->60D0",
+        "target": 24784
+      },
+      {
+        "code": "60CD",
+        "file_offset": "60CD",
+        "bytes": "75 f8 fb",
+        "instruction": "MOV direct F8,#FB",
+        "target": null
+      },
+      {
+        "code": "60D0",
+        "file_offset": "60D0",
+        "bytes": "75 a9 3a",
+        "instruction": "MOV direct A9,#3A",
+        "target": null
+      },
+      {
+        "code": "60D3",
+        "file_offset": "60D3",
+        "bytes": "75 b9 26",
+        "instruction": "MOV direct B9,#26",
+        "target": null
+      },
+      {
+        "code": "60D6",
+        "file_offset": "60D6",
+        "bytes": "75 c0 00",
+        "instruction": "MOV direct C0,#00",
+        "target": null
+      },
+      {
+        "code": "60D9",
+        "file_offset": "60D9",
+        "bytes": "75 89 11",
+        "instruction": "MOV direct 89,#11",
+        "target": null
+      },
+      {
+        "code": "60DC",
+        "file_offset": "60DC",
+        "bytes": "75 88 05",
+        "instruction": "MOV direct 88,#05",
+        "target": null
+      },
+      {
+        "code": "60DF",
+        "file_offset": "60DF",
+        "bytes": "75 c8 85",
+        "instruction": "MOV direct C8,#85",
+        "target": null
+      },
+      {
+        "code": "60E2",
+        "file_offset": "60E2",
+        "bytes": "75 98 90",
+        "instruction": "MOV direct 98,#90",
+        "target": null
+      },
+      {
+        "code": "60E5",
+        "file_offset": "60E5",
+        "bytes": "75 d8 c0",
+        "instruction": "MOV direct D8,#C0",
+        "target": null
+      },
+      {
+        "code": "60E8",
+        "file_offset": "60E8",
+        "bytes": "75 81 d5",
+        "instruction": "MOV direct 81,#D5",
+        "target": null
+      },
+      {
+        "code": "60EB",
+        "file_offset": "60EB",
+        "bytes": "75 d0 00",
+        "instruction": "MOV direct D0,#00",
+        "target": null
+      },
+      {
+        "code": "60EE",
+        "file_offset": "60EE",
+        "bytes": "75 a0 a0",
+        "instruction": "MOV direct A0,#A0",
+        "target": null
+      },
+      {
+        "code": "60F1",
+        "file_offset": "60F1",
+        "bytes": "78 40",
+        "instruction": "opcode 78 40",
+        "target": null
+      },
+      {
+        "code": "60F3",
+        "file_offset": "60F3",
+        "bytes": "e2",
+        "instruction": "opcode e2",
+        "target": null
+      },
+      {
+        "code": "60F4",
+        "file_offset": "60F4",
+        "bytes": "64 9e",
+        "instruction": "opcode 64 9e",
+        "target": null
+      },
+      {
+        "code": "60F6",
+        "file_offset": "60F6",
+        "bytes": "a2 e0",
+        "instruction": "MOV C,bit E0",
+        "target": null
+      },
+      {
+        "code": "60F8",
+        "file_offset": "60F8",
+        "bytes": "50 08",
+        "instruction": "JNC ->6102",
+        "target": 24834
+      },
+      {
+        "code": "60FA",
+        "file_offset": "60FA",
+        "bytes": "d2 ae",
+        "instruction": "SETB bit AE",
+        "target": null
+      },
+      {
+        "code": "60FC",
+        "file_offset": "60FC",
+        "bytes": "d2 be",
+        "instruction": "SETB bit BE",
+        "target": null
+      },
+      {
+        "code": "60FE",
+        "file_offset": "60FE",
+        "bytes": "d2 fa",
+        "instruction": "SETB bit FA",
+        "target": null
+      },
+      {
+        "code": "6100",
+        "file_offset": "6100",
+        "bytes": "80 ec",
+        "instruction": "SJMP ->60EE",
+        "target": 24814
+      },
+      {
+        "code": "6102",
+        "file_offset": "6102",
+        "bytes": "75 a0 00",
+        "instruction": "MOV direct A0,#00",
+        "target": null
+      },
+      {
+        "code": "6105",
+        "file_offset": "6105",
+        "bytes": "02 21 c6",
+        "instruction": "LJMP 21C6",
+        "target": 8646
+      }
+    ],
+    "7BB2": [
+      {
+        "code": "7BB2",
+        "file_offset": "7BB2",
+        "bytes": "75 a0 01",
+        "instruction": "MOV direct A0,#01",
+        "target": null
+      },
+      {
+        "code": "7BB5",
+        "file_offset": "7BB5",
+        "bytes": "79 58",
+        "instruction": "opcode 79 58",
+        "target": null
+      },
+      {
+        "code": "7BB7",
+        "file_offset": "7BB7",
+        "bytes": "e4",
+        "instruction": "opcode e4",
+        "target": null
+      },
+      {
+        "code": "7BB8",
+        "file_offset": "7BB8",
+        "bytes": "f3",
+        "instruction": "opcode f3",
+        "target": null
+      },
+      {
+        "code": "7BB9",
+        "file_offset": "7BB9",
+        "bytes": "09",
+        "instruction": "opcode 09",
+        "target": null
+      },
+      {
+        "code": "7BBA",
+        "file_offset": "7BBA",
+        "bytes": "f3",
+        "instruction": "opcode f3",
+        "target": null
+      },
+      {
+        "code": "7BBB",
+        "file_offset": "7BBB",
+        "bytes": "75 2c 1f",
+        "instruction": "MOV direct 2C,#1F",
+        "target": null
+      },
+      {
+        "code": "7BBE",
+        "file_offset": "7BBE",
+        "bytes": "12 7e 3f",
+        "instruction": "LCALL 7E3F",
+        "target": 32319
+      },
+      {
+        "code": "7BC1",
+        "file_offset": "7BC1",
+        "bytes": "75 82 20",
+        "instruction": "MOV direct 82,#20",
+        "target": null
+      },
+      {
+        "code": "7BC4",
+        "file_offset": "7BC4",
+        "bytes": "74 08",
+        "instruction": "opcode 74 08",
+        "target": null
+      },
+      {
+        "code": "7BC6",
+        "file_offset": "7BC6",
+        "bytes": "f0",
+        "instruction": "MOVX @DPTR,A",
+        "target": null
+      },
+      {
+        "code": "7BC7",
+        "file_offset": "7BC7",
+        "bytes": "e4",
+        "instruction": "opcode e4",
+        "target": null
+      },
+      {
+        "code": "7BC8",
+        "file_offset": "7BC8",
+        "bytes": "75 82 05",
+        "instruction": "MOV direct 82,#05",
+        "target": null
+      },
+      {
+        "code": "7BCB",
+        "file_offset": "7BCB",
+        "bytes": "f0",
+        "instruction": "MOVX @DPTR,A",
+        "target": null
+      },
+      {
+        "code": "7BCC",
+        "file_offset": "7BCC",
+        "bytes": "75 82 08",
+        "instruction": "MOV direct 82,#08",
+        "target": null
+      },
+      {
+        "code": "7BCF",
+        "file_offset": "7BCF",
+        "bytes": "f0",
+        "instruction": "MOVX @DPTR,A",
+        "target": null
+      },
+      {
+        "code": "7BD0",
+        "file_offset": "7BD0",
+        "bytes": "75 a0 a0",
+        "instruction": "MOV direct A0,#A0",
+        "target": null
+      },
+      {
+        "code": "7BD3",
+        "file_offset": "7BD3",
+        "bytes": "78 40",
+        "instruction": "opcode 78 40",
+        "target": null
+      },
+      {
+        "code": "7BD5",
+        "file_offset": "7BD5",
+        "bytes": "e2",
+        "instruction": "opcode e2",
+        "target": null
+      },
+      {
+        "code": "7BD6",
+        "file_offset": "7BD6",
+        "bytes": "20 e3 26",
+        "instruction": "JB e3 ->7BFF",
+        "target": 31743
+      },
+      {
+        "code": "7BD9",
+        "file_offset": "7BD9",
+        "bytes": "c2 ef",
+        "instruction": "CLR bit EF",
+        "target": null
+      },
+      {
+        "code": "7BDB",
+        "file_offset": "7BDB",
+        "bytes": "c2 af",
+        "instruction": "CLR bit AF",
+        "target": null
+      },
+      {
+        "code": "7BDD",
+        "file_offset": "7BDD",
+        "bytes": "e4",
+        "instruction": "opcode e4",
+        "target": null
+      },
+      {
+        "code": "7BDE",
+        "file_offset": "7BDE",
+        "bytes": "f5 c1",
+        "instruction": "MOV direct,A C1",
+        "target": null
+      },
+      {
+        "code": "7BE0",
+        "file_offset": "7BE0",
+        "bytes": "7e 05",
+        "instruction": "opcode 7e 05",
+        "target": null
+      },
+      {
+        "code": "7BE2",
+        "file_offset": "7BE2",
+        "bytes": "75 2e 00",
+        "instruction": "MOV direct 2E,#00",
+        "target": null
+      },
+      {
+        "code": "7BE5",
+        "file_offset": "7BE5",
+        "bytes": "90 7f a5",
+        "instruction": "MOV DPTR,#7FA5",
+        "target": null
+      },
+      {
+        "code": "7BE8",
+        "file_offset": "7BE8",
+        "bytes": "12 7d 32",
+        "instruction": "LCALL 7D32",
+        "target": 32050
+      },
+      {
+        "code": "7BEB",
+        "file_offset": "7BEB",
+        "bytes": "e4",
+        "instruction": "opcode e4",
+        "target": null
+      },
+      {
+        "code": "7BEC",
+        "file_offset": "7BEC",
+        "bytes": "93",
+        "instruction": "MOVC A,@A+DPTR",
+        "target": null
+      },
+      {
+        "code": "7BED",
+        "file_offset": "7BED",
+        "bytes": "a3",
+        "instruction": "INC DPTR",
+        "target": null
+      },
+      {
+        "code": "7BEE",
+        "file_offset": "7BEE",
+        "bytes": "25 d9",
+        "instruction": "opcode 25 d9",
+        "target": null
+      },
+      {
+        "code": "7BF0",
+        "file_offset": "7BF0",
+        "bytes": "40 0d",
+        "instruction": "JC ->7BFF",
+        "target": 31743
+      },
+      {
+        "code": "7BF2",
+        "file_offset": "7BF2",
+        "bytes": "fd",
+        "instruction": "opcode fd",
+        "target": null
+      },
+      {
+        "code": "7BF3",
+        "file_offset": "7BF3",
+        "bytes": "e4",
+        "instruction": "opcode e4",
+        "target": null
+      },
+      {
+        "code": "7BF4",
+        "file_offset": "7BF4",
+        "bytes": "93",
+        "instruction": "MOVC A,@A+DPTR",
+        "target": null
+      },
+      {
+        "code": "7BF5",
+        "file_offset": "7BF5",
+        "bytes": "a3",
+        "instruction": "INC DPTR",
+        "target": null
+      },
+      {
+        "code": "7BF6",
+        "file_offset": "7BF6",
+        "bytes": "2d",
+        "instruction": "opcode 2d",
+        "target": null
+      },
+      {
+        "code": "7BF7",
+        "file_offset": "7BF7",
+        "bytes": "50 06",
+        "instruction": "JNC ->7BFF",
+        "target": 31743
+      },
+      {
+        "code": "7BF9",
+        "file_offset": "7BF9",
+        "bytes": "05 2e",
+        "instruction": "opcode 05 2e",
+        "target": null
+      },
+      {
+        "code": "7BFB",
+        "file_offset": "7BFB",
+        "bytes": "de eb",
+        "instruction": "DJNZ ->7BE8",
+        "target": 31720
+      },
+      {
+        "code": "7BFD",
+        "file_offset": "7BFD",
+        "bytes": "80 0a",
+        "instruction": "SJMP ->7C09",
+        "target": 31753
+      },
+      {
+        "code": "7BFF",
+        "file_offset": "7BFF",
+        "bytes": "75 a0 01",
+        "instruction": "MOV direct A0,#01",
+        "target": null
+      },
+      {
+        "code": "7C02",
+        "file_offset": "7C02",
+        "bytes": "79 58",
+        "instruction": "opcode 79 58",
+        "target": null
+      },
+      {
+        "code": "7C04",
+        "file_offset": "7C04",
+        "bytes": "77 55",
+        "instruction": "opcode 77 55",
+        "target": null
+      },
+      {
+        "code": "7C06",
+        "file_offset": "7C06",
+        "bytes": "02 60 52",
+        "instruction": "LJMP 6052",
+        "target": 24658
+      },
+      {
+        "code": "7C09",
+        "file_offset": "7C09",
+        "bytes": "78 ff",
+        "instruction": "opcode 78 ff",
+        "target": null
+      },
+      {
+        "code": "7C0B",
+        "file_offset": "7C0B",
+        "bytes": "c2 d5",
+        "instruction": "CLR bit D5",
+        "target": null
+      },
+      {
+        "code": "7C0D",
+        "file_offset": "7C0D",
+        "bytes": "74 55",
+        "instruction": "opcode 74 55",
+        "target": null
+      },
+      {
+        "code": "7C0F",
+        "file_offset": "7C0F",
+        "bytes": "f6",
+        "instruction": "opcode f6",
+        "target": null
+      },
+      {
+        "code": "7C10",
+        "file_offset": "7C10",
+        "bytes": "e6",
+        "instruction": "opcode e6",
+        "target": null
+      },
+      {
+        "code": "7C11",
+        "file_offset": "7C11",
+        "bytes": "b4 55 14",
+        "instruction": "CJNE 55 ->7C28",
+        "target": 31784
+      },
+      {
+        "code": "7C14",
+        "file_offset": "7C14",
+        "bytes": "f4",
+        "instruction": "opcode f4",
+        "target": null
+      },
+      {
+        "code": "7C15",
+        "file_offset": "7C15",
+        "bytes": "f6",
+        "instruction": "opcode f6",
+        "target": null
+      },
+      {
+        "code": "7C16",
+        "file_offset": "7C16",
+        "bytes": "e6",
+        "instruction": "opcode e6",
+        "target": null
+      },
+      {
+        "code": "7C17",
+        "file_offset": "7C17",
+        "bytes": "b4 aa 0e",
+        "instruction": "CJNE aa ->7C28",
+        "target": 31784
+      },
+      {
+        "code": "7C1A",
+        "file_offset": "7C1A",
+        "bytes": "76 00",
+        "instruction": "opcode 76 00",
+        "target": null
+      },
+      {
+        "code": "7C1C",
+        "file_offset": "7C1C",
+        "bytes": "d8 ef",
+        "instruction": "DJNZ ->7C0D",
+        "target": 31757
+      },
+      {
+        "code": "7C1E",
+        "file_offset": "7C1E",
+        "bytes": "d2 ae",
+        "instruction": "SETB bit AE",
+        "target": null
+      },
+      {
+        "code": "7C20",
+        "file_offset": "7C20",
+        "bytes": "d2 be",
+        "instruction": "SETB bit BE",
+        "target": null
+      },
+      {
+        "code": "7C22",
+        "file_offset": "7C22",
+        "bytes": "75 28 00",
+        "instruction": "MOV direct 28,#00",
+        "target": null
+      },
+      {
+        "code": "7C25",
+        "file_offset": "7C25",
+        "bytes": "02 7c 2b",
+        "instruction": "LJMP 7C2B",
+        "target": 31787
+      },
+      {
+        "code": "7C28",
+        "file_offset": "7C28",
+        "bytes": "75 28 01",
+        "instruction": "MOV direct 28,#01",
+        "target": null
+      },
+      {
+        "code": "7C2B",
+        "file_offset": "7C2B",
+        "bytes": "12 86 0e",
+        "instruction": "LCALL 860E",
+        "target": 34318
+      },
+      {
+        "code": "7C2E",
+        "file_offset": "7C2E",
+        "bytes": "30 d5 03",
+        "instruction": "JNB d5 ->7C34",
+        "target": 31796
+      },
+      {
+        "code": "7C31",
+        "file_offset": "7C31",
+        "bytes": "75 28 02",
+        "instruction": "MOV direct 28,#02",
+        "target": null
+      },
+      {
+        "code": "7C34",
+        "file_offset": "7C34",
+        "bytes": "75 a0 01",
+        "instruction": "MOV direct A0,#01",
+        "target": null
+      },
+      {
+        "code": "7C37",
+        "file_offset": "7C37",
+        "bytes": "79 59",
+        "instruction": "opcode 79 59",
+        "target": null
+      },
+      {
+        "code": "7C39",
+        "file_offset": "7C39",
+        "bytes": "74 55",
+        "instruction": "opcode 74 55",
+        "target": null
+      },
+      {
+        "code": "7C3B",
+        "file_offset": "7C3B",
+        "bytes": "f3",
+        "instruction": "opcode f3",
+        "target": null
+      },
+      {
+        "code": "7C3C",
+        "file_offset": "7C3C",
+        "bytes": "c2 20",
+        "instruction": "CLR bit 20",
+        "target": null
+      },
+      {
+        "code": "7C3E",
+        "file_offset": "7C3E",
+        "bytes": "c2 22",
+        "instruction": "CLR bit 22",
+        "target": null
+      },
+      {
+        "code": "7C40",
+        "file_offset": "7C40",
+        "bytes": "e4",
+        "instruction": "opcode e4",
+        "target": null
+      },
+      {
+        "code": "7C41",
+        "file_offset": "7C41",
+        "bytes": "f5 2b",
+        "instruction": "MOV direct,A 2B",
+        "target": null
+      },
+      {
+        "code": "7C43",
+        "file_offset": "7C43",
+        "bytes": "f5 25",
+        "instruction": "MOV direct,A 25",
+        "target": null
+      },
+      {
+        "code": "7C45",
+        "file_offset": "7C45",
+        "bytes": "75 44 01",
+        "instruction": "MOV direct 44,#01",
+        "target": null
+      },
+      {
+        "code": "7C48",
+        "file_offset": "7C48",
+        "bytes": "f5 cd",
+        "instruction": "MOV direct,A CD",
+        "target": null
+      },
+      {
+        "code": "7C4A",
+        "file_offset": "7C4A",
+        "bytes": "f5 cc",
+        "instruction": "MOV direct,A CC",
+        "target": null
+      },
+      {
+        "code": "7C4C",
+        "file_offset": "7C4C",
+        "bytes": "75 c8 01",
+        "instruction": "MOV direct C8,#01",
+        "target": null
+      },
+      {
+        "code": "7C4F",
+        "file_offset": "7C4F",
+        "bytes": "f5 26",
+        "instruction": "MOV direct,A 26",
+        "target": null
+      },
+      {
+        "code": "7C51",
+        "file_offset": "7C51",
+        "bytes": "75 81 52",
+        "instruction": "MOV direct 81,#52",
+        "target": null
+      },
+      {
+        "code": "7C54",
+        "file_offset": "7C54",
+        "bytes": "75 2a 80",
+        "instruction": "MOV direct 2A,#80",
+        "target": null
+      },
+      {
+        "code": "7C57",
+        "file_offset": "7C57",
+        "bytes": "75 22 ff",
+        "instruction": "MOV direct 22,#FF",
+        "target": null
+      },
+      {
+        "code": "7C5A",
+        "file_offset": "7C5A",
+        "bytes": "75 45 ff",
+        "instruction": "MOV direct 45,#FF",
+        "target": null
+      },
+      {
+        "code": "7C5D",
+        "file_offset": "7C5D",
+        "bytes": "c2 ed",
+        "instruction": "CLR bit ED",
+        "target": null
+      },
+      {
+        "code": "7C5F",
+        "file_offset": "7C5F",
+        "bytes": "c2 fa",
+        "instruction": "CLR bit FA",
+        "target": null
+      },
+      {
+        "code": "7C61",
+        "file_offset": "7C61",
+        "bytes": "c2 b2",
+        "instruction": "CLR bit B2",
+        "target": null
+      },
+      {
+        "code": "7C63",
+        "file_offset": "7C63",
+        "bytes": "c2 ea",
+        "instruction": "CLR bit EA",
+        "target": null
+      },
+      {
+        "code": "7C65",
+        "file_offset": "7C65",
+        "bytes": "c2 f9",
+        "instruction": "CLR bit F9",
+        "target": null
+      },
+      {
+        "code": "7C67",
+        "file_offset": "7C67",
+        "bytes": "c2 fd",
+        "instruction": "CLR bit FD",
+        "target": null
+      },
+      {
+        "code": "7C69",
+        "file_offset": "7C69",
+        "bytes": "c2 e8",
+        "instruction": "CLR bit E8",
+        "target": null
+      },
+      {
+        "code": "7C6B",
+        "file_offset": "7C6B",
+        "bytes": "c2 e9",
+        "instruction": "CLR bit E9",
+        "target": null
+      },
+      {
+        "code": "7C6D",
+        "file_offset": "7C6D",
+        "bytes": "75 98 70",
+        "instruction": "MOV direct 98,#70",
+        "target": null
+      },
+      {
+        "code": "7C70",
+        "file_offset": "7C70",
+        "bytes": "75 87 80",
+        "instruction": "MOV direct 87,#80",
+        "target": null
+      },
+      {
+        "code": "7C73",
+        "file_offset": "7C73",
+        "bytes": "43 d8 80",
+        "instruction": "opcode 43 d8 80",
+        "target": null
+      },
+      {
+        "code": "7C76",
+        "file_offset": "7C76",
+        "bytes": "12 7e 9b",
+        "instruction": "LCALL 7E9B",
+        "target": 32411
+      },
+      {
+        "code": "7C79",
+        "file_offset": "7C79",
+        "bytes": "e5 28",
+        "instruction": "MOV A,direct 28",
+        "target": null
+      },
+      {
+        "code": "7C7B",
+        "file_offset": "7C7B",
+        "bytes": "60 03",
+        "instruction": "JZ ->7C80",
+        "target": 31872
+      },
+      {
+        "code": "7C7D",
+        "file_offset": "7C7D",
+        "bytes": "02 60 00",
+        "instruction": "LJMP 6000",
+        "target": 24576
+      },
+      {
+        "code": "7C80",
+        "file_offset": "7C80",
+        "bytes": "02 7c 83",
+        "instruction": "LJMP 7C83",
+        "target": 31875
+      }
+    ],
+    "7D32": [
+      {
+        "code": "7D32",
+        "file_offset": "7D32",
+        "bytes": "74 f8",
+        "instruction": "opcode 74 f8",
+        "target": null
+      },
+      {
+        "code": "7D34",
+        "file_offset": "7D34",
+        "bytes": "55 d8",
+        "instruction": "opcode 55 d8",
+        "target": null
+      },
+      {
+        "code": "7D36",
+        "file_offset": "7D36",
+        "bytes": "45 2e",
+        "instruction": "opcode 45 2e",
+        "target": null
+      },
+      {
+        "code": "7D38",
+        "file_offset": "7D38",
+        "bytes": "f5 d8",
+        "instruction": "MOV direct,A D8",
+        "target": null
+      },
+      {
+        "code": "7D3A",
+        "file_offset": "7D3A",
+        "bytes": "75 da 00",
+        "instruction": "MOV direct DA,#00",
+        "target": null
+      },
+      {
+        "code": "7D3D",
+        "file_offset": "7D3D",
+        "bytes": "20 dc fd",
+        "instruction": "JB dc ->7D3D",
+        "target": 32061
+      },
+      {
+        "code": "7D40",
+        "file_offset": "7D40",
+        "bytes": "e5 d9",
+        "instruction": "MOV A,direct D9",
+        "target": null
+      },
+      {
+        "code": "7D42",
+        "file_offset": "7D42",
+        "bytes": "22",
+        "instruction": "RET",
+        "target": null
+      }
+    ],
+    "7E3F": [
+      {
+        "code": "7E3F",
+        "file_offset": "7E3F",
+        "bytes": "e5 2c",
+        "instruction": "MOV A,direct 2C",
+        "target": null
+      },
+      {
+        "code": "7E41",
+        "file_offset": "7E41",
+        "bytes": "75 83 a0",
+        "instruction": "MOV direct 83,#A0",
+        "target": null
+      },
+      {
+        "code": "7E44",
+        "file_offset": "7E44",
+        "bytes": "75 82 21",
+        "instruction": "MOV direct 82,#21",
+        "target": null
+      },
+      {
+        "code": "7E47",
+        "file_offset": "7E47",
+        "bytes": "f0",
+        "instruction": "MOVX @DPTR,A",
+        "target": null
+      },
+      {
+        "code": "7E48",
+        "file_offset": "7E48",
+        "bytes": "22",
+        "instruction": "RET",
+        "target": null
+      }
+    ],
+    "7E9B": [
+      {
+        "code": "7E9B",
+        "file_offset": "7E9B",
+        "bytes": "c2 d5",
+        "instruction": "CLR bit D5",
+        "target": null
+      },
+      {
+        "code": "7E9D",
+        "file_offset": "7E9D",
+        "bytes": "74 02",
+        "instruction": "opcode 74 02",
+        "target": null
+      },
+      {
+        "code": "7E9F",
+        "file_offset": "7E9F",
+        "bytes": "7e fd",
+        "instruction": "opcode 7e fd",
+        "target": null
+      },
+      {
+        "code": "7EA1",
+        "file_offset": "7EA1",
+        "bytes": "78 28",
+        "instruction": "opcode 78 28",
+        "target": null
+      },
+      {
+        "code": "7EA3",
+        "file_offset": "7EA3",
+        "bytes": "80 70",
+        "instruction": "SJMP ->7F15",
+        "target": 32533
+      }
+    ],
+    "7F15": [
+      {
+        "code": "7F15",
+        "file_offset": "7F15",
+        "bytes": "7c 00",
+        "instruction": "opcode 7c 00",
+        "target": null
+      },
+      {
+        "code": "7F17",
+        "file_offset": "7F17",
+        "bytes": "ff",
+        "instruction": "opcode ff",
+        "target": null
+      },
+      {
+        "code": "7F18",
+        "file_offset": "7F18",
+        "bytes": "24 03",
+        "instruction": "opcode 24 03",
+        "target": null
+      },
+      {
+        "code": "7F1A",
+        "file_offset": "7F1A",
+        "bytes": "12 7f 42",
+        "instruction": "LCALL 7F42",
+        "target": 32578
+      },
+      {
+        "code": "7F1D",
+        "file_offset": "7F1D",
+        "bytes": "ee",
+        "instruction": "opcode ee",
+        "target": null
+      },
+      {
+        "code": "7F1E",
+        "file_offset": "7F1E",
+        "bytes": "12 7f 42",
+        "instruction": "LCALL 7F42",
+        "target": 32578
+      },
+      {
+        "code": "7F21",
+        "file_offset": "7F21",
+        "bytes": "30 d5 0f",
+        "instruction": "JNB d5 ->7F33",
+        "target": 32563
+      },
+      {
+        "code": "7F24",
+        "file_offset": "7F24",
+        "bytes": "e4",
+        "instruction": "opcode e4",
+        "target": null
+      },
+      {
+        "code": "7F25",
+        "file_offset": "7F25",
+        "bytes": "fa",
+        "instruction": "opcode fa",
+        "target": null
+      },
+      {
+        "code": "7F26",
+        "file_offset": "7F26",
+        "bytes": "93",
+        "instruction": "MOVC A,@A+DPTR",
+        "target": null
+      },
+      {
+        "code": "7F27",
+        "file_offset": "7F27",
+        "bytes": "12 7f 42",
+        "instruction": "LCALL 7F42",
+        "target": 32578
+      },
+      {
+        "code": "7F2A",
+        "file_offset": "7F2A",
+        "bytes": "12 7e 5c",
+        "instruction": "LCALL 7E5C",
+        "target": 32348
+      },
+      {
+        "code": "7F2D",
+        "file_offset": "7F2D",
+        "bytes": "ea",
+        "instruction": "opcode ea",
+        "target": null
+      },
+      {
+        "code": "7F2E",
+        "file_offset": "7F2E",
+        "bytes": "04",
+        "instruction": "opcode 04",
+        "target": null
+      },
+      {
+        "code": "7F2F",
+        "file_offset": "7F2F",
+        "bytes": "df f4",
+        "instruction": "DJNZ ->7F25",
+        "target": 32549
+      },
+      {
+        "code": "7F31",
+        "file_offset": "7F31",
+        "bytes": "80 0a",
+        "instruction": "SJMP ->7F3D",
+        "target": 32573
+      },
+      {
+        "code": "7F33",
+        "file_offset": "7F33",
+        "bytes": "e6",
+        "instruction": "opcode e6",
+        "target": null
+      },
+      {
+        "code": "7F34",
+        "file_offset": "7F34",
+        "bytes": "12 7f 42",
+        "instruction": "LCALL 7F42",
+        "target": 32578
+      },
+      {
+        "code": "7F37",
+        "file_offset": "7F37",
+        "bytes": "08",
+        "instruction": "opcode 08",
+        "target": null
+      },
+      {
+        "code": "7F38",
+        "file_offset": "7F38",
+        "bytes": "12 7e 5c",
+        "instruction": "LCALL 7E5C",
+        "target": 32348
+      },
+      {
+        "code": "7F3B",
+        "file_offset": "7F3B",
+        "bytes": "df f6",
+        "instruction": "DJNZ ->7F33",
+        "target": 32563
+      },
+      {
+        "code": "7F3D",
+        "file_offset": "7F3D",
+        "bytes": "ec",
+        "instruction": "opcode ec",
+        "target": null
+      },
+      {
+        "code": "7F3E",
+        "file_offset": "7F3E",
+        "bytes": "12 7f 42",
+        "instruction": "LCALL 7F42",
+        "target": 32578
+      },
+      {
+        "code": "7F41",
+        "file_offset": "7F41",
+        "bytes": "22",
+        "instruction": "RET",
+        "target": null
+      },
+      {
+        "code": "7F42",
+        "file_offset": "7F42",
+        "bytes": "f5 99",
+        "instruction": "MOV direct,A 99",
+        "target": null
+      },
+      {
+        "code": "7F44",
+        "file_offset": "7F44",
+        "bytes": "30 98 fd",
+        "instruction": "JNB 98 ->7F44",
+        "target": 32580
+      },
+      {
+        "code": "7F47",
+        "file_offset": "7F47",
+        "bytes": "53 98 fc",
+        "instruction": "opcode 53 98 fc",
+        "target": null
+      },
+      {
+        "code": "7F4A",
+        "file_offset": "7F4A",
+        "bytes": "6c",
+        "instruction": "opcode 6c",
+        "target": null
+      },
+      {
+        "code": "7F4B",
+        "file_offset": "7F4B",
+        "bytes": "fc",
+        "instruction": "opcode fc",
+        "target": null
+      },
+      {
+        "code": "7F4C",
+        "file_offset": "7F4C",
+        "bytes": "7d 32",
+        "instruction": "opcode 7d 32",
+        "target": null
+      },
+      {
+        "code": "7F4E",
+        "file_offset": "7F4E",
+        "bytes": "dd fe",
+        "instruction": "DJNZ ->7F4E",
+        "target": 32590
+      },
+      {
+        "code": "7F50",
+        "file_offset": "7F50",
+        "bytes": "22",
+        "instruction": "RET",
+        "target": null
+      }
+    ]
+  },
+  "references": [
+    {
+      "file": "20E0",
+      "code": "20E0",
+      "target": "6000",
+      "kind": "LJMP",
+      "boundary_in_focused_listing": true,
+      "warning": "Raw pattern match; not by itself proof of execution"
+    },
+    {
+      "file": "21F0",
+      "code": "21F0",
+      "target": "6000",
+      "kind": "LJMP",
+      "boundary_in_focused_listing": false,
+      "warning": "Raw pattern match; not by itself proof of execution"
+    },
+    {
+      "file": "2621",
+      "code": "2621",
+      "target": "6000",
+      "kind": "LJMP",
+      "boundary_in_focused_listing": false,
+      "warning": "Raw pattern match; not by itself proof of execution"
+    },
+    {
+      "file": "3543",
+      "code": "3543",
+      "target": "6000",
+      "kind": "LJMP",
+      "boundary_in_focused_listing": false,
+      "warning": "Raw pattern match; not by itself proof of execution"
+    },
+    {
+      "file": "6209",
+      "code": "6209",
+      "target": "6000",
+      "kind": "LJMP",
+      "boundary_in_focused_listing": false,
+      "warning": "Raw pattern match; not by itself proof of execution"
+    },
+    {
+      "file": "623E",
+      "code": "623E",
+      "target": "6000",
+      "kind": "LJMP",
+      "boundary_in_focused_listing": false,
+      "warning": "Raw pattern match; not by itself proof of execution"
+    },
+    {
+      "file": "6293",
+      "code": "6293",
+      "target": "6000",
+      "kind": "LJMP",
+      "boundary_in_focused_listing": false,
+      "warning": "Raw pattern match; not by itself proof of execution"
+    },
+    {
+      "file": "62A9",
+      "code": "62A9",
+      "target": "6000",
+      "kind": "LJMP",
+      "boundary_in_focused_listing": false,
+      "warning": "Raw pattern match; not by itself proof of execution"
+    },
+    {
+      "file": "7C7D",
+      "code": "7C7D",
+      "target": "6000",
+      "kind": "LJMP",
+      "boundary_in_focused_listing": true,
+      "warning": "Raw pattern match; not by itself proof of execution"
+    },
+    {
+      "file": "7C06",
+      "code": "7C06",
+      "target": "6052",
+      "kind": "LJMP",
+      "boundary_in_focused_listing": true,
+      "warning": "Raw pattern match; not by itself proof of execution"
+    },
+    {
+      "file": "7E77",
+      "code": "7E77",
+      "target": "6052",
+      "kind": "LJMP",
+      "boundary_in_focused_listing": false,
+      "warning": "Raw pattern match; not by itself proof of execution"
+    },
+    {
+      "file": "05DE",
+      "code": "85DE",
+      "target": "860E",
+      "kind": "LCALL",
+      "boundary_in_focused_listing": false,
+      "warning": "Raw pattern match; not by itself proof of execution"
+    },
+    {
+      "file": "7C2B",
+      "code": "7C2B",
+      "target": "860E",
+      "kind": "LCALL",
+      "boundary_in_focused_listing": true,
+      "warning": "Raw pattern match; not by itself proof of execution"
+    },
+    {
+      "file": "7C76",
+      "code": "7C76",
+      "target": "7E9B",
+      "kind": "LCALL",
+      "boundary_in_focused_listing": true,
+      "warning": "Raw pattern match; not by itself proof of execution"
+    }
+  ],
+  "candidate_status_format": "05 FD RAM28 RAM29 XOR(previous four bytes)",
+  "known_initialization_path": "6000 -> 7BB2 -> conditional 7C09 -> 7C2B -> 7C6D -> 7C76 call 7E9B",
+  "unknowns": [
+    "How reset reaches external initialization",
+    "Peripheral responses and actual branch outcomes",
+    "UART clock and physical baud",
+    "Echo/receive dependency at 7F44",
+    "Mapping from MCU UART to diagnostic connector"
+  ],
+  "hardware_validated": false,
+  "boot_emulated": false,
+  "chip_image_generated": false
+}

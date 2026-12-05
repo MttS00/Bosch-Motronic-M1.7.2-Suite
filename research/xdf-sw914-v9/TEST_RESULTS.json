@@ -1,0 +1,52 @@
+{
+  "status": "passed",
+  "profile": "SW1267357914",
+  "profile_sha256": "defae62c6a917e3383346219a8ac76e8f3253178429f01fb1c8768e3f2cb790a",
+  "guard_crc32": "06A84D98",
+  "permitted_edit_window": "4000..5FFF",
+  "dll_machine": "PE32 i386",
+  "dll_imports": [],
+  "exports": [
+    "MMCSCalculateChecksum",
+    "MMCSGetChecksumInfo",
+    "MMCSGetChecksumPluginInfo",
+    "MMCSGetLastErrorMessage"
+  ],
+  "stored_and_calculated": "C6A2",
+  "routine_code_address": "860E",
+  "internal_rom_aggregate": "B51F inferred, not directly read",
+  "original_unchanged": true,
+  "single_byte_cases": 8,
+  "random_30_byte_cases": 24,
+  "8051_execution_checked_for_all_accepted_cases": true,
+  "idempotency": true,
+  "wrong_profile_code_and_arguments_rejected_without_writes": true,
+  "optional_xdf_hint_variations_accepted": 7,
+  "plugin_version": "1.1.0",
+  "checksum_bytes_only_written": true,
+  "xdf": "v3: 180 tables, 37 raw constants, 1 unchanged checksum",
+  "validation_limit": "DLL x86 code and ABI executed under Unicorn. 8051 routine interpreted with a surrogate internal ROM matching the inferred aggregate; interrupts inactive. v1.0.1 was tested in TunerPro by the owner (54D9:21->50 and checksum C6A2->C6D1). v1.1.0 has no new GUI or vehicle test.",
+  "all_209_objects_first_and_last_cells_combined_test": "passed",
+  "owner_tunerpro_test_result_preserved": "passed",
+  "xdf_ascii_crlf": "passed",
+  "v2_gate_test_results": "GATE_TEST_RESULTS.json",
+  "v2_validation": {
+    "old_tables_unchanged": 180,
+    "existing_constants_numerics_unchanged": 29,
+    "added_raw_constants_bounds_checked": 4,
+    "dll_unchanged_from_v1": true,
+    "checksum_association_unchanged": true,
+    "ascii_crlf": true
+  },
+  "v3_validation": {
+    "all_existing_numeric_definitions_unchanged": true,
+    "table_metadata_updates": 16,
+    "new_raw_split_constants": 4,
+    "dll_unchanged": true,
+    "checksum_association_unchanged": true,
+    "external_selection_cases": 131072,
+    "reference_dispatch_cases": 1024,
+    "actual_internal_ROM_used": false,
+    "physical_units_established": false
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-05",
+  "checks": [
+    {
+      "name": "offline_tools",
+      "exit_code": 0,
+      "output": "test_changed_second_pass_is_rejected (test_offline_tools.OfflineTools.test_changed_second_pass_is_rejected) ... ok\ntest_identical_unrelated_captures_are_not_authenticated (test_offline_tools.OfflineTools.test_identical_unrelated_captures_are_not_authenticated) ... ok\ntest_short_capture_is_rejected (test_offline_tools.OfflineTools.test_short_capture_is_rejected) ... ok\ntest_wrong_dll_is_rejected (test_offline_tools.OfflineTools.test_wrong_dll_is_rejected) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 0.001s\n\nOK\n"
+    },
+    {
+      "name": "legacy_serial_tests",
+      "exit_code": 0,
+      "output": "..........................\n----------------------------------------------------------------------\nRan 26 tests in 0.021s\n\nOK\n"
+    },
+    {
+      "name": "legacy_core_tests",
+      "exit_code": 0,
+      "output": "{\n  \"status\": \"passed\",\n  \"core_emulation\": [\n    {\n      \"instructions\": 1031075,\n      \"core_bytes\": 106,\n      \"stack_bytes_including_caller\": 7\n    },\n    {\n      \"instructions\": 1030403,\n      \"core_bytes\": 106,\n      \"stack_bytes_including_caller\": 7\n    }\n  ],\n  \"negative_capture_cases\": 178,\n  \"crc16_known_vector\": \"123456789 -> 29B1\",\n  \"core_reads\": \"exactly CODE0000..1FFF once per run\",\n  \"code_memory_unchanged\": true,\n  \"core_contains_no_MOVX_or_flash_programming\": true,\n  \"ports_and_actuator_registers_not_written_by_core\": true,\n  \"exclusive_output_and_same_capture_rejection\": true,\n  \"hardware_validation\": false,\n  \"flashable_image_included\": false,\n  \"limits\": \"Synthetic internal memory, abstract TX callback; no boot, watchdog, electrical interface or MCU-specific read-access verification.\"\n}\n"
+    },
+    {
+      "name": "xdf_checksum",
+      "exit_code": 0,
+      "output": "SW914: stored=0xC6A2, calculated=0xC6A2; VALID\n"
+    },
+    {
+      "name": "xdf_inspect_regressions",
+      "exit_code": 0,
+      "output": "{\"status\": \"passed\", \"cases\": 23}\n"
+    },
+    {
+      "name": "real_artifacts_patch_and_capture",
+      "exit_code": 0,
+      "output": "Exact patch reproduced; captures identical; ROM SUM16 B51F; EPROM checksum C6A2."
+    }
+  ],
+  "python_sources_compile": true,
+  "xdf_counts": {
+    "XDFTABLE": 183,
+    "XDFCONSTANT": 47
+  },
+  "github_actions_executed": false,
+  "new_windows_runtime_tests": false,
+  "owner_v12_hardware_capture": true
+}

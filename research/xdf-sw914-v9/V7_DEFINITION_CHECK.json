@@ -1,0 +1,9 @@
+{
+  "status": "passed",
+  "tables": 180,
+  "parameters": 45,
+  "checksum_definitions": 1,
+  "RAM40_axis_unit_labels_updated": 42,
+  "numeric_definitions_unchanged_from_v6": true,
+  "checksum_dll_identical": true
+}

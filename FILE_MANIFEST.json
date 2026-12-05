@@ -1,0 +1,499 @@
+{
+  "files": [
+    {
+      "path": ".gitattributes",
+      "size_bytes": 168,
+      "sha256": "ad6d9279284a347a9bf73b0dee6e14aabd455e6748735aa286f500dc318a6b3a"
+    },
+    {
+      "path": ".github/workflows/offline-checks.yml",
+      "size_bytes": 617,
+      "sha256": "465dc0794e43f9ad8e8cbadb6d5491be8e3c787a3ff3799d4a69873cdb3c7e39"
+    },
+    {
+      "path": ".gitignore",
+      "size_bytes": 383,
+      "sha256": "7e6aa88f821b1b3adaf31e21281acf0b96193fdf2c8f1db4bad5ccc4b07d060c"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "size_bytes": 1414,
+      "sha256": "b8e22c3fce486979c9113f735cb7e2783a29dc4dc40fb52837e7904b50c2d0ed"
+    },
+    {
+      "path": "LICENSE",
+      "size_bytes": 1092,
+      "sha256": "0aab7b211ac3d96fd1e57d1e6d1c299a0b5ca9c14f96814c30435fce0770b75e"
+    },
+    {
+      "path": "README.md",
+      "size_bytes": 5974,
+      "sha256": "b3e5e910afc3c604df09288a8075c8767ac8382559f63a7368b138e1a5a5c389"
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "size_bytes": 1810,
+      "sha256": "655ae6ea2bae22ed051c491813f9581eb5f1528faf85f1a7e725154705c9ee25"
+    },
+    {
+      "path": "docs/API32_PATCH.md",
+      "size_bytes": 3762,
+      "sha256": "eccf263045e01dbce76ad59a19261f6999e76a47231b7f3dcc2e7eba38e7c9b5"
+    },
+    {
+      "path": "docs/EXPERIMENTS.md",
+      "size_bytes": 7880,
+      "sha256": "9e44c8533e10c1485f8a09a3765759782d67a874dd7066bf8a4ff657c800f574"
+    },
+    {
+      "path": "docs/GIT_SETUP.md",
+      "size_bytes": 2597,
+      "sha256": "c4f3d678d321687085da6335e336720d1b03fb2a87ed0d2fc3766911e91c573d"
+    },
+    {
+      "path": "docs/SETUP_AND_EXTRACTION.md",
+      "size_bytes": 5145,
+      "sha256": "8c120bac020e3643789e6ba73f5ac7cb3394b27054c9c60618d7269a337fdf89"
+    },
+    {
+      "path": "docs/SOFTWARE_INVENTORY.md",
+      "size_bytes": 5074,
+      "sha256": "4526079dbbc58fbb2e52fd2ebad36e4a04fbb65865fc4ce9b6e37175c7631d83"
+    },
+    {
+      "path": "docs/VALIDATION.md",
+      "size_bytes": 3211,
+      "sha256": "ed5891cd450a19be9d74c65affe4e9737dbeaebc1f24f44108c59237491adcaa"
+    },
+    {
+      "path": "docs/XDF_STATUS.md",
+      "size_bytes": 2632,
+      "sha256": "5b556b1e99de615e291b3e5f68f6ac2b108d66218ff517347fa90a3f31d42fb3"
+    },
+    {
+      "path": "evidence/PACKAGING_VALIDATION.json",
+      "size_bytes": 2565,
+      "sha256": "539af532adad25b2e3ff96cbd24d250b15fd17880e993ac71177e4ae679cdaa6"
+    },
+    {
+      "path": "evidence/VERIFIED_CAPTURE.json",
+      "size_bytes": 626,
+      "sha256": "a2d4d51cd4bcde189f4128ec14d30c2b3840f054c4efb280872c2fb5f6ccd238"
+    },
+    {
+      "path": "evidence/api32-patch-manifest.json",
+      "size_bytes": 779,
+      "sha256": "4edb621f0f5155ff565f08454575aa9b82554a7b520c55f787d21ea0d5209397"
+    },
+    {
+      "path": "evidence/kw71-original-dll-failure.txt",
+      "size_bytes": 632,
+      "sha256": "cfeb8f39b4ed6336f7be4c776b2be2851ca22e587d0d903d8ed4997e9d81a2f3"
+    },
+    {
+      "path": "evidence/manual-read-tests.json",
+      "size_bytes": 906,
+      "sha256": "5bc5d3d17f5b2b12da0e63a73988f152aa6b95cda3d5d6aba84a2f73e63d6fee"
+    },
+    {
+      "path": "legacy/rom-reader-python-v0.5/BOOT_EVIDENCE.json",
+      "size_bytes": 48275,
+      "sha256": "de386051e112c655da1e113f561a4272135eeab8ff444e887aebf0fe5b80b811"
+    },
+    {
+      "path": "legacy/rom-reader-python-v0.5/LICENSE.txt",
+      "size_bytes": 1092,
+      "sha256": "0aab7b211ac3d96fd1e57d1e6d1c299a0b5ca9c14f96814c30435fce0770b75e"
+    },
+    {
+      "path": "legacy/rom-reader-python-v0.5/README.md",
+      "size_bytes": 1113,
+      "sha256": "4773a4d0b73ef62f7dd238cab4791d8461cdf07a3292cc6f352f7be41941df2b"
+    },
+    {
+      "path": "legacy/rom-reader-python-v0.5/SHA256.json",
+      "size_bytes": 2369,
+      "sha256": "f3fcf8574e7f9d6716e686a080d0f282253f3628d9f2767a094d512326d4a354"
+    },
+    {
+      "path": "legacy/rom-reader-python-v0.5/SW914_EVIDENCE.json",
+      "size_bytes": 17055,
+      "sha256": "354efac52f37176832b3a855f01028053ee66be148e5277ba63fb517b2a31db8"
+    },
+    {
+      "path": "legacy/rom-reader-python-v0.5/TEST_RESULTS.json",
+      "size_bytes": 819,
+      "sha256": "24c31f8afb8c8f5bd32c4ddb5f9b9f7bfad1c90e463e19e6a82c10f7698f642e"
+    },
+    {
+      "path": "legacy/rom-reader-python-v0.5/TINY_ADS_EVIDENCE.json",
+      "size_bytes": 2084,
+      "sha256": "567eaea7b4877049d088f72c1fdaafe0bc44a4687f46e9adb963832eb84204d3"
+    },
+    {
+      "path": "legacy/rom-reader-python-v0.5/VALIDATION.json",
+      "size_bytes": 671,
+      "sha256": "545e23d3a8955d739747bebd934990f4a9ae5b25cf64c67df6d57464a3a25db9"
+    },
+    {
+      "path": "legacy/rom-reader-python-v0.5/inspect_boot.py",
+      "size_bytes": 2369,
+      "sha256": "aeb3ea2d65d38dd65bc9e0aba64522748225c99171f6b5f878ac61f6682bb27f"
+    },
+    {
+      "path": "legacy/rom-reader-python-v0.5/inspect_sw914.py",
+      "size_bytes": 5322,
+      "sha256": "f8f84d8de35c6daa5d1092ba5d83cfb640402acfb10ed9d0a072e854fc37e0d4"
+    },
+    {
+      "path": "legacy/rom-reader-python-v0.5/raw_capture.py",
+      "size_bytes": 5470,
+      "sha256": "94207e235d9cded2bf206e0895ef3d20292fde89680180ca1c25788d0315f1b9"
+    },
+    {
+      "path": "legacy/rom-reader-python-v0.5/reader_core.py",
+      "size_bytes": 2448,
+      "sha256": "f6472834d9ed191c05f87d0536798a10291dad452cd46a2c598ccca42079be28"
+    },
+    {
+      "path": "legacy/rom-reader-python-v0.5/requirements.txt",
+      "size_bytes": 14,
+      "sha256": "0b81718d1cbe8a7696e45a9388c9205272b5e345cd79d0cf1ccfb7a9fd1925e9"
+    },
+    {
+      "path": "legacy/rom-reader-python-v0.5/rom_capture.py",
+      "size_bytes": 3159,
+      "sha256": "4b3518211dd71fa19e5868890beec058ad03a5529b6a7ec6cf055387ec0a52c4"
+    },
+    {
+      "path": "legacy/rom-reader-python-v0.5/rom_reader_app.py",
+      "size_bytes": 11414,
+      "sha256": "aee15c57368c5f9356ed98b8ca51d923babdaed10a5ebac25cae37ac15381c4b"
+    },
+    {
+      "path": "legacy/rom-reader-python-v0.5/serial_capture.py",
+      "size_bytes": 5599,
+      "sha256": "c5a8bd375903ecb8bbc691e1d0e484bd657106b9bffe9d64a467a7298a0769a4"
+    },
+    {
+      "path": "legacy/rom-reader-python-v0.5/test_integration.py",
+      "size_bytes": 2761,
+      "sha256": "ed8a7626f2114b96536e4b582089b72d38d3c89006588db28c5312ed4cc9e070"
+    },
+    {
+      "path": "legacy/rom-reader-python-v0.5/test_raw_capture.py",
+      "size_bytes": 2754,
+      "sha256": "db12e40ef74b31166e0b72a122fe0f3c3e38142102310e41dd9b0677cfb29793"
+    },
+    {
+      "path": "legacy/rom-reader-python-v0.5/test_reader.py",
+      "size_bytes": 5992,
+      "sha256": "409cac69c00a71cc53a8c2842f2770f3aeace9a9c75d5aaa47d56c0b0571d199"
+    },
+    {
+      "path": "legacy/rom-reader-python-v0.5/test_serial_capture.py",
+      "size_bytes": 3568,
+      "sha256": "4b973bbbd5535dfa38d0d8a7eb8524bf0f4d9ecc0c737ede1adb691c50eca3b6"
+    },
+    {
+      "path": "legacy/rom-reader-python-v0.5/test_session_stop.py",
+      "size_bytes": 7453,
+      "sha256": "31427278c7849fae30fb7c8ed35ac7845204dc709f193d5023f78b3c63b56137"
+    },
+    {
+      "path": "legacy/rom-reader-python-v0.5/tiny_ads.py",
+      "size_bytes": 1767,
+      "sha256": "c970b47dbe37598fcd038d011861ec777fd2a6863a5a4267f0d401c29b43b466"
+    },
+    {
+      "path": "research/xdf-sw914-v9/ADDRESS_AUDIT.csv",
+      "size_bytes": 29734,
+      "sha256": "987c2a72beb91e2efb4dc343ce9ddedec95df735fa77f5d05cd11cff3fd36de0"
+    },
+    {
+      "path": "research/xdf-sw914-v9/ADDRESS_AUDIT.json",
+      "size_bytes": 155374,
+      "sha256": "7b0fc7e75c25eb255b1c5010005d68e1cf0a743320f677f4cedf302fc623fe87"
+    },
+    {
+      "path": "research/xdf-sw914-v9/AXIS_AUDIT.csv",
+      "size_bytes": 19441,
+      "sha256": "74ea05ff476678f2438a0c47da3800220b6635579710c7009731c01526ca695d"
+    },
+    {
+      "path": "research/xdf-sw914-v9/AXIS_AUDIT.json",
+      "size_bytes": 92814,
+      "sha256": "a5fc07a816b45f54fadd072fb7f9eb8741d305d9d67efb77973e21129a7a42fe"
+    },
+    {
+      "path": "research/xdf-sw914-v9/AXIS_RESEARCH_IT.md",
+      "size_bytes": 5216,
+      "sha256": "c7b004af71c22fc6f4b64d160218528a426efd50696980b806eb0de5d6214210"
+    },
+    {
+      "path": "research/xdf-sw914-v9/AXIS_TEST_RESULTS.json",
+      "size_bytes": 1848,
+      "sha256": "138598ea87d662cd2ed1236d3e32aa021b6ae37d57b004c0c75d335f7c7c5014"
+    },
+    {
+      "path": "research/xdf-sw914-v9/BA_ORIGIN_RESEARCH_EN.md",
+      "size_bytes": 4052,
+      "sha256": "9328a0db5a036241afe9e932a19055eeb8223c37a364bdc44f169c9dadb5d915"
+    },
+    {
+      "path": "research/xdf-sw914-v9/BA_ORIGIN_TEST_RESULTS.json",
+      "size_bytes": 1975,
+      "sha256": "4e341bbaec661642f0b43124b58b10ad88f8cbf7ee013f6c5c7a488e824d4fe6"
+    },
+    {
+      "path": "research/xdf-sw914-v9/BMW_M172_276_914_Checksum.c",
+      "size_bytes": 4176,
+      "sha256": "1161f56d55fff0d9d31bb9b60320a4e265e643287eb8f047a65a21698927537d"
+    },
+    {
+      "path": "research/xdf-sw914-v9/BMW_M172_276_914_Checksum.dll",
+      "size_bytes": 5120,
+      "sha256": "f06e780809b7931025a12b9737da9731e7daf4d374a1442c0e384ca96fa3bc75"
+    },
+    {
+      "path": "research/xdf-sw914-v9/DIRECT_CURVE_INPUTS.csv",
+      "size_bytes": 8915,
+      "sha256": "5a3af232dfe7b079587d83ad3db3cc9fb35426dde42ee84aedf440026b05d069"
+    },
+    {
+      "path": "research/xdf-sw914-v9/GATE_TEST_RESULTS.json",
+      "size_bytes": 1043,
+      "sha256": "630cc0c9c368442e3b5eadf1878b729bf8d7b795af47b278aadaf603af0743ad"
+    },
+    {
+      "path": "research/xdf-sw914-v9/LICENSE.txt",
+      "size_bytes": 1092,
+      "sha256": "0aab7b211ac3d96fd1e57d1e6d1c299a0b5ca9c14f96814c30435fce0770b75e"
+    },
+    {
+      "path": "research/xdf-sw914-v9/M43B16_276_SW914_Raw_Research_v9.xdf",
+      "size_bytes": 455288,
+      "sha256": "a7e68120b4d0309714ea11db9e86a7055649ea7e71fc0a433f383034b61a4991"
+    },
+    {
+      "path": "research/xdf-sw914-v9/MAP_SELECTION.json",
+      "size_bytes": 5577,
+      "sha256": "e85ada8bf4ad8379e7113802603160a269a17c3aa9b26cb519460489d92d0188"
+    },
+    {
+      "path": "research/xdf-sw914-v9/MAP_SELECTION_RESEARCH_EN.md",
+      "size_bytes": 6686,
+      "sha256": "055b90ed19e1fdeb30babdf0b8cc4f070603d357ade0d2bccea1086157b9d924"
+    },
+    {
+      "path": "research/xdf-sw914-v9/POSTPROCESSING_RESEARCH_EN.md",
+      "size_bytes": 6303,
+      "sha256": "2b1fcb29756ac520da57790052b3d8263654882a7c584dd53b67902f411d646b"
+    },
+    {
+      "path": "research/xdf-sw914-v9/POSTPROCESSING_TEST_RESULTS.json",
+      "size_bytes": 1023,
+      "sha256": "9bd764108daf21e3b8d7db01ff688cb5cb508a6dc1ef5545866d5e6539090c66"
+    },
+    {
+      "path": "research/xdf-sw914-v9/RAM40_WORD_INTERVALS.csv",
+      "size_bytes": 15716,
+      "sha256": "46d118cdc7739da6e35fee2abe441257a9b3593e61f747f7af4f992b64d88800"
+    },
+    {
+      "path": "research/xdf-sw914-v9/RAM71_GATE_RESEARCH_EN.md",
+      "size_bytes": 6261,
+      "sha256": "0d797faf97e5b4713428650a7d8ed43b507920b53d140793a22df56319797d6d"
+    },
+    {
+      "path": "research/xdf-sw914-v9/README_EN.md",
+      "size_bytes": 11589,
+      "sha256": "145c09eca269b71fa52b845d0451a647e94a510e0f4032dfe8436cc93c6db039"
+    },
+    {
+      "path": "research/xdf-sw914-v9/SELECTION_TEST_RESULTS.json",
+      "size_bytes": 4057,
+      "sha256": "2eb4e7c886bfcba273368ba78d2dd606404077f1d8added138f8090f793b53f8"
+    },
+    {
+      "path": "research/xdf-sw914-v9/SHA256.json",
+      "size_bytes": 4972,
+      "sha256": "586474fcb5e1150608b71398e95067782378bbc914928d6fe485fdc9674f5f56"
+    },
+    {
+      "path": "research/xdf-sw914-v9/SIGNAL_ORIGIN_RESEARCH_IT.md",
+      "size_bytes": 6083,
+      "sha256": "94d70cbdce8b1fcedeabfdf4b3058a9a780db968de9464735c6e99323e3664cf"
+    },
+    {
+      "path": "research/xdf-sw914-v9/SIGNAL_ORIGIN_TEST_RESULTS.json",
+      "size_bytes": 744,
+      "sha256": "6f252805e7fdba8506d8ded851617860396a33c07b2d5297ab743492b7ad9b11"
+    },
+    {
+      "path": "research/xdf-sw914-v9/SW914_V8_RESEARCH_IT.md",
+      "size_bytes": 6840,
+      "sha256": "4fdc2a7f8e88768ee80ee434ccdaea9c3f70389694d024ae719ee03162c4e8c7"
+    },
+    {
+      "path": "research/xdf-sw914-v9/SW914_V9_RESEARCH_IT.md",
+      "size_bytes": 5836,
+      "sha256": "4d78a5abb589707645c5692a7503f3dcc8482aaa62ffcf6e30e1821aa48d7da2"
+    },
+    {
+      "path": "research/xdf-sw914-v9/TEST_RESULTS.json",
+      "size_bytes": 2083,
+      "sha256": "5d44fb54a76efacbc9d0d93434b34d68aa07976ea4c00758007209468d4507a7"
+    },
+    {
+      "path": "research/xdf-sw914-v9/V7_DEFINITION_CHECK.json",
+      "size_bytes": 214,
+      "sha256": "f4e79cb3e3105f50dfd7aebfa58ff56f3fac7c6a712bb7ce0ac57be261855347"
+    },
+    {
+      "path": "research/xdf-sw914-v9/V8_RESEARCH_AUDIT.json",
+      "size_bytes": 26246,
+      "sha256": "911a32cb80044e8e8fdc83362e3a2d6aeb14f5bae9de062313e7927f9b70ab43"
+    },
+    {
+      "path": "research/xdf-sw914-v9/V9_INSPECT_TEST_RESULTS.json",
+      "size_bytes": 34,
+      "sha256": "3ac5e64309fd06ca9d958181d734e6b8d3dbe0ed3ba445a80696b4fb302a8f9d"
+    },
+    {
+      "path": "research/xdf-sw914-v9/V9_PACKAGE_CHECKS.json",
+      "size_bytes": 232,
+      "sha256": "cd4484e2d5c8b6395eee3cadc6e0d480af60a399805837c5dd3bb81bfa36d792"
+    },
+    {
+      "path": "research/xdf-sw914-v9/V9_RESEARCH_AUDIT.json",
+      "size_bytes": 49822,
+      "sha256": "fc7e7cad2b7a945a0acc5edf4f29369e366b9d8b34233c8381d13a594b4abde3"
+    },
+    {
+      "path": "research/xdf-sw914-v9/inspect_sw914.py",
+      "size_bytes": 4375,
+      "sha256": "d79700d67d625024c5ae0fb907b8ae9cbcc70026197169053ac237a4dd331d96"
+    },
+    {
+      "path": "research/xdf-sw914-v9/research/analyze_axes_v6.py",
+      "size_bytes": 8884,
+      "sha256": "e7a2dc88441ca6fca16a68fe55076e2079c9996105809c0c0af145cbdea7d995"
+    },
+    {
+      "path": "research/xdf-sw914-v9/research/audit_v8.py",
+      "size_bytes": 12763,
+      "sha256": "dc5eca8842950cbb7e10bf60eb2dd71a2e7c1e27cb5bc56056f32a358d39cb48"
+    },
+    {
+      "path": "research/xdf-sw914-v9/research/audit_v9.py",
+      "size_bytes": 5464,
+      "sha256": "ca8c5ecfe63074959791f034d595d664be9b9b10bf8d937d3feeb96355643c27"
+    },
+    {
+      "path": "research/xdf-sw914-v9/research/build_sw914_xdf.py",
+      "size_bytes": 12221,
+      "sha256": "238811849e3a7ea7ffc3caf2cac478b656a7caa0a213034a8a8e28b1c49012c6"
+    },
+    {
+      "path": "research/xdf-sw914-v9/research/build_v9.py",
+      "size_bytes": 6080,
+      "sha256": "8eb1dd4ec01d0f5b312d22017d24c356839b4ad054d44f7c61c1ebfc9b3c1af3"
+    },
+    {
+      "path": "research/xdf-sw914-v9/research/revise_sw914_ba_xdf.py",
+      "size_bytes": 2972,
+      "sha256": "cc732b78560bb5272ff71858b14ff5184a988c3b1f575241887447bb9a2d857f"
+    },
+    {
+      "path": "research/xdf-sw914-v9/research/revise_sw914_gate_xdf.py",
+      "size_bytes": 7533,
+      "sha256": "cb1218ef0e11cc865c0ddec5d9d1533d6a3cab5a63177daa58f192ef624a55ad"
+    },
+    {
+      "path": "research/xdf-sw914-v9/research/revise_sw914_postprocessing_xdf.py",
+      "size_bytes": 7730,
+      "sha256": "649c923609dcff68f7d894a7d84f24444c446d21e30e672420277b122b9801ff"
+    },
+    {
+      "path": "research/xdf-sw914-v9/research/revise_sw914_selection_xdf.py",
+      "size_bytes": 7925,
+      "sha256": "f4edb60960e4e8980842fcb1d3591e54c453611f1326da0ff2776068b8b01f7d"
+    },
+    {
+      "path": "research/xdf-sw914-v9/research/test_inspect_v9.py",
+      "size_bytes": 2112,
+      "sha256": "a184a03a370110c97fb6c3d4ee2f89211ff547b0983295b64908ab0e8d05b351"
+    },
+    {
+      "path": "research/xdf-sw914-v9/research/test_signal_origins_v7.py",
+      "size_bytes": 4841,
+      "sha256": "3a5b3b6b12ba6a98725d5c6bcc0a8b88a207f4c3e729bdf73fe3ba36be1be710"
+    },
+    {
+      "path": "research/xdf-sw914-v9/research/test_sw914_ba_origin.py",
+      "size_bytes": 2024,
+      "sha256": "9f1eabd59a7dba8881eb5032868194adfe08486b3e5f516aefff9c2546b26ec7"
+    },
+    {
+      "path": "research/xdf-sw914-v9/research/test_sw914_limit_gate.py",
+      "size_bytes": 7044,
+      "sha256": "47f68190858ee68c31ea5c54443be28fc4950f5de50f0c3959ab8e1293bb2417"
+    },
+    {
+      "path": "research/xdf-sw914-v9/research/test_sw914_map_selection.py",
+      "size_bytes": 7448,
+      "sha256": "2d61c2c8e68e0cf2fb9ca1e5d55661afe760b7466f2750ae46b65278a93d074f"
+    },
+    {
+      "path": "research/xdf-sw914-v9/research/test_sw914_postprocessing.py",
+      "size_bytes": 7502,
+      "sha256": "36c792a758b8181464e5478a7c38011e084d6706764227581d75b7e6e593dc41"
+    },
+    {
+      "path": "research/xdf-sw914-v9/research/test_sw914_xdf_package.py",
+      "size_bytes": 8563,
+      "sha256": "555e29041afd3ee7cef573f79f1b101265f2d1c24ab0d8db1ce3684113d192e9"
+    },
+    {
+      "path": "research/xdf-sw914-v9/verify_checksum_914.py",
+      "size_bytes": 1400,
+      "sha256": "79428ff06a87e603bf7a180073531f136d41bb875083ae82e638b152d7610d9c"
+    },
+    {
+      "path": "src/rom-reader-ads/Avvia-Dump.cmd",
+      "size_bytes": 861,
+      "sha256": "6a2f36917c49299fbcab060c86970cbc7d921eb394559baa321b1b604f3d4e17"
+    },
+    {
+      "path": "src/rom-reader-ads/LettoreRom.cs",
+      "size_bytes": 13894,
+      "sha256": "b5e9e05cb5423fa2b4051c25195c071b9c8b5dabe22eca75161687e9fcfae9a5"
+    },
+    {
+      "path": "src/rom-reader-ads/LettoreRom.exe.config",
+      "size_bytes": 218,
+      "sha256": "54913dae29caf0bd38c6c5761af40be2decad2a2790897d606daf43e1029cc20"
+    },
+    {
+      "path": "src/rom-reader-ads/README.md",
+      "size_bytes": 711,
+      "sha256": "8fb9e72391edf457a14958dcf17a3f5c0a7e0626a6c131ce99f597ecc11b0f3a"
+    },
+    {
+      "path": "tests/test_offline_tools.py",
+      "size_bytes": 1207,
+      "sha256": "9cd91650d8ffe61bce02b060aac91121ac2dcc62f0a17cd1bed4932e561a48cd"
+    },
+    {
+      "path": "tools/patch_api32.py",
+      "size_bytes": 1864,
+      "sha256": "8423023a46bb2cc872442cc9539fe1a88fae07bbc600db338ba7b595ea921b32"
+    },
+    {
+      "path": "tools/verify_artifacts.py",
+      "size_bytes": 2196,
+      "sha256": "11608ee2c074d58f01b26bcfe590e0a75dea2cc3be15f19480a55fcd17884583"
+    }
+  ]
+}

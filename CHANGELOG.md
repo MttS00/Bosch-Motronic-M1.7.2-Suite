@@ -1,0 +1,25 @@
+# Changelog
+
+## Documentation/source package 1.0.0 — 2026-12-05
+
+- Organized the verified ADS reader v1.2, patch recipe, original XDF v9 and earlier Python receiver v0.5.
+- Recorded failed adapter/PRG/runtime experiments and successful physical extraction.
+- Verified two identical 8192-byte reads and final BIN hash.
+- Measured internal SUM16 B51F and independently confirmed the original SW914 checksum C6A2.
+- Added English setup, Git, provenance, limits and validation documentation.
+- Added offline verification tools, tests and a future CI workflow.
+- Separated original runtime/firmware/private evidence from the source tree.
+
+## Historical component versions
+
+| Component | Identifier | Outcome |
+|---|---|---|
+| Python receiver development | 0.1–0.5 | Synthetic receiver/core tests and raw serial exploration |
+| Raw XDF research | v6–v9 in prior work; v9 snapshot included | Raw structures/addresses and selected external-code research |
+| Checksum plugin | 1.1.0 | SW914 profile and checksum-window support |
+| ADS DLL test | v1 | Two-byte fallback patch; communication succeeds |
+| Automatic ADS reader | v1 | PowerShell path failure |
+| Automatic ADS reader | v1.1 | Older PowerShell Out-File parameter failure |
+| Automatic ADS reader | v1.2 | Native .NET console entry point; two full reads succeed |
+
+This release is documentation and preservation, not a new calibration or new XDF revision.

@@ -1,0 +1,13 @@
+{
+  "source": "Owner-posted Tool32 output in the project conversation",
+  "ecu": "0261203276",
+  "prg": "DME13_4",
+  "job": "ROM_LESEN",
+  "tests": [
+    {"arguments": "", "job_status": "OKAY", "returned_hex": "02 00 73 03", "returned_length": 4, "interpretation": "Unspecified/default request; not used as a dump specification"},
+    {"arguments": "0x0000;0x10", "job_status": "OKAY", "returned_hex": "02 00 73 02 20 00 FF FF FF FF FF 02 20 10 FF FF 03", "returned_length": 17},
+    {"arguments": "0x0000;0x01", "job_status": "OKAY", "returned_hex": "02 03", "returned_length": 2, "ROM_LESEN_DATA": 0},
+    {"arguments": "0x0001;0x01", "job_status": "OKAY", "returned_hex": "00 03", "returned_length": 2, "ROM_LESEN_DATA": 1}
+  ],
+  "confirmed_result_handling": "For this tested PRG, retain the first N bytes only after validating N+1 returned bytes and a final 03. Preserve payload occurrences of 03."
+}

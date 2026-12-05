@@ -1,0 +1,19 @@
+{
+  "version": "0.5",
+  "date": "2026-11-24",
+  "transport_integration_raw_tests_passed": 26,
+  "new_raw_tests_passed": 5,
+  "core_emulation": "passed in 0.3; core unchanged",
+  "python_source_syntax": "passed",
+  "prior_v03_gui_start_confirmed_by_owner": true,
+  "v04_gui_visual_test": false,
+  "serial_hardware_test": false,
+  "boot_analysis": "static, not emulated",
+  "original_bin_modified": false,
+  "programmable_ecu_bin_included": false,
+  "new_session_regression_tests_passed": 8,
+  "python_38_source_syntax": "passed",
+  "v05_gui_visual_test": false,
+  "v05_gui_controller_tests": "passed with simulated controls",
+  "v05_windows_serial_hardware_test": false
+}

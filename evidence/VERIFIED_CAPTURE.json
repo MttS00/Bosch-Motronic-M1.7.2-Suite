@@ -1,0 +1,18 @@
+{
+  "rom_size_bytes": 8192,
+  "reads_equal": true,
+  "rom_sha256": "7091b4dea15a6c35b52609a3ac5db0f4f8196629f0bd2cd388b112c7e2396e62",
+  "rom_sum16": "0xB51F",
+  "range": "CODE 0x0000-0x1FFF",
+  "full_chip_capacity_proven": false,
+  "eprom_sha256": "defae62c6a917e3383346219a8ac76e8f3253178429f01fb1c8768e3f2cb790a",
+  "stored_checksum": "0xC6A2",
+  "calculated_checksum": "0xC6A2",
+  "checksum_matches": true,
+  "session_id": "20261205_112759_ab5cc4",
+  "reader_version": "1.2",
+  "ecu_hw": "0261203276",
+  "engine_id": "M43_172",
+  "transport": "ADS / physical RS-232 / COM1",
+  "source": "Owner capture MappaB16_ROM.zip"
+}

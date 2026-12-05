@@ -1,0 +1,65 @@
+{
+  "status": "passed",
+  "owner_sha256": "defae62c6a917e3383346219a8ac76e8f3253178429f01fb1c8768e3f2cb790a",
+  "reference_sha256": "e262e6aa26ddf6c7c8aa02f636d422709309e0a08945739b84886204d1693e33",
+  "actual_internal_rom_used": false,
+  "table_axis_instances": 226,
+  "unique_axis_headers": 226,
+  "tables_with_encoded_axes": 174,
+  "two_axis_tables": 52,
+  "reference_046A_execution_cases": 57856,
+  "matching_pair_seams": [
+    {
+      "family_candidate": "injection",
+      "above_threshold": "56E0",
+      "at_or_below_threshold": "574B",
+      "RAM40_seam": 104
+    },
+    {
+      "family_candidate": "injection",
+      "above_threshold": "57A9",
+      "at_or_below_threshold": "5814",
+      "RAM40_seam": 104
+    },
+    {
+      "family_candidate": "injection",
+      "above_threshold": "5872",
+      "at_or_below_threshold": "58DD",
+      "RAM40_seam": 104
+    },
+    {
+      "family_candidate": "injection",
+      "above_threshold": "593B",
+      "at_or_below_threshold": "59A6",
+      "RAM40_seam": 104
+    },
+    {
+      "family_candidate": "injection",
+      "above_threshold": "5A04",
+      "at_or_below_threshold": "5A6F",
+      "RAM40_seam": 104
+    },
+    {
+      "family_candidate": "spark",
+      "above_threshold": "5ACD",
+      "at_or_below_threshold": "5B7A",
+      "RAM40_seam": 80
+    },
+    {
+      "family_candidate": "spark",
+      "above_threshold": "5BF4",
+      "at_or_below_threshold": "5CA1",
+      "RAM40_seam": 80
+    },
+    {
+      "family_candidate": "spark",
+      "above_threshold": "5D1B",
+      "at_or_below_threshold": "5DC8",
+      "RAM40_seam": 80
+    }
+  ],
+  "row_major_index_cases": 2699,
+  "definition_comparison": "Only title, table descriptions, axis unit text changed; labels, math, dimensions, addresses, checksum unchanged.",
+  "physical_units_validated": false,
+  "axes_editable_in_xdf": false
+}

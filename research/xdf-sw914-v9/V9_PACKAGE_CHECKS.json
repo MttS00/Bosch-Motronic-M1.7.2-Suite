@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "tables": 183,
+  "constants": 47,
+  "prior_definitions_unchanged": 227,
+  "new_curve_bytes": 474,
+  "new_ranges_overlap_previous": false,
+  "checksum_dll_unchanged": true,
+  "tunerpro_open_tested": false
+}

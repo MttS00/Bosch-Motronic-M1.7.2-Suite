@@ -1,0 +1,231 @@
+kind,SW591_header,SW914_header,SW914_cells_start,SW914_cells_end,rows,columns,title,evidence
+table,4950,4B6E,4B76,4B7B,1,6,4B6E - Threshold curve with RAM38 input,encoded axis structure and pointer vector
+table,4936,4B54,4B62,4B6D,1,12,4B54 - Inverted ADC input transformation,encoded axis structure and pointer vector
+table,54C2,56E0,56F7,574A,12,7,56E0 - Injection candidate I1 - RAM40 above split,encoded axis structure and pointer vector
+table,51B3,53D1,53D8,53DC,1,5,53D1 - RAM40 factor in the signal-change correction,encoded axis structure and pointer vector
+table,49E5,4C03,4C0B,4C10,1,6,4C03 - RAM38 factor in the signal-change correction,encoded axis structure and pointer vector
+table,49C0,4BDE,4BE9,4BF4,3,4,4BDE - ADC0-rise correction factor - variant A,encoded axis structure and pointer vector
+table,49D7,4BF5,4BFD,4C02,1,6,4BF5 - RAM38 factor for the ADC0-rise correction - variant A,encoded axis structure and pointer vector
+table,4B94,4DB2,4DBA,4DBF,1,6,4DB2 - RAM38 factor for the ADC0-rise correction - variant B,encoded axis structure and pointer vector
+table,4BFE,4E1C,4E27,4E32,3,4,4E1C - ADC0-rise correction factor - variant B,encoded axis structure and pointer vector
+table,45B0,4730,4730,474F,1,32,4730 - Indexed ADC0-rise response - variant A,indexed raw array; homologous external DPTR load / contiguous matrix block
+table,45D0,4750,4750,476F,1,32,4750 - Indexed ADC0-rise response - variant B,indexed raw array; homologous external DPTR load / contiguous matrix block
+table,4996,4BB4,4BBC,4BC1,1,6,4BB4 - ADC0 signal-update parameter - branch 1,encoded axis structure and pointer vector
+table,49A4,4BC2,4BCA,4BCF,1,6,4BC2 - ADC0 signal-update parameter - branch 2,encoded axis structure and pointer vector
+table,49B2,4BD0,4BD8,4BDD,1,6,4BD0 - ADC0 signal-update parameter - branch 3,encoded axis structure and pointer vector
+table,498C,4BAA,4BB0,4BB3,1,4,4BAA - Additive timing contribution - RAM36 input,encoded axis structure and pointer vector
+table,4964,4B82,4B87,4B89,1,3,4B82 - Timing correction centered on 128 - variant A,encoded axis structure and pointer vector
+table,4BF6,4E14,4E19,4E1B,1,3,4E14 - Timing correction centered on 128 - variant B,encoded axis structure and pointer vector
+table,496C,4B8A,4B92,4B97,1,6,4B8A - RAMB9 parameter - RAM38 input,encoded axis structure and pointer vector
+table,497A,4B98,4BA2,4BA9,1,8,4B98 - RAMA5 parameter - RAM3B input - variant A,encoded axis structure and pointer vector
+table,4B82,4DA0,4DAA,4DB1,1,8,4DA0 - RAMA5 parameter - RAM3B input - variant B,encoded axis structure and pointer vector
+table,4DA9,4FC7,4FDE,5031,12,7,4FC7 - RAM3B/RAM40 map 12x7 - function unidentified,encoded axis structure and pointer vector
+table,552D,574B,5761,57A8,12,6,574B - Injection candidate I1 - RAM40 at or below split,encoded axis structure and pointer vector
+table,558B,57A9,57C0,5813,12,7,57A9 - Injection candidate I2 - RAM40 above split,encoded axis structure and pointer vector
+table,55F6,5814,582A,5871,12,6,5814 - Injection candidate I2 - RAM40 at or below split,encoded axis structure and pointer vector
+table,5654,5ACD,5AEA,5B79,16,9,5ACD - Spark candidate S1 - RAM40 above split,encoded axis structure and pointer vector
+table,5701,5B7A,5B94,5BF3,16,6,5B7A - Spark candidate S1 - RAM40 at or below split,encoded axis structure and pointer vector
+table,4930,4B4E,4B52,4B53,1,2,4B4E - Curve RAM38 1x2 - preliminary structure,encoded axis structure and pointer vector
+table,495E,4B7C,4B80,4B81,1,2,4B7C - Curve RAM38 1x2 - preliminary structure,encoded axis structure and pointer vector
+table,49F3,4C11,4C17,4C1A,1,4,4C11 - Curve RAM3B 1x4 - preliminary structure,encoded axis structure and pointer vector
+table,49FD,4C1B,4C21,4C24,1,4,4C1B - Curve RAM38 1x4 - preliminary structure,encoded axis structure and pointer vector
+table,4A07,4C25,4C35,4C58,6,6,4C25 - Map RAM3B/RAM03 6x6 - preliminary structure,encoded axis structure and pointer vector
+table,4A3B,4C59,4C5F,4C62,1,4,4C59 - Curve RAM38 1x4 - preliminary structure,encoded axis structure and pointer vector
+table,4A45,4C63,4C74,4C9B,8,5,4C63 - Map RAM3B/RAM37 8x5 - preliminary structure,encoded axis structure and pointer vector
+table,4A7E,4C9C,4CA4,4CA9,1,6,4C9C - Curve RAM38 1x6 - preliminary structure,encoded axis structure and pointer vector
+table,4A8C,4CAA,4CBC,4CEC,7,7,4CAA - Map RAM3B/RAM40 7x7 - preliminary structure,encoded axis structure and pointer vector
+table,4ACF,4CED,4CFF,4D2F,7,7,4CED - Map RAM3B/RAM40 7x7 - preliminary structure,encoded axis structure and pointer vector
+table,4B12,4D30,4D37,4D3B,1,5,4D30 - Curve RAM38 1x5 - preliminary structure,encoded axis structure and pointer vector
+table,4B1E,4D3C,4D44,4D49,1,6,4D3C - Curve RAM38 1x6 - preliminary structure,encoded axis structure and pointer vector
+table,4B2C,4D4A,4D4E,4D4F,1,2,4D4A - Curve RAM40 1x2 - preliminary structure,encoded axis structure and pointer vector
+table,4B32,4D50,4D58,4D5D,1,6,4D50 - Curve RAM38 1x6 - preliminary structure,encoded axis structure and pointer vector
+table,4B40,4D5E,4D64,4D67,1,4,4D5E - Curve RAM37 1x4 - preliminary structure,encoded axis structure and pointer vector
+table,4B4A,4D68,4D6E,4D71,1,4,4D68 - Curve RAM9D 1x4 - preliminary structure,encoded axis structure and pointer vector
+table,4B54,4D72,4D7A,4D7F,1,6,4D72 - Curve RAM38 1x6 - preliminary structure,encoded axis structure and pointer vector
+table,4B62,4D80,4D84,4D85,1,2,4D80 - Curve RAM5A 1x2 - preliminary structure,encoded axis structure and pointer vector
+table,4B68,4D86,4D8A,4D8B,1,2,4D86 - Curve RAM3B 1x2 - preliminary structure,encoded axis structure and pointer vector
+table,4B6E,4D8C,4D92,4D95,1,4,4D8C - Curve RAM37 1x4 - preliminary structure,encoded axis structure and pointer vector
+table,4B78,4D96,4D9C,4D9F,1,4,4D96 - Curve RAM9D 1x4 - preliminary structure,encoded axis structure and pointer vector
+table,4BA2,4DC0,4DC6,4DC9,1,4,4DC0 - Curve RAM38 1x4 - preliminary structure,encoded axis structure and pointer vector
+table,4BAC,4DCA,4DD2,4DD7,1,6,4DCA - Curve RAM38 1x6 - preliminary structure,encoded axis structure and pointer vector
+table,4BBA,4DD8,4DE0,4DE5,1,6,4DD8 - Curve RAM38 1x6 - preliminary structure,encoded axis structure and pointer vector
+table,4BC8,4DE6,4DEA,4DEB,1,2,4DE6 - Curve RAM40 1x2 - preliminary structure,encoded axis structure and pointer vector
+table,4BCE,4DEC,4DF4,4DF9,1,6,4DEC - Curve RAM38 1x6 - preliminary structure,encoded axis structure and pointer vector
+table,4BDC,4DFA,4E02,4E07,1,6,4DFA - Curve RAM38 1x6 - preliminary structure,encoded axis structure and pointer vector
+table,4BEA,4E08,4E0C,4E0D,1,2,4E08 - Curve RAM5A 1x2 - preliminary structure,encoded axis structure and pointer vector
+table,4BF0,4E0E,4E12,4E13,1,2,4E0E - Curve RAM3B 1x2 - preliminary structure,encoded axis structure and pointer vector
+table,4C15,4E33,4E45,4E75,7,7,4E33 - Map RAM3B/RAM40 7x7 - preliminary structure,encoded axis structure and pointer vector
+table,4C58,4E76,4E88,4EB8,7,7,4E76 - Map RAM3B/RAM40 7x7 - preliminary structure,encoded axis structure and pointer vector
+table,4C9B,4EB9,4EC0,4EC4,1,5,4EB9 - Curve RAM38 1x5 - preliminary structure,encoded axis structure and pointer vector
+table,4CA7,4EC5,4ECD,4ED2,1,6,4EC5 - Curve RAM38 1x6 - preliminary structure,encoded axis structure and pointer vector
+table,4CB5,4ED3,4ED9,4EDC,1,4,4ED3 - Curve RAM9F 1x4 - preliminary structure,encoded axis structure and pointer vector
+table,4CBF,4EDD,4EE3,4EE6,1,4,4EDD - Curve RAM3B 1x4 - preliminary structure,encoded axis structure and pointer vector
+table,4CC9,4EE7,4EEF,4EF4,1,6,4EE7 - Curve RAM38 1x6 - preliminary structure,encoded axis structure and pointer vector
+table,4CD7,4EF5,4EFB,4EFE,1,4,4EF5 - Curve RAM9F 1x4 - preliminary structure,encoded axis structure and pointer vector
+table,4CE1,4EFF,4F05,4F08,1,4,4EFF - Curve RAM3B 1x4 - preliminary structure,encoded axis structure and pointer vector
+table,4CEB,4F09,4F0F,4F12,1,4,4F09 - Curve RAM3B 1x4 - preliminary structure,encoded axis structure and pointer vector
+table,4CF5,4F13,4F1A,4F1E,1,5,4F13 - Curve RAM38 1x5 - preliminary structure,encoded axis structure and pointer vector
+table,4D01,4F1F,4F26,4F2A,1,5,4F1F - Curve RAM38 1x5 - preliminary structure,encoded axis structure and pointer vector
+table,4D0D,4F2B,4F32,4F36,1,5,4F2B - Curve RAM38 1x5 - preliminary structure,encoded axis structure and pointer vector
+table,4D19,4F37,4F3C,4F3E,1,3,4F37 - Curve RAM38 1x3 - preliminary structure,encoded axis structure and pointer vector
+table,4D21,4F3F,4F4F,4F72,6,6,4F3F - Map RAM3B/RAM40 6x6 - preliminary structure,encoded axis structure and pointer vector
+table,4D55,4F73,4F7F,4F88,1,10,4F73 - Curve RAM38 1x10 - preliminary structure,encoded axis structure and pointer vector
+table,4D6B,4F89,4F91,4F96,1,6,4F89 - Curve RAM38 1x6 - preliminary structure,encoded axis structure and pointer vector
+table,4D79,4F97,4F9D,4FA0,1,4,4F97 - Curve RAM37 1x4 - preliminary structure,encoded axis structure and pointer vector
+table,4D83,4FA1,4FAF,4FC6,4,6,4FA1 - Map RAM38/RAM37 4x6 - preliminary structure,encoded axis structure and pointer vector
+table,4E14,5032,5044,5053,1,16,5032 - Wide-open-throttle injection - ECM IX - variant 1,encoded axis structure and pointer vector
+table,4E36,5054,5063,5080,6,5,5054 - Map RAM3B/RAM40 6x5 - preliminary structure,encoded axis structure and pointer vector
+table,4E63,5081,508D,5096,1,10,5081 - Curve RAM3B 1x10 - preliminary structure,encoded axis structure and pointer vector
+table,4E79,5097,50AE,5101,12,7,5097 - Map RAM3B/RAM36 12x7 - preliminary structure,encoded axis structure and pointer vector
+table,4EE4,5102,5108,510B,1,4,5102 - Curve RAM3B 1x4 - preliminary structure,encoded axis structure and pointer vector
+table,4EEE,510C,5112,5115,1,4,510C - Curve RAM3B 1x4 - preliminary structure,encoded axis structure and pointer vector
+table,4EF8,5116,511D,5121,1,5,5116 - Curve RAM38 1x5 - preliminary structure,encoded axis structure and pointer vector
+table,4F04,5122,5132,5155,6,6,5122 - Map RAM3B/RAM40 6x6 - preliminary structure,encoded axis structure and pointer vector
+table,4F38,5156,515D,5161,1,5,5156 - Curve RAM38 1x5 - preliminary structure,encoded axis structure and pointer vector
+table,4F44,5162,516E,5177,1,10,5162 - Curve RAM38 1x10 - preliminary structure,encoded axis structure and pointer vector
+table,4F5A,5178,518F,51E2,12,7,5178 - Map RAM3B/RAM40 12x7 - preliminary structure,encoded axis structure and pointer vector
+table,4FC5,51E3,51F5,5204,1,16,51E3 - Wide-open-throttle injection - ECM IX - variant 2,encoded axis structure and pointer vector
+table,4FE7,5205,5219,5258,8,8,5205 - Map RAM3B/RAM40 8x8 - preliminary structure,encoded axis structure and pointer vector
+table,503B,5259,525F,5262,1,4,5259 - Curve RAM3B 1x4 - preliminary structure,encoded axis structure and pointer vector
+table,5045,5263,526F,527E,4,4,5263 - Map RAM37/RAM38 4x4 - preliminary structure,encoded axis structure and pointer vector
+table,5061,527F,528B,529A,4,4,527F - Map RAM37/RAM38 4x4 - preliminary structure,encoded axis structure and pointer vector
+table,507D,529B,52A5,52AC,4,2,529B - Map RAM3B/RAM37 4x2 - preliminary structure,encoded axis structure and pointer vector
+table,508F,52AD,52BB,52D2,4,6,52AD - Map RAM3B/RAM38 4x6 - preliminary structure,encoded axis structure and pointer vector
+table,50B5,52D3,52E1,52F8,4,6,52D3 - Map RAM3B/RAM38 4x6 - preliminary structure,encoded axis structure and pointer vector
+table,50DB,52F9,5301,5306,1,6,52F9 - Curve RAM38 1x6 - preliminary structure,encoded axis structure and pointer vector
+table,50E9,5307,530C,530E,1,3,5307 - Curve RAM3B 1x3 - preliminary structure,encoded axis structure and pointer vector
+table,50F1,530F,5317,531C,1,6,530F - Curve RAM38 1x6 - preliminary structure,encoded axis structure and pointer vector
+table,50FF,531D,5325,532A,1,6,531D - Curve RAM38 1x6 - preliminary structure,encoded axis structure and pointer vector
+table,510D,532B,5332,5336,1,5,532B - Curve RAMA4 1x5 - preliminary structure,encoded axis structure and pointer vector
+table,5119,5337,5341,5348,4,2,5337 - Map RAM3B/RAM37 4x2 - preliminary structure,encoded axis structure and pointer vector
+table,512B,5349,5357,536E,4,6,5349 - Map RAM3B/RAM38 4x6 - preliminary structure,encoded axis structure and pointer vector
+table,5151,536F,537D,5394,4,6,536F - Map RAM3B/RAM38 4x6 - preliminary structure,encoded axis structure and pointer vector
+table,5177,5395,539D,53A2,1,6,5395 - Curve RAM38 1x6 - preliminary structure,encoded axis structure and pointer vector
+table,5185,53A3,53AA,53AE,1,5,53A3 - Curve RAMA4 1x5 - preliminary structure,encoded axis structure and pointer vector
+table,5191,53AF,53B5,53B8,1,4,53AF - Curve RAM3B 1x4 - preliminary structure,encoded axis structure and pointer vector
+table,519B,53B9,53C1,53C6,1,6,53B9 - Curve RAM40 1x6 - preliminary structure,encoded axis structure and pointer vector
+table,51A9,53C7,53CD,53D0,1,4,53C7 - Curve RAM3B 1x4 - preliminary structure,encoded axis structure and pointer vector
+table,51BF,53DD,53E3,53E6,1,4,53DD - Curve RAM38 1x4 - preliminary structure,encoded axis structure and pointer vector
+table,51C9,53E7,53EF,53F4,1,6,53E7 - Curve RAM38 1x6 - preliminary structure,encoded axis structure and pointer vector
+table,51D7,53F5,53FB,53FE,1,4,53F5 - Curve RAM38 1x4 - preliminary structure,encoded axis structure and pointer vector
+table,51E1,53FF,5405,5408,1,4,53FF - Curve RAM38 1x4 - preliminary structure,encoded axis structure and pointer vector
+table,51EB,5409,540F,5412,1,4,5409 - Curve RAM38 1x4 - preliminary structure,encoded axis structure and pointer vector
+table,51F5,5413,5419,541C,1,4,5413 - Curve RAM03 1x4 - preliminary structure,encoded axis structure and pointer vector
+table,51FF,541D,5423,5426,1,4,541D - Curve RAM03 1x4 - preliminary structure,encoded axis structure and pointer vector
+table,5209,5427,542D,5430,1,4,5427 - Curve RAM03 1x4 - preliminary structure,encoded axis structure and pointer vector
+table,5213,5431,5437,543A,1,4,5431 - Curve RAM38 1x4 - preliminary structure,encoded axis structure and pointer vector
+table,521D,543B,5441,5444,1,4,543B - Curve RAM3B 1x4 - preliminary structure,encoded axis structure and pointer vector
+table,5227,5445,544B,544E,1,4,5445 - Curve RAM38 1x4 - preliminary structure,encoded axis structure and pointer vector
+table,5231,544F,5455,5458,1,4,544F - Curve RAM38 1x4 - preliminary structure,encoded axis structure and pointer vector
+table,523B,5459,545F,5462,1,4,5459 - Curve RAM03 1x4 - preliminary structure,encoded axis structure and pointer vector
+table,5245,5463,5469,546C,1,4,5463 - Curve RAM03 1x4 - preliminary structure,encoded axis structure and pointer vector
+table,524F,546D,5473,5476,1,4,546D - Curve RAM03 1x4 - preliminary structure,encoded axis structure and pointer vector
+table,5259,5477,547E,5482,1,5,5477 - Curve RAM36 1x5 - preliminary structure,encoded axis structure and pointer vector
+table,5265,5483,5491,54A9,5,5,5483 - Map RAM38/RAM37 5x5 - preliminary structure,encoded axis structure and pointer vector
+table,528C,54AA,54B0,54B3,1,4,54AA - Curve RAM38 1x4 - preliminary structure,encoded axis structure and pointer vector
+table,5296,54B4,54C5,54EE,7,6,54B4 - Map RAM3B/RAM40 7x6 - preliminary structure,encoded axis structure and pointer vector
+table,52D1,54EF,54FD,5514,4,6,54EF - Map RAM3B/RAM40 4x6 - preliminary structure,encoded axis structure and pointer vector
+table,52F7,5515,5523,553A,4,6,5515 - Map RAM3B/RAM40 4x6 - preliminary structure,encoded axis structure and pointer vector
+table,531D,553B,5543,5548,1,6,553B - Curve RAM3B 1x6 - preliminary structure,encoded axis structure and pointer vector
+table,532B,5549,5555,5564,4,4,5549 - Map RAM3B/RAM40 4x4 - preliminary structure,encoded axis structure and pointer vector
+table,5347,5565,556B,556E,1,4,5565 - Curve RAM3B 1x4 - preliminary structure,encoded axis structure and pointer vector
+table,5351,556F,5577,557C,1,6,556F - Curve RAM3B 1x6 - preliminary structure,encoded axis structure and pointer vector
+table,535F,557D,558D,55B0,6,6,557D - Map RAM3B/RAM40 6x6 - preliminary structure,encoded axis structure and pointer vector
+table,5393,55B1,55BF,55D6,4,6,55B1 - Map RAM3B/RAM40 4x6 - preliminary structure,encoded axis structure and pointer vector
+table,53B9,55D7,55DF,55E4,1,6,55D7 - Curve RAM3B 1x6 - preliminary structure,encoded axis structure and pointer vector
+table,53C7,55E5,55F5,5618,6,6,55E5 - Map RAM3B/RAM40 6x6 - preliminary structure,encoded axis structure and pointer vector
+table,53FB,5619,561F,5622,1,4,5619 - Curve RAM3B 1x4 - preliminary structure,encoded axis structure and pointer vector
+table,5405,5623,5627,5628,1,2,5623 - Curve RAM3B 1x2 - preliminary structure,encoded axis structure and pointer vector
+table,540B,5629,5638,564F,8,3,5629 - Closed-throttle spark advance - ECM AM,encoded axis structure and pointer vector
+table,5432,5650,5662,5671,1,16,5650 - Wide-open-throttle spark advance - ECM AX - variant 1,encoded axis structure and pointer vector
+table,5454,5672,5678,567B,1,4,5672 - Curve RAM03 1x4 - preliminary structure,encoded axis structure and pointer vector
+table,545E,567C,5682,5685,1,4,567C - Curve RAM03 1x4 - preliminary structure,encoded axis structure and pointer vector
+table,5468,5686,5691,569C,4,3,5686 - Closed-throttle injection - ECM IM - variant 1,encoded axis structure and pointer vector
+table,547F,569D,56A3,56A6,1,4,569D - Curve RAM3B 1x4 - preliminary structure,encoded axis structure and pointer vector
+table,5489,56A7,56B2,56BD,4,3,56A7 - Closed-throttle injection - ECM IM - variant 2,encoded axis structure and pointer vector
+table,54A0,56BE,56D0,56DF,1,16,56BE - Wide-open-throttle spark advance - ECM AX - variant 2,encoded axis structure and pointer vector
+table,577B,5E42,5E47,5E49,1,3,5E42 - Curve RAM3B 1x3 - preliminary structure,encoded axis structure and pointer vector
+table,5783,5E4A,5E52,5E57,1,6,5E4A - Curve RAM3B 1x6 - preliminary structure,encoded axis structure and pointer vector
+table,5791,5E58,5E69,5E92,6,7,5E58 - Map RAM3B/RAM30 6x7 - preliminary structure,encoded axis structure and pointer vector
+table,57CC,5E93,5E9B,5EA0,1,6,5E93 - Curve RAM3B 1x6 - preliminary structure,encoded axis structure and pointer vector
+table,57DA,5EA1,5EAB,5EB2,1,8,5EA1 - RAM12-RAM13 timing-signal parameter,encoded axis structure and pointer vector
+table,57EC,5EB3,5EBD,5EC4,1,8,5EB3 - RAM14-RAM15 timing-signal parameter,encoded axis structure and pointer vector
+table,57FE,5EC5,5ECF,5ED6,1,8,5EC5 - Processed-value limit - RAM95,encoded axis structure and pointer vector
+table,5810,5ED7,5EE1,5EE8,1,8,5ED7 - RAM40 threshold enabling spark correction - knock candidate,encoded axis structure and pointer vector
+table,5822,5EE9,5EF3,5EFA,1,8,5EE9 - Spark-correction recovery counter - knock candidate,encoded axis structure and pointer vector
+table,5834,5EFB,5F05,5F0C,1,8,5EFB - Per-event spark-correction limit - knock candidate,encoded axis structure and pointer vector
+table,5846,5F0D,5F16,5F1C,1,7,5F0D - Control parameter - XDATA0155,encoded axis structure and pointer vector
+table,5856,5F1D,5F27,5F2E,1,8,5F1D - Per-event spark-correction increment - knock candidate,encoded axis structure and pointer vector
+table,5868,5F2F,5F39,5F40,1,8,5F2F - Processed-value lower limit - RAM94,encoded axis structure and pointer vector
+table,587A,5F41,5F4B,5F52,1,8,5F41 - RAM38 threshold enabling spark correction - knock candidate,encoded axis structure and pointer vector
+table,588C,5F53,5F5D,5F64,1,8,5F53 - Threshold for the XDATA0403 counter control,encoded axis structure and pointer vector
+table,589E,5F65,5F6F,5F76,1,8,5F65 - Threshold for the XDATA0404 counter control,encoded axis structure and pointer vector
+table,58B0,5F77,5F81,5F88,1,8,5F77 - 40h level-selection threshold,encoded axis structure and pointer vector
+table,58C2,5F89,5F93,5F9A,1,8,5F89 - 80h level-selection threshold,encoded axis structure and pointer vector
+table,58D4,5F9B,5FA5,5FAC,1,8,5F9B - C0h level-selection threshold,encoded axis structure and pointer vector
+table,58E6,5FAD,5FB7,5FBE,1,8,5FAD - First comparison threshold for RAM98,encoded axis structure and pointer vector
+table,58F8,5FBF,5FC9,5FD0,1,8,5FBF - Second comparison threshold for RAM98,encoded axis structure and pointer vector
+table,46F4,4874,4874,48B3,8,8,4874 - ADC7 comparison coefficients - level 0 - knock candidate,indexed raw array; homologous external DPTR load / contiguous matrix block
+table,4734,48B4,48B4,48F3,8,8,48B4 - ADC7 comparison coefficients - level 1 - knock candidate,indexed raw array; homologous external DPTR load / contiguous matrix block
+table,4774,48F4,48F4,4933,8,8,48F4 - ADC7 comparison coefficients - level 2 - knock candidate,indexed raw array; homologous external DPTR load / contiguous matrix block
+table,47B4,4934,4934,4973,8,8,4934 - ADC7 comparison coefficients - level 3 - knock candidate,indexed raw array; homologous external DPTR load / contiguous matrix block
+table,,5872,5889,58DC,12,7,5872 - Injection candidate I3 - RAM40 above split,encoded axis structure and pointer vector
+table,,58DD,58F3,593A,12,6,58DD - Injection candidate I3 - RAM40 at or below split,encoded axis structure and pointer vector
+table,,593B,5952,59A5,12,7,593B - Injection candidate I4 - RAM40 above split,encoded axis structure and pointer vector
+table,,59A6,59BC,5A03,12,6,59A6 - Injection candidate I4 - RAM40 at or below split,encoded axis structure and pointer vector
+table,,5A04,5A1B,5A6E,12,7,5A04 - Injection candidate I5 - RAM40 above split,encoded axis structure and pointer vector
+table,,5A6F,5A85,5ACC,12,6,5A6F - Injection candidate I5 - RAM40 at or below split,encoded axis structure and pointer vector
+table,,5BF4,5C11,5CA0,16,9,5BF4 - Spark candidate S2 - RAM40 above split,encoded axis structure and pointer vector
+table,,5CA1,5CBB,5D1A,16,6,5CA1 - Spark candidate S2 - RAM40 at or below split,encoded axis structure and pointer vector
+table,,5D1B,5D38,5DC7,16,9,5D1B - Spark candidate S3 - RAM40 above split,encoded axis structure and pointer vector
+table,,5DC8,5DE2,5E41,16,6,5DC8 - Spark candidate S3 - RAM40 at or below split,encoded axis structure and pointer vector
+constant,43EB,44FB,44FB,44FB,1,1,44FB - Maximum allowed change in the 51B3 path,parameter-block offset +0110; homologous external selector section
+constant,41FF,430F,430F,430F,1,1,430F - RAM3B threshold enabling the RAM38 factor,parameter-block offset +0110; homologous external selector section
+constant,439B,44AB,44AB,44AB,1,1,44AB - RAM38 substitute value,parameter-block offset +0110; homologous external selector section
+constant,43A4,44B4,44B4,44B4,1,1,44B4 - RAM37 threshold for RAM38 substitution,parameter-block offset +0110; homologous external selector section
+constant,438E,449E,449E,449E,1,1,449E - Lower boundary of the RAM38 check,parameter-block offset +0110; homologous external selector section
+constant,4393,44A3,44A3,44A3,1,1,44A3 - Upper boundary of the RAM38 check,parameter-block offset +0110; homologous external selector section
+constant,41BA,42CA,42CA,42CA,1,1,42CA - ADC0-rise threshold for parameter switching - variant A,parameter-block offset +0110; homologous external selector section
+constant,41F3,4303,4303,4303,1,1,4303 - ADC0-rise threshold for parameter switching - variant B,parameter-block offset +0110; homologous external selector section
+constant,41B9,42C9,42C9,42C9,1,1,42C9 - Intermediate timing minimum - variant A,parameter-block offset +0110; homologous external selector section
+constant,41F2,4302,4302,4302,1,1,4302 - Intermediate timing minimum - variant B,parameter-block offset +0110; homologous external selector section
+constant,41B3,42C3,42C3,42C4,1,1,42C3 - RAM71 inhibition threshold A - speed-limit candidate,parameter-block offset +0110; homologous external selector section
+constant,41EC,42FC,42FC,42FD,1,1,42FC - RAM71 inhibition threshold B - speed-limit candidate,parameter-block offset +0110; homologous external selector section
+constant,43FA,450A,450A,450A,1,1,450A - Adaptive RAM3B-class hysteresis,parameter-block offset +0110; homologous external selector section
+constant,43FB,450B,450B,450B,1,1,450B - Adaptive RAM3B class 0/1 boundary,parameter-block offset +0110; homologous external selector section
+constant,43FC,450C,450C,450C,1,1,450C - Adaptive RAM3B class 1/2 boundary,parameter-block offset +0110; homologous external selector section
+constant,43FD,450D,450D,450D,1,1,450D - Adaptive RAM3B class 2/3 boundary,parameter-block offset +0110; homologous external selector section
+constant,43FE,450E,450E,450E,1,1,450E - Adaptive RAM3B class 3/4 boundary,parameter-block offset +0110; homologous external selector section
+constant,43FF,450F,450F,450F,1,1,450F - Upper adaptive RAM40-class boundary,parameter-block offset +0110; homologous external selector section
+constant,4400,4510,4510,4510,1,1,4510 - Lower adaptive RAM40-class boundary,parameter-block offset +0110; homologous external selector section
+constant,4401,4511,4511,4511,1,1,4511 - Adaptive RAM40-class hysteresis,parameter-block offset +0110; homologous external selector section
+constant,4402,4512,4512,4512,1,1,4512 - ADC7 processing offset before inversion,parameter-block offset +0110; homologous external selector section
+constant,4403,4513,4513,4513,1,1,4513 - ADC7 coefficient RAM3B band 6/7 boundary,parameter-block offset +0110; homologous external selector section
+constant,4404,4514,4514,4514,1,1,4514 - ADC7 coefficient RAM3B band 5/6 boundary,parameter-block offset +0110; homologous external selector section
+constant,4405,4515,4515,4515,1,1,4515 - ADC7 coefficient RAM3B band 4/5 boundary,parameter-block offset +0110; homologous external selector section
+constant,4406,4516,4516,4516,1,1,4516 - ADC7 coefficient RAM3B band 3/4 boundary,parameter-block offset +0110; homologous external selector section
+constant,4407,4517,4517,4517,1,1,4517 - ADC7 coefficient RAM3B band 2/3 boundary,parameter-block offset +0110; homologous external selector section
+constant,4408,4518,4518,4518,1,1,4518 - ADC7 coefficient RAM3B band 1/2 boundary,parameter-block offset +0110; homologous external selector section
+constant,4409,4519,4519,4519,1,1,4519 - ADC7 coefficient RAM3B band 0/1 boundary,parameter-block offset +0110; homologous external selector section
+constant,4413,4523,4523,4523,1,1,4523 - ADC7 test-branch counter reload,parameter-block offset +0110; homologous external selector section
+constant,,42C1,42C1,42C1,1,1,42C1 - RAM71 counter reload A - low 5 bits used,direct SW914 external-code reader; see RAM71_GATE_RESEARCH_EN.md
+constant,,42FA,42FA,42FA,1,1,42FA - RAM71 counter reload B - low 5 bits used,direct SW914 external-code reader; see RAM71_GATE_RESEARCH_EN.md
+constant,,4295,4295,4295,1,1,4295 - Conditional RAM71 counter adjustment A,direct SW914 external-code reader; see RAM71_GATE_RESEARCH_EN.md
+constant,,42CE,42CE,42CE,1,1,42CE - Conditional RAM71 counter adjustment B,direct SW914 external-code reader; see RAM71_GATE_RESEARCH_EN.md
+constant,,4339,4339,4339,1,1,4339 - Injection candidate RAM40 split - block A,external RAM40 split before internal 0400 call; descriptor context 787A
+constant,,434D,434D,434D,1,1,434D - Injection candidate RAM40 split - block B,external RAM40 split before internal 0400 call; descriptor context 787A
+constant,,4341,4341,4341,1,1,4341 - Spark candidate RAM40 split - block A,external RAM40 split before internal 0400 call; descriptor context 787A
+constant,,4355,4355,4355,1,1,4355 - Spark candidate RAM40 split - block B,external RAM40 split before internal 0400 call; descriptor context 787A
+constant,,433E,433E,433E,1,1,433E - RAM40 threshold for 2A/2C corrections - block A,actual external correction-gate opcodes; descriptor/P2/internal-call context conditional
+constant,,433F,433F,433F,1,1,433F - RAM3B ceiling for 0229 correction - block A,actual external correction-gate opcodes; descriptor/P2/internal-call context conditional
+constant,,4340,4340,4340,1,1,4340 - RAM40 ceiling for 0229 correction - block A,actual external correction-gate opcodes; descriptor/P2/internal-call context conditional
+constant,,4342,4342,4342,1,1,4342 - RAM3B threshold for P2:2C correction - block A,actual external correction-gate opcodes; descriptor/P2/internal-call context conditional
+constant,,4352,4352,4352,1,1,4352 - RAM40 threshold for 2A/2C corrections - block B,actual external correction-gate opcodes; descriptor/P2/internal-call context conditional
+constant,,4353,4353,4353,1,1,4353 - RAM3B ceiling for 0229 correction - block B,actual external correction-gate opcodes; descriptor/P2/internal-call context conditional
+constant,,4354,4354,4354,1,1,4354 - RAM40 ceiling for 0229 correction - block B,actual external correction-gate opcodes; descriptor/P2/internal-call context conditional
+constant,,4356,4356,4356,1,1,4356 - RAM3B threshold for P2:2C correction - block B,actual external correction-gate opcodes; descriptor/P2/internal-call context conditional
+constant,,4508,4508,4508,1,1,4508 - RAM38 gate for RAM98 comparison,"External CODE9540 / 9579, DPTR 44FC context"
+constant,,4509,4509,4509,1,1,4509 - Reload for RAM98 comparison counter,"External CODE9540 / 9579, DPTR 44FC context"
+direct_curve,47F4,4974,4974,4A11,1,158,4974 - Direct RAM3B curve - variant 1,External selector 7A12 and direct MOVC at 3B50; no encoded axis
+direct_curve,47F4,4A12,4A12,4AAF,1,158,4A12 - Direct RAM3B curve - variant 2,External selector 7A12 and direct MOVC at 3B50; no encoded axis
+direct_curve,4892,4AB0,4AB0,4B4D,1,158,4AB0 - Direct RAM3B curve - variant 3,External selector 7A12 and direct MOVC at 3B50; no encoded axis

@@ -1,0 +1,10 @@
+* text=auto
+*.md text eol=lf
+*.py text eol=lf
+*.json text eol=lf
+*.cs text eol=crlf
+*.cmd text eol=crlf
+*.bat text eol=crlf
+*.dll binary
+*.bin binary
+*.xdf text eol=lf

@@ -1,0 +1,25 @@
+{
+  "status": "passed",
+  "core_emulation": [
+    {
+      "instructions": 1031075,
+      "core_bytes": 106,
+      "stack_bytes_including_caller": 7
+    },
+    {
+      "instructions": 1030403,
+      "core_bytes": 106,
+      "stack_bytes_including_caller": 7
+    }
+  ],
+  "negative_capture_cases": 178,
+  "crc16_known_vector": "123456789 -> 29B1",
+  "core_reads": "exactly CODE0000..1FFF once per run",
+  "code_memory_unchanged": true,
+  "core_contains_no_MOVX_or_flash_programming": true,
+  "ports_and_actuator_registers_not_written_by_core": true,
+  "exclusive_output_and_same_capture_rejection": true,
+  "hardware_validation": false,
+  "flashable_image_included": false,
+  "limits": "Synthetic internal memory, abstract TX callback; no boot, watchdog, electrical interface or MCU-specific read-access verification."
+}

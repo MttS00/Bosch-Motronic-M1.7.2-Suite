@@ -1,0 +1,26 @@
+{
+  "status": "passed",
+  "input_sha256": "defae62c6a917e3383346219a8ac76e8f3253178429f01fb1c8768e3f2cb790a",
+  "counts": {
+    "3815_exhaustive_input_pairs": 65536,
+    "postgate_load_and_flag_cases": 131072,
+    "postgate_RAM3B_cases": 65536,
+    "pregate_three_independent_comparisons": 196608,
+    "pregate_original_combined_boundaries": 256,
+    "extra_correction_index_cases": 65600,
+    "final_RAM_write_cases": 12288,
+    "injection_candidate_external_write_cases": 343
+  },
+  "3815_formula": "R5_out = A_out = clamp(R5_in - A_in + 60, 0, 255)",
+  "neutral_correction_raw": 60,
+  "scope": "Bounded actual external bytecode paths with explicit incoming CPU/XDATA/DPTR context. Internal0400/054E/05C8 not executed. Physical units and full ECU reachability unverified.",
+  "xdf_validation": {
+    "status": "passed",
+    "tables": 180,
+    "constants": 45,
+    "checksum": 1,
+    "new_raw_thresholds": 8,
+    "existing_definitions": "unchanged except 6 table descriptions",
+    "checksum_DLL": "identical to v4"
+  }
+}

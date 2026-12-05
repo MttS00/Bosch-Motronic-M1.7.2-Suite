@@ -1,0 +1,28 @@
+{
+  "status": "passed",
+  "profile_sha256": "defae62c6a917e3383346219a8ac76e8f3253178429f01fb1c8768e3f2cb790a",
+  "threshold_addresses": [
+    "42C3",
+    "42FC"
+  ],
+  "original_raw_threshold": 919,
+  "external_code_section": "30AC..30ED",
+  "exhaustive_compare_cases": 131072,
+  "flag_boundary_cases": 5376,
+  "counter_reload_cases": 2560,
+  "model": "M > T and not bit38 and not indirect_BC.bit1 and (bit5E if bit5C and not bit59 else bit5F); then indirect_7E.bit3 can still force RAM71=0",
+  "equality": "M == T writes RAM71=0 in this section",
+  "counter_parameter_addresses": [
+    "42C1",
+    "42FA"
+  ],
+  "counter_rule": "under bit41, RAM71 = parameter & 0x1F at CODE3252..325B",
+  "conditional_counter_parameter_addresses": [
+    "4295",
+    "42CE"
+  ],
+  "conditional_counter_rule": "if bit41=0 and bit31=1, RAM71=max(1, ((indirect_B6 + 4 + RAM48) & 255) - parameter1); if both flags are zero, this section leaves RAM71 unchanged",
+  "internal_rom_used": false,
+  "rpm_conversion_established": false,
+  "original_unchanged": true
+}

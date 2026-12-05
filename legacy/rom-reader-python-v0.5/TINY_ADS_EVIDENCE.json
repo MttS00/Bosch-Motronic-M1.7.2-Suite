@@ -1,0 +1,77 @@
+{
+  "source_sha256": {
+    "TinyADSInterface2.csv": "f97c004674d582b92b7855b65e42ce94c69e727d035215403ece7075e1b723a8",
+    "TinyADSInterface2.sch": "3f6ce9505ce20f9c2f6c938da0f0501d0118a14f7a99df32c2050451bbee77df",
+    "TinyADSInterface2.pdf": "26b2e99447e526ae2e8a3771892612de1d756a74c6c87b6ca869e6ee159aa466",
+    "TinyADSInterface2.pcb": "715818b462a041671bff6aabad4ed43252b11d9a9873a61ecc5bd46de2cdcebc",
+    "TinyADSInterface2.zip": "bb27e52eca42c80fddd175c47ee27ac1cea4354ac7ac3c3f4c9bf7bf5af97ff4"
+  },
+  "critical_nets_verified": true,
+  "logic_table": [
+    {
+      "dtr_positive": false,
+      "txd_positive": false,
+      "k_comparator_high": false,
+      "l_sink_on": false,
+      "k_sink_on": false,
+      "pc_rxd_positive": false
+    },
+    {
+      "dtr_positive": false,
+      "txd_positive": false,
+      "k_comparator_high": true,
+      "l_sink_on": false,
+      "k_sink_on": false,
+      "pc_rxd_positive": true
+    },
+    {
+      "dtr_positive": false,
+      "txd_positive": true,
+      "k_comparator_high": false,
+      "l_sink_on": true,
+      "k_sink_on": false,
+      "pc_rxd_positive": false
+    },
+    {
+      "dtr_positive": false,
+      "txd_positive": true,
+      "k_comparator_high": true,
+      "l_sink_on": true,
+      "k_sink_on": false,
+      "pc_rxd_positive": true
+    },
+    {
+      "dtr_positive": true,
+      "txd_positive": false,
+      "k_comparator_high": false,
+      "l_sink_on": false,
+      "k_sink_on": false,
+      "pc_rxd_positive": false
+    },
+    {
+      "dtr_positive": true,
+      "txd_positive": false,
+      "k_comparator_high": true,
+      "l_sink_on": false,
+      "k_sink_on": false,
+      "pc_rxd_positive": false
+    },
+    {
+      "dtr_positive": true,
+      "txd_positive": true,
+      "k_comparator_high": false,
+      "l_sink_on": false,
+      "k_sink_on": true,
+      "pc_rxd_positive": false
+    },
+    {
+      "dtr_positive": true,
+      "txd_positive": true,
+      "k_comparator_high": true,
+      "l_sink_on": false,
+      "k_sink_on": true,
+      "pc_rxd_positive": false
+    }
+  ],
+  "hardware_tested": false
+}

@@ -1,0 +1,21 @@
+{
+  "status": "experimental; no Windows or vehicle runtime test performed",
+  "base_file_version": "7.3.0.500",
+  "original_sha256": "632af43d5d8adde08546a0534e478fb155f779f3c03b07f0b2f8fd01c0234379",
+  "modified_sha256": "db58d789c7eac7d2f0d58cecbf4ffab2c975c36e871c4e80393a55ed0beda7c6",
+  "changes": [
+    {
+      "method": "get_HasAutoBaudRate",
+      "file_offset": "0x12751",
+      "original": "17 (ldc.i4.1)",
+      "modified": "16 (ldc.i4.0)"
+    },
+    {
+      "method": "get_HasAutoKwp1281",
+      "file_offset": "0x12771",
+      "original": "17 (ldc.i4.1)",
+      "modified": "16 (ldc.i4.0)"
+    }
+  ],
+  "meaning": "Only change default return values when no external interface capability delegate exists. Delegate results remain unchanged. Other code is unchanged."
+}

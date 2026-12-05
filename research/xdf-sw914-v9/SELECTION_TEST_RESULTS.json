@@ -1,0 +1,152 @@
+{
+  "status": "passed",
+  "profile_sha256": "defae62c6a917e3383346219a8ac76e8f3253178429f01fb1c8768e3f2cb790a",
+  "external_selector_and_split_cases": 131072,
+  "reference_dispatch_cases": 1024,
+  "actual_internal_rom_used": false,
+  "external_results": "BA selector and R2 split instruction paths checked",
+  "pointer_resolution_status": "Inference under the reference ROM0400 contract: selector[R2] bit0 selects 2D and even part indexes pointer base 4698.",
+  "entry_precondition": "Descriptors as produced by external setup 787A; intervening internal helpers and concurrent context not modeled.",
+  "physical_injection_or_spark_attribution": "candidate, not established by these tests",
+  "header_case_counts": {
+    "58DD": 10080,
+    "5872": 14496,
+    "59A6": 1680,
+    "593B": 2416,
+    "5A6F": 1680,
+    "5A04": 2416,
+    "574B": 6720,
+    "56E0": 9664,
+    "5814": 6720,
+    "57A9": 9664,
+    "5DC8": 7776,
+    "5D1B": 16800,
+    "5B7A": 6480,
+    "5ACD": 14000,
+    "5CA1": 6480,
+    "5BF4": 14000
+  },
+  "samples": [
+    {
+      "family": "injection",
+      "BA_hex": "00",
+      "descriptor": "4333",
+      "selector": "4137",
+      "threshold_address": "4339",
+      "threshold_raw": 104,
+      "above_threshold": "5872",
+      "at_or_below_threshold": "58DD"
+    },
+    {
+      "family": "injection",
+      "BA_hex": "02",
+      "descriptor": "4347",
+      "selector": "4137",
+      "threshold_address": "434D",
+      "threshold_raw": 104,
+      "above_threshold": "5872",
+      "at_or_below_threshold": "58DD"
+    },
+    {
+      "family": "injection",
+      "BA_hex": "04",
+      "descriptor": "4333",
+      "selector": "4139",
+      "threshold_address": "4339",
+      "threshold_raw": 104,
+      "above_threshold": "593B",
+      "at_or_below_threshold": "59A6"
+    },
+    {
+      "family": "injection",
+      "BA_hex": "06",
+      "descriptor": "4347",
+      "selector": "413B",
+      "threshold_address": "434D",
+      "threshold_raw": 104,
+      "above_threshold": "5A04",
+      "at_or_below_threshold": "5A6F"
+    },
+    {
+      "family": "injection",
+      "BA_hex": "10",
+      "descriptor": "4333",
+      "selector": "4133",
+      "threshold_address": "4339",
+      "threshold_raw": 104,
+      "above_threshold": "56E0",
+      "at_or_below_threshold": "574B"
+    },
+    {
+      "family": "injection",
+      "BA_hex": "12",
+      "descriptor": "4347",
+      "selector": "4135",
+      "threshold_address": "434D",
+      "threshold_raw": 104,
+      "above_threshold": "57A9",
+      "at_or_below_threshold": "5814"
+    },
+    {
+      "family": "spark",
+      "BA_hex": "00",
+      "descriptor": "4333",
+      "selector": "4141",
+      "threshold_address": "4341",
+      "threshold_raw": 80,
+      "above_threshold": "5D1B",
+      "at_or_below_threshold": "5DC8"
+    },
+    {
+      "family": "spark",
+      "BA_hex": "02",
+      "descriptor": "4347",
+      "selector": "4141",
+      "threshold_address": "4355",
+      "threshold_raw": 80,
+      "above_threshold": "5D1B",
+      "at_or_below_threshold": "5DC8"
+    },
+    {
+      "family": "spark",
+      "BA_hex": "04",
+      "descriptor": "4333",
+      "selector": "413D",
+      "threshold_address": "4341",
+      "threshold_raw": 80,
+      "above_threshold": "5ACD",
+      "at_or_below_threshold": "5B7A"
+    },
+    {
+      "family": "spark",
+      "BA_hex": "06",
+      "descriptor": "4347",
+      "selector": "413F",
+      "threshold_address": "4355",
+      "threshold_raw": 80,
+      "above_threshold": "5BF4",
+      "at_or_below_threshold": "5CA1"
+    },
+    {
+      "family": "spark",
+      "BA_hex": "10",
+      "descriptor": "4333",
+      "selector": "413D",
+      "threshold_address": "4341",
+      "threshold_raw": 80,
+      "above_threshold": "5ACD",
+      "at_or_below_threshold": "5B7A"
+    },
+    {
+      "family": "spark",
+      "BA_hex": "12",
+      "descriptor": "4347",
+      "selector": "413F",
+      "threshold_address": "4355",
+      "threshold_raw": 80,
+      "above_threshold": "5BF4",
+      "at_or_below_threshold": "5CA1"
+    }
+  ],
+  "original_unchanged": true
+}

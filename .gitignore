@@ -1,0 +1,25 @@
+# User data and third-party runtime files belong in the separate private archive.
+/local-only/
+/private/
+/captures/
+/runtime/
+*.bin
+*.BIN
+*.prg
+*.PRG
+*.ipo
+*.IPO
+*.trc
+*.serial.json
+Api32.dll
+Api32*.dll
+*.exe
+*.part
+__pycache__/
+*.py[cod]
+*.pdb
+*.log
+.venv/
+venv/
+# The project-generated checksum plugin is intentionally tracked.
+!research/xdf-sw914-v9/BMW_M172_276_914_Checksum.dll

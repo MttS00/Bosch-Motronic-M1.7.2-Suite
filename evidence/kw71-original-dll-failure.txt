@@ -1,0 +1,31 @@
+Read key bytes
+Establish connection
+Baud rate 43520 detected
+Key bytes: 81 55
+(R): 00 81
+ (Resp): 00 
+*** Block end invalid: 00
+ (Request): 
+ (Send): 03 02 09 
+*** No data ack received: 0
+Establish connection
+Baud rate 43520 detected
+Key bytes: 81 55
+(R): 00 81
+ (Resp): 00 
+*** Block end invalid: 00
+ (Request): 
+Receive ID finished
+ (Send): 03 02 09 
+*** No data ack received: 0
+Establish connection
+Baud rate 43520 detected
+Key bytes: 81 55
+(R): 00 81
+ (Resp): 00 
+*** Block end invalid: 00
+ (Request): 
+Receive ID finished
+ (Send): 03 02 09 
+*** No data ack received: 0
+SetError: EDIABAS_IFH_0009

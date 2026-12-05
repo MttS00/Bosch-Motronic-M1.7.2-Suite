@@ -1,0 +1,178 @@
+[
+  {
+    "group": "I1",
+    "family_candidate": "injection",
+    "header": "56E0",
+    "selector": "4133",
+    "R2": 0,
+    "RAM40_comparison": ">",
+    "original_split": 104,
+    "BA_condition": "BA.bit4=1, BA.bit1=0",
+    "certainty": "external selector/index verified; pointer association assumes reference ROM0400 contract"
+  },
+  {
+    "group": "I1",
+    "family_candidate": "injection",
+    "header": "574B",
+    "selector": "4133",
+    "R2": 1,
+    "RAM40_comparison": "<=",
+    "original_split": 104,
+    "BA_condition": "BA.bit4=1, BA.bit1=0",
+    "certainty": "external selector/index verified; pointer association assumes reference ROM0400 contract"
+  },
+  {
+    "group": "I2",
+    "family_candidate": "injection",
+    "header": "57A9",
+    "selector": "4135",
+    "R2": 0,
+    "RAM40_comparison": ">",
+    "original_split": 104,
+    "BA_condition": "BA.bit4=1, BA.bit1=1",
+    "certainty": "external selector/index verified; pointer association assumes reference ROM0400 contract"
+  },
+  {
+    "group": "I2",
+    "family_candidate": "injection",
+    "header": "5814",
+    "selector": "4135",
+    "R2": 1,
+    "RAM40_comparison": "<=",
+    "original_split": 104,
+    "BA_condition": "BA.bit4=1, BA.bit1=1",
+    "certainty": "external selector/index verified; pointer association assumes reference ROM0400 contract"
+  },
+  {
+    "group": "I3",
+    "family_candidate": "injection",
+    "header": "5872",
+    "selector": "4137",
+    "R2": 0,
+    "RAM40_comparison": ">",
+    "original_split": 104,
+    "BA_condition": "BA.bit4=0 and (BA.bit3=1 or BA.bit2=0)",
+    "certainty": "external selector/index verified; pointer association assumes reference ROM0400 contract"
+  },
+  {
+    "group": "I3",
+    "family_candidate": "injection",
+    "header": "58DD",
+    "selector": "4137",
+    "R2": 1,
+    "RAM40_comparison": "<=",
+    "original_split": 104,
+    "BA_condition": "BA.bit4=0 and (BA.bit3=1 or BA.bit2=0)",
+    "certainty": "external selector/index verified; pointer association assumes reference ROM0400 contract"
+  },
+  {
+    "group": "I4",
+    "family_candidate": "injection",
+    "header": "593B",
+    "selector": "4139",
+    "R2": 0,
+    "RAM40_comparison": ">",
+    "original_split": 104,
+    "BA_condition": "BA.bit4=0, BA.bit3=0, BA.bit2=1, BA.bit1=0",
+    "certainty": "external selector/index verified; pointer association assumes reference ROM0400 contract"
+  },
+  {
+    "group": "I4",
+    "family_candidate": "injection",
+    "header": "59A6",
+    "selector": "4139",
+    "R2": 1,
+    "RAM40_comparison": "<=",
+    "original_split": 104,
+    "BA_condition": "BA.bit4=0, BA.bit3=0, BA.bit2=1, BA.bit1=0",
+    "certainty": "external selector/index verified; pointer association assumes reference ROM0400 contract"
+  },
+  {
+    "group": "I5",
+    "family_candidate": "injection",
+    "header": "5A04",
+    "selector": "413B",
+    "R2": 0,
+    "RAM40_comparison": ">",
+    "original_split": 104,
+    "BA_condition": "BA.bit4=0, BA.bit3=0, BA.bit2=1, BA.bit1=1",
+    "certainty": "external selector/index verified; pointer association assumes reference ROM0400 contract"
+  },
+  {
+    "group": "I5",
+    "family_candidate": "injection",
+    "header": "5A6F",
+    "selector": "413B",
+    "R2": 1,
+    "RAM40_comparison": "<=",
+    "original_split": 104,
+    "BA_condition": "BA.bit4=0, BA.bit3=0, BA.bit2=1, BA.bit1=1",
+    "certainty": "external selector/index verified; pointer association assumes reference ROM0400 contract"
+  },
+  {
+    "group": "S1",
+    "family_candidate": "spark",
+    "header": "5ACD",
+    "selector": "413D",
+    "R2": 0,
+    "RAM40_comparison": ">",
+    "original_split": 80,
+    "BA_condition": "(BA.bit4=1 or (BA.bit3=0 and BA.bit2=1)), BA.bit1=0",
+    "certainty": "external selector/index verified; pointer association assumes reference ROM0400 contract"
+  },
+  {
+    "group": "S1",
+    "family_candidate": "spark",
+    "header": "5B7A",
+    "selector": "413D",
+    "R2": 1,
+    "RAM40_comparison": "<=",
+    "original_split": 80,
+    "BA_condition": "(BA.bit4=1 or (BA.bit3=0 and BA.bit2=1)), BA.bit1=0",
+    "certainty": "external selector/index verified; pointer association assumes reference ROM0400 contract"
+  },
+  {
+    "group": "S2",
+    "family_candidate": "spark",
+    "header": "5BF4",
+    "selector": "413F",
+    "R2": 0,
+    "RAM40_comparison": ">",
+    "original_split": 80,
+    "BA_condition": "(BA.bit4=1 or (BA.bit3=0 and BA.bit2=1)), BA.bit1=1",
+    "certainty": "external selector/index verified; pointer association assumes reference ROM0400 contract"
+  },
+  {
+    "group": "S2",
+    "family_candidate": "spark",
+    "header": "5CA1",
+    "selector": "413F",
+    "R2": 1,
+    "RAM40_comparison": "<=",
+    "original_split": 80,
+    "BA_condition": "(BA.bit4=1 or (BA.bit3=0 and BA.bit2=1)), BA.bit1=1",
+    "certainty": "external selector/index verified; pointer association assumes reference ROM0400 contract"
+  },
+  {
+    "group": "S3",
+    "family_candidate": "spark",
+    "header": "5D1B",
+    "selector": "4141",
+    "R2": 0,
+    "RAM40_comparison": ">",
+    "original_split": 80,
+    "BA_condition": "BA.bit4=0 and (BA.bit3=1 or BA.bit2=0)",
+    "certainty": "external selector/index verified; pointer association assumes reference ROM0400 contract"
+  },
+  {
+    "group": "S3",
+    "family_candidate": "spark",
+    "header": "5DC8",
+    "selector": "4141",
+    "R2": 1,
+    "RAM40_comparison": "<=",
+    "original_split": 80,
+    "BA_condition": "BA.bit4=0 and (BA.bit3=1 or BA.bit2=0)",
+    "certainty": "external selector/index verified; pointer association assumes reference ROM0400 contract"
+  }
+]
