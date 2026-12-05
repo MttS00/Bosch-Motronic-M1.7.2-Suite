@@ -1,4 +1,4 @@
-# Mappa B16 — BMW M43 / Motronic M1.7.2 research
+# BMW M43B16 / Motronic M1.7.2 research
 
 Reproducible research, ADS diagnostics and internal-ROM extraction for a **1994 BMW E36 316i, M43B16**, using Bosch **0 261 203 276**, without EWS on the owner's vehicle.
 
