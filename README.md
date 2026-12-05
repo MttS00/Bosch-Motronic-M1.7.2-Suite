@@ -24,7 +24,7 @@ The directly read ROM has SUM16 **`B51F`**, confirming the aggregate previously 
 
 ## Repository layout
 
-- `src/rom-reader-ads/`: exact v1.2 C# reader, Windows launcher and CLR configuration used for the successful capture. Historical console messages remain in Italian; this guide documents them in English.
+- `src/rom-reader-ads/`: v1.3 English C# reader, Windows launcher and CLR configuration, based on the hardware-tested v1.2 reader. See the [English reader update](docs/ROM_READER_ENGLISH.md).
 - `tools/`: Python 3.8+ patch reproducer and read-only capture verifier; standard library only.
 - `research/xdf-sw914-v9/`: unchanged research snapshot: XDF with 183 tables / 47 scalar definitions, checksum plugin 1.1.0, plugin source, audits and research scripts.
 - `legacy/rom-reader-python-v0.5/`: earlier Python/Tkinter serial/BMR1 prototype and tests. It is not the successful extraction method.
@@ -56,7 +56,7 @@ The separate **private archive** contains original/modified runtime DLLs, ECU du
 2. Keep the existing working ADS/COM1 configuration. Close INPA, Tool32 and other serial applications.
 3. Extract the reader source files into one writable folder. Keep `LettoreRom.exe.config` next to the executable built by the launcher.
 4. With ignition on and engine stopped, run `src/rom-reader-ads/Avvia-Dump.cmd`.
-5. If asked, enter the folder containing `DME13_4.prg`. Type `LEGGI` to start.
+5. If asked, enter the folder containing `DME13_4.prg`. Type `READ` to start.
 6. Wait for both passes. Results are saved under `Documents/MappaB16_ROM/<session>/`.
 
 The reader checks the exact DLL/PRG hashes, ADS/COM1 settings, ECU identity, known initial bytes, response length and trailing `03`. It only removes the extra response terminator, not `03` values inside ROM data. It does not write ECU firmware.
@@ -67,7 +67,7 @@ The reader checks the exact DLL/PRG hashes, ADS/COM1 settings, ECU identity, kno
 python -m unittest discover -s tests -v
 python tools/patch_api32.py /path/to/original/Api32.dll --check
 python tools/patch_api32.py /path/to/original/Api32.dll /new/path/Api32.dll
-python tools/verify_artifacts.py /path/to/lettura_1.bin /path/to/lettura_2.bin --eprom /path/to/original_SW914.BIN
+python tools/verify_artifacts.py /path/to/read_1.bin /path/to/read_2.bin --eprom /path/to/original_SW914.BIN
 ```
 
 The patch tool refuses any original DLL except the exact supported hash and never overwrites an output file. The verifier is specific to this project's known capture, not a generic ECU verifier.

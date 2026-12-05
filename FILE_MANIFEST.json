@@ -17,8 +17,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "size_bytes": 1414,
-      "sha256": "b8e22c3fce486979c9113f735cb7e2783a29dc4dc40fb52837e7904b50c2d0ed"
+      "size_bytes": 1922,
+      "sha256": "807d4a25c6d4e23762927ff4f6b8625fbb2d8845ef98de9c9a2619e53b007cea"
     },
     {
       "path": "LICENSE",
@@ -27,8 +27,8 @@
     },
     {
       "path": "README.md",
-      "size_bytes": 5974,
-      "sha256": "b3e5e910afc3c604df09288a8075c8767ac8382559f63a7368b138e1a5a5c389"
+      "size_bytes": 5955,
+      "sha256": "d5c10b9f097142a406f9f267de827587e0adefa725aca6a00acfb3da16f0d288"
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
@@ -47,28 +47,38 @@
     },
     {
       "path": "docs/GIT_SETUP.md",
-      "size_bytes": 2597,
-      "sha256": "c4f3d678d321687085da6335e336720d1b03fb2a87ed0d2fc3766911e91c573d"
+      "size_bytes": 2640,
+      "sha256": "ad217809e33a7b705c1420debd66a42374b21eeaaaba3fc00d4cb5990703edc3"
+    },
+    {
+      "path": "docs/ROM_READER_ENGLISH.md",
+      "size_bytes": 3151,
+      "sha256": "e27d33c4da597a32d14a5398f051e392edf681992bae533c43d81ef552fe381a"
     },
     {
       "path": "docs/SETUP_AND_EXTRACTION.md",
-      "size_bytes": 5145,
-      "sha256": "8c120bac020e3643789e6ba73f5ac7cb3394b27054c9c60618d7269a337fdf89"
+      "size_bytes": 5381,
+      "sha256": "d7aecd983a74882ec6bb47f807ed5543935adec6594da2f87b2b22664888b878"
     },
     {
       "path": "docs/SOFTWARE_INVENTORY.md",
-      "size_bytes": 5074,
-      "sha256": "4526079dbbc58fbb2e52fd2ebad36e4a04fbb65865fc4ce9b6e37175c7631d83"
+      "size_bytes": 5255,
+      "sha256": "86f42d8af49116107aee264dadd8b8557f3f01cf8b9df88b25f9ea1e02a66b0f"
     },
     {
       "path": "docs/VALIDATION.md",
-      "size_bytes": 3211,
-      "sha256": "ed5891cd450a19be9d74c65affe4e9737dbeaebc1f24f44108c59237491adcaa"
+      "size_bytes": 3823,
+      "sha256": "275a73e82b870bb83e22254ea28adbca9617d850f51a824a9b84e0707c8143d6"
     },
     {
       "path": "docs/XDF_STATUS.md",
       "size_bytes": 2632,
       "sha256": "5b556b1e99de615e291b3e5f68f6ac2b108d66218ff517347fa90a3f31d42fb3"
+    },
+    {
+      "path": "evidence/ENGLISH_READER_VALIDATION.json",
+      "size_bytes": 514,
+      "sha256": "f51f6c722684df1737747fc7a4d84cac954b9b2b60cc751c103572f2831ed60a"
     },
     {
       "path": "evidence/PACKAGING_VALIDATION.json",
@@ -94,6 +104,11 @@
       "path": "evidence/manual-read-tests.json",
       "size_bytes": 906,
       "sha256": "5bc5d3d17f5b2b12da0e63a73988f152aa6b95cda3d5d6aba84a2f73e63d6fee"
+    },
+    {
+      "path": "examples/EdiabasLib.config.example",
+      "size_bytes": 401,
+      "sha256": "159af8ab50984e66015717c2cecfc3e00d7f6f6a379d7f8eaabec0679f61749a"
     },
     {
       "path": "legacy/rom-reader-python-v0.5/BOOT_EVIDENCE.json",
@@ -462,13 +477,13 @@
     },
     {
       "path": "src/rom-reader-ads/Avvia-Dump.cmd",
-      "size_bytes": 861,
-      "sha256": "6a2f36917c49299fbcab060c86970cbc7d921eb394559baa321b1b604f3d4e17"
+      "size_bytes": 842,
+      "sha256": "6a4969ffaf571a1f5234cbedecc0cf1ff98c093e81973496a5012481e6762a28"
     },
     {
       "path": "src/rom-reader-ads/LettoreRom.cs",
-      "size_bytes": 13894,
-      "sha256": "b5e9e05cb5423fa2b4051c25195c071b9c8b5dabe22eca75161687e9fcfae9a5"
+      "size_bytes": 13831,
+      "sha256": "3eb35fe15364994ee97b3f2c667f8e8cd4325c1f6a64a4d01cd4926b3c870c91"
     },
     {
       "path": "src/rom-reader-ads/LettoreRom.exe.config",
@@ -477,8 +492,8 @@
     },
     {
       "path": "src/rom-reader-ads/README.md",
-      "size_bytes": 711,
-      "sha256": "8fb9e72391edf457a14958dcf17a3f5c0a7e0626a6c131ce99f597ecc11b0f3a"
+      "size_bytes": 5007,
+      "sha256": "8353051da45ba5eaebb1e4114173fa03ff5941a8b21d58daad9850987dc00dba"
     },
     {
       "path": "tests/test_offline_tools.py",

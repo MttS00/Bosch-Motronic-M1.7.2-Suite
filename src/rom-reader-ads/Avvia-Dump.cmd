@@ -3,23 +3,24 @@ setlocal
 set "ROM_CSC=%SystemRoot%\Microsoft.NET\Framework\v4.0.30319\csc.exe"
 if not exist "%ROM_CSC%" goto noframework
 if not exist "%~dp0LettoreRom.cs" goto nosource
-echo Compilazione del lettore .NET a 32 bit...
+echo Compiling the 32-bit .NET ROM reader...
 "%ROM_CSC%" /nologo /target:exe /platform:x86 /optimize+ /out:"%~dp0LettoreRom.exe" "%~dp0LettoreRom.cs"
 if errorlevel 1 goto compileerror
 "%~dp0LettoreRom.exe"
 goto finish
 :noframework
-echo Compilatore .NET Framework 4 non trovato in:
+echo .NET Framework 4 compiler not found at:
 echo %ROM_CSC%
-echo Nessun collegamento alla centralina avviato. Riportare questo messaggio.
+echo No ECU connection started. Please report this message.
 goto finish
 :nosource
-echo LettoreRom.cs non trovato. Estrarre tutti i file dello ZIP nella stessa cartella.
+echo LettoreRom.cs not found. Extract all ZIP files into the same directory.
 goto finish
 :compileerror
-echo Compilazione non riuscita. Copiare gli errori mostrati sopra.
-echo Nessun collegamento alla centralina avviato.
+echo Compilation failed. Copy the errors shown above.
+echo No ECU connection started.
 :finish
 echo.
-pause
+echo Press any key to close this window.
+pause >nul
 endlocal

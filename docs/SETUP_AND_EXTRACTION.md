@@ -29,7 +29,7 @@ Keep `EdiabasLib.config` next to the installed wrapper in `C:\EDIABAS\BIN`. The 
 
 The existing EDIABAS.INI also uses `Interface=ADS`, `Simulation=0` and `EcuPath=C:\EDIABAS\ECU`. Its trace settings differ, but the explicit EdiabasLib config values were confirmed active by the recorded trace. Do not mix this setup blindly with a native BMW ADS32 driver installation or a different interface.
 
-The original INI/config files are preserved in the private archive. The example in `examples/` is documentation, not an instruction to replace a working installation.
+The original INI/config files are preserved in the private archive. The example in `examples/EdiabasLib.config.example` is documentation, not an instruction to replace a working installation.
 
 ## Manual confirmation in Tool32
 
@@ -60,13 +60,13 @@ The first 16 bytes are ROM data. The final `03` is the extra result terminator i
 
 Close Tool32 before starting the automatic reader.
 
-## Automatic reader v1.2
+## Automatic reader v1.3 (English)
 
 1. Extract `src/rom-reader-ads/` into a writable folder. Keep the `.cmd`, `.cs` and `.exe.config` together.
 2. Keep the battery adequately charged for the session; ignition on, engine stopped.
 3. Double-click `Avvia-Dump.cmd`. It compiles the source as an **x86** executable using the installed .NET Framework compiler, then runs it.
 4. If the standard path does not contain DME13_4.prg, enter the directory containing it. Enter a directory, not the PRG filename.
-5. At the prompt, type **LEGGI** and press Enter.
+5. At the prompt, type **READ** and press Enter.
 6. Wait for both passes. In the successful session each pass took several minutes; total time was approximately ten minutes including setup and checks.
 
 The application checks the DLL and PRG hashes before opening jobs, then ADS/COM1 settings and ECU identity. It rechecks the known initial bytes before reading 512 blocks per pass. It invokes only IDENT and ROM_LESEN, plus the PRG's normal INITIALISIERUNG during opening.
@@ -77,11 +77,11 @@ Results are written to `Documents\MappaB16_ROM\<timestamp>_<id>\`:
 
 | File | Meaning |
 |---|---|
-| `avvio.txt` | Runtime architecture, paths and startup errors |
-| `sessione.txt` | Identity, progress, hashes, success or failure |
-| `lettura_1.bin` | Complete first pass, 8192 bytes |
-| `lettura_2.bin` | Complete second pass, 8192 bytes |
-| `ROM_0000_1FFF_VERIFICATA.bin` | Created only after byte-for-byte equality |
+| `startup.txt` | Runtime architecture, paths and startup errors |
+| `session.txt` | Identity, progress, hashes, success or failure |
+| `read_1.bin` | Complete first pass, 8192 bytes |
+| `read_2.bin` | Complete second pass, 8192 bytes |
+| `ROM_0000_1FFF_VERIFIED.bin` | Created only after byte-for-byte equality |
 | `SHA256.txt` | Final BIN digest |
 | `*.part` | Incomplete pass, not a complete ROM |
 
@@ -98,7 +98,9 @@ Close the reader before switching off ignition. For a deliberately interrupted s
 | DLL/PRG hash rejected | Compare the inventory and actual filenames; do not bypass the guard by renaming arbitrary files |
 | Configuration rejected | Check active EdiabasLib.config; the reader expects the documented ADS/COM1 setup |
 | IFH-0009 | Save TRACE_ADS; it can represent a malformed handshake, not only total electrical silence |
-| Result length/terminator mismatch | Preserve sessione.txt and TRACE_ADS; do not trim arbitrary bytes |
+| Result length/terminator mismatch | Preserve session.txt and TRACE_ADS; do not trim arbitrary bytes |
 | Dumps differ | Keep both files; no verified final BIN should be created |
 
-v1/v1.1 PowerShell launch errors are historical and are avoided by v1.2. No PowerShell upgrade is required for the v1.2 extraction path.
+v1/v1.1 PowerShell launch errors are historical and are avoided by v1.2 and v1.3. No PowerShell upgrade is required for this extraction path.
+
+The English v1.3 changes text, confirmation input and output filenames. Hardware extraction was demonstrated with v1.2; v1.3 has not been run on the ECU. See [the migration guide](ROM_READER_ENGLISH.md).

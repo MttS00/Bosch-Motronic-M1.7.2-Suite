@@ -1,5 +1,13 @@
 # Changelog
 
+## Documentation/source package 1.0.1 — 2026-12-05
+
+- Added ADS reader v1.3 with English console messages, errors, comments, launcher text and output filenames.
+- Changed the explicit start confirmation from `LEGGI` to `READ`.
+- Added a self-contained English reader guide and migration instructions.
+- Updated current setup instructions; preserved historical capture evidence and XDF v9.
+- Confirmed unchanged C# executable structure outside strings/comments. No new Windows or ECU execution is claimed.
+
 ## Documentation/source package 1.0.0 — 2026-12-05
 
 - Organized the verified ADS reader v1.2, patch recipe, original XDF v9 and earlier Python receiver v0.5.

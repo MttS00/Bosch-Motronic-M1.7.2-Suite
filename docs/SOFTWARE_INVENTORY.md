@@ -8,7 +8,8 @@
 | ADS wrapper patch test v1 | Two fallback IL changes | `tools/patch_api32.py`; manifests in evidence | Hardware success on documented setup |
 | DME13_4.prg rev. 1.0 | Job definitions and decoder | Owner's DME.zip, private archive | Successful IDENT/ROM reads despite historical test label |
 | Other PRG/IPO candidates | Variant investigation | Private archive | Not all are compatible or physically tested |
-| ADS reader v1.2 | Automated two-pass read | `src/rom-reader-ads/`; .NET Framework 4, csc, x86 | Successful full physical extraction |
+| ADS reader v1.3 (English) | Automated two-pass read | `src/rom-reader-ads/`; .NET Framework 4, csc, x86 | Presentation update of hardware-tested v1.2; no new ECU run |
+| ADS reader v1.2 (historical) | Original two-pass capture | Exact original release in the private archive | Successful full physical extraction |
 | ADS readers v1/v1.1 | Earlier launchers | Private release archives | PowerShell startup failures; superseded |
 | Python ROM reader v0.1–0.5 | Synthetic core, BMR1 reception, serial observation | Latest source in legacy; original releases private | Exploratory, not the successful extraction method |
 | Python capture GUI | Tkinter serial UI | Python 3; pyserial per requirements.txt | Earlier local/prototype tests; do not confuse with v1.2 |

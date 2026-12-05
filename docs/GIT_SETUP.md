@@ -55,4 +55,4 @@ git tag -a docs-v1.0.0 -m "Verified ADS extraction documentation and source arch
 git push origin docs-v1.0.0
 ```
 
-This repository-level documentation version is separate from reader v1.2, patch test v1, Python prototype v0.5 and XDF v9. Keep those identifiers separate in future releases.
+This repository-level documentation version is separate from English reader v1.3 (hardware-tested predecessor v1.2), patch test v1, Python prototype v0.5 and XDF v9. Keep those identifiers separate in future releases.

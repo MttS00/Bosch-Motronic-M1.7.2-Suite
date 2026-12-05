@@ -68,3 +68,7 @@ Some historical research builders need the old workspace layout, reference SW591
 - GitHub Actions workflow: supplied for future runs. Its presence does not mean CI has already run or passed remotely.
 
 No modified-firmware vehicle test, full MCU emulation, complete axis-unit validation or total internal-chip-capacity measurement is claimed.
+
+## English reader v1.3
+
+The v1.3 source differs from v1.2 only in string values and comments; executable structure was compared after masking those tokens. The `LEGGI` confirmation literal becomes `READ`, and new outputs use English filenames. Hash guards, API signatures, identity checks, timeouts, block sizes, terminator handling and byte comparison are unchanged. The launcher retains its compile/run commands and adds an English close prompt. This revision has not been compiled or run under Windows here and has not been tested on the ECU. The successful hardware capture above remains evidence for v1.2.

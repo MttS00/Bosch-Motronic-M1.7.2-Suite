@@ -1,0 +1,13 @@
+{
+  "reader_version": "1.3",
+  "source_structure_matches_v1_2_excluding_literals_and_comments": true,
+  "launcher_compile_and_run_commands_unchanged": true,
+  "clr_config_unchanged": true,
+  "confirmation": "READ",
+  "offline_tool_tests": "4 passed",
+  "updated_document_links": "passed",
+  "windows_compilation_performed": false,
+  "ecu_test_performed": false,
+  "hardware_validated_predecessor": "1.2",
+  "scope": "English strings, comments, confirmation and output filenames; no new extraction functionality"
+}

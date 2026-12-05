@@ -1,0 +1,11 @@
+<!-- Documentation example: compare with the working installation before use. -->
+<configuration>
+  <appSettings>
+    <add key="Interface" value="ADS"/>
+    <add key="AdsComPort" value="COM1"/>
+    <add key="ApiTrace" value="1"/>
+    <add key="IfhTrace" value="3"/>
+    <add key="IfhTraceBuffering" value="0"/>
+    <add key="TracePath" value="C:\EDIABAS\TRACE_ADS"/>
+  </appSettings>
+</configuration>
