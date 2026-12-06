@@ -1,0 +1,72 @@
+MAPPA B16 - LETTORE ROM ADS v1.2
+
+Questa versione usa un eseguibile .NET a 32 bit e non usa PowerShell.
+Avvia-Dump.cmd lo compila con il compilatore gia' incluso nel .NET
+Framework 4 del PC. Se il compilatore manca, l'avviatore lo segnala e
+non avvia alcuna comunicazione.
+
+COME USARLO
+1. Estrarre tutti i file dello ZIP in una NUOVA cartella scrivibile,
+   ad esempio sul Desktop. Non avviare dall'interno dello ZIP.
+2. Conservare la Api32.dll sperimentale v1 gia' provata con successo
+   in C:\EDIABAS\BIN, insieme alla configurazione ADS/COM1 esistente.
+   Conservare anche il backup originale della DLL.
+3. Chiudere Tool32, INPA e altri programmi diagnostici.
+4. Collegare ADS do-it-auto alla seriale fisica e usare l'adattatore
+   originale. Quadro acceso, motore spento, batteria adeguatamente carica.
+5. Avviare Avvia-Dump.cmd. Si crea LettoreRom.exe nella stessa cartella.
+   LettoreRom.exe.config deve restare accanto all'eseguibile.
+6. Se richiesto, indicare la CARTELLA contenente DME13_4.prg, non il file.
+7. Scrivere LEGGI e attendere due passaggi di lettura. Non usare altri
+   programmi diagnostici durante la lettura.
+8. Comprimere e inviare la cartella dei risultati il cui percorso viene
+   mostrato nella finestra. Si trova in Documenti\MappaB16_ROM.
+
+LETTURA E CONTROLLI
+Legge 0x0000-0x1FFF inclusi (8192 byte), in blocchi da 16 byte, due volte.
+Prima di comunicare verifica gli hash esatti della DLL v1 modificata e
+DME13_4.prg analizzato dall'archivio DME.zip. Controlla Interface=ADS,
+AdsComPort=COM1, IDENT con Bosch 0261203276/M43_172 e i primi byte gia'
+confermati in Tool32. Si ferma in caso di dati inattesi.
+Per ogni blocco richiede N+1 byte con coda 03 e rimuove solo quel byte
+aggiuntivo. Le altre occorrenze di 03 nei dati vengono conservate.
+
+OUTPUT
+avvio.txt: ambiente, percorsi e qualsiasi errore di avvio.
+sessione.txt: identificazione, avanzamento, hash o errore di lettura.
+lettura_1.bin e lettura_2.bin: due letture indipendenti di 8192 byte.
+ROM_0000_1FFF_VERIFICATA.bin: creato solo se i due passaggi coincidono.
+SHA256.txt: hash del BIN finale.
+*.part: dump interrotto, non completo, da non usare come ROM completa.
+Ogni esecuzione usa una cartella nuova e non sovrascrive i dump precedenti.
+
+INTERPRETAZIONE
+VERIFICATA indica identita' tra i due passaggi. L'intervallo scelto non
+prova da solo l'intera capacita' fisica della variante Bosch.
+Il programma non concatena il dump alla EPROM e non crea firmware da
+scrivere. Usa soltanto IDENT e ROM_LESEN; come Tool32, l'apertura del PRG
+esegue anche INITIALISIERUNG. Non esegue attuazioni, codifiche,
+cancellazioni o scritture sulla DME. Imposta EcuPath nella sola sessione.
+Non modifica la DLL o i file di configurazione installati.
+
+ERRORI
+Se la compilazione fallisce, copiare il testo nella finestra.
+Se il programma parte e fallisce, inviare avvio.txt e sessione.txt
+(se presente). Non modificare la configurazione ADS funzionante.
+Per interrompere una lettura si puo' chiudere la finestra, conservando
+i file parziali. Non spegnere il quadro per interromperla volontariamente.
+Un tentativo successivo riparte dall'inizio con una nuova cartella.
+
+VALIDAZIONE
+Controllate le firme native rispetto all'Api32.dll fornita e al sorgente
+ApiDll.cpp, la logica di lettura, gli hash e la struttura del pacchetto.
+Non disponibile un test di esecuzione Windows o con hardware qui.
+La logica ADS della v1.1 resta invariata; la v1.2 sostituisce l'avviatore
+PowerShell incompatibile con un ingresso console .NET Framework 4.
+
+USO AVANZATO CON PERCORSI DIVERSI
+Dopo la compilazione:
+LettoreRom.exe "D:\EDIABAS\BIN" "D:\EDIABAS\ECU"
+
+RIFERIMENTO FIRME API
+https://github.com/uholeschak/ediabaslib/blob/master/EdiabasLib/Api32/ApiDll.cpp
