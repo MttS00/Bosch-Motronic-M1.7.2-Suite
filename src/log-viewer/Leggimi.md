@@ -2,6 +2,10 @@
 
 Lettore offline per i file CSV di MappaB16-Logger. Funziona su Windows a 32 e 64 bit con .NET Framework 4.0 o successivo. Non richiede INPA, EDIABAS o una connessione alla centralina.
 
+## Compatibilità con Logger v1.2 Raw
+
+Il Viewer v1.0 apre i CSV del [Logger v1.2 Raw](../logger/README.md) e traccia i valori convertiti della colonna `value_ediabas`. I campi `raw_*` sono salvati dal Logger nel CSV. Puoi consultarli nel file con un editor CSV o un foglio di calcolo.
+
 ## Utilizzo
 
 1. Copia questa cartella in una posizione scrivibile e avvia Avvia-LogViewer.cmd. Il launcher compila e apre il programma.

@@ -2,6 +2,8 @@
 
 This version adds raw-data columns **only to the CSV**. The live table and channel selection keep the v1.1 presentation. The application still performs the existing IDENT and selected STATUS jobs; no second RAM/ADC read is added to obtain raw data.
 
+The [Log Viewer v1.0](../log-viewer/Leggimi.md) opens v1.2 CSV files and plots the converted `value_ediabas` column. Read the captured `raw_*` fields directly from the CSV.
+
 ## Run
 
 1. Use the files in this folder together in a **writable directory**. For live logging, supply your own exact `Api32.dll` beside the launcher and `ECU/DME13_4.prg` under `ECU/`. The demo can run without either dependency.

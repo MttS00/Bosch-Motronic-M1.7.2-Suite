@@ -52,8 +52,8 @@
     },
     {
       "path": "docs/RELEASES.md",
-      "size_bytes": 2527,
-      "sha256": "58540ef3de0eee6a0944ff1a59fc465e9fab5817b414796f0d69575a0d49b49c"
+      "size_bytes": 2605,
+      "sha256": "24c7b7356a3e349a393a3c863f7a5ead6994451cc8ae0474ff93e5377580d41f"
     },
     {
       "path": "docs/ROM_READER_ENGLISH.md",
@@ -852,8 +852,8 @@
     },
     {
       "path": "src/log-viewer/Leggimi.md",
-      "size_bytes": 1197,
-      "sha256": "bc938a641466a6809b65ef209c67be969af2fa85e3b06af2d9414885c5348c65"
+      "size_bytes": 1484,
+      "sha256": "5cdc15666ee77acd9b0c3b4322149e7cdf451fe799fa31db9cc5b692842ead82"
     },
     {
       "path": "src/log-viewer/MappaB16-LogViewer.exe.config",
@@ -917,8 +917,8 @@
     },
     {
       "path": "src/logger/README.md",
-      "size_bytes": 9005,
-      "sha256": "9cf0e012dc642a087db8fa58024dfb5a729f958ad251c6f16a0dc704710fed4f"
+      "size_bytes": 9179,
+      "sha256": "16b293e51b70cc19d60ae4aa85c78ec46e4f3f95ab9337871929d36299e998e8"
     },
     {
       "path": "src/logger/VALIDATION.json",
