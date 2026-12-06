@@ -5,8 +5,8 @@ These notes record the hardware setup and diagnostic experiments for the BMW E36
 | Document | What it covers |
 |---|---|
 | [INPA diagnostics handoff](INPA_DIAGNOSTICS_HANDOFF.md) | Original 20-pin adapter, physical COM1, initial IFH-0009, successful Tool32 identification and two matching ROM reads. |
-| [DME13_4 conversion notes](PRG_CONVERSIONI_DIAGNOSTICHE.md) | Conversion formulas and their limits, including the shared battery and throttle source byte. |
-| [ADS log and 12 MHz timer](LOG_ADS_E_TIMER_12MHZ.md) | Log timing and the timer prescaler hypothesis, with its validation limits. |
+| [DME13_4 conversion notes](PRG_DIAGNOSTIC_CONVERSIONS.md) | Conversion formulas and their limits, including the shared battery and throttle source byte. |
+| [ADS log and 12 MHz timer](ADS_LOG_AND_12MHZ_TIMER.md) | Log timing and the timer prescaler hypothesis, with its validation limits. |
 | [English ROM reader v1.3](ROM_READER_ENGLISH_V1.3.md) | Version-specific behavior and offline validation. The verified hardware capture used v1.2. |
 
 The working Do-it-Auto ADS setup used a physical RS-232 port, the original BMW adapter and the verified EdiabasLib build. An adapter rewired to route BMW pin 15 to OBD pin 15 failed in the recorded test. Verify continuity for the particular adapter before treating the measurements as a wiring reference. A later test with a Prolific USB-to-serial converter did not establish equivalent communication.

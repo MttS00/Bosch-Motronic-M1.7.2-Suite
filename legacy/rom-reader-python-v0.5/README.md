@@ -4,7 +4,7 @@ This preserved source is **not the working ADS extractor**. Use [the current gui
 
 The earlier prototype supports a synthetic 8051 MOVC/CRC core, BMR1 block reception, raw serial observation, optional silence termination and a Tkinter GUI. A complete BMR1 transmitter integrated into ECU firmware was not delivered or validated. Sparse raw bytes observed with the original firmware are not a ROM dump.
 
-Historical manifests and tests are kept unchanged. Their `hardware_validation=false` statements refer to this prototype, not to the later ADS reader. Original Italian guides and exact release ZIPs are in the private archive.
+The historical manifest records the original prototype package. See the [root manifest](../../FILE_MANIFEST.json) for the current English interface. Their `hardware_validation=false` statements refer to this prototype, not to the later ADS reader. Original Italian guides and exact release ZIPs are in the private archive.
 
 Offline test examples, from this directory:
 

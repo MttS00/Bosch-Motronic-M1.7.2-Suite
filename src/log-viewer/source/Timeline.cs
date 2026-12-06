@@ -93,7 +93,7 @@ internal sealed class Timeline : Control
         g.SmoothingMode = SmoothingMode.AntiAlias;
         if (signals.Count == 0)
         {
-            TextRenderer.DrawText(g, "Seleziona un canale per visualizzare il grafico.", Font, new Point(24, 30), Muted);
+            TextRenderer.DrawText(g, "Select a channel to plot it.", Font, new Point(24, 30), Muted);
             return;
         }
 
@@ -112,7 +112,7 @@ internal sealed class Timeline : Control
             Size size = TextRenderer.MeasureText(g, label, Font);
             TextRenderer.DrawText(g, label, Font, new Point((int)X(seconds) - size.Width / 2, axis + 1), Muted);
         }
-        TextRenderer.DrawText(g, "Tempo dall'inizio della registrazione", Font, new Point(LeftMargin, axis + 21), Muted);
+        TextRenderer.DrawText(g, "Time since recording started", Font, new Point(LeftMargin, axis + 21), Muted);
     }
 
     private void DrawLane(Graphics g, Signal signal, int y, int height, Color color)
@@ -120,7 +120,7 @@ internal sealed class Timeline : Control
         Rectangle area = new Rectangle(LeftMargin, y + 32, PlotWidth, height - 46);
         string title = signal.Label;
         if (!String.IsNullOrEmpty(signal.Unit)) title += " [" + signal.Unit + "]";
-        if (signal.Unverified) title += " · valore da verificare";
+        if (signal.Unverified) title += " · unverified value";
         TextRenderer.DrawText(g, title, Font, new Point(LeftMargin, y + 3), signal.Unverified ? Amber : Ink);
 
         int start = signal.LowerBound(first);
@@ -147,7 +147,7 @@ internal sealed class Timeline : Control
             }
             if (Double.IsPositiveInfinity(minimum))
             {
-                TextRenderer.DrawText(g, "Nessun campione valido in questo intervallo.", Font, new Point(area.Left + 8, area.Top + 8), Muted);
+                TextRenderer.DrawText(g, "No valid samples in this interval.", Font, new Point(area.Left + 8, area.Top + 8), Muted);
                 return;
             }
 

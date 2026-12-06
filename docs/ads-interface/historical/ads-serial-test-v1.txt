@@ -1,51 +1,28 @@
-PROVA SPERIMENTALE ADS / SERIALE FISICA - v1
+EXPERIMENTAL ADS TEST OVER PHYSICAL SERIAL - v1
 
-Obiettivo: verificare se IFH-0009 dipende dall'interpretazione della sequenza
-iniziale KW71 da parte di EdiabasLib, con DME13_4 e ADS do-it-auto su COM1.
-La DLL deriva esclusivamente dalla Api32.dll fornita dall'utente,
-versione risorsa 7.3.0.500. Non e' una release ufficiale.
+Purpose: test whether IFH-0009 comes from EdiabasLib's interpretation of the KW71 handshake with DME13_4 and do-it-auto ADS on COM1. This experimental DLL derives from the user-supplied Api32.dll, resource version 7.3.0.500.
 
-MODIFICA
-Due byte IL: i valori predefiniti di HasAutoBaudRate e HasAutoKwp1281
-passano da true a false SOLO quando non esiste il relativo delegate
-esterno. Le risposte di eventuali delegate restano invariate.
-Si usa quindi il percorso gia' presente nella DLL per sincronizzazione
-seriale senza autobaud e gestione dei riscontri byte tramite software.
-Non e' una semplice impostazione della velocita' della COM.
-La modifica puo' influire anche su altre sessioni KW71/KWP1281 che usano
-lo stesso percorso seriale: usarla solo per questa prova, poi ripristinare.
+CHANGE
+Two IL bytes set the default HasAutoBaudRate and HasAutoKwp1281 results to false when the respective external delegate is absent. External delegate results are preserved. The DLL then uses its existing serial path without autobaud and handles byte acknowledgements in software. Other KW71/KWP1281 sessions sharing that path may be affected. Use the patch for this test and restore the original after testing.
 
-VERIFICHE E LIMITI
-Controllati: due soli byte diversi, struttura PE/.NET rileggibile,
-istruzioni IL delle due funzioni verificate dopo la modifica.
-Non eseguita sotto Windows; nessuna prova con interfaccia o centralina.
-Non garantisce il caricamento della DLL o la riuscita della connessione.
-Nessuna modifica a PRG, configurazione, cablaggio o firmware della DME.
+CHECKS AND LIMITS
+Two changed bytes, readable PE/.NET structure and both modified IL instructions were verified. Windows execution, interface operation and ECU communication were untested at this stage. PRGs, configuration, wiring and DME firmware were unchanged.
 
-PROCEDURA
-1. Chiudere INPA, Tool32 e ogni programma che usa EDIABAS.
-2. In C:\EDIABAS\BIN rinominare la DLL attuale Api32.dll in
-   Api32_prima_prova_ADS.dll. Non sovrascrivere un backup esistente.
-3. Copiare in quella cartella SOLO Api32.dll di questo pacchetto.
-4. Lasciare EdiabasLib.config invariato (ADS, COM1, trace attiva).
-5. Usare l'adattatore 20 pin originale, quadro acceso, motore spento.
-6. In Tool32 aprire DME13_4.prg ed eseguire IDENT una sola volta,
-   senza argomenti. Non eseguire attuazioni, codifiche o scritture.
-7. Chiudere Tool32 e salvare una nuova copia di TRACE_ADS in ZIP.
-8. Inviare lo ZIP e l'esito. Anche un errore diverso e' informativo.
+PROCEDURE
+1. Close INPA, Tool32 and other EDIABAS clients.
+2. In C:\EDIABAS\BIN, back up Api32.dll as Api32_prima_prova_ADS.dll. Preserve an existing backup.
+3. Copy only the test Api32.dll to that directory.
+4. Keep EdiabasLib.config set to ADS, COM1 and tracing enabled.
+5. Use the original 20-pin adapter, ignition on and engine off.
+6. In Tool32 open DME13_4.prg and run IDENT once, without arguments or ECU write operations.
+7. Close Tool32 and archive a fresh copy of TRACE_ADS. Retain the result and any changed error.
 
-COSA CERCARE
-Il log non dovrebbe piu' ricavare 43520 dai primi due byte.
-Potrebbe apparire "Baud rate byte: 55" / "Baud rate 9.6k detected".
-Questo da solo NON conferma una connessione riuscita: servono IDENT
-valido, dati di identificazione e assenza di errori di protocollo.
+EXPECTED EVIDENCE
+The log should stop deriving 43520 from the first two bytes. It may show "Baud rate byte: 55" or "Baud rate 9.6k detected". A successful connection requires a valid IDENT, identification data and no protocol errors.
 
-RIPRISTINO
-Chiudere tutti i programmi EDIABAS. Rimuovere la DLL sperimentale e
-rinominare Api32_prima_prova_ADS.dll in Api32.dll.
-Se Tool32 non parte o segnala un errore di caricamento, ripristinare
-subito e comunicare il messaggio, senza cambiare altre impostazioni.
+RESTORE
+Close all EDIABAS applications. Remove the experimental DLL and restore Api32_prima_prova_ADS.dll as Api32.dll. If Tool32 fails to start or reports a load error, restore immediately and retain the message before changing other settings.
 
-RIFERIMENTO TECNICO
+REFERENCE
 https://github.com/uholeschak/ediabaslib
-Il file modifiche.json documenta gli offset e gli hash esatti.
+The original package's modifiche.json records the exact offsets and hashes.

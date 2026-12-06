@@ -1,72 +1,41 @@
-MAPPA B16 - LETTORE ROM ADS v1.2
+MAPPA B16 - ADS ROM READER v1.2
 
-Questa versione usa un eseguibile .NET a 32 bit e non usa PowerShell.
-Avvia-Dump.cmd lo compila con il compilatore gia' incluso nel .NET
-Framework 4 del PC. Se il compilatore manca, l'avviatore lo segnala e
-non avvia alcuna comunicazione.
+This revision replaces the PowerShell launcher with a 32-bit .NET console entry point. Avvia-Dump.cmd compiles it using the computer's .NET Framework 4 compiler. If the compiler is missing, the launcher stops before ECU communication.
 
-COME USARLO
-1. Estrarre tutti i file dello ZIP in una NUOVA cartella scrivibile,
-   ad esempio sul Desktop. Non avviare dall'interno dello ZIP.
-2. Conservare la Api32.dll sperimentale v1 gia' provata con successo
-   in C:\EDIABAS\BIN, insieme alla configurazione ADS/COM1 esistente.
-   Conservare anche il backup originale della DLL.
-3. Chiudere Tool32, INPA e altri programmi diagnostici.
-4. Collegare ADS do-it-auto alla seriale fisica e usare l'adattatore
-   originale. Quadro acceso, motore spento, batteria adeguatamente carica.
-5. Avviare Avvia-Dump.cmd. Si crea LettoreRom.exe nella stessa cartella.
-   LettoreRom.exe.config deve restare accanto all'eseguibile.
-6. Se richiesto, indicare la CARTELLA contenente DME13_4.prg, non il file.
-7. Scrivere LEGGI e attendere due passaggi di lettura. Non usare altri
-   programmi diagnostici durante la lettura.
-8. Comprimere e inviare la cartella dei risultati il cui percorso viene
-   mostrato nella finestra. Si trova in Documenti\MappaB16_ROM.
+USAGE
+1. Extract all files to a new writable folder, for example on the desktop.
+2. Keep the successfully tested Api32.dll v1 in C:\EDIABAS\BIN, alongside the existing ADS/COM1 configuration, and retain the original DLL backup.
+3. Close Tool32, INPA and other diagnostic applications.
+4. Connect the do-it-auto ADS interface to the physical serial port using the original adapter. Turn on the ignition, leave the engine off and ensure the battery is sufficiently charged.
+5. Run Avvia-Dump.cmd. It creates LettoreRom.exe in the same folder. Keep LettoreRom.exe.config next to the executable.
+6. If prompted, provide the directory containing DME13_4.prg.
+7. Type LEGGI and wait for both read passes. Keep other diagnostic clients closed.
+8. Archive the result directory shown in the window under Documents\MappaB16_ROM.
 
-LETTURA E CONTROLLI
-Legge 0x0000-0x1FFF inclusi (8192 byte), in blocchi da 16 byte, due volte.
-Prima di comunicare verifica gli hash esatti della DLL v1 modificata e
-DME13_4.prg analizzato dall'archivio DME.zip. Controlla Interface=ADS,
-AdsComPort=COM1, IDENT con Bosch 0261203276/M43_172 e i primi byte gia'
-confermati in Tool32. Si ferma in caso di dati inattesi.
-Per ogni blocco richiede N+1 byte con coda 03 e rimuove solo quel byte
-aggiuntivo. Le altre occorrenze di 03 nei dati vengono conservate.
+READ AND VALIDATION
+It reads 0x0000–0x1FFF inclusive (8192 bytes) twice in 16-byte blocks. Before reading, it verifies the modified v1 DLL and DME13_4.prg hashes from the analyzed package, Interface=ADS, AdsComPort=COM1, the Bosch 0261203276/M43_172 IDENT and the starting bytes confirmed in Tool32. Unexpected data stops the read.
+Each response must have N+1 bytes with trailing 03. The reader strips that extra byte and preserves other 03 bytes.
 
 OUTPUT
-avvio.txt: ambiente, percorsi e qualsiasi errore di avvio.
-sessione.txt: identificazione, avanzamento, hash o errore di lettura.
-lettura_1.bin e lettura_2.bin: due letture indipendenti di 8192 byte.
-ROM_0000_1FFF_VERIFICATA.bin: creato solo se i due passaggi coincidono.
-SHA256.txt: hash del BIN finale.
-*.part: dump interrotto, non completo, da non usare come ROM completa.
-Ogni esecuzione usa una cartella nuova e non sovrascrive i dump precedenti.
+avvio.txt: environment, paths and startup errors.
+sessione.txt: identification, progress, hashes or read errors.
+lettura_1.bin and lettura_2.bin: two independent 8192-byte reads.
+ROM_0000_1FFF_VERIFICATA.bin: generated only when the two passes match.
+SHA256.txt: hash of the final BIN.
+*.part: interrupted, incomplete dump.
+Each run creates a new folder and preserves prior dumps.
 
-INTERPRETAZIONE
-VERIFICATA indica identita' tra i due passaggi. L'intervallo scelto non
-prova da solo l'intera capacita' fisica della variante Bosch.
-Il programma non concatena il dump alla EPROM e non crea firmware da
-scrivere. Usa soltanto IDENT e ROM_LESEN; come Tool32, l'apertura del PRG
-esegue anche INITIALISIERUNG. Non esegue attuazioni, codifiche,
-cancellazioni o scritture sulla DME. Imposta EcuPath nella sola sessione.
-Non modifica la DLL o i file di configurazione installati.
+INTERPRETATION
+VERIFICATA means the passes match. The physical capacity of this variant remains unverified. The tool does not concatenate the dump with the EPROM or produce replacement firmware. It runs IDENT and ROM_LESEN only, with INITIALISIERUNG when loading the PRG, as Tool32 does. It performs no actuator tests, coding, clearing or DME writes. EcuPath is session-local and existing DLLs and configuration files are preserved.
 
-ERRORI
-Se la compilazione fallisce, copiare il testo nella finestra.
-Se il programma parte e fallisce, inviare avvio.txt e sessione.txt
-(se presente). Non modificare la configurazione ADS funzionante.
-Per interrompere una lettura si puo' chiudere la finestra, conservando
-i file parziali. Non spegnere il quadro per interromperla volontariamente.
-Un tentativo successivo riparte dall'inizio con una nuova cartella.
+ERRORS
+On compilation failure, retain the console output. On runtime failure, keep avvio.txt and sessione.txt if present. To stop the reader, close its window and retain partial files. Leave ignition on during a deliberate stop. A retry begins from the start in a new directory.
 
-VALIDAZIONE
-Controllate le firme native rispetto all'Api32.dll fornita e al sorgente
-ApiDll.cpp, la logica di lettura, gli hash e la struttura del pacchetto.
-Non disponibile un test di esecuzione Windows o con hardware qui.
-La logica ADS della v1.1 resta invariata; la v1.2 sostituisce l'avviatore
-PowerShell incompatibile con un ingresso console .NET Framework 4.
+VALIDATION AT RELEASE
+Native signatures were checked against the supplied Api32.dll and ApiDll.cpp, along with read logic, hashes and packaging. Windows execution and hardware were unavailable at that point. The v1.1 ADS logic is unchanged.
 
-USO AVANZATO CON PERCORSI DIVERSI
-Dopo la compilazione:
+ADVANCED PATHS
+After compiling:
 LettoreRom.exe "D:\EDIABAS\BIN" "D:\EDIABAS\ECU"
 
-RIFERIMENTO FIRME API
-https://github.com/uholeschak/ediabaslib/blob/master/EdiabasLib/Api32/ApiDll.cpp
+API signatures: https://github.com/uholeschak/ediabaslib/blob/master/EdiabasLib/Api32/ApiDll.cpp

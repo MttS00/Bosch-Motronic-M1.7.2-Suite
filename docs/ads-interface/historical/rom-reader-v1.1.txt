@@ -1,94 +1,51 @@
-MAPPA B16 - LETTORE ROM TRAMITE ADS - v1.1
+MAPPA B16 - ADS ROM READER - v1.1
 
-Scopo
-Legge la memoria CODE da 0x0000 a 0x1FFF inclusi (8192 byte), due volte,
-confronta i due passaggi e salva un BIN finale soltanto se coincidono.
-Questo intervallo corrisponde alla prima finestra da 8 KiB cercata per
-la ROM interna. Il programma non dimostra che sia l'intera capacita'
-della variante Bosch e non concatena nulla alla EPROM da 32 KiB.
+Purpose
+Read CODE 0x0000 through 0x1FFF inclusive (8192 bytes) twice. A final BIN is saved only when both passes match. This covers the requested first 8 KiB internal ROM window. The full capacity of the Bosch variant remains unverified. The tool does not concatenate the readout with the 32 KiB EPROM.
 
-Requisiti
-- Windows con Windows PowerShell e .NET Framework 4.x, gia' utilizzato
-  dalla DLL EdiabasLib.
-- Interfaccia ADS do-it-auto, seriale fisica COM1, adattatore originale.
-- La Api32.dll sperimentale v1 gia' provata con IDENT in Tool32,
-  installata in C:\EDIABAS\BIN, con EdiabasLib.config esistente.
-- DME13_4.prg dalla cartella DME dell'archivio DME.zip gia' fornito.
-- Centralina Bosch 0261203276, identificazione M43_172.
+Requirements
+- Windows PowerShell and .NET Framework 4.x, used by EdiabasLib.
+- Do-it-auto ADS interface, physical COM1, original adapter.
+- The experimental Api32.dll v1 already used for IDENT in Tool32, installed in C:\EDIABAS\BIN with the existing EdiabasLib.config.
+- DME13_4.prg from the DME folder of the supplied DME.zip.
+- Bosch 0261203276 ECU identifying as M43_172.
 
-Il pacchetto non contiene DLL o PRG: usa quelli presenti sul PC.
-Verifica gli SHA256 della DLL modificata e del PRG prima di avviare job.
-Non richiede Python, privilegi amministrativi o nuovi driver.
+The package uses local DLL and PRG files and verifies their SHA-256 digests before running jobs. It requires no Python, administrator privileges or new drivers.
 
-Avvio
-1. Estrarre TUTTO lo ZIP in una cartella scrivibile, non eseguirlo dentro
-   l'archivio compresso. I tre file CMD, PS1 e CS devono restare insieme.
-2. Chiudere Tool32, INPA e altri programmi che usano la porta ADS.
-3. Collegare l'interfaccia come nella prova riuscita. Quadro acceso e
-   motore spento per tutta la lettura; batteria adeguatamente carica.
-4. Fare doppio clic su Avvia-Dump.cmd. Il launcher sceglie PowerShell
-   a 32 bit anche su Windows a 64 bit, come richiesto dalla Api32.dll.
-   L'opzione ExecutionPolicy Bypass vale solo per questo processo e non
-   cambia la politica di esecuzione permanente di Windows.
-5. Se DME13_4.prg non e' in C:\EDIABAS\ECU, il programma chiede la
-   cartella che lo contiene: ad esempio quella sul Desktop usata in
-   Tool32. Inserire il percorso della CARTELLA, senza virgolette.
-6. Scrivere LEGGI e premere Invio. Il programma controlla IDENT,
-   Interface=ADS, AdsComPort=COM1 e i byte iniziali gia' verificati.
-7. Attendere entrambi i passaggi. La percentuale si aggiorna ogni
-   256 byte; non usare contemporaneamente altri programmi diagnostici.
-   La durata dipende dalla risposta della centralina: alcuni minuti.
-8. A fine lettura si apre la cartella dei risultati in Documenti,
-   sottocartella MappaB16_ROM, con data/ora e identificativo univoco.
-9. Comprimere quella cartella e inviarla in chat.
+Running the reader
+1. Extract the entire ZIP to a writable directory. Keep the CMD, PS1 and CS files together.
+2. Close Tool32, INPA and other software using the ADS port.
+3. Connect the interface as in the successful test, with ignition on, engine off and a sufficiently charged battery throughout the read.
+4. Double-click Avvia-Dump.cmd. It selects 32-bit PowerShell even on 64-bit Windows, as required by Api32.dll. ExecutionPolicy Bypass applies only to that process.
+5. If C:\EDIABAS\ECU lacks DME13_4.prg, enter the path of its containing directory, without quotes, such as the desktop folder used with Tool32.
+6. Type LEGGI and press Enter. The reader checks IDENT, Interface=ADS, AdsComPort=COM1 and the previously validated starting bytes.
+7. Wait for both passes. Progress updates every 256 bytes. Keep other diagnostics closed. Reading takes several minutes, depending on ECU response times.
+8. The result folder opens under Documents\MappaB16_ROM, named with a timestamp and unique identifier.
+9. Archive the result folder for review.
 
-Risultati
-- lettura_1.bin e lettura_2.bin: due letture indipendenti di 8192 byte.
-- ROM_0000_1FFF_VERIFICATA.bin: creato solo se i due file coincidono.
-- SHA256.txt: hash del BIN finale.
-- sessione.txt: identificazione, avanzamento, hash o errore.
-- *.part: lettura interrotta; NON e' una ROM completa utilizzabile.
+Output
+- lettura_1.bin and lettura_2.bin: independent 8192-byte reads.
+- ROM_0000_1FFF_VERIFICATA.bin: created when both passes match.
+- SHA256.txt: hash of the final BIN.
+- sessione.txt: identification, progress, hash or error.
+- *.part: interrupted read; incomplete data.
 
-Come tratta il byte 03
-Le prove effettuate restituiscono N+1 byte per una richiesta di N byte,
-con 03 aggiuntivo in coda. Il programma richiede esattamente questa
-struttura e rimuove un solo byte finale. Qualsiasi 03 presente nei dati
-ROM viene conservato. Una lunghezza diversa interrompe la lettura.
-ROM_LESEN_DATA non viene usato come contenuto ROM: nelle prove riporta
-il valore dell'indirizzo, mentre i dati sono in ROM_LESEN_WERT.
+Handling 03
+The observed reply contains N+1 bytes for N requested, with an extra trailing 03. The reader requires that structure and removes only the last byte. It preserves any 03 in ROM data and stops on a length mismatch. In the tests ROM_LESEN_DATA reports the address. ROM_LESEN_WERT contains the bytes.
 
-Limiti e interruzioni
-Nessun test di esecuzione Windows o con hardware e' stato possibile qui.
-Verificate le firme delle API rispetto al sorgente del wrapper EdiabasLib,
-gli export della DLL dell'utente, le dimensioni e la logica di lettura.
-Il programma invoca soltanto IDENT e ROM_LESEN, senza codifiche,
-attuazioni, cancellazioni o scritture nella DME. Non modifica file di
-configurazione o DLL; imposta EcuPath soltanto nella propria sessione.
-L'inizializzazione esegue il job INITIALISIERUNG del PRG come Tool32.
-Non promette che un doppio dump identico identifichi da solo la variante
-o provi la capacita' fisica della ROM: il confronto verifica le letture.
-In caso di errore conserva i file completati/parziali e il log. Non
-riempie i byte mancanti e non riprende automaticamente dump incompleti.
-Per interrompere si puo' chiudere la finestra: resteranno i file parziali.
-Non spegnere il quadro per fermare volontariamente la lettura.
-In caso di errore mandare sessione.txt e il messaggio completo; conservare
-anche TRACE_ADS se occorre esaminare la comunicazione.
+Limits and interruptions
+This release verified API signatures against EdiabasLib, the supplied DLL exports, block lengths and read logic. Windows execution and hardware testing were unavailable at the time. The tool invokes IDENT and ROM_LESEN without coding, actuator tests, clearing or writes. Loading the PRG runs INITIALISIERUNG as Tool32 does. The tool changes EcuPath only in its own session. It does not modify the DLL or installed configuration. Matching reads establish consistency; ECU identification and physical ROM capacity require separate evidence.
 
-Origine delle firme API
+Completed files, partial reads and logs are kept on error. Missing bytes are never filled, and incomplete reads never resume automatically. Close the window to stop a read and preserve partial files. Keep the ignition on during a deliberate stop. Retain the complete error and sessione.txt, plus TRACE_ADS for communication analysis when needed.
+
+API signature references
 https://github.com/uholeschak/ediabaslib/blob/master/EdiabasLib/Api32/Api.h
 https://github.com/uholeschak/ediabaslib/blob/master/EdiabasLib/Api32/ApiDll.cpp
 
-Percorso EDIABAS diverso (uso avanzato)
-Con Windows PowerShell a 32 bit:
+Alternative EDIABAS path
+In 32-bit Windows PowerShell:
 .\Leggi-ROM.ps1 -EdiabasBin 'D:\EDIABAS\BIN' -EcuDirectory 'D:\EDIABAS\ECU'
-Il launcher standard usa C:\EDIABAS\BIN.
+The standard launcher uses C:\EDIABAS\BIN.
 
-AGGIORNAMENTO v1.1
-Corretto il percorso del file C#: non usa piu' PSScriptRoot, che puo'
-essere nullo in versioni vecchie o particolari contesti PowerShell.
-Il launcher passa esplicitamente la cartella estratta. Anche i percorsi
-vuoti vengono controllati prima dell'uso. La cartella risultati viene
-creata subito e contiene avvio.txt con versione PowerShell, CLR,
-architettura, fase e riga di eventuale errore. LettoreRom.cs e' invariato.
-Usare Avvia-Dump.cmd, non incollare il PS1 nella console.
-Non cambiare la DLL ADS o i PRG per questo aggiornamento.
+v1.1 UPDATE
+The C# source path no longer relies on PSScriptRoot, which can be null on older PowerShell versions or in some contexts. The launcher passes the extracted directory explicitly and checks empty paths. The result folder is created on startup. avvio.txt records the PowerShell version, CLR, architecture, phase and line of any error. LettoreRom.cs is unchanged. Use Avvia-Dump.cmd instead of pasting the PS1 in the console. This update uses the same ADS DLL and PRGs.

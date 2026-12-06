@@ -15,4 +15,4 @@ jobs:
       - uses: actions/checkout@v4
       - name: Compile x86 reader without loading the ADS DLL
         shell: cmd
-        run: '"%WINDIR%\Microsoft.NET\Framework\v4.0.30319\csc.exe" /nologo /target:exe /platform:x86 /out:"${{ runner.temp }}\LettoreRom.exe" src\rom-reader-ads\LettoreRom.cs'
+        run: '"%WINDIR%\Microsoft.NET\Framework\v4.0.30319\csc.exe" /nologo /target:exe /platform:x86 /out:"${{ runner.temp }}\RomReader.exe" src\rom-reader-ads\RomReader.cs'

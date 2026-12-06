@@ -56,7 +56,7 @@ internal sealed class LogData
             csv.HasFieldsEnclosedInQuotes = true;
             csv.TrimWhiteSpace = false;
             string[] header = csv.ReadFields();
-            if (header == null) throw new InvalidDataException("Il CSV è vuoto.");
+            if (header == null) throw new InvalidDataException("The CSV is empty.");
             int mode = Find(header, "mode"), elapsed = Find(header, "elapsed_ms"), job = Find(header, "job");
             int key = Find(header, "result"), value = Find(header, "value_ediabas"), unit = Find(header, "unit");
             int status = Find(header, "job_status"), quality = Find(header, "quality");
@@ -109,7 +109,7 @@ internal sealed class LogData
             }
         }
 
-        if (log.Signals.Count == 0) throw new InvalidDataException("Il CSV non contiene letture da visualizzare.");
+        if (log.Signals.Count == 0) throw new InvalidDataException("The CSV contains no readings to display.");
         foreach (Signal signal in log.Signals)
             signal.Samples.Sort(delegate(Sample a, Sample b) { return a.Seconds.CompareTo(b.Seconds); });
         return log;
@@ -118,7 +118,7 @@ internal sealed class LogData
     private static int Find(string[] header, string name)
     {
         int index = Array.IndexOf(header, name);
-        if (index < 0) throw new InvalidDataException("CSV incompatibile. Colonna mancante: " + name);
+        if (index < 0) throw new InvalidDataException("Incompatible CSV. Missing column: " + name);
         return index;
     }
 }
@@ -126,33 +126,33 @@ internal sealed class LogData
 internal static class SignalNames
 {
     private static readonly Dictionary<string, string> Names = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase) {
-        {"STATUS_MOTORDREHZAHL_WERT", "Regime motore"},
-        {"STATUS_MOTORTEMPERATUR_WERT", "Temperatura liquido"},
-        {"STATUS_AN_LUFTTEMPERATUR_WERT", "Temperatura aria aspirata"},
-        {"STATUS_UBATT_WERT", "Tensione batteria"},
-        {"STATUS_ZUENDWINKEL_WERT", "Anticipo accensione"},
-        {"STATUS_LAST_WERT", "Carico motore"},
-        {"STATUS_GESCHWINDIGKEIT_WERT", "Velocità veicolo"},
-        {"STATUS_DKP_WERT", "Angolo farfalla"},
-        {"STATUS_DKP_VOLT_WERT", "Tensione farfalla"},
-        {"STATUS_LMM_WERT", "Portata aria"},
-        {"STATUS_LMM_VOLT_WERT", "Tensione misuratore aria"},
-        {"STATUS_L_SONDE_WERT", "Tensione sonda lambda"},
-        {"STATUS_INT_WERT", "Integratore lambda"},
-        {"STATUS_ADD_WERT", "Adattamento additivo"},
-        {"STATUS_MUL_WERT", "Adattamento moltiplicativo"},
-        {"STATUS_TEV_WERT", "Adattamento spurgo serbatoio"},
-        {"STATUS_LL_LUFTBEDARF_WERT", "Richiesta aria al minimo"},
-        {"STATUS_VL_EIN", "Pieno carico"},
-        {"STATUS_LL_EIN", "Minimo"},
-        {"STATUS_DWA_EIN", "Antifurto"},
-        {"STATUS_WK_EIN", "Convertitore WK"},
-        {"STATUS_FS_EIN", "Posizione cambio"},
-        {"STATUS_KO_EIN", "Compressore A/C"},
-        {"STATUS_AC_EIN", "Richiesta A/C"},
-        {"STATUS_GE_EIN", "Intervento cambio"},
-        {"STATUS_LAMBDAREGELUNG_1_EIN", "Regolazione lambda"},
-        {"STATUS_SONDENHEIZUNG_EIN", "Riscaldatore lambda"}
+        {"STATUS_MOTORDREHZAHL_WERT", "Engine speed"},
+        {"STATUS_MOTORTEMPERATUR_WERT", "Coolant temperature"},
+        {"STATUS_AN_LUFTTEMPERATUR_WERT", "Intake air temperature"},
+        {"STATUS_UBATT_WERT", "Battery voltage"},
+        {"STATUS_ZUENDWINKEL_WERT", "Ignition advance"},
+        {"STATUS_LAST_WERT", "Engine load"},
+        {"STATUS_GESCHWINDIGKEIT_WERT", "Vehicle speed"},
+        {"STATUS_DKP_WERT", "Throttle angle"},
+        {"STATUS_DKP_VOLT_WERT", "Throttle voltage"},
+        {"STATUS_LMM_WERT", "Airflow"},
+        {"STATUS_LMM_VOLT_WERT", "Airflow meter voltage"},
+        {"STATUS_L_SONDE_WERT", "Oxygen sensor voltage"},
+        {"STATUS_INT_WERT", "Oxygen sensor integrator"},
+        {"STATUS_ADD_WERT", "Additive adaptation"},
+        {"STATUS_MUL_WERT", "Multiplicative adaptation"},
+        {"STATUS_TEV_WERT", "Purge adaptation"},
+        {"STATUS_LL_LUFTBEDARF_WERT", "Idle air demand"},
+        {"STATUS_VL_EIN", "Full load"},
+        {"STATUS_LL_EIN", "Idle"},
+        {"STATUS_DWA_EIN", "Immobilizer"},
+        {"STATUS_WK_EIN", "Torque converter lockup"},
+        {"STATUS_FS_EIN", "Gear position"},
+        {"STATUS_KO_EIN", "A/C compressor"},
+        {"STATUS_AC_EIN", "A/C request"},
+        {"STATUS_GE_EIN", "Transmission intervention"},
+        {"STATUS_LAMBDAREGELUNG_1_EIN", "Closed-loop oxygen control"},
+        {"STATUS_SONDENHEIZUNG_EIN", "Oxygen sensor heater"}
     };
 
     internal static string Get(string key)

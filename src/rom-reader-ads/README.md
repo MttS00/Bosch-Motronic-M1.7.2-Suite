@@ -23,9 +23,9 @@ Runtime files are supplied by the owner's installation; they are not included. N
 ## Start a read
 
 1. Extract the package into a writable directory. Do not run it inside the ZIP.
-2. Keep `LettoreRom.cs`, `Avvia-Dump.cmd` and `LettoreRom.exe.config` together.
+2. Keep `RomReader.cs`, `Start-ROM-Reader.cmd` and `RomReader.exe.config` together.
 3. Connect the interface and prepare the vehicle as above.
-4. Double-click `Avvia-Dump.cmd`. It compiles and runs `LettoreRom.exe` as an x86 process. The title must say `ADS ROM Reader v1.3`.
+4. Double-click `Start-ROM-Reader.cmd`. It compiles and runs `RomReader.exe` as an x86 process. The title must say `ADS ROM Reader v1.3`.
 5. If asked, enter the directory containing the DLL or PRG, without the filename.
 6. Type `READ` exactly and press Enter to start both passes.
 7. Wait for completion. The previous hardware session took roughly ten minutes including checks. Keep other diagnostic applications closed.
@@ -68,7 +68,7 @@ To stop deliberately, close the console window rather than switching off ignitio
 After compilation, run from a command prompt:
 
 ```cmd
-LettoreRom.exe "D:\EDIABAS\BIN" "D:\EDIABAS\ECU"
+RomReader.exe "D:\EDIABAS\BIN" "D:\EDIABAS\ECU"
 ```
 
 ## Validation

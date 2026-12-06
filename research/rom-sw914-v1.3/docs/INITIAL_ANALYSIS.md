@@ -8,7 +8,7 @@ Owner reports extraction through the purchased eBay ADS interface with the tool 
 
 | Image | Length | SHA-256 |
 |---|---:|---|
-| ROM_0000_1FFF_VERIFICATA.bin | 8192 | 7091b4dea15a6c35b52609a3ac5db0f4f8196629f0bd2cd388b112c7e2396e62 |
+| ROM_0000_1FFF_VERIFIED.bin | 8192 | 7091b4dea15a6c35b52609a3ac5db0f4f8196629f0bd2cd388b112c7e2396e62 |
 | Original external SW914, recovered from private archive | 32768 | defae62c6a917e3383346219a8ac76e8f3253178429f01fb1c8768e3f2cb790a |
 
 Use SW914 for this image. Earlier SW591 research is a separate software variant.

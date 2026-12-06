@@ -1,13 +1,13 @@
-V9: Open M43B16_276_SW914_Raw_Research_v9.xdf. See SW914_V9_RESEARCH_IT.md. 183 tables, 47 constants. Direct-curve X axes are memory indices, not physical units. inspect_sw914.py is read-only.
+V9: Open M43B16_276_SW914_Raw_Research_v9.xdf. See SW914_V9_RESEARCH.md. 183 tables, 47 constants. Direct-curve X axes are memory indices, not physical units. inspect_sw914.py is read-only.
 
-Historical notes follow.
+Historical notes follow. `SHA256.json` records the original v9 archive. The [root manifest](../../FILE_MANIFEST.json) lists the current English documents and their hashes. The original XDF descriptions retain their release-era document names.
 
-V8: Open M43B16_276_SW914_Raw_Research_v8.xdf. See SW914_V8_RESEARCH_IT.md and V8_RESEARCH_AUDIT.json.
+V8: Open M43B16_276_SW914_Raw_Research_v8.xdf. See SW914_V8_RESEARCH.md and V8_RESEARCH_AUDIT.json.
 Earlier release notes follow.
 
-V7 SIGNAL ORIGINS: open M43B16_276_SW914_Raw_Research_v7.xdf. See SIGNAL_ORIGIN_RESEARCH_IT.md and SIGNAL_ORIGIN_TEST_RESULTS.json. No physical units added. The following text is revision history.
+V7 SIGNAL ORIGINS: open M43B16_276_SW914_Raw_Research_v7.xdf. See SIGNAL_ORIGIN_RESEARCH.md and SIGNAL_ORIGIN_TEST_RESULTS.json. No physical units added. The following text is revision history.
 
-V6 AXIS AUDIT: see AXIS_RESEARCH_IT.md, AXIS_AUDIT.json and AXIS_TEST_RESULTS.json. Open M43B16_276_SW914_Raw_Research_v6.xdf. The following text is revision history; prior filenames refer to prior revisions.
+V6 AXIS AUDIT: see AXIS_RESEARCH.md, AXIS_AUDIT.json and AXIS_TEST_RESULTS.json. Open M43B16_276_SW914_Raw_Research_v6.xdf. The following text is revision history; prior filenames refer to prior revisions.
 
 # BMW M43B16 / Bosch 0261203276 / SW1267357914
 

@@ -34,7 +34,7 @@ internal sealed class LogViewer : Form
 
     internal LogViewer(string startupPath)
     {
-        Text = "Mappa B16 · Lettore log";
+        Text = "Mappa B16 Log Viewer";
         Font = new Font("Segoe UI", 9);
         ClientSize = new Size(1060, 675);
         MinimumSize = new Size(760, 470);
@@ -42,7 +42,7 @@ internal sealed class LogViewer : Form
         BackColor = Color.FromArgb(245, 249, 250);
         BuildLayout();
         SetBusy(false);
-        summary.Text = "Apri un CSV di Mappa B16 Logger.";
+        summary.Text = "Open a Mappa B16 Logger CSV.";
         if (!String.IsNullOrEmpty(startupPath)) Shown += delegate { LoadLog(startupPath, false); };
     }
 
@@ -58,11 +58,11 @@ internal sealed class LogViewer : Form
         Controls.Add(layout);
 
         FlowLayoutPanel toolbar = new FlowLayoutPanel { Dock = DockStyle.Fill, WrapContents = false };
-        SetButton(open, "Apri CSV", ChooseFile);
-        SetButton(reload, "Ricarica", delegate { if (log != null) LoadLog(log.Path, true); });
-        SetButton(reset, "Vista completa", delegate { timeline.ResetView(); });
-        SetButton(example, "Apri esempio", delegate { LoadLog(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "esempio.csv"), false); });
-        SetButton(clear, "Deseleziona tutti", delegate { ClearSelection(); });
+        SetButton(open, "Open CSV", ChooseFile);
+        SetButton(reload, "Reload", delegate { if (log != null) LoadLog(log.Path, true); });
+        SetButton(reset, "Reset view", delegate { timeline.ResetView(); });
+        SetButton(example, "Open example", delegate { LoadLog(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "example.csv"), false); });
+        SetButton(clear, "Clear selection", delegate { ClearSelection(); });
         toolbar.Controls.AddRange(new Control[] { open, reload, reset, example, clear });
         layout.Controls.Add(toolbar, 0, 0);
 
@@ -94,7 +94,7 @@ internal sealed class LogViewer : Form
 
         selection.Dock = DockStyle.Fill;
         selection.TextAlign = ContentAlignment.MiddleLeft;
-        selection.Text = "Rotellina sul grafico per zoom · trascina per spostarti · puntatore per leggere i campioni";
+        selection.Text = "Scroll to zoom, drag to pan, hover to read samples";
         layout.Controls.Add(selection, 0, 3);
 
         AllowDrop = true;
@@ -135,7 +135,7 @@ internal sealed class LogViewer : Form
             foreach (int i in channels.CheckedIndices) previous.Add(log.Signals[i].Key);
 
         SetBusy(true);
-        summary.Text = "Lettura di " + Path.GetFileName(path) + "…";
+        summary.Text = "Reading " + Path.GetFileName(path) + "…";
         BackgroundWorker worker = new BackgroundWorker();
         worker.DoWork += delegate(object sender, DoWorkEventArgs e) { e.Result = LogData.Read(path); };
         worker.RunWorkerCompleted += delegate(object sender, RunWorkerCompletedEventArgs e)
@@ -155,9 +155,9 @@ internal sealed class LogViewer : Form
             string engine;
             string description = log.Identity.TryGetValue("ID_MOTOR", out engine) && !String.IsNullOrEmpty(engine) ? " · " + engine : "";
             summary.Text = (log.Demo ? "DEMO · " : "") + Path.GetFileName(path) + description + "   |   " +
-                log.Signals.Count + " canali · " + log.Valid + " campioni validi · " + log.Duration.ToString("0.0") + " s" +
-                (log.IgnoredRows == 0 ? "" : " · righe ignorate: " + log.IgnoredRows);
-            Text = "Mappa B16 · Lettore log" + (log.Demo ? " · DEMO" : "");
+                log.Signals.Count + " channels · " + log.Valid + " valid samples · " + log.Duration.ToString("0.0") + " s" +
+                (log.IgnoredRows == 0 ? "" : " · skipped rows: " + log.IgnoredRows);
+            Text = "Mappa B16 Log Viewer" + (log.Demo ? " · DEMO" : "");
         };
         worker.RunWorkerAsync();
     }
@@ -173,7 +173,7 @@ internal sealed class LogViewer : Form
         {
             string label = signal.Label;
             if (signal.Unverified) label += " *";
-            if (signal.Good == 0) label += " (nessun dato)";
+            if (signal.Good == 0) label += " (no data)";
             bool selected = keepSelection ? previous.Contains(signal.Key) : Array.IndexOf(initial, signal.Key) >= 0 && signal.Good > 0;
             if (signal.Good > 0 && firstValid < 0) firstValid = channels.Items.Count;
             channels.Items.Add(label, selected);

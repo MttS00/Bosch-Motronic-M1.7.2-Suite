@@ -2,19 +2,19 @@
 
 This version adds raw-data columns **only to the CSV**. The live table and channel selection keep the v1.1 presentation. The application still performs the existing IDENT and selected STATUS jobs; no second RAM/ADC read is added to obtain raw data.
 
-The [Log Viewer v1.0](../log-viewer/Leggimi.md) opens v1.2 CSV files and plots the converted `value_ediabas` column. Read the captured `raw_*` fields directly from the CSV.
+The [Log Viewer v1.0](../log-viewer/README.md) opens v1.2 CSV files and plots the converted `value_ediabas` column. Read the captured `raw_*` fields directly from the CSV.
 
 ## Run
 
 1. Use the files in this folder together in a **writable directory**. For live logging, supply your own exact `Api32.dll` beside the launcher and `ECU/DME13_4.prg` under `ECU/`. The demo can run without either dependency.
 2. Close INPA, Tool32, ROM readers and other programs that use the ADS port.
-3. Set the desired port in `Porta-ADS.txt`, for example `COM1`. Use the same interface/adapter arrangement that already communicates successfully with the ECU. This release does not establish USB-to-serial compatibility.
-4. Run `Avvia-Logger.cmd`. It recompiles the x86 Windows application using the installed .NET Framework 4 compiler, preventing accidental use of an old executable.
-5. Select the channels as before, click **Avvia log**, and choose a new CSV filename. Existing CSV files and existing `.raw` destinations are refused.
-6. Record a short first session and click **Ferma**. Inspect the new `raw_status` column: supported successful STATUS samples should say `CAPTURED` and have populated raw values. Report other statuses together with the CSV and its trace folder.
+3. Set the desired port in `ADS-Port.txt`, for example `COM1`. Use the same interface/adapter arrangement that already communicates successfully with the ECU. This release does not establish USB-to-serial compatibility.
+4. Run `Start-Logger.cmd`. It recompiles the x86 Windows application using the installed .NET Framework 4 compiler, preventing accidental use of an old executable.
+5. Select the channels as before, click **Start logging**, and choose a new CSV filename. Existing CSV files and existing `.raw` destinations are refused.
+6. Record a short first session and click **Stop**. Inspect the new `raw_status` column: supported successful STATUS samples should say `CAPTURED` and have populated raw values. Report other statuses together with the CSV and its trace folder.
 7. Keep both `your-session.csv` and `your-session.csv.raw/ifh.trc` together. The latter is the evidence used for raw extraction. Keep the application closed before switching off ignition.
 
-`Apri-demo.cmd` still runs without serial communication. Demo rows have `DEMO_NO_ECU_BYTES` and blank raw values; simulated values are never presented as captured ECU bytes.
+`Open-Demo.cmd` still runs without serial communication. Demo rows have `DEMO_NO_ECU_BYTES` and blank raw values; simulated values are never presented as captured ECU bytes.
 
 Requirements are unchanged: Windows, .NET Framework 4 or later with its compiler, a locally supplied hash-checked patched Api32 wrapper and DME13_4.prg for live acquisition. See the [ADS DLL notes](../../docs/API32_PATCH.md). No Python or PowerShell is needed to run the logger.
 

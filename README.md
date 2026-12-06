@@ -16,7 +16,7 @@ The directly read ROM has SUM16 **`B51F`**, confirming the aggregate previously 
 |---|---|
 | Trace the ADS setup and INPA experiments | [ADS documentation index](docs/ads-interface/README.md) |
 | Find current source versions and test releases | [Software and XDF versions](docs/RELEASES.md) |
-| Download the original SW914 data | [32 KiB EPROM](firmware/sw914/Original_SW914.bin), [verified 8 KiB internal ROM](firmware/sw914/ROM_0000_1FFF_VERIFICATA.bin) |
+| Download the original SW914 data | [32 KiB EPROM](firmware/sw914/Original_SW914.bin), [verified 8 KiB internal ROM](firmware/sw914/ROM_0000_1FFF_VERIFIED.bin) |
 | Evaluate the latest SW914 definitions | [TunerPro TEST v12](research/xdf-sw914-v12/README.md) |
 | Repeat the successful extraction | [Setup and ROM extraction](docs/SETUP_AND_EXTRACTION.md) |
 | Understand the failures and successful fix | [Experiment history](docs/EXPERIMENTS.md) |
@@ -60,8 +60,8 @@ The separate **private archive** contains runtime DLLs, diagnostic PRGs/IPOs, fu
 
 1. Retain the original DLL backup and use the exact modified DLL already tested in this session.
 2. Keep the existing working ADS/COM1 configuration. Close INPA, Tool32 and other serial applications.
-3. Extract the reader source files into one writable folder. Keep `LettoreRom.exe.config` next to the executable built by the launcher.
-4. With ignition on and engine stopped, run `src/rom-reader-ads/Avvia-Dump.cmd`.
+3. Extract the reader source files into one writable folder. Keep `RomReader.exe.config` next to the executable built by the launcher.
+4. With ignition on and engine stopped, run `src/rom-reader-ads/Start-ROM-Reader.cmd`.
 5. If asked, enter the folder containing `DME13_4.prg`. Type `READ` to start.
 6. Wait for both passes. Results are saved under `Documents/MappaB16_ROM/<session>/`.
 
@@ -82,7 +82,7 @@ The patch tool refuses any original DLL except the exact supported hash and neve
 
 The double capture verifies repeatability of the requested 8-KiB range. It does not by itself prove the chip's entire physical capacity. The hardware/variant identification remains based on markings, family references, firmware consistency and diagnostic results. No engine-operation test of a modified calibration is claimed. Do not write the internal-ROM dump to the external EPROM as a replacement firmware.
 
-Original research notes, particularly the unmodified XDF v9 snapshot, contain historical statements that the internal ROM was unavailable. [XDF status](docs/XDF_STATUS.md) records what the new capture establishes and what remains unresolved. Some original notes are Italian; the current documentation is English.
+Original research notes, particularly the unmodified XDF v9 snapshot, contain historical statements that the internal ROM was unavailable. [XDF status](docs/XDF_STATUS.md) records what the new capture establishes and what remains unresolved.
 
 ## Licensing
 

@@ -6,7 +6,7 @@ using System.Diagnostics;
 using System.Runtime.InteropServices;
 using System.Security.Cryptography;
 
-public static class LettoreRom
+public static class RomReader
 {
     public static int Main(string[] args)
     {
@@ -182,7 +182,7 @@ public static class LettoreRom
     }
     public static void Run(string binDirectory, string ecuDirectory, string output)
     {
-        if (IntPtr.Size != 4) throw new Exception("Executable is not 32-bit: rebuild using Avvia-Dump.cmd");
+        if (IntPtr.Size != 4) throw new Exception("Executable is not 32-bit: rebuild using Start-ROM-Reader.cmd");
         string dll = Path.Combine(binDirectory, "Api32.dll");
         const string expected = "db58d789c7eac7d2f0d58cecbf4ffab2c975c36e871c4e80393a55ed0beda7c6";
         if (!File.Exists(dll) || Hash(File.ReadAllBytes(dll)) != expected)

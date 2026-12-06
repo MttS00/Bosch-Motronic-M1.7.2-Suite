@@ -2,7 +2,7 @@
 
 ## Hardware evidence
 
-Download the [original SW914 EPROM](../firmware/sw914/Original_SW914.bin) and the [verified internal ROM](../firmware/sw914/ROM_0000_1FFF_VERIFICATA.bin). Their SHA-256 values are recorded below.
+Download the [original SW914 EPROM](../firmware/sw914/Original_SW914.bin) and the [verified internal ROM](../firmware/sw914/ROM_0000_1FFF_VERIFIED.bin). Their SHA-256 values are recorded below.
 
 The owner's capture archive contains `lettura_1.bin`, `lettura_2.bin`, the final verified BIN, SHA256.txt, avvio.txt and sessione.txt. All three BIN files were independently compared during packaging.
 

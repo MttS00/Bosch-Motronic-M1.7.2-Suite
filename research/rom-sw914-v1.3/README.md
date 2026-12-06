@@ -5,14 +5,14 @@ Reproducible research on the captured internal ROM of Bosch Motronic M1.7.2,
 
 This is a self-contained research supplement for the **Bosch Motronic M1.7.2
 Suite**, with a separate test XDF; it does not replace the existing repository.
-Source documentation is in English; an Italian summary is in
-[docs/RISULTATI_IT.md](docs/RISULTATI_IT.md).
+See the research summary in
+[docs/RESULTS_SUMMARY.md](docs/RESULTS_SUMMARY.md).
 
 ## Findings
 
 New in v1.3: continuous3140–3252 bridge and TEST v10 XDF with185 tables and47
 constants. Read [the XDF release notes](docs/XDF_TEST_RELEASE.md) and
-[Italian test guide](docs/XDF_TEST_GUIDE_IT.md).
+[test guide](docs/XDF_TEST_GUIDE.md).
 
 New in v1.2: continuous execution of 314C–3252, including optional lookup
 correction, signed saturated adjustments, a calibration-derived minimum,
@@ -40,17 +40,17 @@ A separate TEST v10 XDF is included under xdf/. Its inherited numeric definition
 
 Python **3.10 or later**, standard library only. No ECU connection required.
 Supply your own two original files; exact hashes are checked before validation.
-The verified [SW914 EPROM](../../firmware/sw914/Original_SW914.bin) and [internal ROM](../../firmware/sw914/ROM_0000_1FFF_VERIFICATA.bin) are available in the repository. Diagnostic runtime dependencies are supplied separately.
+The verified [SW914 EPROM](../../firmware/sw914/Original_SW914.bin) and [internal ROM](../../firmware/sw914/ROM_0000_1FFF_VERIFIED.bin) are available in the repository. Diagnostic runtime dependencies are supplied separately.
 
 From this directory, on Windows:
 
 ```powershell
 py -3 -m unittest discover -s tests -v
-py -3 research/validate_rom.py --internal "C:\path\ROM_0000_1FFF_VERIFICATA.bin" --external "C:\path\original_SW914.bin" --output results/validation-local.json
-py -3 research/validate_selection.py --internal "C:\path\ROM_0000_1FFF_VERIFICATA.bin" --external "C:\path\original_SW914.bin" --output results/selection-local.json
-py -3 research/validate_consumers.py --internal "C:\path\ROM_0000_1FFF_VERIFICATA.bin" --external "C:\path\original_SW914.bin" --output results/consumers-local.json
-py -3 research/validate_output_words.py --internal "C:\path\ROM_0000_1FFF_VERIFICATA.bin" --external "C:\path\original_SW914.bin" --output results/output-words-local.json
-py -3 research/validate_correction_path.py --internal "C:\path\ROM_0000_1FFF_VERIFICATA.bin" --external "C:\path\original_SW914.bin" --output results/correction-path-local.json
+py -3 research/validate_rom.py --internal "C:\path\ROM_0000_1FFF_VERIFIED.bin" --external "C:\path\original_SW914.bin" --output results/validation-local.json
+py -3 research/validate_selection.py --internal "C:\path\ROM_0000_1FFF_VERIFIED.bin" --external "C:\path\original_SW914.bin" --output results/selection-local.json
+py -3 research/validate_consumers.py --internal "C:\path\ROM_0000_1FFF_VERIFIED.bin" --external "C:\path\original_SW914.bin" --output results/consumers-local.json
+py -3 research/validate_output_words.py --internal "C:\path\ROM_0000_1FFF_VERIFIED.bin" --external "C:\path\original_SW914.bin" --output results/output-words-local.json
+py -3 research/validate_correction_path.py --internal "C:\path\ROM_0000_1FFF_VERIFIED.bin" --external "C:\path\original_SW914.bin" --output results/correction-path-local.json
 ```
 
 On Linux/macOS, substitute `python3` for `py -3`. Run without `-O`; the
@@ -87,7 +87,7 @@ instruction tests. No changes are made to the supplied firmware files.
 - [Evidence and open questions](docs/EVIDENCE.md)
 - [Source identity and memory layout](docs/SOURCES_AND_MAPPING.md)
 - [Reproduction and GitHub integration](docs/REPRODUCTION_AND_GITHUB.md)
-- [Italian results summary](docs/RISULTATI_IT.md)
+- [Results summary](docs/RESULTS_SUMMARY.md)
 - [Initial analysis, preserved as historical context](docs/INITIAL_ANALYSIS.md)
 
 The MIT license is carried forward from the prior research package and applies

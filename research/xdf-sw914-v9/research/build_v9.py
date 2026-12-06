@@ -39,9 +39,9 @@ with (out/'DIRECT_CURVE_INPUTS.csv').open('w',newline='') as f:
 for name in ('audit_v9.py','build_v9.py','test_inspect_v9.py'):shutil.copy2(w/name,out/'research'/name)
 # Ensure the packaged regression script can import the parent-directory utility.
 p=out/'research/test_inspect_v9.py';s=p.read_text().replace('from inspect_sw914 import inspect','import sys\nsys.path.insert(0, str(Path(__file__).resolve().parent.parent))\nfrom inspect_sw914 import inspect');p.write_text(s)
-for name in ('inspect_sw914.py','SW914_V9_RESEARCH_IT.md'):shutil.copy2(w/name,out/name)
+for name in ('inspect_sw914.py','SW914_V9_RESEARCH.md'):shutil.copy2(w/name,out/name)
 shutil.copy2(w/'audit_v9.json',out/'V9_RESEARCH_AUDIT.json')
-(out/'README_EN.md').write_text('V9: Open '+new+'. See SW914_V9_RESEARCH_IT.md. 183 tables, 47 constants. Direct-curve X axes are memory indices, not physical units. inspect_sw914.py is read-only.\n\nHistorical notes follow.\n\n'+(out/'README_EN.md').read_text())
+(out/'README_EN.md').write_text('V9: Open '+new+'. See SW914_V9_RESEARCH.md. 183 tables, 47 constants. Direct-curve X axes are memory indices, not physical units. inspect_sw914.py is read-only.\n\nHistorical notes follow.\n\n'+(out/'README_EN.md').read_text())
 r=subprocess.run([sys.executable,str(out/'research/test_inspect_v9.py'),'--bin',str(w/'Bin ori E36.BIN'),'--package',str(out)],capture_output=True,text=True,check=True)
 (out/'V9_INSPECT_TEST_RESULTS.json').write_text(r.stdout)
 after=ET.parse(out/new).getroot()

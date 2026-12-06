@@ -28,31 +28,31 @@ internal sealed class Channel
         return new Channel(label, job, new[] { job + "_WERT" }, job + "_EINH");
     }
 
-    internal static readonly Channel Identity = new Channel("Identificazione", "IDENT", new[] {
+    internal static readonly Channel Identity = new Channel("Identification", "IDENT", new[] {
         "ID_BMW_NR", "ID_HW_ZULIEFERER", "ID_SW_ZULIEFERER", "ID_MOTOR", "ID_DATUM_JAHR",
         "ID_AIF_VORHANDEN", "ID_LAMBDA_STEREO", "ID_EML", "ID_LU_MESSUNG", "ID_OBD2",
         "ID_SG_HERSTELLER", "ID_EWS_SS"
     }, null);
 
     internal static readonly Channel[] Live = {
-        Analog("Regime motore", "STATUS_MOTORDREHZAHL"),
-        Analog("Temperatura liquido", "STATUS_MOTORTEMPERATUR"),
-        Analog("Temperatura aria aspirata", "STATUS_AN_LUFTTEMPERATUR"),
-        Analog("Tensione batteria (da verificare)", "STATUS_UBATT"),
-        Analog("Anticipo accensione", "STATUS_ZUENDWINKEL"),
-        Analog("Carico motore", "STATUS_LAST"),
-        Analog("Velocità veicolo", "STATUS_GESCHWINDIGKEIT"),
-        Analog("Angolo farfalla", "STATUS_DKP"),
-        Analog("Tensione farfalla", "STATUS_DKP_VOLT"),
-        Analog("Portata aria", "STATUS_LMM"),
-        Analog("Tensione misuratore aria", "STATUS_LMM_VOLT"),
-        Analog("Tensione sonda lambda", "STATUS_L_SONDE"),
-        Analog("Integratore lambda", "STATUS_INT"),
-        Analog("Adattamento additivo", "STATUS_ADD"),
-        Analog("Adattamento moltiplicativo", "STATUS_MUL"),
-        Analog("Adattamento spurgo serbatoio", "STATUS_TEV"),
-        Analog("Richiesta aria al minimo", "STATUS_LL_LUFTBEDARF"),
-        new Channel("Ingressi e stati digitali (10)", "STATUS_DIGITAL", new[] {
+        Analog("Engine speed", "STATUS_MOTORDREHZAHL"),
+        Analog("Coolant temperature", "STATUS_MOTORTEMPERATUR"),
+        Analog("Intake air temperature", "STATUS_AN_LUFTTEMPERATUR"),
+        Analog("Battery voltage (unverified)", "STATUS_UBATT"),
+        Analog("Ignition advance", "STATUS_ZUENDWINKEL"),
+        Analog("Engine load", "STATUS_LAST"),
+        Analog("Vehicle speed", "STATUS_GESCHWINDIGKEIT"),
+        Analog("Throttle angle", "STATUS_DKP"),
+        Analog("Throttle voltage", "STATUS_DKP_VOLT"),
+        Analog("Airflow", "STATUS_LMM"),
+        Analog("Airflow meter voltage", "STATUS_LMM_VOLT"),
+        Analog("Oxygen sensor voltage", "STATUS_L_SONDE"),
+        Analog("Oxygen sensor integrator", "STATUS_INT"),
+        Analog("Additive adaptation", "STATUS_ADD"),
+        Analog("Multiplicative adaptation", "STATUS_MUL"),
+        Analog("Purge adaptation", "STATUS_TEV"),
+        Analog("Idle air demand", "STATUS_LL_LUFTBEDARF"),
+        new Channel("Digital inputs and states (10)", "STATUS_DIGITAL", new[] {
             "STATUS_VL_EIN", "STATUS_LL_EIN", "STATUS_DWA_EIN", "STATUS_WK_EIN",
             "STATUS_FS_EIN", "STATUS_KO_EIN", "STATUS_AC_EIN", "STATUS_GE_EIN",
             "STATUS_LAMBDAREGELUNG_1_EIN", "STATUS_SONDENHEIZUNG_EIN"
@@ -116,16 +116,16 @@ internal sealed class AdsDiagnostic : IDiagnostic
         string ecuFolder = Path.Combine(folder, "ECU");
         VerifyFile(Path.Combine(folder, "Api32.dll"), DllHash);
         VerifyFile(Path.Combine(ecuFolder, "DME13_4.prg"), PrgHash);
-        if (!Monitor.TryEnter(InterfaceLock)) throw new InvalidOperationException("Sessione ADS già attiva.");
+        if (!Monitor.TryEnter(InterfaceLock)) throw new InvalidOperationException("An ADS session is already active.");
         lockHeld = true;
         try
         {
-            if (Init(out handle) == 0) throw new InvalidOperationException("Inizializzazione EDIABAS fallita.");
+            if (Init(out handle) == 0) throw new InvalidOperationException("EDIABAS initialization failed.");
             initialized = true;
             RequireConfig("Interface", "ADS");
             RequireConfig("AdsComPort", adsPort);
             if (SetConfig(handle, "EcuPath", ecuFolder) == 0)
-                throw new InvalidOperationException("Impossibile impostare la cartella ECU del logger.");
+                throw new InvalidOperationException("Unable to set the logger ECU directory.");
             RequireConfig("EcuPath", ecuFolder);
             if (Directory.Exists(traceFolder) || File.Exists(traceFolder))
                 throw new IOException("Raw trace destination already exists. Choose a new CSV filename.");
@@ -152,7 +152,7 @@ internal sealed class AdsDiagnostic : IDiagnostic
         using (SHA256 sha = SHA256.Create())
         {
             string hash = BitConverter.ToString(sha.ComputeHash(file)).Replace("-", "");
-            if (hash != expected) throw new InvalidDataException("Impronta inattesa per " + Path.GetFileName(path));
+            if (hash != expected) throw new InvalidDataException("Unexpected file hash for " + Path.GetFileName(path));
         }
     }
 
@@ -160,7 +160,7 @@ internal sealed class AdsDiagnostic : IDiagnostic
     {
         StringBuilder text = new StringBuilder(1024);
         if (GetConfig(handle, name, text) == 0 || !String.Equals(text.ToString(), expected, StringComparison.OrdinalIgnoreCase))
-            throw new InvalidOperationException("Configurazione EDIABAS inattesa: " + name + " = " + text);
+            throw new InvalidOperationException("Unexpected EDIABAS configuration: " + name + " = " + text);
     }
 
     private void SetAndRequireConfig(string name, string value)
@@ -180,7 +180,7 @@ internal sealed class AdsDiagnostic : IDiagnostic
     {
         stop.ThrowIfCancellationRequested();
         if (channel != Channel.Identity && Array.IndexOf(Channel.Live, channel) == -1)
-            throw new ArgumentException("Job esterno alla lista dei job di lettura.");
+            throw new ArgumentException("Job is outside the read-only job list.");
 
         long traceStart = rawTrace.Position();
         Stopwatch timer = Stopwatch.StartNew();
@@ -317,7 +317,7 @@ internal static class Acquisition
             if (ident.Status != "OKAY")
                 throw new InvalidOperationException("IDENT: " + ident.Status + " " + ident.Error);
             if (ident.Value("ID_BMW_NR") != "1739134" || ident.Value("ID_HW_ZULIEFERER") != "0261203276")
-                throw new InvalidOperationException("IDENT: centralina diversa dalla 1739134 / 0261203276.");
+                throw new InvalidOperationException("IDENT: ECU does not match 1739134 / 0261203276.");
             report(0, session.ElapsedMilliseconds, identity, ident);
 
             int consecutiveFailures = 0;
@@ -333,7 +333,7 @@ internal static class Acquisition
 
                     consecutiveFailures = result.Status == "OKAY" ? 0 : consecutiveFailures + 1;
                     if (result.Status == "TIMEOUT" || consecutiveFailures >= 4)
-                        throw new IOException("Comunicazione interrotta. Ultimo job: " + channel.Job + ". " + result.Status + " " + result.Error);
+                        throw new IOException("Communication interrupted. Last job: " + channel.Job + ". " + result.Status + " " + result.Error);
                 }
             }
         }

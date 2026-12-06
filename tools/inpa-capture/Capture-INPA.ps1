@@ -1,6 +1,6 @@
 $ErrorActionPreference = 'Stop'
 $root = Join-Path (Split-Path -Parent $MyInvocation.MyCommand.Path) ('capture-' + (Get-Date -Format 'yyyyMMdd-HHmmss-fff'))
-$names = @('INPA','INPALOAD','INPA_IST','Tool32','LettoreRom')
+$names = @('INPA','INPALOAD','INPA_IST','Tool32','RomReader','LettoreRom')
 if (Get-Process -Name $names -ErrorAction SilentlyContinue) {
     throw 'Close INPA, Tool32 and the ROM reader first.'
 }

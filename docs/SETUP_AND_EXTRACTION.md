@@ -64,7 +64,7 @@ Close Tool32 before starting the automatic reader.
 
 1. Extract `src/rom-reader-ads/` into a writable folder. Keep the `.cmd`, `.cs` and `.exe.config` together.
 2. Keep the battery adequately charged for the session; ignition on, engine stopped.
-3. Double-click `Avvia-Dump.cmd`. It compiles the source as an **x86** executable using the installed .NET Framework compiler, then runs it.
+3. Double-click `Start-ROM-Reader.cmd`. It compiles the source as an **x86** executable using the installed .NET Framework compiler, then runs it.
 4. If the standard path does not contain DME13_4.prg, enter the directory containing it. Enter a directory, not the PRG filename.
 5. At the prompt, type **READ** and press Enter.
 6. Wait for both passes. In the successful session each pass took several minutes; total time was approximately ten minutes including setup and checks.

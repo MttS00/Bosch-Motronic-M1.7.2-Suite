@@ -118,7 +118,7 @@ internal static class RawCaptureTests
                 Check(r.Raw.Status=="DEMO_NO_ECU_BYTES" && RawDecoder.Field(Channel.Live[0].Job,Channel.Live[0].Fields[0],r.Raw).Value==null,"demo cannot masquerade as ECU bytes");
             }
             string configDir=Path.Combine(dir,"config");Directory.CreateDirectory(configDir);
-            File.WriteAllText(Path.Combine(configDir,"Porta-ADS.txt"),"COM3");
+            File.WriteAllText(Path.Combine(configDir,"ADS-Port.txt"),"COM3");
             File.WriteAllText(Path.Combine(configDir,"EdiabasLib.config"),"<configuration><appSettings><add key='AdsComPort' value='COM1'/></appSettings></configuration>");
             Check(AdsSettings.Prepare(configDir)=="COM3" && File.ReadAllText(Path.Combine(configDir,"EdiabasLib.config")).Contains("COM3"),"port selection is actually written");
             if(args.Length>0)

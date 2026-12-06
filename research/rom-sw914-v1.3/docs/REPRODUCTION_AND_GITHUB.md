@@ -25,7 +25,7 @@ with independent implementations or hardware observations where needed.
 ## Optional private disassembly image
 
 ```powershell
-py -3 research/build_code_image.py --internal "C:\path\ROM_0000_1FFF_VERIFICATA.bin" --external "C:\path\original_SW914.bin" --output "C:\private\CODE_0000_9FFF_ANALYSIS_ONLY.bin"
+py -3 research/build_code_image.py --internal "C:\path\ROM_0000_1FFF_VERIFIED.bin" --external "C:\path\original_SW914.bin" --output "C:\private\CODE_0000_9FFF_ANALYSIS_ONLY.bin"
 ```
 
 The destination directory must exist. The script refuses to overwrite an

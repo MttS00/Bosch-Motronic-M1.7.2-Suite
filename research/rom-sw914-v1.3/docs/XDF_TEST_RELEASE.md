@@ -27,7 +27,7 @@ Rebuild from the supplement root with the original external image:
 
 ```powershell
 py -3 research/build_test_xdf.py --base data/BASE_SW914_v9.xdf --external "C:\path\original_SW914.bin" --output xdf/M43B16_276_SW914_TEST_v10.xdf --report results/xdf_test-local.json
-py -3 research/validate_bridge.py --internal "C:\path\ROM_0000_1FFF_VERIFICATA.bin" --external "C:\path\original_SW914.bin" --output results/bridge-local.json
+py -3 research/validate_bridge.py --internal "C:\path\ROM_0000_1FFF_VERIFIED.bin" --external "C:\path\original_SW914.bin" --output results/bridge-local.json
 ```
 
 The builder verifies the unchanged numerical definitions and 32 in-memory cell

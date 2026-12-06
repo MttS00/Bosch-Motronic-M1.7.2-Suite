@@ -64,13 +64,13 @@ function SHA256($file) {
         finally { $sha.Clear() }
     } finally { $stream.Close() }
 }
-if (Get-Process -Name 'INPA','INPALOAD','INPA_IST','Tool32','LettoreRom' -ErrorAction SilentlyContinue) {
-    throw 'Chiudi INPA, Tool32 e il lettore ROM prima del test.'
+if (Get-Process -Name 'INPA','INPALOAD','INPA_IST','Tool32','RomReader','LettoreRom' -ErrorAction SilentlyContinue) {
+    throw 'Close INPA, Tool32 and the ROM reader before running the test.'
 }
 if (-not (Test-Path -LiteralPath (Join-Path $source 'BIN\INPALOAD.exe') -PathType Leaf)) {
-    throw "INPALOAD.exe non trovato in $source."
+    throw "INPALOAD.exe not found in $source."
 }
-if ((SHA256 $patched) -ne $expected) { throw 'Hash della DLL di prova non valido.' }
+if ((SHA256 $patched) -ne $expected) { throw 'The test DLL hash does not match.' }
 
 $config = New-Object System.Xml.XmlDocument
 $config.LoadXml('<configuration><appSettings/></configuration>')
@@ -93,12 +93,12 @@ if ($TraceDetails) {
     $ifhTrace = '3'
 }
 Set-Setting $config 'Interface' 'ADS'
-$portFile = Join-Path $kit 'Porta-ADS.txt'
+$portFile = Join-Path $kit 'ADS-Port.txt'
 $adsPort = 'COM1'
 if (Test-Path -LiteralPath $portFile -PathType Leaf) {
     $adsPort = [IO.File]::ReadAllText($portFile).Trim().ToUpperInvariant()
     if ($adsPort -notmatch '^COM[1-9][0-9]*$') {
-        throw 'Porta-ADS.txt deve contenere una sola porta, per esempio COM1 o COM3.'
+        throw 'ADS-Port.txt must contain one port, for example COM1 or COM3.'
     }
 }
 Set-Setting $config 'AdsComPort' $adsPort
@@ -114,19 +114,19 @@ $expectedPrg = '777BF36668A8FA950E41AD5D679EC17F0CA2368EE0D0AB4343E27E17ADDD267B
 $expectedEnglish = 'A13C7754F90588B3A8CC743A3700656B71355104CE57AD174FFBB0B32CB20999'
 foreach ($file in @($group, $prg, $englishIpo, $utility)) {
     if (-not (Test-Path -LiteralPath $file -PathType Leaf)) {
-        throw "File necessario non trovato: $file"
+        throw "Required file not found: $file"
     }
 }
-if ((SHA256 $group) -ne $expectedGroup) { throw 'Hash del gruppo D_0010.GRP incluso non valido.' }
-if ((SHA256 $prg) -ne $expectedPrg) { throw 'Hash di DME13_4.PRG incluso non valido.' }
-if ((SHA256 $englishIpo) -ne $expectedEnglish) { throw 'Hash del file IPO inglese non valido.' }
+if ((SHA256 $group) -ne $expectedGroup) { throw 'D_0010.GRP hash does not match.' }
+if ((SHA256 $prg) -ne $expectedPrg) { throw 'DME13_4.PRG hash does not match.' }
+if ((SHA256 $englishIpo) -ne $expectedEnglish) { throw 'The English IPO hash does not match.' }
 if (-not (Test-Path -LiteralPath (Join-Path $source 'SGDAT') -PathType Container)) {
-    throw "Cartella SGDAT non trovata in $source."
+    throw "SGDAT directory not found in $source."
 }
 
-$work = Join-Path $kit ('prova-' + (Get-Date -Format 'yyyyMMdd-HHmmss-fff'))
+$work = Join-Path $kit ('test-' + (Get-Date -Format 'yyyyMMdd-HHmmss-fff'))
 $clone = Join-Path $work 'INPA_OLD'
-$traceDir = Join-Path $work 'tracce'
+$traceDir = Join-Path $work 'traces'
 $testEcu = Join-Path $work 'ECU'
 New-Item -ItemType Directory -Path $work,$traceDir,$testEcu -Force | Out-Null
 Copy-Item -LiteralPath $utility,$prg,$group -Destination $testEcu
@@ -140,20 +140,20 @@ $localDll = Join-Path $bin 'Api32.dll'
 [IO.File]::Copy($patched,$localDll,$true)
 Set-Setting $config 'TracePath' $traceDir
 $config.Save((Join-Path $bin 'EdiabasLib.config'))
-$report = Join-Path $traceDir 'prova.txt'
+$report = Join-Path $traceDir 'test.txt'
 Add-Content -LiteralPath $report -Encoding UTF8 -Value @(
-    "EXE di prova: $exe"
-    "DLL preparata: $localDll"
-    "SHA256 atteso: $expected"
-    "Tracce richieste: $traceDir"
+    "Test EXE: $exe"
+    "Prepared DLL: $localDll"
+    "Expected SHA-256: $expected"
+    "Trace directory: $traceDir"
     "ApiTrace=$apiTrace | IfhTrace=$ifhTrace"
-    "EcuPath isolato: $testEcu"
-    "SHA256 del gruppo incluso: $expectedGroup"
-    "Abbinamento: 1739134 => DME13_4"
-    "DME17.IPO nella copia contiene DME13.IPO in inglese: $expectedEnglish"
-    "Configurazione del runtime: $(Join-Path $bin 'EdiabasLib.config')"
+    "Isolated EcuPath: $testEcu"
+    "Group SHA-256: $expectedGroup"
+    "Mapping: 1739134 => DME13_4"
+    "The copied DME17.IPO contains the English DME13.IPO: $expectedEnglish"
+    "Runtime configuration: $(Join-Path $bin 'EdiabasLib.config')"
     "Interface=ADS | AdsComPort=$adsPort"
-    "EDIABAS_CONFIG_DIR ereditato: $env:EDIABAS_CONFIG_DIR"
+    "Inherited EDIABAS_CONFIG_DIR: $env:EDIABAS_CONFIG_DIR"
 )
 if ($ReadValues) {
     $compiler = Join-Path $env:SystemRoot 'Microsoft.NET\Framework\v4.0.30319\csc.exe'
@@ -162,17 +162,17 @@ if ($ReadValues) {
     $sourceCode = Join-Path $kit 'ReadValues.cs'
     & $compiler /nologo /target:exe /platform:x86 "/out:$probe" $sourceCode
     if ($LASTEXITCODE -ne 0) { throw 'Unable to compile the read-only probe.' }
-    $results = Join-Path $traceDir 'valori.txt'
-    Write-Host "Rapporto: $results"
+    $results = Join-Path $traceDir 'values.txt'
+    Write-Host "Report: $results"
     & $probe $testEcu $results $adsPort
     exit $LASTEXITCODE
 }
 
-Write-Host 'Apertura della copia di INPA OLD.'
-Write-Host 'Usa Shift+F9 > E36 > Engine > DME 1.7 for M42 / M43. La schermata della DME dovrebbe mostrare DME 1.3.'
+Write-Host 'Opening the INPA OLD copy.'
+Write-Host 'Select Shift+F9 > E36 > Engine > DME 1.7 for M42 / M43. The DME screen should show DME 1.3.'
 if ($TraceDetails) {
-Write-Host 'Lascia la schermata del risultato aperta per almeno tre secondi e salvala.'
-Write-Host "Cartella da inviare: $traceDir"
+Write-Host 'Leave the result open for at least three seconds and save a screenshot.'
+Write-Host "Capture directory: $traceDir"
 }
 $proc = Start-Process -FilePath $exe -WorkingDirectory $bin -PassThru
 $seen = @{}
@@ -184,18 +184,18 @@ do {
             if ($seen.ContainsKey($path)) { continue }
             $hash = SHA256 $path
             $seen[$path] = $hash
-            Add-Content -LiteralPath $report -Encoding UTF8 -Value "DLL caricata: $path | SHA256=$hash"
-            Write-Host "DLL caricata: $path | SHA256=$hash"
+            Add-Content -LiteralPath $report -Encoding UTF8 -Value "Loaded DLL: $path | SHA256=$hash"
+            Write-Host "Loaded DLL: $path | SHA256=$hash"
         }
     } catch { $enumerationMessage = $_.Exception.Message }
     Start-Sleep -Milliseconds 300
     $proc.Refresh()
 } until ($proc.HasExited)
 if ($seen.Count -eq 0) {
-    Add-Content -LiteralPath $report -Encoding UTF8 -Value "DLL non rilevata. Errore enumerazione: $enumerationMessage"
+    Add-Content -LiteralPath $report -Encoding UTF8 -Value "DLL not detected. Enumeration error: $enumerationMessage"
 }
 if ($TraceDetails) {
-    $note = Read-Host 'Indica esito o nome della schermata salvata'
-    Add-Content -LiteralPath $report -Encoding UTF8 -Value "Esito: $note"
-    Write-Host "Comprimi e invia solo questa cartella: $traceDir"
+    $note = Read-Host 'Enter the result or screenshot filename'
+    Add-Content -LiteralPath $report -Encoding UTF8 -Value "Result: $note"
+    Write-Host "Archive this trace directory: $traceDir"
 }

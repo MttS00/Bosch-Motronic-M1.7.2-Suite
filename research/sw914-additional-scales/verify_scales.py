@@ -1,4 +1,4 @@
-"""Verifica di frammenti SW914 sul CODE composto da ROM interna ed EPROM."""
+"""Verify SW914 fragments against the combined internal ROM and EPROM code image."""
 import argparse
 import hashlib
 from pathlib import Path

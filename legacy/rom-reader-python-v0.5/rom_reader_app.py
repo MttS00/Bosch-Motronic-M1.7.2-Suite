@@ -27,47 +27,47 @@ class App:
         self.session_raw = False
         panel = ttk.Frame(root, padding=18)
         panel.pack(fill='both', expand=True)
-        ttk.Label(panel, text='Lettore ROM interna — sviluppo', font=('', 17, 'bold')).pack(anchor='w')
-        ttk.Label(panel, text='BMR1 richiede il firmware lettore. Osservazione grezza registra anche altri byte seriali.',
+        ttk.Label(panel, text='Internal ROM reader prototype', font=('', 17, 'bold')).pack(anchor='w')
+        ttk.Label(panel, text='BMR1 requires the reader firmware. Raw monitoring records other serial bytes as well.',
                   wraplength=690).pack(anchor='w', pady=(6, 16))
         row = ttk.Frame(panel)
         row.pack(fill='x')
         self.port = tk.StringVar()
         self.baud = tk.StringVar()
-        ttk.Label(row, text='Porta').pack(side='left')
+        ttk.Label(row, text='Port').pack(side='left')
         self.ports = ttk.Combobox(row, textvariable=self.port, width=20)
         self.ports.pack(side='left', padx=8)
-        ttk.Button(row, text='Aggiorna', command=self.refresh).pack(side='left')
-        ttk.Label(row, text='Baud di acquisizione').pack(side='left', padx=(20, 8))
+        ttk.Button(row, text='Refresh', command=self.refresh).pack(side='left')
+        ttk.Label(row, text='Capture baud rate').pack(side='left', padx=(20, 8))
         ttk.Entry(row, textvariable=self.baud, width=12).pack(side='left')
         options = ttk.Frame(panel)
         options.pack(fill='x', pady=(10, 0))
         self.interface = tk.StringVar(value='tiny-ads')
         self.parity = tk.StringVar(value='N')
-        ttk.Label(options, text='Interfaccia').pack(side='left')
+        ttk.Label(options, text='Interface').pack(side='left')
         ttk.Combobox(options, textvariable=self.interface, values=('tiny-ads','generic'),
                      state='readonly', width=14).pack(side='left', padx=8)
-        ttk.Label(options, text='Parità (da verificare)').pack(side='left', padx=(15, 8))
+        ttk.Label(options, text='Parity (unverified)').pack(side='left', padx=(15, 8))
         ttk.Combobox(options, textvariable=self.parity, values=('N','E','O'),
                      state='readonly', width=5).pack(side='left')
         automatic = ttk.Frame(panel)
         automatic.pack(fill='x', pady=12)
         self.auto_stop = tk.BooleanVar(value=False)
         self.idle_seconds = tk.StringVar(value='5')
-        ttk.Checkbutton(automatic, text='Osservazione grezza: STOP dopo silenzio di',
+        ttk.Checkbutton(automatic, text='Raw monitoring: stop after',
                         variable=self.auto_stop).pack(side='left')
         ttk.Entry(automatic, textvariable=self.idle_seconds, width=6).pack(side='left', padx=8)
-        ttk.Label(automatic, text='secondi, dopo il primo byte').pack(side='left')
+        ttk.Label(automatic, text='seconds of inactivity after the first byte').pack(side='left')
         actions = ttk.Frame(panel)
         actions.pack(fill='x')
-        self.capture_button = ttk.Button(actions, text='Acquisisci .capture…', command=self.acquire)
+        self.capture_button = ttk.Button(actions, text='Record .capture…', command=self.acquire)
         self.capture_button.pack(side='left')
         self.stop_button = ttk.Button(actions, text='STOP', command=self.stop, state='disabled')
         self.stop_button.pack(side='left', padx=10)
-        ttk.Button(actions, text='Confronta 2 acquisizioni → BIN…', command=self.compare).pack(side='left')
-        self.raw_button=ttk.Button(panel,text='AVVIA ascolto grezzo…',command=lambda:self.acquire(raw=True))
+        ttk.Button(actions, text='Compare two captures to create a BIN…', command=self.compare).pack(side='left')
+        self.raw_button=ttk.Button(panel,text='Start raw monitoring…',command=lambda:self.acquire(raw=True))
         self.raw_button.pack(anchor='w',pady=(10,0))
-        self.status = tk.StringVar(value='Pronto')
+        self.status = tk.StringVar(value='Ready')
         self.statistics = tk.StringVar(value='')
         ttk.Label(panel, textvariable=self.status, font=('', 11, 'bold')).pack(anchor='w', pady=(12, 3))
         ttk.Label(panel, textvariable=self.statistics).pack(anchor='w')
@@ -75,7 +75,7 @@ class App:
         self.progress.pack(fill='x', pady=14)
         self.log = tk.Text(panel, height=12, wrap='word', state='disabled')
         self.log.pack(fill='both', expand=True)
-        self.write('Ascolto grezzo fino a STOP. BMR1 termina al completamento dei 256 blocchi.')
+        self.write('Raw monitoring runs until stopped. BMR1 ends when all 256 blocks are received.')
         self.root.after(100, self.poll)
         root.protocol('WM_DELETE_WINDOW', self.close)
 
@@ -89,9 +89,9 @@ class App:
         try:
             from serial.tools.list_ports import comports
             self.ports['values'] = [p.device for p in comports()]
-            self.write('Elenco porte aggiornato; seleziona la porta verificata.')
+            self.write('Port list refreshed. Select the verified port.')
         except ImportError:
-            messagebox.showerror('Dipendenza mancante', 'Installa requirements.txt con pip.')
+            messagebox.showerror('Missing dependency', 'Install the requirements with pip.')
 
     def acquire(self,raw=False):
         if self.busy:
@@ -101,7 +101,7 @@ class App:
             if baud <= 0 or not self.port.get().strip():
                 raise ValueError()
         except ValueError:
-            messagebox.showerror('Configurazione', 'Inserisci la porta e il baud di acquisizione.')
+            messagebox.showerror('Configuration', 'Enter the port and capture baud rate.')
             return
         idle_timeout = None
         if raw and self.auto_stop.get():
@@ -110,10 +110,10 @@ class App:
                 if not 0 < idle_timeout < float('inf'):
                     raise ValueError()
             except ValueError:
-                messagebox.showerror('Configurazione', 'Inserisci un intervallo di silenzio positivo in secondi.')
+                messagebox.showerror('Configuration', 'Enter a positive inactivity interval in seconds.')
                 return
         destination = filedialog.asksaveasfilename(defaultextension='.serial.json' if raw else '.capture',
-                     filetypes=[('Osservazione seriale','*.serial.json')] if raw else [('BMR1', '*.capture')])
+                     filetypes=[('Serial monitoring','*.serial.json')] if raw else [('BMR1', '*.capture')])
         if not destination:
             return
         self.cancel.clear()
@@ -127,13 +127,13 @@ class App:
         self.raw_button.configure(state='disabled')
         self.stop_button.configure(state='normal')
         self.progress['value'] = 0
-        self.status.set('Apertura della porta…')
+        self.status.set('Opening the port…')
         self.statistics.set('')
         port = self.port.get().strip()
         interface, parity = self.interface.get(), self.parity.get()
-        self.write('Preparazione ascolto grezzo fino a STOP.' if raw else 'Preparazione ricezione BMR1 fino al completamento o STOP.')
+        self.write('Preparing raw monitoring until stopped.' if raw else 'Preparing BMR1 reception until complete or stopped.')
         if idle_timeout is not None:
-            self.write('STOP automatico dopo {} secondi di silenzio successivi ai dati.'.format(idle_timeout))
+            self.write('Auto-stop after {} seconds of inactivity following data.'.format(idle_timeout))
         def opened():
             self.events.put(('opened', time.monotonic()))
         def worker():
@@ -159,7 +159,7 @@ class App:
             self.stopping = True
             self.cancel.set()
             self.stop_button.configure(state='disabled')
-            self.status.set('Arresto e salvataggio…' if self.session_raw else 'Arresto…')
+            self.status.set('Stopping and saving…' if self.session_raw else 'Stopping…')
 
     def poll(self):
         try:
@@ -167,7 +167,7 @@ class App:
                 kind, value = self.events.get_nowait()
                 if kind == 'opened':
                     self.started_at = value
-                    self.write('Porta aperta. IN ASCOLTO: puoi ora accendere il quadro.')
+                    self.write('Port open and listening. You can now turn on the ignition.')
                 elif kind == 'raw_progress':
                     self.received_count = value
                 elif kind == 'progress':
@@ -180,20 +180,20 @@ class App:
                     self.capture_button.configure(state='normal')
                     self.raw_button.configure(state='normal')
                     self.stop_button.configure(state='disabled')
-                    self.status.set('Sessione salvata' if kind == 'done' else 'Errore')
+                    self.status.set('Session saved' if kind == 'done' else 'Error')
                     if kind == 'done' and value.get('error'):
-                        self.status.set('Errore seriale — dati ricevuti salvati')
-                    self.write(('Risultato: ' if kind == 'done' else 'Errore: ') + str(value))
+                        self.status.set('Serial error. Received data saved.')
+                    self.write(('Result: ' if kind == 'done' else 'Error: ') + str(value))
         except queue.Empty:
             pass
         if self.started_at is not None:
             elapsed = int(self.finished_elapsed if self.finished_elapsed is not None
                           else max(0, time.monotonic() - self.started_at))
             minutes, seconds = divmod(elapsed, 60)
-            unit = 'byte' if self.session_raw else 'blocchi / 256'
-            self.statistics.set('Tempo {:02d}:{:02d} — {} {}'.format(minutes, seconds, self.received_count, unit))
+            unit = 'byte' if self.session_raw else 'blocks / 256'
+            self.statistics.set('Elapsed {:02d}:{:02d} — {} {}'.format(minutes, seconds, self.received_count, unit))
             if self.busy and not self.stopping:
-                self.status.set('IN ASCOLTO')
+                self.status.set('Listening')
         if self.closing and not self.busy:
             self.root.destroy()
             return
@@ -201,25 +201,25 @@ class App:
 
     def compare(self):
         if self.busy:
-            messagebox.showinfo('Acquisizione in corso', 'Completa o interrompi la ricezione.')
+            messagebox.showinfo('Capture in progress', 'Finish or stop the capture.')
             return
-        paths = filedialog.askopenfilenames(title='Seleziona due acquisizioni indipendenti',
+        paths = filedialog.askopenfilenames(title='Select two independent captures',
                                            filetypes=[('BMR1', '*.capture')])
         if len(paths) != 2:
             return
         try:
             a, b = map(Path, paths)
             if a.resolve() == b.resolve() or a.samefile(b):
-                raise CaptureError('Servono due file da acquisizioni indipendenti.')
+                raise CaptureError('Two independently recorded captures are required.')
             rom, report = verify_pair(load_capture(a), load_capture(b))
             destination = filedialog.asksaveasfilename(defaultextension='.bin', filetypes=[('ROM', '*.bin')])
             if not destination:
                 return
             with Path(destination).open('xb') as handle:
                 handle.write(rom)
-            self.write('ROM salvata: ' + destination + '\n' + json.dumps(report, indent=2))
+            self.write('ROM saved: ' + destination + '\n' + json.dumps(report, indent=2))
         except (OSError, ValueError) as exc:
-            messagebox.showerror('Verifica fallita', str(exc))
+            messagebox.showerror('Verification failed', str(exc))
 
     def close(self):
         if self.busy:

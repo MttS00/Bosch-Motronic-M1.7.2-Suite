@@ -4,7 +4,7 @@
 |---|---|---|
 | ADS ROM Reader | v1.3 English | [C# reader and launcher](../src/rom-reader-ads/README.md), [release notes](ROM_READER_ENGLISH.md). The double ROM capture was performed with v1.2. |
 | ADS Logger | v1.2 Raw | [Live acquisition and raw CSV export](../src/logger/README.md). Saves EDIABAS values and, when captured, the raw fields. Requires a local EdiabasLib wrapper and PRG for live use. |
-| Log Viewer | v1.0 | [Offline Windows CSV viewer](../src/log-viewer/Leggimi.md). Opens Logger v1.2 CSVs and plots `value_ediabas`. The `raw_*` fields remain available in the CSV. |
+| Log Viewer | v1.0 | [Offline Windows CSV viewer](../src/log-viewer/README.md). Opens Logger v1.2 CSVs and plots `value_ediabas`. The `raw_*` fields remain available in the CSV. |
 | INPA capture | v1.2 | [PowerShell capture tool](../tools/inpa-capture/Readme.md). Use with a local INPA/Tool32 installation. |
 | INPA portable diagnostic wrapper | v1.5 English | [Launcher and read-only probe](../tools/inpa-portable/Readme.md). Supply the matching runtime files locally. The earlier attempts are recorded in the [ADS documentation index](ads-interface/README.md). |
 | Internal ROM research | v1.3 | [Reproduction tools and results](../research/rom-sw914-v1.3/README.md), [first capture analysis](../research/rom-sw914-v1.3/docs/INITIAL_ANALYSIS.md), [interval timing analysis](../research/rom-sw914-v1.3/docs/CAPTURED_INTERVAL_TIMING.md) and [additional scale research](../research/sw914-additional-scales/README.md). |

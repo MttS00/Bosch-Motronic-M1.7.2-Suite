@@ -25,7 +25,7 @@ internal static class Program
         }
         catch (Exception error)
         {
-            MessageBox.Show(error.Message, "Configurazione ADS", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            MessageBox.Show(error.Message, "ADS configuration", MessageBoxButtons.OK, MessageBoxIcon.Error);
             return;
         }
         Application.Run(new LoggerForm(demo, adsPort));
@@ -51,8 +51,8 @@ internal sealed class LoggerForm : Form
     private bool exitAfterStop;
 
     private static readonly string[] DigitalLabels = {
-        "Pieno carico", "Minimo", "Antifurto", "Convertitore WK", "Posizione cambio",
-        "Compressore A/C", "Richiesta A/C", "Intervento cambio", "Regolazione lambda", "Riscaldatore lambda"
+        "Full load", "Idle", "Immobilizer", "Torque converter lockup", "Gear position",
+        "A/C compressor", "A/C request", "Transmission intervention", "Closed-loop oxygen control", "Oxygen sensor heater"
     };
 
     internal LoggerForm(bool demo, string adsPort)
@@ -66,7 +66,7 @@ internal sealed class LoggerForm : Form
         MinimumSize = new Size(785, 470);
         InitializeLayout();
         SetRunning(false);
-        status.Text = demo ? "Dati simulati. Nessun uso della porta seriale." : "ADS " + adsPort + " · DME13_4 · In attesa";
+        status.Text = demo ? "Simulated data. Serial port inactive." : "ADS " + adsPort + " · DME13_4 · Ready";
     }
 
     private void InitializeLayout()
@@ -79,11 +79,11 @@ internal sealed class LoggerForm : Form
         Controls.Add(layout);
 
         FlowLayoutPanel controls = new FlowLayoutPanel { Dock = DockStyle.Fill, WrapContents = false };
-        ConfigureButton(start, "Avvia log", StartLog);
-        ConfigureButton(stop, "Ferma", StopLog);
-        ConfigureButton(all, "Tutti i canali", delegate { SelectChannels(false); });
-        ConfigureButton(fast, "4 canali rapidi", delegate { SelectChannels(true); });
-        ConfigureButton(folder, "Cartella log", OpenFolder);
+        ConfigureButton(start, "Start logging", StartLog);
+        ConfigureButton(stop, "Stop", StopLog);
+        ConfigureButton(all, "All channels", delegate { SelectChannels(false); });
+        ConfigureButton(fast, "4 quick channels", delegate { SelectChannels(true); });
+        ConfigureButton(folder, "Log folder", OpenFolder);
         controls.Controls.AddRange(new Control[] { start, stop, all, fast, folder });
         layout.Controls.Add(controls, 0, 0);
 
@@ -105,7 +105,7 @@ internal sealed class LoggerForm : Form
         table.RowHeadersVisible = false;
         table.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
         table.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-        string[] columns = { "Parametro", "Valore", "Unità", "Aggiornato", "Esito" };
+        string[] columns = { "Parameter", "Value", "Unit", "Updated", "Status" };
         int[] widths = { 34, 15, 11, 17, 23 };
         for (int i = 0; i < columns.Length; i++)
         {
@@ -144,7 +144,7 @@ internal sealed class LoggerForm : Form
         foreach (int i in channels.CheckedIndices) selected.Add(Channel.Live[i]);
         if (selected.Count == 0)
         {
-            status.Text = "Seleziona almeno un canale.";
+            status.Text = "Select at least one channel.";
             return;
         }
 
@@ -159,7 +159,7 @@ internal sealed class LoggerForm : Form
             if (dialog.ShowDialog(this) != DialogResult.OK) return;
             if (File.Exists(dialog.FileName) || Directory.Exists(dialog.FileName + ".raw") || File.Exists(dialog.FileName + ".raw"))
             {
-                status.Text = "Il file esiste già. Scegli un nome nuovo.";
+                status.Text = "This file already exists. Choose a new name.";
                 return;
             }
             lastPath = dialog.FileName;
@@ -173,14 +173,14 @@ internal sealed class LoggerForm : Form
             for (int i = 0; i < channel.Fields.Length; i++)
             {
                 string label = channel == Channel.Live[Channel.Live.Length - 1] ? DigitalLabels[i] : channel.Label;
-                rows[channel.Fields[i]] = table.Rows.Add(label, "—", "—", "—", "In attesa");
+                rows[channel.Fields[i]] = table.Rows.Add(label, "—", "—", "—", "Waiting");
             }
         }
         cancellation = new CancellationTokenSource();
         CancellationToken token = cancellation.Token;
         SetRunning(true);
         destination.Text = lastPath;
-        status.Text = "Identificazione centralina in corso…";
+        status.Text = "Identifying ECU…";
         string path = lastPath;
         Thread worker = new Thread(delegate() { Run(path, selection, token); });
         worker.IsBackground = true;
@@ -189,7 +189,7 @@ internal sealed class LoggerForm : Form
 
     private void Run(string path, Channel[] selected, CancellationToken token)
     {
-        string message = "Registrazione terminata.";
+        string message = "Recording finished.";
         try
         {
             using (IDiagnostic ecu = demo ? (IDiagnostic)new DemoDiagnostic() : new AdsDiagnostic(AppDomain.CurrentDomain.BaseDirectory, adsPort, path + ".raw"))
@@ -218,7 +218,7 @@ internal sealed class LoggerForm : Form
         if (cancellation.IsCancellationRequested) return;
         if (cycle == 0)
         {
-            status.Text = "M43_172 · Identificazione riuscita";
+            status.Text = "M43_172 · Identification succeeded";
             return;
         }
 
@@ -230,10 +230,10 @@ internal sealed class LoggerForm : Form
             row.Cells[1].Value = value ?? "—";
             row.Cells[2].Value = result.Unit ?? "—";
             row.Cells[3].Value = result.Received.ToString("HH:mm:ss.fff", CultureInfo.InvariantCulture);
-            row.Cells[4].Value = quality == "UNVERIFIED_VOLTAGE" ? "Da verificare" :
-                quality == "NO_RESULT" ? "Dato assente" : result.Status;
+            row.Cells[4].Value = quality == "UNVERIFIED_VOLTAGE" ? "Unverified" :
+                quality == "NO_RESULT" ? "No result" : result.Status;
         }
-        status.Text = String.Format(CultureInfo.CurrentCulture, "{0} · Ciclo {1} · {2:0.0} s · Ultimo job {3} ms",
+        status.Text = String.Format(CultureInfo.CurrentCulture, "{0} · Cycle {1} · {2:0.0} s · Last job {3} ms",
             demo ? "DEMO" : "ADS " + adsPort, cycle, elapsed / 1000.0, result.Duration);
     }
 
@@ -242,7 +242,7 @@ internal sealed class LoggerForm : Form
         if (cancellation == null) return;
         cancellation.Cancel();
         stop.Enabled = false;
-        status.Text = "Chiusura della sessione ADS…";
+        status.Text = "Closing the ADS session…";
     }
 
     private void OpenFolder(object sender, EventArgs e)

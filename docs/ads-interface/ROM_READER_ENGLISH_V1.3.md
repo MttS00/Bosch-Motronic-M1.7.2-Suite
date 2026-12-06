@@ -20,7 +20,7 @@ Version 1.3 translates the active ADS reader and its documentation into English.
 | `lettura_2.bin.part` | `read_2.bin.part` |
 | `ROM_0000_1FFF_VERIFICATA.bin` | `ROM_0000_1FFF_VERIFIED.bin` |
 
-`SHA256.txt` refers to the new final filename. The output parent remains `Documents\MappaB16_ROM`. Source, class and launcher names (`LettoreRom.cs`, `LettoreRom.exe.config`, `Avvia-Dump.cmd`) are retained for existing build commands and configuration compatibility.
+`SHA256.txt` refers to the new final filename. The output parent remains `Documents\MappaB16_ROM`. The current repository uses `RomReader.cs`, `RomReader.exe.config` and `Start-ROM-Reader.cmd`.
 
 ## Package and version
 
@@ -28,7 +28,7 @@ These release notes describe the standalone English v1.3 reader. The source and 
 
 ## Run the English reader
 
-Follow [setup and extraction](../SETUP_AND_EXTRACTION.md). Run `Avvia-Dump.cmd` to rebuild from the updated source; this replaces any locally compiled v1.2 executable. A separately launched old executable will still show the old prompts. The new title must report `ADS ROM Reader v1.3`.
+Follow [setup and extraction](../SETUP_AND_EXTRACTION.md). Run `Start-ROM-Reader.cmd` to rebuild from the updated source; this replaces any locally compiled v1.2 executable. A separately launched old executable will still show the old prompts. The new title must report `ADS ROM Reader v1.3`.
 
 The reader still requires the exact patched DLL, PRG and ADS/COM1 configuration. The standalone reader ZIP includes source, launcher, CLR config and an English README; it does not bundle third-party runtime files.
 
