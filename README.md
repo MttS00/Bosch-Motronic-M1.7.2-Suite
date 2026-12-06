@@ -16,6 +16,7 @@ The directly read ROM has SUM16 **`B51F`**, confirming the aggregate previously 
 |---|---|
 | Trace the ADS setup and INPA experiments | [ADS documentation index](docs/ads-interface/README.md) |
 | Find current source versions and test releases | [Software and XDF versions](docs/RELEASES.md) |
+| Download the original SW914 data | [32 KiB EPROM](firmware/sw914/Original_SW914.bin), [verified 8 KiB internal ROM](firmware/sw914/ROM_0000_1FFF_VERIFICATA.bin) |
 | Evaluate the latest SW914 definitions | [TunerPro TEST v12](research/xdf-sw914-v12/README.md) |
 | Repeat the successful extraction | [Setup and ROM extraction](docs/SETUP_AND_EXTRACTION.md) |
 | Understand the failures and successful fix | [Experiment history](docs/EXPERIMENTS.md) |
@@ -37,7 +38,7 @@ The directly read ROM has SUM16 **`B51F`**, confirming the aggregate previously 
 - `tests/`: offline rejection tests for the new packaging tools.
 - `.github/workflows/`: offline checks and a Windows x86 build check; no vehicle is accessed by CI.
 
-The separate **private archive** contains original/modified runtime DLLs, ECU dumps, diagnostic PRGs/IPOs, full logs, configurations, photos and earlier release archives. It is not part of this source tree.
+The separate **private archive** contains runtime DLLs, diagnostic PRGs/IPOs, full capture sessions, configurations, photos and earlier release archives.
 
 ## Known-good session
 

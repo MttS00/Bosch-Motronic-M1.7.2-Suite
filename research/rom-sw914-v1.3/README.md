@@ -40,7 +40,7 @@ A separate TEST v10 XDF is included under xdf/. Its inherited numeric definition
 
 Python **3.10 or later**, standard library only. No ECU connection required.
 Supply your own two original files; exact hashes are checked before validation.
-No firmware, proprietary diagnostic files or runtime DLLs are included.
+The verified [SW914 EPROM](../../firmware/sw914/Original_SW914.bin) and [internal ROM](../../firmware/sw914/ROM_0000_1FFF_VERIFICATA.bin) are available in the repository. Diagnostic runtime dependencies are supplied separately.
 
 From this directory, on Windows:
 

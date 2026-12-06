@@ -8,7 +8,7 @@ The root MIT license covers original project code/documentation, subject to pre-
 | Existing Python prototype / XDF research | Original MIT notices preserved; historical dates/status preserved |
 | Project-generated SW914 checksum DLL | Included with its original C source and project notice; not the EdiabasLib transport DLL |
 | EdiabasLib / modified Api32.dll | GPLv3 upstream; binaries only in separate private archive, exact patch recipe public |
-| BMW/Bosch ECU ROM/EPROM contents | Owner-supplied vehicle data; not relicensed or included in public source tree |
+| BMW/Bosch ECU ROM/EPROM contents | The [two verified SW914 references](firmware/sw914/) are owner-supplied readouts. BMW/Bosch firmware is outside the root MIT license. |
 | BMW PRG/IPO/GRP and diagnostic runtimes | Third-party; provide the matching files locally, including for the portable INPA launcher |
 | Reference PDFs, schematics, web photos | Original authors' rights remain; original copies private where available |
 | Owner's ECU photos and raw logs | Private raw evidence; the public tree contains aggregate XDF validation data and a simulated Viewer sample |

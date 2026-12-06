@@ -12,8 +12,8 @@
     },
     {
       "path": ".gitignore",
-      "size_bytes": 535,
-      "sha256": "c0f5af8448c1a3f8cbb80229af96eb0163865ee2ed7b3a5c57f3df1fda9bfa94"
+      "size_bytes": 651,
+      "sha256": "66a2a05350297f258a743f5f622f9f31b71f4d0739afe7f6d78a6ca22617b601"
     },
     {
       "path": "CHANGELOG.md",
@@ -27,13 +27,13 @@
     },
     {
       "path": "README.md",
-      "size_bytes": 6441,
-      "sha256": "dbecadbbd4937be42ea133017be3ec49204a820e04c1693bef24a7df838674e3"
+      "size_bytes": 6553,
+      "sha256": "b754310fae71c01d6b07e03cc75abe4f2ce01a4b14945cd1d615a0e91868d090"
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
-      "size_bytes": 1955,
-      "sha256": "2690b7f6f0d07919f8182bd06d82b7d678296123d017322eda7dd6f0e52d1500"
+      "size_bytes": 2011,
+      "sha256": "38df71d84a78e49a535f52ac19be741af183e30f182a480884cdaba565498965"
     },
     {
       "path": "docs/API32_PATCH.md",
@@ -72,8 +72,8 @@
     },
     {
       "path": "docs/VALIDATION.md",
-      "size_bytes": 3823,
-      "sha256": "275a73e82b870bb83e22254ea28adbca9617d850f51a824a9b84e0707c8143d6"
+      "size_bytes": 4020,
+      "sha256": "b5e5a232121f181a1dcd955ef8db3394b019673cacb1081ff7de80a43726f886"
     },
     {
       "path": "docs/XDF_STATUS.md",
@@ -199,6 +199,16 @@
       "path": "examples/EdiabasLib.config.example",
       "size_bytes": 401,
       "sha256": "159af8ab50984e66015717c2cecfc3e00d7f6f6a379d7f8eaabec0679f61749a"
+    },
+    {
+      "path": "firmware/sw914/Original_SW914.bin",
+      "size_bytes": 32768,
+      "sha256": "defae62c6a917e3383346219a8ac76e8f3253178429f01fb1c8768e3f2cb790a"
+    },
+    {
+      "path": "firmware/sw914/ROM_0000_1FFF_VERIFICATA.bin",
+      "size_bytes": 8192,
+      "sha256": "7091b4dea15a6c35b52609a3ac5db0f4f8196629f0bd2cd388b112c7e2396e62"
     },
     {
       "path": "legacy/rom-reader-python-v0.5/BOOT_EVIDENCE.json",
@@ -327,8 +337,8 @@
     },
     {
       "path": "research/rom-sw914-v1.3/README.md",
-      "size_bytes": 5625,
-      "sha256": "adc0d46316e057168c67d8d0ee2c0b50faadc233b23bd912a57b0eaa0f5d535b"
+      "size_bytes": 5781,
+      "sha256": "bed261c82142bd387a74480576d97971a6d99703d40c52c99de490cf4cdd5544"
     },
     {
       "path": "research/rom-sw914-v1.3/data/BASE_SW914_v9.xdf",
