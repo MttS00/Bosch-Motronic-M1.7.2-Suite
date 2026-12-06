@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "internal_sha256": "7091b4dea15a6c35b52609a3ac5db0f4f8196629f0bd2cd388b112c7e2396e62",
+  "external_sha256": "defae62c6a917e3383346219a8ac76e8f3253178429f01fb1c8768e3f2cb790a",
+  "counts": {
+    "323B_complement_and_saturation": 12560,
+    "SFR_word_addition_fragments": 196608
+  },
+  "scope": "Isolated 323B transform and three SFR addition fragments. SFRs are storage, not running counters. No claim that all these fragments execute consecutively or describe physical time units."
+}

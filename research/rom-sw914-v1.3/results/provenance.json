@@ -1,0 +1,20 @@
+{
+  "release": "1.3",
+  "release_date": "2026-12-05",
+  "python_version": "3.12.16",
+  "source_hashes": {
+    "research/build_code_image.py": "e8262383d417580fdc0036539df012035a45aa2ec9f6e2f6e5f8dab61bc19c37",
+    "research/build_test_xdf.py": "2f4ac3f734bfd63d57c83d6af39386f8d12ec98bb6e5912165ca90086b279461",
+    "research/mcs51_subset.py": "2b3f5351538968346cae8b8fa75763830ca1b51995579d464729ad12af6380ce",
+    "research/validate_bridge.py": "9b6546d6d76ce9727eefc8078b9a99e3eee8b092b08f5a8912a1f2ad8e5efc0c",
+    "research/validate_consumers.py": "188b50e78b401c636bd006e83c47704c0de3d59536d6bde8898ea39f969a680c",
+    "research/validate_correction_path.py": "33a98f774ddd01bd3c6e001b8cb0ae4349617c65bbeccafaa003ed5aaab00304",
+    "research/validate_output_words.py": "2b5583e2045400c6639068f85fc9490b792470bf511d68c14e8175d9d63974dc",
+    "research/validate_rom.py": "42f0892d4a3eb7aefcce7b6eba6d3ba8ffb09b3b3c80f4b5268ef5d99ae12d67",
+    "research/validate_selection.py": "40b99dcc72e334952bcd1aae638792cf9694ece8afd40fb0f07642572f50a0fa",
+    "tests/test_cpu.py": "b81281bbb86a181215b1e72849de799fcc73136e36039adf65cf8ed08579605f"
+  },
+  "fixture_sha256": "a5fc07a816b45f54fadd072fb7f9eb8741d305d9d67efb77973e21129a7a42fe",
+  "hardware_execution_this_release": false,
+  "github_publication_this_release": false
+}

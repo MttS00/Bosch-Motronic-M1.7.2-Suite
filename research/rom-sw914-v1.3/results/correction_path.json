@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "internal_sha256": "7091b4dea15a6c35b52609a3ac5db0f4f8196629f0bd2cd388b112c7e2396e62",
+  "external_sha256": "defae62c6a917e3383346219a8ac76e8f3253178429f01fb1c8768e3f2cb790a",
+  "continuous_path": "314C -> 3252 (stop before instruction at 3252)",
+  "cases": 16864,
+  "source_table": "CODE4770..478F, original external bytes",
+  "synthetic_descriptor": "A000; controlled threshold bytes at offsets31..35",
+  "scope": "Actual continuous path including helpers and trampolines, bank 0, controlled state; numeric and selected side-effect oracle. No interrupts or physical timing."
+}

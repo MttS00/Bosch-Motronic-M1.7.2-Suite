@@ -1,5 +1,7 @@
 # Software and artifact inventory
 
+[Current project versions](RELEASES.md) links to the Logger, Viewer, INPA tools, ROM research and SW914 TEST v12. The table below records the original ROM extraction environment and research provenance.
+
 | Component | Role | Location / dependency | Status |
 |---|---|---|---|
 | T48 programmer / XGpro | Physical external-EPROM read | Owner's installation | Owner-supplied 32-KiB read; no internal-MCU T48 procedure established |

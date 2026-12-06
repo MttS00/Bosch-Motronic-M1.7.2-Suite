@@ -1,0 +1,20 @@
+{
+  "version": "12",
+  "offline_checks_passed": 5002,
+  "table_count": 185,
+  "constant_count": 47,
+  "temperature_axes_changed": 62,
+  "temperature_constants_changed": 5,
+  "storage_descriptors_unchanged": true,
+  "checksum_definition_unchanged": true,
+  "main_z_cell_equations_unchanged": true,
+  "all_other_main_constant_equations_unchanged": true,
+  "raw_reference_included": true,
+  "full_byte_temperature_inverses_exact": true,
+  "deterministic_regeneration": true,
+  "v11_sha256": "814922d3941763d1ae93b77906bc890851463c0290de7a57f09e5213b001d066",
+  "tunerpro_v12_tested": false,
+  "new_modified_calibration_engine_test": false,
+  "physical_temperature_calibration_validated": false,
+  "ram3b_rpm_scale_independently_validated_by_new_log": false
+}

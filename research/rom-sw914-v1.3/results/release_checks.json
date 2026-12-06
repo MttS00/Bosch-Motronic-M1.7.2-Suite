@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "firmware_fragment_trials_represented": 741913,
+  "new_bridge_trials": 12216,
+  "prior_firmware_reports": "retained from v1.2; interpreter byte-identical",
+  "synthetic_instruction_tests": 18,
+  "synthetic_xdf_edit_cases": 32,
+  "xdf_tables": 185,
+  "xdf_constants": 47,
+  "compile_and_links_valid": true,
+  "checksum_plugin_byte_identical_to_v9": true,
+  "tunerpro_gui_tested": false,
+  "hardware_tested": false
+}

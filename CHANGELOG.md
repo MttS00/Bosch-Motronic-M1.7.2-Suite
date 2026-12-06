@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-06 — Public documentation and source updates
+
+- Added an index for existing ADS documentation and a catalog of current tools.
+- Added Logger v1.2 Raw, Log Viewer v1.0, INPA capture v1.2 and portable v1.5 wrapper sources.
+- Added ROM Research v1.3, the additional scaling notes, and SW914 TunerPro TEST v12 with its raw-reference XDF.
+- Regenerated the root file manifest from Git blob bytes, excluding the manifest itself.
+
 ## Documentation/source package 1.0.1 — 2026-12-05
 
 - Added ADS reader v1.3 with English console messages, errors, comments, launcher text and output filenames.

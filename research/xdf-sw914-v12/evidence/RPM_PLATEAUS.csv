@@ -1,0 +1,5 @@
+phase,cycles,samples,rpm_min,rpm_max,rpm_mean,raw_values
+Initial stable idle,5-9,5,860.0,910.0,892.0,90 88 91 91 86
+1500-rpm plateau,10-13,4,1430.0,1460.0,1442.5,143 146 144 144
+2000-rpm plateau,14-17,4,1890.0,1900.0,1897.5,190 189 190 190
+Final stable idle,19-22,4,840.0,910.0,867.5,91 86 84 86

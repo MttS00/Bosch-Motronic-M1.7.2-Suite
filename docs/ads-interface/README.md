@@ -13,6 +13,8 @@ The working Do-it-Auto ADS setup used a physical RS-232 port, the original BMW a
 
 The original repository has related notes on the [API32 change](../API32_PATCH.md), [experiments](../EXPERIMENTS.md) and [setup and extraction](../SETUP_AND_EXTRACTION.md).
 
+The [software and XDF version list](../RELEASES.md) links to the current source releases and their local dependencies.
+
 ## Historical package notes
 
 These archived readmes describe their own package revisions. References to scripts, EDIABAS objects and traces refer to the original test kits and installations.

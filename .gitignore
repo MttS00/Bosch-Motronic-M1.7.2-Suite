@@ -23,3 +23,10 @@ __pycache__/
 venv/
 # The project-generated checksum plugin is intentionally tracked.
 !research/xdf-sw914-v9/BMW_M172_276_914_Checksum.dll
+
+# Local runtimes and diagnostic captures used by the source tools.
+/src/logger/ECU/
+/tools/inpa-portable/runtime/
+*.csv.raw/
+capture-*/
+*.[gG][rR][pP]

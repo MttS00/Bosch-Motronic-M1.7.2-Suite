@@ -8,3 +8,8 @@
 *.dll binary
 *.bin binary
 *.xdf text eol=lf
+
+# XDF v12 reproduction compares the original release bytes.
+research/xdf-sw914-v12/**/*.xdf -text
+# The v10 generator validates the exact archived v9 input hash.
+research/rom-sw914-v1.3/data/BASE_SW914_v9.xdf -text -diff

@@ -1,0 +1,107 @@
+{
+  "status": "PASS",
+  "internal_sha256": "7091b4dea15a6c35b52609a3ac5db0f4f8196629f0bd2cd388b112c7e2396e62",
+  "external_sha256": "defae62c6a917e3383346219a8ac76e8f3253178429f01fb1c8768e3f2cb790a",
+  "external_split_cases": 131072,
+  "joined_dispatch_cases": 1024,
+  "unique_associations": 16,
+  "associations": [
+    {
+      "family": "injection_candidate",
+      "selector_list": "4133",
+      "index": 0,
+      "header": "56E0"
+    },
+    {
+      "family": "injection_candidate",
+      "selector_list": "4133",
+      "index": 1,
+      "header": "574B"
+    },
+    {
+      "family": "injection_candidate",
+      "selector_list": "4135",
+      "index": 0,
+      "header": "57A9"
+    },
+    {
+      "family": "injection_candidate",
+      "selector_list": "4135",
+      "index": 1,
+      "header": "5814"
+    },
+    {
+      "family": "injection_candidate",
+      "selector_list": "4137",
+      "index": 0,
+      "header": "5872"
+    },
+    {
+      "family": "injection_candidate",
+      "selector_list": "4137",
+      "index": 1,
+      "header": "58DD"
+    },
+    {
+      "family": "injection_candidate",
+      "selector_list": "4139",
+      "index": 0,
+      "header": "593B"
+    },
+    {
+      "family": "injection_candidate",
+      "selector_list": "4139",
+      "index": 1,
+      "header": "59A6"
+    },
+    {
+      "family": "injection_candidate",
+      "selector_list": "413B",
+      "index": 0,
+      "header": "5A04"
+    },
+    {
+      "family": "injection_candidate",
+      "selector_list": "413B",
+      "index": 1,
+      "header": "5A6F"
+    },
+    {
+      "family": "spark_candidate",
+      "selector_list": "413D",
+      "index": 0,
+      "header": "5ACD"
+    },
+    {
+      "family": "spark_candidate",
+      "selector_list": "413D",
+      "index": 1,
+      "header": "5B7A"
+    },
+    {
+      "family": "spark_candidate",
+      "selector_list": "413F",
+      "index": 0,
+      "header": "5BF4"
+    },
+    {
+      "family": "spark_candidate",
+      "selector_list": "413F",
+      "index": 1,
+      "header": "5CA1"
+    },
+    {
+      "family": "spark_candidate",
+      "selector_list": "4141",
+      "index": 0,
+      "header": "5D1B"
+    },
+    {
+      "family": "spark_candidate",
+      "selector_list": "4141",
+      "index": 1,
+      "header": "5DC8"
+    }
+  ],
+  "scope": "Actual external setup/selection/split plus captured dispatch; controlled RAM3B/RAM40 and bank 0. No intervening scheduler/interrupt execution, no physical-unit attribution."
+}

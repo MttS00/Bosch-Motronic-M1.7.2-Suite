@@ -1,0 +1,5837 @@
+{
+  "results": {
+    "status": "passed",
+    "owner_sha256": "defae62c6a917e3383346219a8ac76e8f3253178429f01fb1c8768e3f2cb790a",
+    "reference_sha256": "e262e6aa26ddf6c7c8aa02f636d422709309e0a08945739b84886204d1693e33",
+    "actual_internal_rom_used": false,
+    "table_axis_instances": 226,
+    "unique_axis_headers": 226,
+    "tables_with_encoded_axes": 174,
+    "two_axis_tables": 52,
+    "reference_046A_execution_cases": 57856,
+    "matching_pair_seams": [
+      {
+        "family_candidate": "injection",
+        "above_threshold": "56E0",
+        "at_or_below_threshold": "574B",
+        "RAM40_seam": 104
+      },
+      {
+        "family_candidate": "injection",
+        "above_threshold": "57A9",
+        "at_or_below_threshold": "5814",
+        "RAM40_seam": 104
+      },
+      {
+        "family_candidate": "injection",
+        "above_threshold": "5872",
+        "at_or_below_threshold": "58DD",
+        "RAM40_seam": 104
+      },
+      {
+        "family_candidate": "injection",
+        "above_threshold": "593B",
+        "at_or_below_threshold": "59A6",
+        "RAM40_seam": 104
+      },
+      {
+        "family_candidate": "injection",
+        "above_threshold": "5A04",
+        "at_or_below_threshold": "5A6F",
+        "RAM40_seam": 104
+      },
+      {
+        "family_candidate": "spark",
+        "above_threshold": "5ACD",
+        "at_or_below_threshold": "5B7A",
+        "RAM40_seam": 80
+      },
+      {
+        "family_candidate": "spark",
+        "above_threshold": "5BF4",
+        "at_or_below_threshold": "5CA1",
+        "RAM40_seam": 80
+      },
+      {
+        "family_candidate": "spark",
+        "above_threshold": "5D1B",
+        "at_or_below_threshold": "5DC8",
+        "RAM40_seam": 80
+      }
+    ],
+    "row_major_index_cases": 2699,
+    "definition_comparison": "Only title, table descriptions, axis unit text changed; labels, math, dimensions, addresses, checksum unchanged.",
+    "physical_units_validated": false,
+    "axes_editable_in_xdf": false
+  },
+  "axes": [
+    {
+      "table_header": "4B6E",
+      "display_axis": "x",
+      "axis_header": "4B6E",
+      "selector_byte": "38",
+      "step_start": "4B70",
+      "step_end": "4B75",
+      "count": 6,
+      "steps": [
+        16,
+        31,
+        31,
+        32,
+        62,
+        80
+      ],
+      "points": [
+        4,
+        20,
+        51,
+        82,
+        114,
+        176
+      ]
+    },
+    {
+      "table_header": "4B54",
+      "display_axis": "x",
+      "axis_header": "4B54",
+      "selector_byte": "04",
+      "step_start": "4B56",
+      "step_end": "4B61",
+      "count": 12,
+      "steps": [
+        3,
+        6,
+        14,
+        26,
+        42,
+        46,
+        32,
+        27,
+        18,
+        6,
+        8,
+        21
+      ],
+      "points": [
+        7,
+        10,
+        16,
+        30,
+        56,
+        98,
+        144,
+        176,
+        203,
+        221,
+        227,
+        235
+      ]
+    },
+    {
+      "table_header": "56E0",
+      "display_axis": "y",
+      "axis_header": "56E0",
+      "selector_byte": "3B",
+      "step_start": "56E2",
+      "step_end": "56ED",
+      "count": 12,
+      "steps": [
+        6,
+        8,
+        5,
+        15,
+        14,
+        7,
+        16,
+        14,
+        10,
+        15,
+        23,
+        103
+      ],
+      "points": [
+        20,
+        26,
+        34,
+        39,
+        54,
+        68,
+        75,
+        91,
+        105,
+        115,
+        130,
+        153
+      ]
+    },
+    {
+      "table_header": "56E0",
+      "display_axis": "x",
+      "axis_header": "56EE",
+      "selector_byte": "40",
+      "step_start": "56F0",
+      "step_end": "56F6",
+      "count": 7,
+      "steps": [
+        12,
+        14,
+        10,
+        12,
+        28,
+        20,
+        56
+      ],
+      "points": [
+        104,
+        116,
+        130,
+        140,
+        152,
+        180,
+        200
+      ]
+    },
+    {
+      "table_header": "53D1",
+      "display_axis": "x",
+      "axis_header": "53D1",
+      "selector_byte": "40",
+      "step_start": "53D3",
+      "step_end": "53D7",
+      "count": 5,
+      "steps": [
+        20,
+        40,
+        50,
+        10,
+        96
+      ],
+      "points": [
+        40,
+        60,
+        100,
+        150,
+        160
+      ]
+    },
+    {
+      "table_header": "4C03",
+      "display_axis": "x",
+      "axis_header": "4C03",
+      "selector_byte": "38",
+      "step_start": "4C05",
+      "step_end": "4C0A",
+      "count": 6,
+      "steps": [
+        17,
+        14,
+        35,
+        58,
+        32,
+        80
+      ],
+      "points": [
+        20,
+        37,
+        51,
+        86,
+        144,
+        176
+      ]
+    },
+    {
+      "table_header": "4BDE",
+      "display_axis": "y",
+      "axis_header": "4BDE",
+      "selector_byte": "3B",
+      "step_start": "4BE0",
+      "step_end": "4BE2",
+      "count": 3,
+      "steps": [
+        17,
+        38,
+        181
+      ],
+      "points": [
+        20,
+        37,
+        75
+      ]
+    },
+    {
+      "table_header": "4BDE",
+      "display_axis": "x",
+      "axis_header": "4BE3",
+      "selector_byte": "40",
+      "step_start": "4BE5",
+      "step_end": "4BE8",
+      "count": 4,
+      "steps": [
+        20,
+        30,
+        30,
+        136
+      ],
+      "points": [
+        40,
+        60,
+        90,
+        120
+      ]
+    },
+    {
+      "table_header": "4BF5",
+      "display_axis": "x",
+      "axis_header": "4BF5",
+      "selector_byte": "38",
+      "step_start": "4BF7",
+      "step_end": "4BFC",
+      "count": 6,
+      "steps": [
+        22,
+        23,
+        19,
+        59,
+        46,
+        65
+      ],
+      "points": [
+        22,
+        44,
+        67,
+        86,
+        145,
+        191
+      ]
+    },
+    {
+      "table_header": "4DB2",
+      "display_axis": "x",
+      "axis_header": "4DB2",
+      "selector_byte": "38",
+      "step_start": "4DB4",
+      "step_end": "4DB9",
+      "count": 6,
+      "steps": [
+        22,
+        23,
+        19,
+        59,
+        46,
+        65
+      ],
+      "points": [
+        22,
+        44,
+        67,
+        86,
+        145,
+        191
+      ]
+    },
+    {
+      "table_header": "4E1C",
+      "display_axis": "y",
+      "axis_header": "4E1C",
+      "selector_byte": "3B",
+      "step_start": "4E1E",
+      "step_end": "4E20",
+      "count": 3,
+      "steps": [
+        17,
+        38,
+        181
+      ],
+      "points": [
+        20,
+        37,
+        75
+      ]
+    },
+    {
+      "table_header": "4E1C",
+      "display_axis": "x",
+      "axis_header": "4E21",
+      "selector_byte": "40",
+      "step_start": "4E23",
+      "step_end": "4E26",
+      "count": 4,
+      "steps": [
+        20,
+        30,
+        30,
+        136
+      ],
+      "points": [
+        40,
+        60,
+        90,
+        120
+      ]
+    },
+    {
+      "table_header": "4BB4",
+      "display_axis": "x",
+      "axis_header": "4BB4",
+      "selector_byte": "3B",
+      "step_start": "4BB6",
+      "step_end": "4BBB",
+      "count": 6,
+      "steps": [
+        3,
+        8,
+        11,
+        16,
+        58,
+        143
+      ],
+      "points": [
+        17,
+        20,
+        28,
+        39,
+        55,
+        113
+      ]
+    },
+    {
+      "table_header": "4BC2",
+      "display_axis": "x",
+      "axis_header": "4BC2",
+      "selector_byte": "3B",
+      "step_start": "4BC4",
+      "step_end": "4BC9",
+      "count": 6,
+      "steps": [
+        3,
+        3,
+        7,
+        5,
+        8,
+        218
+      ],
+      "points": [
+        12,
+        15,
+        18,
+        25,
+        30,
+        38
+      ]
+    },
+    {
+      "table_header": "4BD0",
+      "display_axis": "x",
+      "axis_header": "4BD0",
+      "selector_byte": "3B",
+      "step_start": "4BD2",
+      "step_end": "4BD7",
+      "count": 6,
+      "steps": [
+        3,
+        3,
+        2,
+        10,
+        3,
+        223
+      ],
+      "points": [
+        12,
+        15,
+        18,
+        20,
+        30,
+        33
+      ]
+    },
+    {
+      "table_header": "4BAA",
+      "display_axis": "x",
+      "axis_header": "4BAA",
+      "selector_byte": "36",
+      "step_start": "4BAC",
+      "step_end": "4BAF",
+      "count": 4,
+      "steps": [
+        73,
+        30,
+        29,
+        21
+      ],
+      "points": [
+        103,
+        176,
+        206,
+        235
+      ]
+    },
+    {
+      "table_header": "4B82",
+      "display_axis": "x",
+      "axis_header": "4B82",
+      "selector_byte": "3A",
+      "step_start": "4B84",
+      "step_end": "4B86",
+      "count": 3,
+      "steps": [
+        63,
+        63,
+        51
+      ],
+      "points": [
+        79,
+        142,
+        205
+      ]
+    },
+    {
+      "table_header": "4E14",
+      "display_axis": "x",
+      "axis_header": "4E14",
+      "selector_byte": "3A",
+      "step_start": "4E16",
+      "step_end": "4E18",
+      "count": 3,
+      "steps": [
+        63,
+        63,
+        51
+      ],
+      "points": [
+        79,
+        142,
+        205
+      ]
+    },
+    {
+      "table_header": "4B8A",
+      "display_axis": "x",
+      "axis_header": "4B8A",
+      "selector_byte": "38",
+      "step_start": "4B8C",
+      "step_end": "4B91",
+      "count": 6,
+      "steps": [
+        15,
+        14,
+        48,
+        16,
+        61,
+        80
+      ],
+      "points": [
+        22,
+        37,
+        51,
+        99,
+        115,
+        176
+      ]
+    },
+    {
+      "table_header": "4B98",
+      "display_axis": "x",
+      "axis_header": "4B98",
+      "selector_byte": "3B",
+      "step_start": "4B9A",
+      "step_end": "4BA1",
+      "count": 8,
+      "steps": [
+        13,
+        12,
+        13,
+        21,
+        19,
+        22,
+        25,
+        106
+      ],
+      "points": [
+        25,
+        38,
+        50,
+        63,
+        84,
+        103,
+        125,
+        150
+      ]
+    },
+    {
+      "table_header": "4DA0",
+      "display_axis": "x",
+      "axis_header": "4DA0",
+      "selector_byte": "3B",
+      "step_start": "4DA2",
+      "step_end": "4DA9",
+      "count": 8,
+      "steps": [
+        13,
+        12,
+        13,
+        21,
+        19,
+        22,
+        25,
+        106
+      ],
+      "points": [
+        25,
+        38,
+        50,
+        63,
+        84,
+        103,
+        125,
+        150
+      ]
+    },
+    {
+      "table_header": "4FC7",
+      "display_axis": "y",
+      "axis_header": "4FC7",
+      "selector_byte": "3B",
+      "step_start": "4FC9",
+      "step_end": "4FD4",
+      "count": 12,
+      "steps": [
+        11,
+        10,
+        9,
+        10,
+        21,
+        19,
+        5,
+        3,
+        17,
+        13,
+        12,
+        106
+      ],
+      "points": [
+        20,
+        31,
+        41,
+        50,
+        60,
+        81,
+        100,
+        105,
+        108,
+        125,
+        138,
+        150
+      ]
+    },
+    {
+      "table_header": "4FC7",
+      "display_axis": "x",
+      "axis_header": "4FD5",
+      "selector_byte": "40",
+      "step_start": "4FD7",
+      "step_end": "4FDD",
+      "count": 7,
+      "steps": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        116
+      ],
+      "points": [
+        80,
+        90,
+        100,
+        110,
+        120,
+        130,
+        140
+      ]
+    },
+    {
+      "table_header": "574B",
+      "display_axis": "y",
+      "axis_header": "574B",
+      "selector_byte": "3B",
+      "step_start": "574D",
+      "step_end": "5758",
+      "count": 12,
+      "steps": [
+        6,
+        8,
+        5,
+        15,
+        14,
+        7,
+        16,
+        14,
+        10,
+        15,
+        23,
+        103
+      ],
+      "points": [
+        20,
+        26,
+        34,
+        39,
+        54,
+        68,
+        75,
+        91,
+        105,
+        115,
+        130,
+        153
+      ]
+    },
+    {
+      "table_header": "574B",
+      "display_axis": "x",
+      "axis_header": "5759",
+      "selector_byte": "40",
+      "step_start": "575B",
+      "step_end": "5760",
+      "count": 6,
+      "steps": [
+        18,
+        12,
+        14,
+        22,
+        12,
+        152
+      ],
+      "points": [
+        26,
+        44,
+        56,
+        70,
+        92,
+        104
+      ]
+    },
+    {
+      "table_header": "57A9",
+      "display_axis": "y",
+      "axis_header": "57A9",
+      "selector_byte": "3B",
+      "step_start": "57AB",
+      "step_end": "57B6",
+      "count": 12,
+      "steps": [
+        6,
+        8,
+        5,
+        15,
+        14,
+        7,
+        16,
+        14,
+        10,
+        15,
+        23,
+        103
+      ],
+      "points": [
+        20,
+        26,
+        34,
+        39,
+        54,
+        68,
+        75,
+        91,
+        105,
+        115,
+        130,
+        153
+      ]
+    },
+    {
+      "table_header": "57A9",
+      "display_axis": "x",
+      "axis_header": "57B7",
+      "selector_byte": "40",
+      "step_start": "57B9",
+      "step_end": "57BF",
+      "count": 7,
+      "steps": [
+        12,
+        14,
+        10,
+        12,
+        28,
+        20,
+        56
+      ],
+      "points": [
+        104,
+        116,
+        130,
+        140,
+        152,
+        180,
+        200
+      ]
+    },
+    {
+      "table_header": "5814",
+      "display_axis": "y",
+      "axis_header": "5814",
+      "selector_byte": "3B",
+      "step_start": "5816",
+      "step_end": "5821",
+      "count": 12,
+      "steps": [
+        6,
+        8,
+        5,
+        15,
+        14,
+        7,
+        16,
+        14,
+        10,
+        15,
+        23,
+        103
+      ],
+      "points": [
+        20,
+        26,
+        34,
+        39,
+        54,
+        68,
+        75,
+        91,
+        105,
+        115,
+        130,
+        153
+      ]
+    },
+    {
+      "table_header": "5814",
+      "display_axis": "x",
+      "axis_header": "5822",
+      "selector_byte": "40",
+      "step_start": "5824",
+      "step_end": "5829",
+      "count": 6,
+      "steps": [
+        18,
+        12,
+        14,
+        22,
+        12,
+        152
+      ],
+      "points": [
+        26,
+        44,
+        56,
+        70,
+        92,
+        104
+      ]
+    },
+    {
+      "table_header": "5ACD",
+      "display_axis": "y",
+      "axis_header": "5ACD",
+      "selector_byte": "3B",
+      "step_start": "5ACF",
+      "step_end": "5ADE",
+      "count": 16,
+      "steps": [
+        5,
+        8,
+        10,
+        9,
+        10,
+        9,
+        12,
+        19,
+        5,
+        2,
+        7,
+        11,
+        6,
+        7,
+        12,
+        106
+      ],
+      "points": [
+        18,
+        23,
+        31,
+        41,
+        50,
+        60,
+        69,
+        81,
+        100,
+        105,
+        107,
+        114,
+        125,
+        131,
+        138,
+        150
+      ]
+    },
+    {
+      "table_header": "5ACD",
+      "display_axis": "x",
+      "axis_header": "5ADF",
+      "selector_byte": "40",
+      "step_start": "5AE1",
+      "step_end": "5AE9",
+      "count": 9,
+      "steps": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        5,
+        10,
+        101
+      ],
+      "points": [
+        80,
+        90,
+        100,
+        110,
+        120,
+        130,
+        140,
+        145,
+        155
+      ]
+    },
+    {
+      "table_header": "5B7A",
+      "display_axis": "y",
+      "axis_header": "5B7A",
+      "selector_byte": "3B",
+      "step_start": "5B7C",
+      "step_end": "5B8B",
+      "count": 16,
+      "steps": [
+        5,
+        8,
+        10,
+        9,
+        10,
+        9,
+        12,
+        19,
+        5,
+        2,
+        7,
+        11,
+        6,
+        7,
+        12,
+        106
+      ],
+      "points": [
+        18,
+        23,
+        31,
+        41,
+        50,
+        60,
+        69,
+        81,
+        100,
+        105,
+        107,
+        114,
+        125,
+        131,
+        138,
+        150
+      ]
+    },
+    {
+      "table_header": "5B7A",
+      "display_axis": "x",
+      "axis_header": "5B8C",
+      "selector_byte": "40",
+      "step_start": "5B8E",
+      "step_end": "5B93",
+      "count": 6,
+      "steps": [
+        10,
+        10,
+        10,
+        8,
+        7,
+        176
+      ],
+      "points": [
+        35,
+        45,
+        55,
+        65,
+        73,
+        80
+      ]
+    },
+    {
+      "table_header": "4B4E",
+      "display_axis": "x",
+      "axis_header": "4B4E",
+      "selector_byte": "38",
+      "step_start": "4B50",
+      "step_end": "4B51",
+      "count": 2,
+      "steps": [
+        100,
+        82
+      ],
+      "points": [
+        74,
+        174
+      ]
+    },
+    {
+      "table_header": "4B7C",
+      "display_axis": "x",
+      "axis_header": "4B7C",
+      "selector_byte": "38",
+      "step_start": "4B7E",
+      "step_end": "4B7F",
+      "count": 2,
+      "steps": [
+        92,
+        142
+      ],
+      "points": [
+        22,
+        114
+      ]
+    },
+    {
+      "table_header": "4C11",
+      "display_axis": "x",
+      "axis_header": "4C11",
+      "selector_byte": "3B",
+      "step_start": "4C13",
+      "step_end": "4C16",
+      "count": 4,
+      "steps": [
+        10,
+        13,
+        32,
+        181
+      ],
+      "points": [
+        20,
+        30,
+        43,
+        75
+      ]
+    },
+    {
+      "table_header": "4C1B",
+      "display_axis": "x",
+      "axis_header": "4C1B",
+      "selector_byte": "38",
+      "step_start": "4C1D",
+      "step_end": "4C20",
+      "count": 4,
+      "steps": [
+        47,
+        31,
+        93,
+        81
+      ],
+      "points": [
+        4,
+        51,
+        82,
+        175
+      ]
+    },
+    {
+      "table_header": "4C25",
+      "display_axis": "y",
+      "axis_header": "4C25",
+      "selector_byte": "3B",
+      "step_start": "4C27",
+      "step_end": "4C2C",
+      "count": 6,
+      "steps": [
+        9,
+        5,
+        6,
+        13,
+        25,
+        168
+      ],
+      "points": [
+        30,
+        39,
+        44,
+        50,
+        63,
+        88
+      ]
+    },
+    {
+      "table_header": "4C25",
+      "display_axis": "x",
+      "axis_header": "4C2D",
+      "selector_byte": "03",
+      "step_start": "4C2F",
+      "step_end": "4C34",
+      "count": 6,
+      "steps": [
+        6,
+        4,
+        6,
+        7,
+        10,
+        216
+      ],
+      "points": [
+        7,
+        13,
+        17,
+        23,
+        30,
+        40
+      ]
+    },
+    {
+      "table_header": "4C59",
+      "display_axis": "x",
+      "axis_header": "4C59",
+      "selector_byte": "38",
+      "step_start": "4C5B",
+      "step_end": "4C5E",
+      "count": 4,
+      "steps": [
+        47,
+        47,
+        46,
+        112
+      ],
+      "points": [
+        4,
+        51,
+        98,
+        144
+      ]
+    },
+    {
+      "table_header": "4C63",
+      "display_axis": "y",
+      "axis_header": "4C63",
+      "selector_byte": "3B",
+      "step_start": "4C65",
+      "step_end": "4C6C",
+      "count": 8,
+      "steps": [
+        5,
+        15,
+        13,
+        20,
+        17,
+        23,
+        25,
+        118
+      ],
+      "points": [
+        20,
+        25,
+        40,
+        53,
+        73,
+        90,
+        113,
+        138
+      ]
+    },
+    {
+      "table_header": "4C63",
+      "display_axis": "x",
+      "axis_header": "4C6D",
+      "selector_byte": "37",
+      "step_start": "4C6F",
+      "step_end": "4C73",
+      "count": 5,
+      "steps": [
+        47,
+        31,
+        40,
+        36,
+        98
+      ],
+      "points": [
+        4,
+        51,
+        82,
+        122,
+        158
+      ]
+    },
+    {
+      "table_header": "4C9C",
+      "display_axis": "x",
+      "axis_header": "4C9C",
+      "selector_byte": "38",
+      "step_start": "4C9E",
+      "step_end": "4CA3",
+      "count": 6,
+      "steps": [
+        19,
+        19,
+        35,
+        29,
+        56,
+        80
+      ],
+      "points": [
+        18,
+        37,
+        56,
+        91,
+        120,
+        176
+      ]
+    },
+    {
+      "table_header": "4CAA",
+      "display_axis": "y",
+      "axis_header": "4CAA",
+      "selector_byte": "3B",
+      "step_start": "4CAC",
+      "step_end": "4CB2",
+      "count": 7,
+      "steps": [
+        6,
+        9,
+        13,
+        8,
+        14,
+        25,
+        156
+      ],
+      "points": [
+        25,
+        31,
+        40,
+        53,
+        61,
+        75,
+        100
+      ]
+    },
+    {
+      "table_header": "4CAA",
+      "display_axis": "x",
+      "axis_header": "4CB3",
+      "selector_byte": "40",
+      "step_start": "4CB5",
+      "step_end": "4CBB",
+      "count": 7,
+      "steps": [
+        16,
+        26,
+        32,
+        20,
+        22,
+        24,
+        86
+      ],
+      "points": [
+        30,
+        46,
+        72,
+        104,
+        124,
+        146,
+        170
+      ]
+    },
+    {
+      "table_header": "4CED",
+      "display_axis": "y",
+      "axis_header": "4CED",
+      "selector_byte": "3B",
+      "step_start": "4CEF",
+      "step_end": "4CF5",
+      "count": 7,
+      "steps": [
+        6,
+        9,
+        13,
+        8,
+        14,
+        25,
+        156
+      ],
+      "points": [
+        25,
+        31,
+        40,
+        53,
+        61,
+        75,
+        100
+      ]
+    },
+    {
+      "table_header": "4CED",
+      "display_axis": "x",
+      "axis_header": "4CF6",
+      "selector_byte": "40",
+      "step_start": "4CF8",
+      "step_end": "4CFE",
+      "count": 7,
+      "steps": [
+        16,
+        26,
+        32,
+        20,
+        22,
+        24,
+        86
+      ],
+      "points": [
+        30,
+        46,
+        72,
+        104,
+        124,
+        146,
+        170
+      ]
+    },
+    {
+      "table_header": "4D30",
+      "display_axis": "x",
+      "axis_header": "4D30",
+      "selector_byte": "38",
+      "step_start": "4D32",
+      "step_end": "4D36",
+      "count": 5,
+      "steps": [
+        38,
+        32,
+        30,
+        58,
+        80
+      ],
+      "points": [
+        18,
+        56,
+        88,
+        118,
+        176
+      ]
+    },
+    {
+      "table_header": "4D3C",
+      "display_axis": "x",
+      "axis_header": "4D3C",
+      "selector_byte": "38",
+      "step_start": "4D3E",
+      "step_end": "4D43",
+      "count": 6,
+      "steps": [
+        31,
+        21,
+        30,
+        28,
+        62,
+        80
+      ],
+      "points": [
+        4,
+        35,
+        56,
+        86,
+        114,
+        176
+      ]
+    },
+    {
+      "table_header": "4D4A",
+      "display_axis": "x",
+      "axis_header": "4D4A",
+      "selector_byte": "40",
+      "step_start": "4D4C",
+      "step_end": "4D4D",
+      "count": 2,
+      "steps": [
+        32,
+        156
+      ],
+      "points": [
+        68,
+        100
+      ]
+    },
+    {
+      "table_header": "4D50",
+      "display_axis": "x",
+      "axis_header": "4D50",
+      "selector_byte": "38",
+      "step_start": "4D52",
+      "step_end": "4D57",
+      "count": 6,
+      "steps": [
+        16,
+        31,
+        35,
+        44,
+        62,
+        64
+      ],
+      "points": [
+        4,
+        20,
+        51,
+        86,
+        130,
+        192
+      ]
+    },
+    {
+      "table_header": "4D5E",
+      "display_axis": "x",
+      "axis_header": "4D5E",
+      "selector_byte": "37",
+      "step_start": "4D60",
+      "step_end": "4D63",
+      "count": 4,
+      "steps": [
+        49,
+        14,
+        10,
+        25
+      ],
+      "points": [
+        158,
+        207,
+        221,
+        231
+      ]
+    },
+    {
+      "table_header": "4D68",
+      "display_axis": "x",
+      "axis_header": "4D68",
+      "selector_byte": "9D",
+      "step_start": "4D6A",
+      "step_end": "4D6D",
+      "count": 4,
+      "steps": [
+        6,
+        4,
+        2,
+        238
+      ],
+      "points": [
+        6,
+        12,
+        16,
+        18
+      ]
+    },
+    {
+      "table_header": "4D72",
+      "display_axis": "x",
+      "axis_header": "4D72",
+      "selector_byte": "38",
+      "step_start": "4D74",
+      "step_end": "4D79",
+      "count": 6,
+      "steps": [
+        16,
+        31,
+        31,
+        32,
+        78,
+        64
+      ],
+      "points": [
+        4,
+        20,
+        51,
+        82,
+        114,
+        192
+      ]
+    },
+    {
+      "table_header": "4D80",
+      "display_axis": "x",
+      "axis_header": "4D80",
+      "selector_byte": "5A",
+      "step_start": "4D82",
+      "step_end": "4D83",
+      "count": 2,
+      "steps": [
+        34,
+        220
+      ],
+      "points": [
+        2,
+        36
+      ]
+    },
+    {
+      "table_header": "4D86",
+      "display_axis": "x",
+      "axis_header": "4D86",
+      "selector_byte": "3B",
+      "step_start": "4D88",
+      "step_end": "4D89",
+      "count": 2,
+      "steps": [
+        12,
+        236
+      ],
+      "points": [
+        8,
+        20
+      ]
+    },
+    {
+      "table_header": "4D8C",
+      "display_axis": "x",
+      "axis_header": "4D8C",
+      "selector_byte": "37",
+      "step_start": "4D8E",
+      "step_end": "4D91",
+      "count": 4,
+      "steps": [
+        32,
+        14,
+        10,
+        25
+      ],
+      "points": [
+        175,
+        207,
+        221,
+        231
+      ]
+    },
+    {
+      "table_header": "4D96",
+      "display_axis": "x",
+      "axis_header": "4D96",
+      "selector_byte": "9D",
+      "step_start": "4D98",
+      "step_end": "4D9B",
+      "count": 4,
+      "steps": [
+        8,
+        4,
+        2,
+        238
+      ],
+      "points": [
+        4,
+        12,
+        16,
+        18
+      ]
+    },
+    {
+      "table_header": "4DC0",
+      "display_axis": "x",
+      "axis_header": "4DC0",
+      "selector_byte": "38",
+      "step_start": "4DC2",
+      "step_end": "4DC5",
+      "count": 4,
+      "steps": [
+        47,
+        31,
+        93,
+        81
+      ],
+      "points": [
+        4,
+        51,
+        82,
+        175
+      ]
+    },
+    {
+      "table_header": "4DCA",
+      "display_axis": "x",
+      "axis_header": "4DCA",
+      "selector_byte": "38",
+      "step_start": "4DCC",
+      "step_end": "4DD1",
+      "count": 6,
+      "steps": [
+        19,
+        19,
+        32,
+        30,
+        58,
+        80
+      ],
+      "points": [
+        18,
+        37,
+        56,
+        88,
+        118,
+        176
+      ]
+    },
+    {
+      "table_header": "4DD8",
+      "display_axis": "x",
+      "axis_header": "4DD8",
+      "selector_byte": "38",
+      "step_start": "4DDA",
+      "step_end": "4DDF",
+      "count": 6,
+      "steps": [
+        31,
+        21,
+        30,
+        28,
+        62,
+        80
+      ],
+      "points": [
+        4,
+        35,
+        56,
+        86,
+        114,
+        176
+      ]
+    },
+    {
+      "table_header": "4DE6",
+      "display_axis": "x",
+      "axis_header": "4DE6",
+      "selector_byte": "40",
+      "step_start": "4DE8",
+      "step_end": "4DE9",
+      "count": 2,
+      "steps": [
+        36,
+        148
+      ],
+      "points": [
+        72,
+        108
+      ]
+    },
+    {
+      "table_header": "4DEC",
+      "display_axis": "x",
+      "axis_header": "4DEC",
+      "selector_byte": "38",
+      "step_start": "4DEE",
+      "step_end": "4DF3",
+      "count": 6,
+      "steps": [
+        16,
+        31,
+        35,
+        44,
+        46,
+        80
+      ],
+      "points": [
+        4,
+        20,
+        51,
+        86,
+        130,
+        176
+      ]
+    },
+    {
+      "table_header": "4DFA",
+      "display_axis": "x",
+      "axis_header": "4DFA",
+      "selector_byte": "38",
+      "step_start": "4DFC",
+      "step_end": "4E01",
+      "count": 6,
+      "steps": [
+        16,
+        31,
+        31,
+        32,
+        62,
+        80
+      ],
+      "points": [
+        4,
+        20,
+        51,
+        82,
+        114,
+        176
+      ]
+    },
+    {
+      "table_header": "4E08",
+      "display_axis": "x",
+      "axis_header": "4E08",
+      "selector_byte": "5A",
+      "step_start": "4E0A",
+      "step_end": "4E0B",
+      "count": 2,
+      "steps": [
+        34,
+        220
+      ],
+      "points": [
+        2,
+        36
+      ]
+    },
+    {
+      "table_header": "4E0E",
+      "display_axis": "x",
+      "axis_header": "4E0E",
+      "selector_byte": "3B",
+      "step_start": "4E10",
+      "step_end": "4E11",
+      "count": 2,
+      "steps": [
+        12,
+        236
+      ],
+      "points": [
+        8,
+        20
+      ]
+    },
+    {
+      "table_header": "4E33",
+      "display_axis": "y",
+      "axis_header": "4E33",
+      "selector_byte": "3B",
+      "step_start": "4E35",
+      "step_end": "4E3B",
+      "count": 7,
+      "steps": [
+        6,
+        9,
+        13,
+        8,
+        14,
+        25,
+        156
+      ],
+      "points": [
+        25,
+        31,
+        40,
+        53,
+        61,
+        75,
+        100
+      ]
+    },
+    {
+      "table_header": "4E33",
+      "display_axis": "x",
+      "axis_header": "4E3C",
+      "selector_byte": "40",
+      "step_start": "4E3E",
+      "step_end": "4E44",
+      "count": 7,
+      "steps": [
+        16,
+        26,
+        32,
+        20,
+        22,
+        24,
+        86
+      ],
+      "points": [
+        30,
+        46,
+        72,
+        104,
+        124,
+        146,
+        170
+      ]
+    },
+    {
+      "table_header": "4E76",
+      "display_axis": "y",
+      "axis_header": "4E76",
+      "selector_byte": "3B",
+      "step_start": "4E78",
+      "step_end": "4E7E",
+      "count": 7,
+      "steps": [
+        6,
+        9,
+        13,
+        8,
+        14,
+        25,
+        156
+      ],
+      "points": [
+        25,
+        31,
+        40,
+        53,
+        61,
+        75,
+        100
+      ]
+    },
+    {
+      "table_header": "4E76",
+      "display_axis": "x",
+      "axis_header": "4E7F",
+      "selector_byte": "40",
+      "step_start": "4E81",
+      "step_end": "4E87",
+      "count": 7,
+      "steps": [
+        16,
+        26,
+        32,
+        20,
+        22,
+        24,
+        86
+      ],
+      "points": [
+        30,
+        46,
+        72,
+        104,
+        124,
+        146,
+        170
+      ]
+    },
+    {
+      "table_header": "4EB9",
+      "display_axis": "x",
+      "axis_header": "4EB9",
+      "selector_byte": "38",
+      "step_start": "4EBB",
+      "step_end": "4EBF",
+      "count": 5,
+      "steps": [
+        38,
+        32,
+        30,
+        58,
+        80
+      ],
+      "points": [
+        18,
+        56,
+        88,
+        118,
+        176
+      ]
+    },
+    {
+      "table_header": "4EC5",
+      "display_axis": "x",
+      "axis_header": "4EC5",
+      "selector_byte": "38",
+      "step_start": "4EC7",
+      "step_end": "4ECC",
+      "count": 6,
+      "steps": [
+        16,
+        31,
+        31,
+        32,
+        62,
+        80
+      ],
+      "points": [
+        4,
+        20,
+        51,
+        82,
+        114,
+        176
+      ]
+    },
+    {
+      "table_header": "4ED3",
+      "display_axis": "x",
+      "axis_header": "4ED3",
+      "selector_byte": "9F",
+      "step_start": "4ED5",
+      "step_end": "4ED8",
+      "count": 4,
+      "steps": [
+        6,
+        21,
+        15,
+        211
+      ],
+      "points": [
+        3,
+        9,
+        30,
+        45
+      ]
+    },
+    {
+      "table_header": "4EDD",
+      "display_axis": "x",
+      "axis_header": "4EDD",
+      "selector_byte": "3B",
+      "step_start": "4EDF",
+      "step_end": "4EE2",
+      "count": 4,
+      "steps": [
+        25,
+        50,
+        25,
+        131
+      ],
+      "points": [
+        25,
+        50,
+        100,
+        125
+      ]
+    },
+    {
+      "table_header": "4EE7",
+      "display_axis": "x",
+      "axis_header": "4EE7",
+      "selector_byte": "38",
+      "step_start": "4EE9",
+      "step_end": "4EEE",
+      "count": 6,
+      "steps": [
+        16,
+        31,
+        31,
+        32,
+        62,
+        80
+      ],
+      "points": [
+        4,
+        20,
+        51,
+        82,
+        114,
+        176
+      ]
+    },
+    {
+      "table_header": "4EF5",
+      "display_axis": "x",
+      "axis_header": "4EF5",
+      "selector_byte": "9F",
+      "step_start": "4EF7",
+      "step_end": "4EFA",
+      "count": 4,
+      "steps": [
+        6,
+        21,
+        15,
+        211
+      ],
+      "points": [
+        3,
+        9,
+        30,
+        45
+      ]
+    },
+    {
+      "table_header": "4EFF",
+      "display_axis": "x",
+      "axis_header": "4EFF",
+      "selector_byte": "3B",
+      "step_start": "4F01",
+      "step_end": "4F04",
+      "count": 4,
+      "steps": [
+        25,
+        50,
+        25,
+        131
+      ],
+      "points": [
+        25,
+        50,
+        100,
+        125
+      ]
+    },
+    {
+      "table_header": "4F09",
+      "display_axis": "x",
+      "axis_header": "4F09",
+      "selector_byte": "3B",
+      "step_start": "4F0B",
+      "step_end": "4F0E",
+      "count": 4,
+      "steps": [
+        46,
+        38,
+        50,
+        106
+      ],
+      "points": [
+        16,
+        62,
+        100,
+        150
+      ]
+    },
+    {
+      "table_header": "4F13",
+      "display_axis": "x",
+      "axis_header": "4F13",
+      "selector_byte": "38",
+      "step_start": "4F15",
+      "step_end": "4F19",
+      "count": 5,
+      "steps": [
+        15,
+        16,
+        31,
+        63,
+        111
+      ],
+      "points": [
+        20,
+        35,
+        51,
+        82,
+        145
+      ]
+    },
+    {
+      "table_header": "4F1F",
+      "display_axis": "x",
+      "axis_header": "4F1F",
+      "selector_byte": "38",
+      "step_start": "4F21",
+      "step_end": "4F25",
+      "count": 5,
+      "steps": [
+        75,
+        2,
+        20,
+        6,
+        149
+      ],
+      "points": [
+        4,
+        79,
+        81,
+        101,
+        107
+      ]
+    },
+    {
+      "table_header": "4F2B",
+      "display_axis": "x",
+      "axis_header": "4F2B",
+      "selector_byte": "38",
+      "step_start": "4F2D",
+      "step_end": "4F31",
+      "count": 5,
+      "steps": [
+        1,
+        31,
+        1,
+        34,
+        108
+      ],
+      "points": [
+        81,
+        82,
+        113,
+        114,
+        148
+      ]
+    },
+    {
+      "table_header": "4F37",
+      "display_axis": "x",
+      "axis_header": "4F37",
+      "selector_byte": "38",
+      "step_start": "4F39",
+      "step_end": "4F3B",
+      "count": 3,
+      "steps": [
+        48,
+        28,
+        176
+      ],
+      "points": [
+        4,
+        52,
+        80
+      ]
+    },
+    {
+      "table_header": "4F3F",
+      "display_axis": "y",
+      "axis_header": "4F3F",
+      "selector_byte": "3B",
+      "step_start": "4F41",
+      "step_end": "4F46",
+      "count": 6,
+      "steps": [
+        5,
+        5,
+        20,
+        13,
+        18,
+        163
+      ],
+      "points": [
+        32,
+        37,
+        42,
+        62,
+        75,
+        93
+      ]
+    },
+    {
+      "table_header": "4F3F",
+      "display_axis": "x",
+      "axis_header": "4F47",
+      "selector_byte": "40",
+      "step_start": "4F49",
+      "step_end": "4F4E",
+      "count": 6,
+      "steps": [
+        6,
+        34,
+        17,
+        15,
+        20,
+        136
+      ],
+      "points": [
+        28,
+        34,
+        68,
+        85,
+        100,
+        120
+      ]
+    },
+    {
+      "table_header": "4F73",
+      "display_axis": "x",
+      "axis_header": "4F73",
+      "selector_byte": "38",
+      "step_start": "4F75",
+      "step_end": "4F7E",
+      "count": 10,
+      "steps": [
+        2,
+        21,
+        12,
+        21,
+        7,
+        7,
+        7,
+        6,
+        9,
+        90
+      ],
+      "points": [
+        74,
+        76,
+        97,
+        109,
+        130,
+        137,
+        144,
+        151,
+        157,
+        166
+      ]
+    },
+    {
+      "table_header": "4F89",
+      "display_axis": "x",
+      "axis_header": "4F89",
+      "selector_byte": "38",
+      "step_start": "4F8B",
+      "step_end": "4F90",
+      "count": 6,
+      "steps": [
+        48,
+        30,
+        24,
+        39,
+        13,
+        98
+      ],
+      "points": [
+        4,
+        52,
+        82,
+        106,
+        145,
+        158
+      ]
+    },
+    {
+      "table_header": "4F97",
+      "display_axis": "x",
+      "axis_header": "4F97",
+      "selector_byte": "37",
+      "step_start": "4F99",
+      "step_end": "4F9C",
+      "count": 4,
+      "steps": [
+        4,
+        29,
+        18,
+        57
+      ],
+      "points": [
+        148,
+        152,
+        181,
+        199
+      ]
+    },
+    {
+      "table_header": "4FA1",
+      "display_axis": "y",
+      "axis_header": "4FA1",
+      "selector_byte": "38",
+      "step_start": "4FA3",
+      "step_end": "4FA6",
+      "count": 4,
+      "steps": [
+        26,
+        13,
+        13,
+        22
+      ],
+      "points": [
+        182,
+        208,
+        221,
+        234
+      ]
+    },
+    {
+      "table_header": "4FA1",
+      "display_axis": "x",
+      "axis_header": "4FA7",
+      "selector_byte": "37",
+      "step_start": "4FA9",
+      "step_end": "4FAE",
+      "count": 6,
+      "steps": [
+        9,
+        8,
+        16,
+        23,
+        32,
+        94
+      ],
+      "points": [
+        74,
+        83,
+        91,
+        107,
+        130,
+        162
+      ]
+    },
+    {
+      "table_header": "5032",
+      "display_axis": "x",
+      "axis_header": "5032",
+      "selector_byte": "3B",
+      "step_start": "5034",
+      "step_end": "5043",
+      "count": 16,
+      "steps": [
+        11,
+        6,
+        10,
+        15,
+        9,
+        12,
+        12,
+        4,
+        8,
+        3,
+        10,
+        9,
+        11,
+        5,
+        7,
+        106
+      ],
+      "points": [
+        18,
+        29,
+        35,
+        45,
+        60,
+        69,
+        81,
+        93,
+        97,
+        105,
+        108,
+        118,
+        127,
+        138,
+        143,
+        150
+      ]
+    },
+    {
+      "table_header": "5054",
+      "display_axis": "y",
+      "axis_header": "5054",
+      "selector_byte": "3B",
+      "step_start": "5056",
+      "step_end": "505B",
+      "count": 6,
+      "steps": [
+        15,
+        6,
+        7,
+        6,
+        6,
+        106
+      ],
+      "points": [
+        110,
+        125,
+        131,
+        138,
+        144,
+        150
+      ]
+    },
+    {
+      "table_header": "5054",
+      "display_axis": "x",
+      "axis_header": "505C",
+      "selector_byte": "40",
+      "step_start": "505E",
+      "step_end": "5062",
+      "count": 5,
+      "steps": [
+        20,
+        10,
+        10,
+        20,
+        116
+      ],
+      "points": [
+        80,
+        100,
+        110,
+        120,
+        140
+      ]
+    },
+    {
+      "table_header": "5081",
+      "display_axis": "x",
+      "axis_header": "5081",
+      "selector_byte": "3B",
+      "step_start": "5083",
+      "step_end": "508C",
+      "count": 10,
+      "steps": [
+        5,
+        9,
+        3,
+        3,
+        4,
+        3,
+        3,
+        6,
+        3,
+        106
+      ],
+      "points": [
+        111,
+        116,
+        125,
+        128,
+        131,
+        135,
+        138,
+        141,
+        147,
+        150
+      ]
+    },
+    {
+      "table_header": "5097",
+      "display_axis": "y",
+      "axis_header": "5097",
+      "selector_byte": "3B",
+      "step_start": "5099",
+      "step_end": "50A4",
+      "count": 12,
+      "steps": [
+        3,
+        4,
+        4,
+        8,
+        9,
+        16,
+        24,
+        21,
+        24,
+        39,
+        22,
+        81
+      ],
+      "points": [
+        1,
+        4,
+        8,
+        12,
+        20,
+        29,
+        45,
+        69,
+        90,
+        114,
+        153,
+        175
+      ]
+    },
+    {
+      "table_header": "5097",
+      "display_axis": "x",
+      "axis_header": "50A5",
+      "selector_byte": "36",
+      "step_start": "50A7",
+      "step_end": "50AD",
+      "count": 7,
+      "steps": [
+        29,
+        30,
+        29,
+        30,
+        29,
+        7,
+        14
+      ],
+      "points": [
+        88,
+        117,
+        147,
+        176,
+        206,
+        235,
+        242
+      ]
+    },
+    {
+      "table_header": "5102",
+      "display_axis": "x",
+      "axis_header": "5102",
+      "selector_byte": "3B",
+      "step_start": "5104",
+      "step_end": "5107",
+      "count": 4,
+      "steps": [
+        16,
+        48,
+        12,
+        116
+      ],
+      "points": [
+        64,
+        80,
+        128,
+        140
+      ]
+    },
+    {
+      "table_header": "510C",
+      "display_axis": "x",
+      "axis_header": "510C",
+      "selector_byte": "3B",
+      "step_start": "510E",
+      "step_end": "5111",
+      "count": 4,
+      "steps": [
+        27,
+        28,
+        27,
+        121
+      ],
+      "points": [
+        53,
+        80,
+        108,
+        135
+      ]
+    },
+    {
+      "table_header": "5116",
+      "display_axis": "x",
+      "axis_header": "5116",
+      "selector_byte": "38",
+      "step_start": "5118",
+      "step_end": "511C",
+      "count": 5,
+      "steps": [
+        75,
+        2,
+        20,
+        6,
+        149
+      ],
+      "points": [
+        4,
+        79,
+        81,
+        101,
+        107
+      ]
+    },
+    {
+      "table_header": "5122",
+      "display_axis": "y",
+      "axis_header": "5122",
+      "selector_byte": "3B",
+      "step_start": "5124",
+      "step_end": "5129",
+      "count": 6,
+      "steps": [
+        5,
+        5,
+        20,
+        8,
+        18,
+        168
+      ],
+      "points": [
+        32,
+        37,
+        42,
+        62,
+        70,
+        88
+      ]
+    },
+    {
+      "table_header": "5122",
+      "display_axis": "x",
+      "axis_header": "512A",
+      "selector_byte": "40",
+      "step_start": "512C",
+      "step_end": "5131",
+      "count": 6,
+      "steps": [
+        6,
+        34,
+        17,
+        15,
+        20,
+        136
+      ],
+      "points": [
+        28,
+        34,
+        68,
+        85,
+        100,
+        120
+      ]
+    },
+    {
+      "table_header": "5156",
+      "display_axis": "x",
+      "axis_header": "5156",
+      "selector_byte": "38",
+      "step_start": "5158",
+      "step_end": "515C",
+      "count": 5,
+      "steps": [
+        1,
+        31,
+        1,
+        34,
+        108
+      ],
+      "points": [
+        81,
+        82,
+        113,
+        114,
+        148
+      ]
+    },
+    {
+      "table_header": "5162",
+      "display_axis": "x",
+      "axis_header": "5162",
+      "selector_byte": "38",
+      "step_start": "5164",
+      "step_end": "516D",
+      "count": 10,
+      "steps": [
+        64,
+        4,
+        12,
+        5,
+        28,
+        22,
+        7,
+        28,
+        8,
+        65
+      ],
+      "points": [
+        13,
+        77,
+        81,
+        93,
+        98,
+        126,
+        148,
+        155,
+        183,
+        191
+      ]
+    },
+    {
+      "table_header": "5178",
+      "display_axis": "y",
+      "axis_header": "5178",
+      "selector_byte": "3B",
+      "step_start": "517A",
+      "step_end": "5185",
+      "count": 12,
+      "steps": [
+        11,
+        10,
+        9,
+        10,
+        21,
+        19,
+        5,
+        3,
+        17,
+        13,
+        12,
+        106
+      ],
+      "points": [
+        20,
+        31,
+        41,
+        50,
+        60,
+        81,
+        100,
+        105,
+        108,
+        125,
+        138,
+        150
+      ]
+    },
+    {
+      "table_header": "5178",
+      "display_axis": "x",
+      "axis_header": "5186",
+      "selector_byte": "40",
+      "step_start": "5188",
+      "step_end": "518E",
+      "count": 7,
+      "steps": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        116
+      ],
+      "points": [
+        80,
+        90,
+        100,
+        110,
+        120,
+        130,
+        140
+      ]
+    },
+    {
+      "table_header": "51E3",
+      "display_axis": "x",
+      "axis_header": "51E3",
+      "selector_byte": "3B",
+      "step_start": "51E5",
+      "step_end": "51F4",
+      "count": 16,
+      "steps": [
+        11,
+        6,
+        10,
+        15,
+        9,
+        12,
+        12,
+        4,
+        8,
+        3,
+        10,
+        9,
+        11,
+        5,
+        7,
+        106
+      ],
+      "points": [
+        18,
+        29,
+        35,
+        45,
+        60,
+        69,
+        81,
+        93,
+        97,
+        105,
+        108,
+        118,
+        127,
+        138,
+        143,
+        150
+      ]
+    },
+    {
+      "table_header": "5205",
+      "display_axis": "y",
+      "axis_header": "5205",
+      "selector_byte": "3B",
+      "step_start": "5207",
+      "step_end": "520E",
+      "count": 8,
+      "steps": [
+        15,
+        6,
+        7,
+        3,
+        3,
+        3,
+        3,
+        106
+      ],
+      "points": [
+        110,
+        125,
+        131,
+        138,
+        141,
+        144,
+        147,
+        150
+      ]
+    },
+    {
+      "table_header": "5205",
+      "display_axis": "x",
+      "axis_header": "520F",
+      "selector_byte": "40",
+      "step_start": "5211",
+      "step_end": "5218",
+      "count": 8,
+      "steps": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        106
+      ],
+      "points": [
+        80,
+        90,
+        100,
+        110,
+        120,
+        130,
+        140,
+        150
+      ]
+    },
+    {
+      "table_header": "5259",
+      "display_axis": "x",
+      "axis_header": "5259",
+      "selector_byte": "3B",
+      "step_start": "525B",
+      "step_end": "525E",
+      "count": 4,
+      "steps": [
+        20,
+        20,
+        20,
+        146
+      ],
+      "points": [
+        50,
+        70,
+        90,
+        110
+      ]
+    },
+    {
+      "table_header": "5263",
+      "display_axis": "y",
+      "axis_header": "5263",
+      "selector_byte": "37",
+      "step_start": "5265",
+      "step_end": "5268",
+      "count": 4,
+      "steps": [
+        47,
+        39,
+        118,
+        48
+      ],
+      "points": [
+        4,
+        51,
+        90,
+        208
+      ]
+    },
+    {
+      "table_header": "5263",
+      "display_axis": "x",
+      "axis_header": "5269",
+      "selector_byte": "38",
+      "step_start": "526B",
+      "step_end": "526E",
+      "count": 4,
+      "steps": [
+        47,
+        39,
+        118,
+        48
+      ],
+      "points": [
+        4,
+        51,
+        90,
+        208
+      ]
+    },
+    {
+      "table_header": "527F",
+      "display_axis": "y",
+      "axis_header": "527F",
+      "selector_byte": "37",
+      "step_start": "5281",
+      "step_end": "5284",
+      "count": 4,
+      "steps": [
+        32,
+        8,
+        112,
+        22
+      ],
+      "points": [
+        82,
+        114,
+        122,
+        234
+      ]
+    },
+    {
+      "table_header": "527F",
+      "display_axis": "x",
+      "axis_header": "5285",
+      "selector_byte": "38",
+      "step_start": "5287",
+      "step_end": "528A",
+      "count": 4,
+      "steps": [
+        47,
+        63,
+        61,
+        81
+      ],
+      "points": [
+        4,
+        51,
+        114,
+        175
+      ]
+    },
+    {
+      "table_header": "529B",
+      "display_axis": "y",
+      "axis_header": "529B",
+      "selector_byte": "3B",
+      "step_start": "529D",
+      "step_end": "52A0",
+      "count": 4,
+      "steps": [
+        31,
+        33,
+        37,
+        131
+      ],
+      "points": [
+        24,
+        55,
+        88,
+        125
+      ]
+    },
+    {
+      "table_header": "529B",
+      "display_axis": "x",
+      "axis_header": "52A1",
+      "selector_byte": "37",
+      "step_start": "52A3",
+      "step_end": "52A4",
+      "count": 2,
+      "steps": [
+        79,
+        111
+      ],
+      "points": [
+        66,
+        145
+      ]
+    },
+    {
+      "table_header": "52AD",
+      "display_axis": "y",
+      "axis_header": "52AD",
+      "selector_byte": "3B",
+      "step_start": "52AF",
+      "step_end": "52B2",
+      "count": 4,
+      "steps": [
+        3,
+        14,
+        20,
+        206
+      ],
+      "points": [
+        13,
+        16,
+        30,
+        50
+      ]
+    },
+    {
+      "table_header": "52AD",
+      "display_axis": "x",
+      "axis_header": "52B3",
+      "selector_byte": "38",
+      "step_start": "52B5",
+      "step_end": "52BA",
+      "count": 6,
+      "steps": [
+        16,
+        31,
+        39,
+        29,
+        76,
+        61
+      ],
+      "points": [
+        4,
+        20,
+        51,
+        90,
+        119,
+        195
+      ]
+    },
+    {
+      "table_header": "52D3",
+      "display_axis": "y",
+      "axis_header": "52D3",
+      "selector_byte": "3B",
+      "step_start": "52D5",
+      "step_end": "52D8",
+      "count": 4,
+      "steps": [
+        20,
+        25,
+        45,
+        136
+      ],
+      "points": [
+        30,
+        50,
+        75,
+        120
+      ]
+    },
+    {
+      "table_header": "52D3",
+      "display_axis": "x",
+      "axis_header": "52D9",
+      "selector_byte": "38",
+      "step_start": "52DB",
+      "step_end": "52E0",
+      "count": 6,
+      "steps": [
+        16,
+        31,
+        39,
+        29,
+        76,
+        61
+      ],
+      "points": [
+        4,
+        20,
+        51,
+        90,
+        119,
+        195
+      ]
+    },
+    {
+      "table_header": "52F9",
+      "display_axis": "x",
+      "axis_header": "52F9",
+      "selector_byte": "38",
+      "step_start": "52FB",
+      "step_end": "5300",
+      "count": 6,
+      "steps": [
+        18,
+        29,
+        31,
+        32,
+        77,
+        65
+      ],
+      "points": [
+        4,
+        22,
+        51,
+        82,
+        114,
+        191
+      ]
+    },
+    {
+      "table_header": "5307",
+      "display_axis": "x",
+      "axis_header": "5307",
+      "selector_byte": "3B",
+      "step_start": "5309",
+      "step_end": "530B",
+      "count": 3,
+      "steps": [
+        3,
+        2,
+        243
+      ],
+      "points": [
+        8,
+        11,
+        13
+      ]
+    },
+    {
+      "table_header": "530F",
+      "display_axis": "x",
+      "axis_header": "530F",
+      "selector_byte": "38",
+      "step_start": "5311",
+      "step_end": "5316",
+      "count": 6,
+      "steps": [
+        16,
+        31,
+        31,
+        32,
+        85,
+        57
+      ],
+      "points": [
+        4,
+        20,
+        51,
+        82,
+        114,
+        199
+      ]
+    },
+    {
+      "table_header": "531D",
+      "display_axis": "x",
+      "axis_header": "531D",
+      "selector_byte": "38",
+      "step_start": "531F",
+      "step_end": "5324",
+      "count": 6,
+      "steps": [
+        16,
+        31,
+        31,
+        32,
+        62,
+        80
+      ],
+      "points": [
+        4,
+        20,
+        51,
+        82,
+        114,
+        176
+      ]
+    },
+    {
+      "table_header": "532B",
+      "display_axis": "x",
+      "axis_header": "532B",
+      "selector_byte": "A4",
+      "step_start": "532D",
+      "step_end": "5331",
+      "count": 5,
+      "steps": [
+        5,
+        5,
+        4,
+        29,
+        208
+      ],
+      "points": [
+        5,
+        10,
+        15,
+        19,
+        48
+      ]
+    },
+    {
+      "table_header": "5337",
+      "display_axis": "y",
+      "axis_header": "5337",
+      "selector_byte": "3B",
+      "step_start": "5339",
+      "step_end": "533C",
+      "count": 4,
+      "steps": [
+        31,
+        33,
+        37,
+        131
+      ],
+      "points": [
+        24,
+        55,
+        88,
+        125
+      ]
+    },
+    {
+      "table_header": "5337",
+      "display_axis": "x",
+      "axis_header": "533D",
+      "selector_byte": "37",
+      "step_start": "533F",
+      "step_end": "5340",
+      "count": 2,
+      "steps": [
+        79,
+        111
+      ],
+      "points": [
+        66,
+        145
+      ]
+    },
+    {
+      "table_header": "5349",
+      "display_axis": "y",
+      "axis_header": "5349",
+      "selector_byte": "3B",
+      "step_start": "534B",
+      "step_end": "534E",
+      "count": 4,
+      "steps": [
+        2,
+        14,
+        20,
+        206
+      ],
+      "points": [
+        14,
+        16,
+        30,
+        50
+      ]
+    },
+    {
+      "table_header": "5349",
+      "display_axis": "x",
+      "axis_header": "534F",
+      "selector_byte": "38",
+      "step_start": "5351",
+      "step_end": "5356",
+      "count": 6,
+      "steps": [
+        16,
+        31,
+        39,
+        29,
+        76,
+        61
+      ],
+      "points": [
+        4,
+        20,
+        51,
+        90,
+        119,
+        195
+      ]
+    },
+    {
+      "table_header": "536F",
+      "display_axis": "y",
+      "axis_header": "536F",
+      "selector_byte": "3B",
+      "step_start": "5371",
+      "step_end": "5374",
+      "count": 4,
+      "steps": [
+        20,
+        25,
+        45,
+        136
+      ],
+      "points": [
+        30,
+        50,
+        75,
+        120
+      ]
+    },
+    {
+      "table_header": "536F",
+      "display_axis": "x",
+      "axis_header": "5375",
+      "selector_byte": "38",
+      "step_start": "5377",
+      "step_end": "537C",
+      "count": 6,
+      "steps": [
+        16,
+        31,
+        39,
+        29,
+        76,
+        61
+      ],
+      "points": [
+        4,
+        20,
+        51,
+        90,
+        119,
+        195
+      ]
+    },
+    {
+      "table_header": "5395",
+      "display_axis": "x",
+      "axis_header": "5395",
+      "selector_byte": "38",
+      "step_start": "5397",
+      "step_end": "539C",
+      "count": 6,
+      "steps": [
+        18,
+        29,
+        31,
+        32,
+        77,
+        65
+      ],
+      "points": [
+        4,
+        22,
+        51,
+        82,
+        114,
+        191
+      ]
+    },
+    {
+      "table_header": "53A3",
+      "display_axis": "x",
+      "axis_header": "53A3",
+      "selector_byte": "A4",
+      "step_start": "53A5",
+      "step_end": "53A9",
+      "count": 5,
+      "steps": [
+        5,
+        5,
+        4,
+        29,
+        208
+      ],
+      "points": [
+        5,
+        10,
+        15,
+        19,
+        48
+      ]
+    },
+    {
+      "table_header": "53AF",
+      "display_axis": "x",
+      "axis_header": "53AF",
+      "selector_byte": "3B",
+      "step_start": "53B1",
+      "step_end": "53B4",
+      "count": 4,
+      "steps": [
+        25,
+        25,
+        50,
+        131
+      ],
+      "points": [
+        25,
+        50,
+        75,
+        125
+      ]
+    },
+    {
+      "table_header": "53B9",
+      "display_axis": "x",
+      "axis_header": "53B9",
+      "selector_byte": "40",
+      "step_start": "53BB",
+      "step_end": "53C0",
+      "count": 6,
+      "steps": [
+        10,
+        30,
+        20,
+        20,
+        20,
+        76
+      ],
+      "points": [
+        80,
+        90,
+        120,
+        140,
+        160,
+        180
+      ]
+    },
+    {
+      "table_header": "53C7",
+      "display_axis": "x",
+      "axis_header": "53C7",
+      "selector_byte": "3B",
+      "step_start": "53C9",
+      "step_end": "53CC",
+      "count": 4,
+      "steps": [
+        25,
+        25,
+        50,
+        131
+      ],
+      "points": [
+        25,
+        50,
+        75,
+        125
+      ]
+    },
+    {
+      "table_header": "53DD",
+      "display_axis": "x",
+      "axis_header": "53DD",
+      "selector_byte": "38",
+      "step_start": "53DF",
+      "step_end": "53E2",
+      "count": 4,
+      "steps": [
+        31,
+        31,
+        62,
+        112
+      ],
+      "points": [
+        20,
+        51,
+        82,
+        144
+      ]
+    },
+    {
+      "table_header": "53E7",
+      "display_axis": "x",
+      "axis_header": "53E7",
+      "selector_byte": "38",
+      "step_start": "53E9",
+      "step_end": "53EE",
+      "count": 6,
+      "steps": [
+        16,
+        31,
+        16,
+        47,
+        45,
+        97
+      ],
+      "points": [
+        4,
+        20,
+        51,
+        67,
+        114,
+        159
+      ]
+    },
+    {
+      "table_header": "53F5",
+      "display_axis": "x",
+      "axis_header": "53F5",
+      "selector_byte": "38",
+      "step_start": "53F7",
+      "step_end": "53FA",
+      "count": 4,
+      "steps": [
+        48,
+        78,
+        45,
+        81
+      ],
+      "points": [
+        4,
+        52,
+        130,
+        175
+      ]
+    },
+    {
+      "table_header": "53FF",
+      "display_axis": "x",
+      "axis_header": "53FF",
+      "selector_byte": "38",
+      "step_start": "5401",
+      "step_end": "5404",
+      "count": 4,
+      "steps": [
+        48,
+        78,
+        45,
+        81
+      ],
+      "points": [
+        4,
+        52,
+        130,
+        175
+      ]
+    },
+    {
+      "table_header": "5409",
+      "display_axis": "x",
+      "axis_header": "5409",
+      "selector_byte": "38",
+      "step_start": "540B",
+      "step_end": "540E",
+      "count": 4,
+      "steps": [
+        86,
+        29,
+        39,
+        98
+      ],
+      "points": [
+        4,
+        90,
+        119,
+        158
+      ]
+    },
+    {
+      "table_header": "5413",
+      "display_axis": "x",
+      "axis_header": "5413",
+      "selector_byte": "03",
+      "step_start": "5415",
+      "step_end": "5418",
+      "count": 4,
+      "steps": [
+        1,
+        8,
+        10,
+        236
+      ],
+      "points": [
+        1,
+        2,
+        10,
+        20
+      ]
+    },
+    {
+      "table_header": "541D",
+      "display_axis": "x",
+      "axis_header": "541D",
+      "selector_byte": "03",
+      "step_start": "541F",
+      "step_end": "5422",
+      "count": 4,
+      "steps": [
+        1,
+        10,
+        28,
+        216
+      ],
+      "points": [
+        1,
+        2,
+        12,
+        40
+      ]
+    },
+    {
+      "table_header": "5427",
+      "display_axis": "x",
+      "axis_header": "5427",
+      "selector_byte": "03",
+      "step_start": "5429",
+      "step_end": "542C",
+      "count": 4,
+      "steps": [
+        2,
+        2,
+        8,
+        240
+      ],
+      "points": [
+        4,
+        6,
+        8,
+        16
+      ]
+    },
+    {
+      "table_header": "5431",
+      "display_axis": "x",
+      "axis_header": "5431",
+      "selector_byte": "38",
+      "step_start": "5433",
+      "step_end": "5436",
+      "count": 4,
+      "steps": [
+        47,
+        63,
+        94,
+        48
+      ],
+      "points": [
+        4,
+        51,
+        114,
+        208
+      ]
+    },
+    {
+      "table_header": "543B",
+      "display_axis": "x",
+      "axis_header": "543B",
+      "selector_byte": "3B",
+      "step_start": "543D",
+      "step_end": "5440",
+      "count": 4,
+      "steps": [
+        25,
+        25,
+        25,
+        156
+      ],
+      "points": [
+        25,
+        50,
+        75,
+        100
+      ]
+    },
+    {
+      "table_header": "5445",
+      "display_axis": "x",
+      "axis_header": "5445",
+      "selector_byte": "38",
+      "step_start": "5447",
+      "step_end": "544A",
+      "count": 4,
+      "steps": [
+        31,
+        47,
+        93,
+        81
+      ],
+      "points": [
+        4,
+        35,
+        82,
+        175
+      ]
+    },
+    {
+      "table_header": "544F",
+      "display_axis": "x",
+      "axis_header": "544F",
+      "selector_byte": "38",
+      "step_start": "5451",
+      "step_end": "5454",
+      "count": 4,
+      "steps": [
+        31,
+        31,
+        62,
+        112
+      ],
+      "points": [
+        20,
+        51,
+        82,
+        144
+      ]
+    },
+    {
+      "table_header": "5459",
+      "display_axis": "x",
+      "axis_header": "5459",
+      "selector_byte": "03",
+      "step_start": "545B",
+      "step_end": "545E",
+      "count": 4,
+      "steps": [
+        1,
+        8,
+        10,
+        236
+      ],
+      "points": [
+        1,
+        2,
+        10,
+        20
+      ]
+    },
+    {
+      "table_header": "5463",
+      "display_axis": "x",
+      "axis_header": "5463",
+      "selector_byte": "03",
+      "step_start": "5465",
+      "step_end": "5468",
+      "count": 4,
+      "steps": [
+        1,
+        10,
+        28,
+        216
+      ],
+      "points": [
+        1,
+        2,
+        12,
+        40
+      ]
+    },
+    {
+      "table_header": "546D",
+      "display_axis": "x",
+      "axis_header": "546D",
+      "selector_byte": "03",
+      "step_start": "546F",
+      "step_end": "5472",
+      "count": 4,
+      "steps": [
+        2,
+        2,
+        8,
+        240
+      ],
+      "points": [
+        4,
+        6,
+        8,
+        16
+      ]
+    },
+    {
+      "table_header": "5477",
+      "display_axis": "x",
+      "axis_header": "5477",
+      "selector_byte": "36",
+      "step_start": "5479",
+      "step_end": "547D",
+      "count": 5,
+      "steps": [
+        44,
+        29,
+        30,
+        29,
+        21
+      ],
+      "points": [
+        103,
+        147,
+        176,
+        206,
+        235
+      ]
+    },
+    {
+      "table_header": "5483",
+      "display_axis": "y",
+      "axis_header": "5483",
+      "selector_byte": "38",
+      "step_start": "5485",
+      "step_end": "5489",
+      "count": 5,
+      "steps": [
+        31,
+        31,
+        36,
+        90,
+        48
+      ],
+      "points": [
+        20,
+        51,
+        82,
+        118,
+        208
+      ]
+    },
+    {
+      "table_header": "5483",
+      "display_axis": "x",
+      "axis_header": "548A",
+      "selector_byte": "37",
+      "step_start": "548C",
+      "step_end": "5490",
+      "count": 5,
+      "steps": [
+        31,
+        31,
+        32,
+        70,
+        72
+      ],
+      "points": [
+        20,
+        51,
+        82,
+        114,
+        184
+      ]
+    },
+    {
+      "table_header": "54AA",
+      "display_axis": "x",
+      "axis_header": "54AA",
+      "selector_byte": "38",
+      "step_start": "54AC",
+      "step_end": "54AF",
+      "count": 4,
+      "steps": [
+        31,
+        31,
+        62,
+        112
+      ],
+      "points": [
+        20,
+        51,
+        82,
+        144
+      ]
+    },
+    {
+      "table_header": "54B4",
+      "display_axis": "y",
+      "axis_header": "54B4",
+      "selector_byte": "3B",
+      "step_start": "54B6",
+      "step_end": "54BC",
+      "count": 7,
+      "steps": [
+        5,
+        10,
+        12,
+        18,
+        7,
+        25,
+        159
+      ],
+      "points": [
+        20,
+        25,
+        35,
+        47,
+        65,
+        72,
+        97
+      ]
+    },
+    {
+      "table_header": "54B4",
+      "display_axis": "x",
+      "axis_header": "54BD",
+      "selector_byte": "40",
+      "step_start": "54BF",
+      "step_end": "54C4",
+      "count": 6,
+      "steps": [
+        12,
+        14,
+        17,
+        21,
+        26,
+        128
+      ],
+      "points": [
+        38,
+        50,
+        64,
+        81,
+        102,
+        128
+      ]
+    },
+    {
+      "table_header": "54EF",
+      "display_axis": "y",
+      "axis_header": "54EF",
+      "selector_byte": "3B",
+      "step_start": "54F1",
+      "step_end": "54F4",
+      "count": 4,
+      "steps": [
+        27,
+        25,
+        25,
+        159
+      ],
+      "points": [
+        20,
+        47,
+        72,
+        97
+      ]
+    },
+    {
+      "table_header": "54EF",
+      "display_axis": "x",
+      "axis_header": "54F5",
+      "selector_byte": "40",
+      "step_start": "54F7",
+      "step_end": "54FC",
+      "count": 6,
+      "steps": [
+        12,
+        14,
+        17,
+        21,
+        26,
+        128
+      ],
+      "points": [
+        38,
+        50,
+        64,
+        81,
+        102,
+        128
+      ]
+    },
+    {
+      "table_header": "5515",
+      "display_axis": "y",
+      "axis_header": "5515",
+      "selector_byte": "3B",
+      "step_start": "5517",
+      "step_end": "551A",
+      "count": 4,
+      "steps": [
+        27,
+        25,
+        25,
+        159
+      ],
+      "points": [
+        20,
+        47,
+        72,
+        97
+      ]
+    },
+    {
+      "table_header": "5515",
+      "display_axis": "x",
+      "axis_header": "551B",
+      "selector_byte": "40",
+      "step_start": "551D",
+      "step_end": "5522",
+      "count": 6,
+      "steps": [
+        12,
+        14,
+        17,
+        21,
+        26,
+        128
+      ],
+      "points": [
+        38,
+        50,
+        64,
+        81,
+        102,
+        128
+      ]
+    },
+    {
+      "table_header": "553B",
+      "display_axis": "x",
+      "axis_header": "553B",
+      "selector_byte": "3B",
+      "step_start": "553D",
+      "step_end": "5542",
+      "count": 6,
+      "steps": [
+        13,
+        12,
+        6,
+        17,
+        3,
+        105
+      ],
+      "points": [
+        100,
+        113,
+        125,
+        131,
+        148,
+        151
+      ]
+    },
+    {
+      "table_header": "5549",
+      "display_axis": "y",
+      "axis_header": "5549",
+      "selector_byte": "3B",
+      "step_start": "554B",
+      "step_end": "554E",
+      "count": 4,
+      "steps": [
+        15,
+        15,
+        25,
+        181
+      ],
+      "points": [
+        20,
+        35,
+        50,
+        75
+      ]
+    },
+    {
+      "table_header": "5549",
+      "display_axis": "x",
+      "axis_header": "554F",
+      "selector_byte": "40",
+      "step_start": "5551",
+      "step_end": "5554",
+      "count": 4,
+      "steps": [
+        20,
+        20,
+        40,
+        136
+      ],
+      "points": [
+        40,
+        60,
+        80,
+        120
+      ]
+    },
+    {
+      "table_header": "5565",
+      "display_axis": "x",
+      "axis_header": "5565",
+      "selector_byte": "3B",
+      "step_start": "5567",
+      "step_end": "556A",
+      "count": 4,
+      "steps": [
+        5,
+        44,
+        48,
+        131
+      ],
+      "points": [
+        28,
+        33,
+        77,
+        125
+      ]
+    },
+    {
+      "table_header": "556F",
+      "display_axis": "x",
+      "axis_header": "556F",
+      "selector_byte": "3B",
+      "step_start": "5571",
+      "step_end": "5576",
+      "count": 6,
+      "steps": [
+        10,
+        13,
+        25,
+        25,
+        12,
+        156
+      ],
+      "points": [
+        15,
+        25,
+        38,
+        63,
+        88,
+        100
+      ]
+    },
+    {
+      "table_header": "557D",
+      "display_axis": "y",
+      "axis_header": "557D",
+      "selector_byte": "3B",
+      "step_start": "557F",
+      "step_end": "5584",
+      "count": 6,
+      "steps": [
+        5,
+        5,
+        12,
+        13,
+        25,
+        171
+      ],
+      "points": [
+        25,
+        30,
+        35,
+        47,
+        60,
+        85
+      ]
+    },
+    {
+      "table_header": "557D",
+      "display_axis": "x",
+      "axis_header": "5585",
+      "selector_byte": "40",
+      "step_start": "5587",
+      "step_end": "558C",
+      "count": 6,
+      "steps": [
+        25,
+        25,
+        11,
+        29,
+        37,
+        99
+      ],
+      "points": [
+        30,
+        55,
+        80,
+        91,
+        120,
+        157
+      ]
+    },
+    {
+      "table_header": "55B1",
+      "display_axis": "y",
+      "axis_header": "55B1",
+      "selector_byte": "3B",
+      "step_start": "55B3",
+      "step_end": "55B6",
+      "count": 4,
+      "steps": [
+        27,
+        25,
+        25,
+        159
+      ],
+      "points": [
+        20,
+        47,
+        72,
+        97
+      ]
+    },
+    {
+      "table_header": "55B1",
+      "display_axis": "x",
+      "axis_header": "55B7",
+      "selector_byte": "40",
+      "step_start": "55B9",
+      "step_end": "55BE",
+      "count": 6,
+      "steps": [
+        12,
+        14,
+        17,
+        21,
+        26,
+        128
+      ],
+      "points": [
+        38,
+        50,
+        64,
+        81,
+        102,
+        128
+      ]
+    },
+    {
+      "table_header": "55D7",
+      "display_axis": "x",
+      "axis_header": "55D7",
+      "selector_byte": "3B",
+      "step_start": "55D9",
+      "step_end": "55DE",
+      "count": 6,
+      "steps": [
+        25,
+        50,
+        13,
+        12,
+        25,
+        106
+      ],
+      "points": [
+        25,
+        50,
+        100,
+        113,
+        125,
+        150
+      ]
+    },
+    {
+      "table_header": "55E5",
+      "display_axis": "y",
+      "axis_header": "55E5",
+      "selector_byte": "3B",
+      "step_start": "55E7",
+      "step_end": "55EC",
+      "count": 6,
+      "steps": [
+        5,
+        5,
+        10,
+        20,
+        25,
+        171
+      ],
+      "points": [
+        20,
+        25,
+        30,
+        40,
+        60,
+        85
+      ]
+    },
+    {
+      "table_header": "55E5",
+      "display_axis": "x",
+      "axis_header": "55ED",
+      "selector_byte": "40",
+      "step_start": "55EF",
+      "step_end": "55F4",
+      "count": 6,
+      "steps": [
+        20,
+        20,
+        20,
+        30,
+        30,
+        106
+      ],
+      "points": [
+        30,
+        50,
+        70,
+        90,
+        120,
+        150
+      ]
+    },
+    {
+      "table_header": "5619",
+      "display_axis": "x",
+      "axis_header": "5619",
+      "selector_byte": "3B",
+      "step_start": "561B",
+      "step_end": "561E",
+      "count": 4,
+      "steps": [
+        15,
+        35,
+        50,
+        131
+      ],
+      "points": [
+        25,
+        40,
+        75,
+        125
+      ]
+    },
+    {
+      "table_header": "5623",
+      "display_axis": "x",
+      "axis_header": "5623",
+      "selector_byte": "3B",
+      "step_start": "5625",
+      "step_end": "5626",
+      "count": 2,
+      "steps": [
+        11,
+        239
+      ],
+      "points": [
+        6,
+        17
+      ]
+    },
+    {
+      "table_header": "5629",
+      "display_axis": "y",
+      "axis_header": "5629",
+      "selector_byte": "3B",
+      "step_start": "562B",
+      "step_end": "5632",
+      "count": 8,
+      "steps": [
+        3,
+        3,
+        7,
+        7,
+        8,
+        11,
+        31,
+        174
+      ],
+      "points": [
+        12,
+        15,
+        18,
+        25,
+        32,
+        40,
+        51,
+        82
+      ]
+    },
+    {
+      "table_header": "5629",
+      "display_axis": "x",
+      "axis_header": "5633",
+      "selector_byte": "40",
+      "step_start": "5635",
+      "step_end": "5637",
+      "count": 3,
+      "steps": [
+        20,
+        40,
+        136
+      ],
+      "points": [
+        60,
+        80,
+        120
+      ]
+    },
+    {
+      "table_header": "5650",
+      "display_axis": "x",
+      "axis_header": "5650",
+      "selector_byte": "3B",
+      "step_start": "5652",
+      "step_end": "5661",
+      "count": 16,
+      "steps": [
+        11,
+        6,
+        10,
+        15,
+        9,
+        12,
+        12,
+        4,
+        8,
+        2,
+        11,
+        9,
+        11,
+        5,
+        7,
+        106
+      ],
+      "points": [
+        18,
+        29,
+        35,
+        45,
+        60,
+        69,
+        81,
+        93,
+        97,
+        105,
+        107,
+        118,
+        127,
+        138,
+        143,
+        150
+      ]
+    },
+    {
+      "table_header": "5672",
+      "display_axis": "x",
+      "axis_header": "5672",
+      "selector_byte": "03",
+      "step_start": "5674",
+      "step_end": "5677",
+      "count": 4,
+      "steps": [
+        2,
+        6,
+        10,
+        236
+      ],
+      "points": [
+        2,
+        4,
+        10,
+        20
+      ]
+    },
+    {
+      "table_header": "567C",
+      "display_axis": "x",
+      "axis_header": "567C",
+      "selector_byte": "03",
+      "step_start": "567E",
+      "step_end": "5681",
+      "count": 4,
+      "steps": [
+        4,
+        6,
+        12,
+        232
+      ],
+      "points": [
+        2,
+        6,
+        12,
+        24
+      ]
+    },
+    {
+      "table_header": "5686",
+      "display_axis": "y",
+      "axis_header": "5686",
+      "selector_byte": "3B",
+      "step_start": "5688",
+      "step_end": "568B",
+      "count": 4,
+      "steps": [
+        6,
+        10,
+        13,
+        216
+      ],
+      "points": [
+        11,
+        17,
+        27,
+        40
+      ]
+    },
+    {
+      "table_header": "5686",
+      "display_axis": "x",
+      "axis_header": "568C",
+      "selector_byte": "40",
+      "step_start": "568E",
+      "step_end": "5690",
+      "count": 3,
+      "steps": [
+        34,
+        30,
+        132
+      ],
+      "points": [
+        60,
+        94,
+        124
+      ]
+    },
+    {
+      "table_header": "569D",
+      "display_axis": "x",
+      "axis_header": "569D",
+      "selector_byte": "3B",
+      "step_start": "569F",
+      "step_end": "56A2",
+      "count": 4,
+      "steps": [
+        15,
+        35,
+        50,
+        131
+      ],
+      "points": [
+        25,
+        40,
+        75,
+        125
+      ]
+    },
+    {
+      "table_header": "56A7",
+      "display_axis": "y",
+      "axis_header": "56A7",
+      "selector_byte": "3B",
+      "step_start": "56A9",
+      "step_end": "56AC",
+      "count": 4,
+      "steps": [
+        6,
+        10,
+        13,
+        216
+      ],
+      "points": [
+        11,
+        17,
+        27,
+        40
+      ]
+    },
+    {
+      "table_header": "56A7",
+      "display_axis": "x",
+      "axis_header": "56AD",
+      "selector_byte": "40",
+      "step_start": "56AF",
+      "step_end": "56B1",
+      "count": 3,
+      "steps": [
+        34,
+        30,
+        132
+      ],
+      "points": [
+        60,
+        94,
+        124
+      ]
+    },
+    {
+      "table_header": "56BE",
+      "display_axis": "x",
+      "axis_header": "56BE",
+      "selector_byte": "3B",
+      "step_start": "56C0",
+      "step_end": "56CF",
+      "count": 16,
+      "steps": [
+        11,
+        6,
+        10,
+        15,
+        9,
+        12,
+        12,
+        4,
+        8,
+        2,
+        11,
+        9,
+        11,
+        5,
+        7,
+        106
+      ],
+      "points": [
+        18,
+        29,
+        35,
+        45,
+        60,
+        69,
+        81,
+        93,
+        97,
+        105,
+        107,
+        118,
+        127,
+        138,
+        143,
+        150
+      ]
+    },
+    {
+      "table_header": "5E42",
+      "display_axis": "x",
+      "axis_header": "5E42",
+      "selector_byte": "3B",
+      "step_start": "5E44",
+      "step_end": "5E46",
+      "count": 3,
+      "steps": [
+        20,
+        60,
+        156
+      ],
+      "points": [
+        20,
+        40,
+        100
+      ]
+    },
+    {
+      "table_header": "5E4A",
+      "display_axis": "x",
+      "axis_header": "5E4A",
+      "selector_byte": "3B",
+      "step_start": "5E4C",
+      "step_end": "5E51",
+      "count": 6,
+      "steps": [
+        23,
+        15,
+        12,
+        28,
+        27,
+        126
+      ],
+      "points": [
+        25,
+        48,
+        63,
+        75,
+        103,
+        130
+      ]
+    },
+    {
+      "table_header": "5E58",
+      "display_axis": "y",
+      "axis_header": "5E58",
+      "selector_byte": "3B",
+      "step_start": "5E5A",
+      "step_end": "5E5F",
+      "count": 6,
+      "steps": [
+        10,
+        15,
+        13,
+        17,
+        38,
+        143
+      ],
+      "points": [
+        20,
+        30,
+        45,
+        58,
+        75,
+        113
+      ]
+    },
+    {
+      "table_header": "5E58",
+      "display_axis": "x",
+      "axis_header": "5E60",
+      "selector_byte": "30",
+      "step_start": "5E62",
+      "step_end": "5E68",
+      "count": 7,
+      "steps": [
+        10,
+        6,
+        16,
+        16,
+        32,
+        32,
+        144
+      ],
+      "points": [
+        0,
+        10,
+        16,
+        32,
+        48,
+        80,
+        112
+      ]
+    },
+    {
+      "table_header": "5E93",
+      "display_axis": "x",
+      "axis_header": "5E93",
+      "selector_byte": "3B",
+      "step_start": "5E95",
+      "step_end": "5E9A",
+      "count": 6,
+      "steps": [
+        23,
+        15,
+        12,
+        28,
+        27,
+        126
+      ],
+      "points": [
+        25,
+        48,
+        63,
+        75,
+        103,
+        130
+      ]
+    },
+    {
+      "table_header": "5EA1",
+      "display_axis": "x",
+      "axis_header": "5EA1",
+      "selector_byte": "3B",
+      "step_start": "5EA3",
+      "step_end": "5EAA",
+      "count": 8,
+      "steps": [
+        19,
+        7,
+        16,
+        24,
+        20,
+        32,
+        18,
+        103
+      ],
+      "points": [
+        17,
+        36,
+        43,
+        59,
+        83,
+        103,
+        135,
+        153
+      ]
+    },
+    {
+      "table_header": "5EB3",
+      "display_axis": "x",
+      "axis_header": "5EB3",
+      "selector_byte": "3B",
+      "step_start": "5EB5",
+      "step_end": "5EBC",
+      "count": 8,
+      "steps": [
+        23,
+        12,
+        18,
+        20,
+        20,
+        35,
+        12,
+        101
+      ],
+      "points": [
+        15,
+        38,
+        50,
+        68,
+        88,
+        108,
+        143,
+        155
+      ]
+    },
+    {
+      "table_header": "5EC5",
+      "display_axis": "x",
+      "axis_header": "5EC5",
+      "selector_byte": "3B",
+      "step_start": "5EC7",
+      "step_end": "5ECE",
+      "count": 8,
+      "steps": [
+        10,
+        13,
+        17,
+        8,
+        25,
+        27,
+        35,
+        106
+      ],
+      "points": [
+        15,
+        25,
+        38,
+        55,
+        63,
+        88,
+        115,
+        150
+      ]
+    },
+    {
+      "table_header": "5ED7",
+      "display_axis": "x",
+      "axis_header": "5ED7",
+      "selector_byte": "3B",
+      "step_start": "5ED9",
+      "step_end": "5EE0",
+      "count": 8,
+      "steps": [
+        11,
+        11,
+        10,
+        7,
+        25,
+        15,
+        50,
+        106
+      ],
+      "points": [
+        21,
+        32,
+        43,
+        53,
+        60,
+        85,
+        100,
+        150
+      ]
+    },
+    {
+      "table_header": "5EE9",
+      "display_axis": "x",
+      "axis_header": "5EE9",
+      "selector_byte": "3B",
+      "step_start": "5EEB",
+      "step_end": "5EF2",
+      "count": 8,
+      "steps": [
+        5,
+        4,
+        9,
+        17,
+        49,
+        25,
+        33,
+        98
+      ],
+      "points": [
+        16,
+        21,
+        25,
+        34,
+        51,
+        100,
+        125,
+        158
+      ]
+    },
+    {
+      "table_header": "5EFB",
+      "display_axis": "x",
+      "axis_header": "5EFB",
+      "selector_byte": "3B",
+      "step_start": "5EFD",
+      "step_end": "5F04",
+      "count": 8,
+      "steps": [
+        8,
+        22,
+        37,
+        8,
+        23,
+        13,
+        19,
+        106
+      ],
+      "points": [
+        20,
+        28,
+        50,
+        87,
+        95,
+        118,
+        131,
+        150
+      ]
+    },
+    {
+      "table_header": "5F0D",
+      "display_axis": "x",
+      "axis_header": "5F0D",
+      "selector_byte": "3B",
+      "step_start": "5F0F",
+      "step_end": "5F15",
+      "count": 7,
+      "steps": [
+        10,
+        15,
+        12,
+        15,
+        20,
+        10,
+        156
+      ],
+      "points": [
+        18,
+        28,
+        43,
+        55,
+        70,
+        90,
+        100
+      ]
+    },
+    {
+      "table_header": "5F1D",
+      "display_axis": "x",
+      "axis_header": "5F1D",
+      "selector_byte": "3B",
+      "step_start": "5F1F",
+      "step_end": "5F26",
+      "count": 8,
+      "steps": [
+        3,
+        31,
+        22,
+        3,
+        25,
+        50,
+        8,
+        98
+      ],
+      "points": [
+        16,
+        19,
+        50,
+        72,
+        75,
+        100,
+        150,
+        158
+      ]
+    },
+    {
+      "table_header": "5F2F",
+      "display_axis": "x",
+      "axis_header": "5F2F",
+      "selector_byte": "3B",
+      "step_start": "5F31",
+      "step_end": "5F38",
+      "count": 8,
+      "steps": [
+        10,
+        13,
+        17,
+        8,
+        25,
+        27,
+        35,
+        106
+      ],
+      "points": [
+        15,
+        25,
+        38,
+        55,
+        63,
+        88,
+        115,
+        150
+      ]
+    },
+    {
+      "table_header": "5F41",
+      "display_axis": "x",
+      "axis_header": "5F41",
+      "selector_byte": "3B",
+      "step_start": "5F43",
+      "step_end": "5F4A",
+      "count": 8,
+      "steps": [
+        10,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        106
+      ],
+      "points": [
+        20,
+        30,
+        50,
+        70,
+        90,
+        110,
+        130,
+        150
+      ]
+    },
+    {
+      "table_header": "5F53",
+      "display_axis": "x",
+      "axis_header": "5F53",
+      "selector_byte": "3B",
+      "step_start": "5F55",
+      "step_end": "5F5C",
+      "count": 8,
+      "steps": [
+        37,
+        31,
+        19,
+        25,
+        8,
+        11,
+        12,
+        100
+      ],
+      "points": [
+        13,
+        50,
+        81,
+        100,
+        125,
+        133,
+        144,
+        156
+      ]
+    },
+    {
+      "table_header": "5F65",
+      "display_axis": "x",
+      "axis_header": "5F65",
+      "selector_byte": "3B",
+      "step_start": "5F67",
+      "step_end": "5F6E",
+      "count": 8,
+      "steps": [
+        7,
+        5,
+        6,
+        7,
+        12,
+        38,
+        62,
+        106
+      ],
+      "points": [
+        13,
+        20,
+        25,
+        31,
+        38,
+        50,
+        88,
+        150
+      ]
+    },
+    {
+      "table_header": "5F77",
+      "display_axis": "x",
+      "axis_header": "5F77",
+      "selector_byte": "3B",
+      "step_start": "5F79",
+      "step_end": "5F80",
+      "count": 8,
+      "steps": [
+        10,
+        13,
+        17,
+        8,
+        25,
+        27,
+        35,
+        106
+      ],
+      "points": [
+        15,
+        25,
+        38,
+        55,
+        63,
+        88,
+        115,
+        150
+      ]
+    },
+    {
+      "table_header": "5F89",
+      "display_axis": "x",
+      "axis_header": "5F89",
+      "selector_byte": "3B",
+      "step_start": "5F8B",
+      "step_end": "5F92",
+      "count": 8,
+      "steps": [
+        10,
+        13,
+        17,
+        8,
+        25,
+        27,
+        35,
+        106
+      ],
+      "points": [
+        15,
+        25,
+        38,
+        55,
+        63,
+        88,
+        115,
+        150
+      ]
+    },
+    {
+      "table_header": "5F9B",
+      "display_axis": "x",
+      "axis_header": "5F9B",
+      "selector_byte": "3B",
+      "step_start": "5F9D",
+      "step_end": "5FA4",
+      "count": 8,
+      "steps": [
+        10,
+        13,
+        17,
+        8,
+        25,
+        27,
+        35,
+        106
+      ],
+      "points": [
+        15,
+        25,
+        38,
+        55,
+        63,
+        88,
+        115,
+        150
+      ]
+    },
+    {
+      "table_header": "5FAD",
+      "display_axis": "x",
+      "axis_header": "5FAD",
+      "selector_byte": "3B",
+      "step_start": "5FAF",
+      "step_end": "5FB6",
+      "count": 8,
+      "steps": [
+        3,
+        12,
+        22,
+        25,
+        25,
+        13,
+        12,
+        106
+      ],
+      "points": [
+        38,
+        41,
+        53,
+        75,
+        100,
+        125,
+        138,
+        150
+      ]
+    },
+    {
+      "table_header": "5FBF",
+      "display_axis": "x",
+      "axis_header": "5FBF",
+      "selector_byte": "3B",
+      "step_start": "5FC1",
+      "step_end": "5FC8",
+      "count": 8,
+      "steps": [
+        6,
+        16,
+        12,
+        22,
+        25,
+        25,
+        25,
+        106
+      ],
+      "points": [
+        19,
+        25,
+        41,
+        53,
+        75,
+        100,
+        125,
+        150
+      ]
+    },
+    {
+      "table_header": "5872",
+      "display_axis": "y",
+      "axis_header": "5872",
+      "selector_byte": "3B",
+      "step_start": "5874",
+      "step_end": "587F",
+      "count": 12,
+      "steps": [
+        6,
+        8,
+        5,
+        15,
+        14,
+        7,
+        16,
+        14,
+        10,
+        15,
+        23,
+        103
+      ],
+      "points": [
+        20,
+        26,
+        34,
+        39,
+        54,
+        68,
+        75,
+        91,
+        105,
+        115,
+        130,
+        153
+      ]
+    },
+    {
+      "table_header": "5872",
+      "display_axis": "x",
+      "axis_header": "5880",
+      "selector_byte": "40",
+      "step_start": "5882",
+      "step_end": "5888",
+      "count": 7,
+      "steps": [
+        12,
+        14,
+        10,
+        12,
+        28,
+        20,
+        56
+      ],
+      "points": [
+        104,
+        116,
+        130,
+        140,
+        152,
+        180,
+        200
+      ]
+    },
+    {
+      "table_header": "58DD",
+      "display_axis": "y",
+      "axis_header": "58DD",
+      "selector_byte": "3B",
+      "step_start": "58DF",
+      "step_end": "58EA",
+      "count": 12,
+      "steps": [
+        6,
+        8,
+        5,
+        15,
+        14,
+        7,
+        16,
+        14,
+        10,
+        15,
+        23,
+        103
+      ],
+      "points": [
+        20,
+        26,
+        34,
+        39,
+        54,
+        68,
+        75,
+        91,
+        105,
+        115,
+        130,
+        153
+      ]
+    },
+    {
+      "table_header": "58DD",
+      "display_axis": "x",
+      "axis_header": "58EB",
+      "selector_byte": "40",
+      "step_start": "58ED",
+      "step_end": "58F2",
+      "count": 6,
+      "steps": [
+        18,
+        12,
+        14,
+        22,
+        12,
+        152
+      ],
+      "points": [
+        26,
+        44,
+        56,
+        70,
+        92,
+        104
+      ]
+    },
+    {
+      "table_header": "593B",
+      "display_axis": "y",
+      "axis_header": "593B",
+      "selector_byte": "3B",
+      "step_start": "593D",
+      "step_end": "5948",
+      "count": 12,
+      "steps": [
+        6,
+        8,
+        5,
+        15,
+        14,
+        7,
+        16,
+        14,
+        10,
+        15,
+        23,
+        103
+      ],
+      "points": [
+        20,
+        26,
+        34,
+        39,
+        54,
+        68,
+        75,
+        91,
+        105,
+        115,
+        130,
+        153
+      ]
+    },
+    {
+      "table_header": "593B",
+      "display_axis": "x",
+      "axis_header": "5949",
+      "selector_byte": "40",
+      "step_start": "594B",
+      "step_end": "5951",
+      "count": 7,
+      "steps": [
+        12,
+        14,
+        10,
+        12,
+        28,
+        20,
+        56
+      ],
+      "points": [
+        104,
+        116,
+        130,
+        140,
+        152,
+        180,
+        200
+      ]
+    },
+    {
+      "table_header": "59A6",
+      "display_axis": "y",
+      "axis_header": "59A6",
+      "selector_byte": "3B",
+      "step_start": "59A8",
+      "step_end": "59B3",
+      "count": 12,
+      "steps": [
+        6,
+        8,
+        5,
+        15,
+        14,
+        7,
+        16,
+        14,
+        10,
+        15,
+        23,
+        103
+      ],
+      "points": [
+        20,
+        26,
+        34,
+        39,
+        54,
+        68,
+        75,
+        91,
+        105,
+        115,
+        130,
+        153
+      ]
+    },
+    {
+      "table_header": "59A6",
+      "display_axis": "x",
+      "axis_header": "59B4",
+      "selector_byte": "40",
+      "step_start": "59B6",
+      "step_end": "59BB",
+      "count": 6,
+      "steps": [
+        18,
+        12,
+        14,
+        22,
+        12,
+        152
+      ],
+      "points": [
+        26,
+        44,
+        56,
+        70,
+        92,
+        104
+      ]
+    },
+    {
+      "table_header": "5A04",
+      "display_axis": "y",
+      "axis_header": "5A04",
+      "selector_byte": "3B",
+      "step_start": "5A06",
+      "step_end": "5A11",
+      "count": 12,
+      "steps": [
+        6,
+        8,
+        5,
+        15,
+        14,
+        7,
+        16,
+        14,
+        10,
+        15,
+        23,
+        103
+      ],
+      "points": [
+        20,
+        26,
+        34,
+        39,
+        54,
+        68,
+        75,
+        91,
+        105,
+        115,
+        130,
+        153
+      ]
+    },
+    {
+      "table_header": "5A04",
+      "display_axis": "x",
+      "axis_header": "5A12",
+      "selector_byte": "40",
+      "step_start": "5A14",
+      "step_end": "5A1A",
+      "count": 7,
+      "steps": [
+        12,
+        14,
+        10,
+        12,
+        28,
+        20,
+        56
+      ],
+      "points": [
+        104,
+        116,
+        130,
+        140,
+        152,
+        180,
+        200
+      ]
+    },
+    {
+      "table_header": "5A6F",
+      "display_axis": "y",
+      "axis_header": "5A6F",
+      "selector_byte": "3B",
+      "step_start": "5A71",
+      "step_end": "5A7C",
+      "count": 12,
+      "steps": [
+        6,
+        8,
+        5,
+        15,
+        14,
+        7,
+        16,
+        14,
+        10,
+        15,
+        23,
+        103
+      ],
+      "points": [
+        20,
+        26,
+        34,
+        39,
+        54,
+        68,
+        75,
+        91,
+        105,
+        115,
+        130,
+        153
+      ]
+    },
+    {
+      "table_header": "5A6F",
+      "display_axis": "x",
+      "axis_header": "5A7D",
+      "selector_byte": "40",
+      "step_start": "5A7F",
+      "step_end": "5A84",
+      "count": 6,
+      "steps": [
+        18,
+        12,
+        14,
+        22,
+        12,
+        152
+      ],
+      "points": [
+        26,
+        44,
+        56,
+        70,
+        92,
+        104
+      ]
+    },
+    {
+      "table_header": "5BF4",
+      "display_axis": "y",
+      "axis_header": "5BF4",
+      "selector_byte": "3B",
+      "step_start": "5BF6",
+      "step_end": "5C05",
+      "count": 16,
+      "steps": [
+        5,
+        8,
+        10,
+        9,
+        10,
+        9,
+        12,
+        19,
+        5,
+        2,
+        7,
+        11,
+        6,
+        7,
+        12,
+        106
+      ],
+      "points": [
+        18,
+        23,
+        31,
+        41,
+        50,
+        60,
+        69,
+        81,
+        100,
+        105,
+        107,
+        114,
+        125,
+        131,
+        138,
+        150
+      ]
+    },
+    {
+      "table_header": "5BF4",
+      "display_axis": "x",
+      "axis_header": "5C06",
+      "selector_byte": "40",
+      "step_start": "5C08",
+      "step_end": "5C10",
+      "count": 9,
+      "steps": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        5,
+        10,
+        101
+      ],
+      "points": [
+        80,
+        90,
+        100,
+        110,
+        120,
+        130,
+        140,
+        145,
+        155
+      ]
+    },
+    {
+      "table_header": "5CA1",
+      "display_axis": "y",
+      "axis_header": "5CA1",
+      "selector_byte": "3B",
+      "step_start": "5CA3",
+      "step_end": "5CB2",
+      "count": 16,
+      "steps": [
+        5,
+        8,
+        10,
+        9,
+        10,
+        9,
+        12,
+        19,
+        5,
+        2,
+        7,
+        11,
+        6,
+        7,
+        12,
+        106
+      ],
+      "points": [
+        18,
+        23,
+        31,
+        41,
+        50,
+        60,
+        69,
+        81,
+        100,
+        105,
+        107,
+        114,
+        125,
+        131,
+        138,
+        150
+      ]
+    },
+    {
+      "table_header": "5CA1",
+      "display_axis": "x",
+      "axis_header": "5CB3",
+      "selector_byte": "40",
+      "step_start": "5CB5",
+      "step_end": "5CBA",
+      "count": 6,
+      "steps": [
+        10,
+        10,
+        10,
+        8,
+        7,
+        176
+      ],
+      "points": [
+        35,
+        45,
+        55,
+        65,
+        73,
+        80
+      ]
+    },
+    {
+      "table_header": "5D1B",
+      "display_axis": "y",
+      "axis_header": "5D1B",
+      "selector_byte": "3B",
+      "step_start": "5D1D",
+      "step_end": "5D2C",
+      "count": 16,
+      "steps": [
+        5,
+        8,
+        10,
+        9,
+        10,
+        9,
+        12,
+        19,
+        5,
+        2,
+        7,
+        11,
+        6,
+        7,
+        12,
+        106
+      ],
+      "points": [
+        18,
+        23,
+        31,
+        41,
+        50,
+        60,
+        69,
+        81,
+        100,
+        105,
+        107,
+        114,
+        125,
+        131,
+        138,
+        150
+      ]
+    },
+    {
+      "table_header": "5D1B",
+      "display_axis": "x",
+      "axis_header": "5D2D",
+      "selector_byte": "40",
+      "step_start": "5D2F",
+      "step_end": "5D37",
+      "count": 9,
+      "steps": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        5,
+        10,
+        101
+      ],
+      "points": [
+        80,
+        90,
+        100,
+        110,
+        120,
+        130,
+        140,
+        145,
+        155
+      ]
+    },
+    {
+      "table_header": "5DC8",
+      "display_axis": "y",
+      "axis_header": "5DC8",
+      "selector_byte": "3B",
+      "step_start": "5DCA",
+      "step_end": "5DD9",
+      "count": 16,
+      "steps": [
+        5,
+        8,
+        10,
+        9,
+        10,
+        9,
+        12,
+        19,
+        5,
+        2,
+        7,
+        11,
+        6,
+        7,
+        12,
+        106
+      ],
+      "points": [
+        18,
+        23,
+        31,
+        41,
+        50,
+        60,
+        69,
+        81,
+        100,
+        105,
+        107,
+        114,
+        125,
+        131,
+        138,
+        150
+      ]
+    },
+    {
+      "table_header": "5DC8",
+      "display_axis": "x",
+      "axis_header": "5DDA",
+      "selector_byte": "40",
+      "step_start": "5DDC",
+      "step_end": "5DE1",
+      "count": 6,
+      "steps": [
+        10,
+        10,
+        10,
+        8,
+        7,
+        176
+      ],
+      "points": [
+        35,
+        45,
+        55,
+        65,
+        73,
+        80
+      ]
+    }
+  ]
+}

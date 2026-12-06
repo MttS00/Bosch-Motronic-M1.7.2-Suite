@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+private/
+*.bin
+*.BIN
+*.dll
+*.DLL
+*.prg
+*.PRG
+*.ipo
+*.IPO

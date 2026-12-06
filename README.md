@@ -14,6 +14,9 @@ The directly read ROM has SUM16 **`B51F`**, confirming the aggregate previously 
 
 | Goal | Document |
 |---|---|
+| Trace the ADS setup and INPA experiments | [ADS documentation index](docs/ads-interface/README.md) |
+| Find current source versions and test releases | [Software and XDF versions](docs/RELEASES.md) |
+| Evaluate the latest SW914 definitions | [TunerPro TEST v12](research/xdf-sw914-v12/README.md) |
 | Repeat the successful extraction | [Setup and ROM extraction](docs/SETUP_AND_EXTRACTION.md) |
 | Understand the failures and successful fix | [Experiment history](docs/EXPERIMENTS.md) |
 | Reproduce the exact DLL patch | [ADS DLL patch](docs/API32_PATCH.md) |
@@ -25,14 +28,16 @@ The directly read ROM has SUM16 **`B51F`**, confirming the aggregate previously 
 ## Repository layout
 
 - `src/rom-reader-ads/`: v1.3 English C# reader, Windows launcher and CLR configuration, based on the hardware-tested v1.2 reader. See the [English reader update](docs/ROM_READER_ENGLISH.md).
-- `tools/`: Python 3.8+ patch reproducer and read-only capture verifier; standard library only.
+- `tools/`: Python patch and capture verification utilities, plus INPA capture and local test wrappers.
+- `src/logger/` and `src/log-viewer/`: Windows source releases for raw/converted ADS logging and offline CSV viewing.
+- `research/rom-sw914-v1.3/` and `research/xdf-sw914-v12/`: captured-ROM research and the latest candidate Test XDF, with a raw reference.
 - `research/xdf-sw914-v9/`: unchanged research snapshot: XDF with 183 tables / 47 scalar definitions, checksum plugin 1.1.0, plugin source, audits and research scripts.
 - `legacy/rom-reader-python-v0.5/`: earlier Python/Tkinter serial/BMR1 prototype and tests. It is not the successful extraction method.
 - `evidence/`: hashes, measured validation results and a sanitized extract of the initial failed handshake.
 - `tests/`: offline rejection tests for the new packaging tools.
 - `.github/workflows/`: offline checks and a Windows x86 build check; no vehicle is accessed by CI.
 
-The separate **private archive** contains original/modified runtime DLLs, ECU dumps, diagnostic PRGs/IPOs, full logs, configurations, photos and earlier release archives. It is not part of this source tree. No GitHub repository has been created or published by this package.
+The separate **private archive** contains original/modified runtime DLLs, ECU dumps, diagnostic PRGs/IPOs, full logs, configurations, photos and earlier release archives. It is not part of this source tree.
 
 ## Known-good session
 

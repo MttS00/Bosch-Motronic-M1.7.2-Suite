@@ -1,0 +1,145 @@
+{
+  "component": "Mappa B16 Logger",
+  "version": "1.2",
+  "date": "2026-12-06",
+  "base_archive_sha256": "c66b632e86902d72f431e1984112fd58375ae533a57ccf222bd9845fd03d43d3",
+  "raw_method": "Exact per-job XSEND trace buffers; no inverse formula or extra ECU query",
+  "csv_original_columns": 12,
+  "csv_appended_columns": 15,
+  "gui_columns_and_result_renderer_unchanged": true,
+  "patched_dll_unchanged": true,
+  "prg_unchanged": true,
+  "x86_winforms_compile": "PASS (Mono mcs 6.12.0.199)",
+  "offline_checks_with_optional_recorded_trace_fixture": 106,
+  "self_contained_offline_checks": 104,
+  "analog_profiles_checked_against_prg_disassembly": [
+    {
+      "job": "STATUS_MOTORDREHZAHL",
+      "matrix_name": "Motordrehzahl",
+      "source": "RAM",
+      "address": "0x003C",
+      "order": "--"
+    },
+    {
+      "job": "STATUS_MOTORTEMPERATUR",
+      "matrix_name": "Motortemperatur",
+      "source": "RAM",
+      "address": "0x0038",
+      "order": "--"
+    },
+    {
+      "job": "STATUS_AN_LUFTTEMPERATUR",
+      "matrix_name": "Ansauglufttemp",
+      "source": "RAM",
+      "address": "0x0037",
+      "order": "--"
+    },
+    {
+      "job": "STATUS_UBATT",
+      "matrix_name": "Ubatt",
+      "source": "RAM",
+      "address": "0x0036",
+      "order": "--"
+    },
+    {
+      "job": "STATUS_ZUENDWINKEL",
+      "matrix_name": "ZW",
+      "source": "RAM",
+      "address": "0x0050",
+      "order": "--"
+    },
+    {
+      "job": "STATUS_LAST",
+      "matrix_name": "Last",
+      "source": "RAM",
+      "address": "0x0040",
+      "order": "--"
+    },
+    {
+      "job": "STATUS_GESCHWINDIGKEIT",
+      "matrix_name": "Geschwindigkeit",
+      "source": "RAM",
+      "address": "0x00A4",
+      "order": "--"
+    },
+    {
+      "job": "STATUS_DKP",
+      "matrix_name": "DKP_%",
+      "source": "RAM",
+      "address": "0x0036",
+      "order": "--"
+    },
+    {
+      "job": "STATUS_DKP_VOLT",
+      "matrix_name": "DKP_V",
+      "source": "ADC",
+      "address": "0x0004",
+      "order": "HL"
+    },
+    {
+      "job": "STATUS_LMM",
+      "matrix_name": "LMM",
+      "source": "RAM",
+      "address": "0x00B3",
+      "order": "--"
+    },
+    {
+      "job": "STATUS_LMM_VOLT",
+      "matrix_name": "LMM_V",
+      "source": "ADC",
+      "address": "0x0000",
+      "order": "HL"
+    },
+    {
+      "job": "STATUS_L_SONDE",
+      "matrix_name": "L_Sonde",
+      "source": "ADC",
+      "address": "0x0005",
+      "order": "HL"
+    },
+    {
+      "job": "STATUS_INT",
+      "matrix_name": "INT",
+      "source": "RAM",
+      "address": "0x0211",
+      "order": "--"
+    },
+    {
+      "job": "STATUS_ADD",
+      "matrix_name": "ADD",
+      "source": "RAM",
+      "address": "0x0207",
+      "order": "--"
+    },
+    {
+      "job": "STATUS_MUL",
+      "matrix_name": "MUL",
+      "source": "RAM",
+      "address": "0x0201",
+      "order": "--"
+    },
+    {
+      "job": "STATUS_TEV",
+      "matrix_name": "TEV",
+      "source": "RAM",
+      "address": "0x0262",
+      "order": "--"
+    },
+    {
+      "job": "STATUS_LL_LUFTBEDARF",
+      "matrix_name": "XQSOLL",
+      "source": "RAM",
+      "address": "0x0248",
+      "order": "--"
+    }
+  ],
+  "digital_request_checked_against_prg_disassembly": true,
+  "digital_bits_fixture_checked": true,
+  "new_hardware_test": false,
+  "windows_runtime_test": false,
+  "notes": [
+    "The historical trace fixture used another PRG; its request was adapted for a parser syntax check only.",
+    "Runtime DLL and PRG are supplied privately as in v1.1. No new transport/USB synchronization fix is claimed.",
+    "The launcher compiles locally on Windows; the validation build executable is not included."
+  ]
+}

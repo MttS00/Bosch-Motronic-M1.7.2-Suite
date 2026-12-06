@@ -1,0 +1,303 @@
+{
+  "source_file": "m43-20261206-154019.csv",
+  "source_sha256": "b1409e2da17731de7bcd2414e4ff6373009a37af4ca84aff2ef4045b4cb77807",
+  "duplicate_attachment_identical": true,
+  "total_rows": 583,
+  "job_status_counts": {
+    "OKAY": 583
+  },
+  "raw_status_counts": {
+    "NOT_APPLICABLE": 12,
+    "CAPTURED": 571
+  },
+  "verified_from_request_and_response_bytes": {
+    "analog_rows": 361,
+    "RAM_rows": 298,
+    "ADC_rows": 63,
+    "digital_rows": 210
+  },
+  "digital_prg_bit_disagreements": {
+    "STATUS_SONDENHEIZUNG_EIN": 3
+  },
+  "analog_diagnostic_conversion_max_allowed_absolute_error": 5e-05,
+  "analog_channels": {
+    "STATUS_MOTORDREHZAHL": {
+      "count": 22,
+      "formula": "10*raw+(0)",
+      "declared_unit": "1/min",
+      "address": "0x003c",
+      "order": "--",
+      "raw_max": 190,
+      "raw_min": 0,
+      "converted_max": 1900.0,
+      "converted_min": 0.0
+    },
+    "STATUS_MOTORTEMPERATUR": {
+      "count": 22,
+      "formula": "0.65*raw+(-32.5)",
+      "declared_unit": "Grad C",
+      "address": "0x0038",
+      "order": "--",
+      "raw_max": 127,
+      "raw_min": 0,
+      "converted_max": 50.05,
+      "converted_min": -32.5
+    },
+    "STATUS_AN_LUFTTEMPERATUR": {
+      "count": 22,
+      "formula": "0.65*raw+(-33.5)",
+      "declared_unit": "Grad C",
+      "address": "0x0037",
+      "order": "--",
+      "raw_max": 71,
+      "raw_min": 0,
+      "converted_max": 12.65,
+      "converted_min": -33.5
+    },
+    "STATUS_UBATT": {
+      "count": 22,
+      "formula": "0.0944*raw+(0)",
+      "declared_unit": "V",
+      "address": "0x0036",
+      "order": "--",
+      "raw_max": 208,
+      "raw_min": 0,
+      "converted_max": 19.6352,
+      "converted_min": 0.0
+    },
+    "STATUS_ZUENDWINKEL": {
+      "count": 21,
+      "formula": "-0.75*raw+(108)",
+      "declared_unit": "[Grad KW]",
+      "address": "0x0050",
+      "order": "--",
+      "raw_max": 122,
+      "raw_min": 0,
+      "converted_max": 108.0,
+      "converted_min": 16.5
+    },
+    "STATUS_LAST": {
+      "count": 21,
+      "formula": "0.050*raw+(0)",
+      "declared_unit": "ms",
+      "address": "0x0040",
+      "order": "--",
+      "raw_max": 70,
+      "raw_min": 0,
+      "converted_max": 3.5,
+      "converted_min": 0.0
+    },
+    "STATUS_GESCHWINDIGKEIT": {
+      "count": 21,
+      "formula": "1.102*raw+(0)",
+      "declared_unit": "km/h",
+      "address": "0x00A4",
+      "order": "--",
+      "raw_max": 0,
+      "raw_min": 0,
+      "converted_max": 0.0,
+      "converted_min": 0.0
+    },
+    "STATUS_DKP": {
+      "count": 21,
+      "formula": "0.00488*raw+(0)",
+      "declared_unit": "%",
+      "address": "0x0036",
+      "order": "--",
+      "raw_max": 208,
+      "raw_min": 0,
+      "converted_max": 1.01504,
+      "converted_min": 0.0
+    },
+    "STATUS_DKP_VOLT": {
+      "count": 21,
+      "formula": "0.0196*raw+(0)",
+      "declared_unit": "Volt",
+      "address": "0x0004",
+      "order": "HL",
+      "raw_max": 46,
+      "raw_min": 37,
+      "converted_max": 0.9016,
+      "converted_min": 0.7252
+    },
+    "STATUS_LMM": {
+      "count": 21,
+      "formula": "0.2*raw+(0)",
+      "declared_unit": "kg/h",
+      "address": "0x00B3",
+      "order": "--",
+      "raw_max": 157,
+      "raw_min": 0,
+      "converted_max": 31.4,
+      "converted_min": 0.0
+    },
+    "STATUS_LMM_VOLT": {
+      "count": 21,
+      "formula": "0.0194*raw+(0)",
+      "declared_unit": "Volt",
+      "address": "0x0000",
+      "order": "HL",
+      "raw_max": 113,
+      "raw_min": 18,
+      "converted_max": 2.1922,
+      "converted_min": 0.3492
+    },
+    "STATUS_L_SONDE": {
+      "count": 21,
+      "formula": "0.00488*raw+(0)",
+      "declared_unit": "Volt",
+      "address": "0x0005",
+      "order": "HL",
+      "raw_max": 171,
+      "raw_min": 36,
+      "converted_max": 0.83448,
+      "converted_min": 0.17568
+    },
+    "STATUS_INT": {
+      "count": 21,
+      "formula": "1*raw+(-128)",
+      "declared_unit": "[1]",
+      "address": "0x0211",
+      "order": "--",
+      "raw_max": 131,
+      "raw_min": 121,
+      "converted_max": 3.0,
+      "converted_min": -7.0
+    },
+    "STATUS_ADD": {
+      "count": 21,
+      "formula": "1*raw+(-128)",
+      "declared_unit": "[1]",
+      "address": "0x0207",
+      "order": "--",
+      "raw_max": 128,
+      "raw_min": 128,
+      "converted_max": 0.0,
+      "converted_min": 0.0
+    },
+    "STATUS_MUL": {
+      "count": 21,
+      "formula": "1*raw+(-128)",
+      "declared_unit": "[1]",
+      "address": "0x0201",
+      "order": "--",
+      "raw_max": 103,
+      "raw_min": 103,
+      "converted_max": -25.0,
+      "converted_min": -25.0
+    },
+    "STATUS_TEV": {
+      "count": 21,
+      "formula": "1*raw+(-128)",
+      "declared_unit": "[1]",
+      "address": "0x0262",
+      "order": "--",
+      "raw_max": 131,
+      "raw_min": 131,
+      "converted_max": 3.0,
+      "converted_min": 3.0
+    },
+    "STATUS_LL_LUFTBEDARF": {
+      "count": 21,
+      "formula": "0.2*raw+(0)",
+      "declared_unit": "[kg/h]",
+      "address": "0x0248",
+      "order": "--",
+      "raw_max": 112,
+      "raw_min": 67,
+      "converted_max": 22.4,
+      "converted_min": 13.4
+    }
+  },
+  "rpm_sampling_seconds": {
+    "min": 7.154,
+    "median": 7.547,
+    "max": 7.688
+  },
+  "plateaus": [
+    {
+      "phase": "Initial stable idle",
+      "reference": "Owner: stable idle after startup oscillation",
+      "cycle_start": 5,
+      "cycle_end": 9,
+      "samples": 5,
+      "rpm_min": 860.0,
+      "rpm_max": 910.0,
+      "rpm_mean": 892.0,
+      "raw_values": [
+        90,
+        88,
+        91,
+        91,
+        86
+      ],
+      "first_timestamp": "2026-12-06T15:40:57.9317971+01:00",
+      "last_timestamp": "2026-12-06T15:41:28.0411721+01:00",
+      "assignment": "inferred from owner-provided order and observed plateaus; no exact phase timestamps supplied"
+    },
+    {
+      "phase": "1500-rpm plateau",
+      "reference": "Owner: approximately 1500 rpm, held for several cycles",
+      "cycle_start": 10,
+      "cycle_end": 13,
+      "samples": 4,
+      "rpm_min": 1430.0,
+      "rpm_max": 1460.0,
+      "rpm_mean": 1442.5,
+      "raw_values": [
+        143,
+        146,
+        144,
+        144
+      ],
+      "first_timestamp": "2026-12-06T15:41:35.5880471+01:00",
+      "last_timestamp": "2026-12-06T15:41:58.5411721+01:00",
+      "assignment": "inferred from owner-provided order and observed plateaus; no exact phase timestamps supplied"
+    },
+    {
+      "phase": "2000-rpm plateau",
+      "reference": "Owner: approximately 2000 rpm, held for several cycles",
+      "cycle_start": 14,
+      "cycle_end": 17,
+      "samples": 4,
+      "rpm_min": 1890.0,
+      "rpm_max": 1900.0,
+      "rpm_mean": 1897.5,
+      "raw_values": [
+        190,
+        189,
+        190,
+        190
+      ],
+      "first_timestamp": "2026-12-06T15:42:06.0411721+01:00",
+      "last_timestamp": "2026-12-06T15:42:28.3692971+01:00",
+      "assignment": "inferred from owner-provided order and observed plateaus; no exact phase timestamps supplied"
+    },
+    {
+      "phase": "Final stable idle",
+      "reference": "Owner: stable idle after abrupt drop",
+      "cycle_start": 19,
+      "cycle_end": 22,
+      "samples": 4,
+      "rpm_min": 840.0,
+      "rpm_max": 910.0,
+      "rpm_mean": 867.5,
+      "raw_values": [
+        91,
+        86,
+        84,
+        86
+      ],
+      "first_timestamp": "2026-12-06T15:42:43.5880471+01:00",
+      "last_timestamp": "2026-12-06T15:43:06.3224221+01:00",
+      "assignment": "inferred from owner-provided order and observed plateaus; no exact phase timestamps supplied"
+    }
+  ],
+  "limits": [
+    "Tachometer readings are approximate user references, not synchronized calibrated measurements.",
+    "The logger measures diagnostic 003C for RPM, not map-selector RAM3B.",
+    "PRG temperature arithmetic is confirmed; physical temperature calibration and identity with runtime map-selector RAM are not independently validated.",
+    "A one-byte x10 RPM result cannot represent over 2550 rpm; this low-range capture does not establish saturation versus another high-range mechanism.",
+    "No injection pulse width, absolute spark-map calibration or battery voltage was independently measured."
+  ]
+}
