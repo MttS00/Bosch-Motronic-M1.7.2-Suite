@@ -17,7 +17,7 @@ The directly read ROM has SUM16 **`B51F`**, confirming the aggregate previously 
 | Trace the ADS setup and INPA experiments | [ADS documentation index](docs/ads-interface/README.md) |
 | Find current source versions and test releases | [Software and XDF versions](docs/RELEASES.md) |
 | Download the original SW914 data | [32 KiB EPROM](firmware/sw914/Original_SW914.bin), [verified 8 KiB internal ROM](firmware/sw914/ROM_0000_1FFF_VERIFIED.bin) |
-| Evaluate the latest SW914 definitions | [TunerPro TEST v12](research/xdf-sw914-v12/README.md) |
+| Evaluate the latest SW914 definitions | [TunerPro TEST v14](research/xdf-sw914-v14/README.md) |
 | Repeat the successful extraction | [Setup and ROM extraction](docs/SETUP_AND_EXTRACTION.md) |
 | Understand the failures and successful fix | [Experiment history](docs/EXPERIMENTS.md) |
 | Reproduce the exact DLL patch | [ADS DLL patch](docs/API32_PATCH.md) |
@@ -31,7 +31,7 @@ The directly read ROM has SUM16 **`B51F`**, confirming the aggregate previously 
 - `src/rom-reader-ads/`: v1.3 English C# reader, Windows launcher and CLR configuration, based on the hardware-tested v1.2 reader. See the [English reader update](docs/ROM_READER_ENGLISH.md).
 - `tools/`: Python patch and capture verification utilities, plus INPA capture and local test wrappers.
 - `src/logger/` and `src/log-viewer/`: Windows source releases for raw/converted ADS logging and offline CSV viewing.
-- `research/rom-sw914-v1.3/` and `research/xdf-sw914-v12/`: captured-ROM research and the latest candidate Test XDF, with a raw reference.
+- `research/rom-sw914-v1.3/` and `research/xdf-sw914-v12/`: captured-ROM research and the v12 candidate Test XDF, with a raw reference.
 - `research/xdf-sw914-v9/`: unchanged research snapshot: XDF with 183 tables / 47 scalar definitions, checksum plugin 1.1.0, plugin source, audits and research scripts.
 - `legacy/rom-reader-python-v0.5/`: earlier Python/Tkinter serial/BMR1 prototype and tests. It is not the successful extraction method.
 - `evidence/`: hashes, measured validation results and a sanitized extract of the initial failed handshake.
