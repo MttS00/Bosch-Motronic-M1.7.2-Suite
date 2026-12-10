@@ -28,7 +28,7 @@
     {
       "path": "README.md",
       "size_bytes": 6597,
-      "sha256": "6e7b4d0a9303ac8f10dbe1aa949e27e8fd7c51bc04b94d8181b829bacda9d554"
+      "sha256": "dbffed7dc9ffd5534a78d45e0b91af13a125e0e3aa218f5a246a8e5357d5d075"
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
@@ -52,8 +52,8 @@
     },
     {
       "path": "docs/RELEASES.md",
-      "size_bytes": 2585,
-      "sha256": "70b69df4dda5bb07eddf6fe08caca28aece98138bbe801ba13f62a082c37643b"
+      "size_bytes": 2598,
+      "sha256": "894c7b749984a0488bd8fdd670c01843b22ca83b018de1cc51b96c66304d63eb"
     },
     {
       "path": "docs/ROM_READER_ENGLISH.md",
@@ -774,6 +774,26 @@
       "path": "research/xdf-sw914-v26/mcs51_subset.py",
       "size_bytes": 8538,
       "sha256": "fcc56f9a8b36234d0f8869e912fe61cf7420c43e062f730aa8825912a90cd8be"
+    },
+    {
+      "path": "research/xdf-sw914-v27/M43B16_276_SW914_TEST_v27.xdf",
+      "size_bytes": 434469,
+      "sha256": "c74a874732a50261e70ff032e6a3343e3ee1e901b438b566ae93c9ae8d6c0030"
+    },
+    {
+      "path": "research/xdf-sw914-v27/README.md",
+      "size_bytes": 2872,
+      "sha256": "3fc3ef61b8646e58aca647ed127693d06885629e591b93b1812e66900443716e"
+    },
+    {
+      "path": "research/xdf-sw914-v27/build.py",
+      "size_bytes": 6882,
+      "sha256": "ea57b295238fe3b7e8557733a853f00df4d2462390c5cfd678a3d9187040e47a"
+    },
+    {
+      "path": "research/xdf-sw914-v27/mcs51_subset.py",
+      "size_bytes": 8657,
+      "sha256": "45553e09f4fc8ae602174a84086fdfc711f6505e020935c1aefb90f8ba023e94"
     },
     {
       "path": "research/xdf-sw914-v9/ADDRESS_AUDIT.csv",
