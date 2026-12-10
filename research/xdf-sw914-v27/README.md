@@ -25,4 +25,4 @@ Build the analysis-only CODE image from the [verified firmware references](../..
 
     python build.py CODE_0000_9FFF_ANALYSIS_ONLY.bin ../xdf-sw914-v26/M43B16_276_SW914_TEST_v26.xdf M43B16_276_SW914_TEST_v27.xdf
 
-The test executes the ROM lookups across all 256 speed codes, exercises both gate boundaries, checks 256 coefficient addresses and tests the comparator, recovery, normal publication and signed spark addition. The definition retains 185 tables and 89 scalars. The generator verifies BIN layouts, axis points, categories and checksum configuration against v26. Opening in TunerPro is pending for v27.
+The test executes the ROM lookups across all 256 speed codes, exercises both gate boundaries, checks 256 coefficient addresses and tests the comparator, recovery, normal publication and signed spark addition. The definition retains 185 tables and 89 scalars. The generator verifies BIN layouts, axis points, categories and checksum configuration against v26. The project owner confirmed that the v27 XDF opens and works in TunerPro.

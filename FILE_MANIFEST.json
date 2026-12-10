@@ -782,8 +782,8 @@
     },
     {
       "path": "research/xdf-sw914-v27/README.md",
-      "size_bytes": 2872,
-      "sha256": "3fc3ef61b8646e58aca647ed127693d06885629e591b93b1812e66900443716e"
+      "size_bytes": 2906,
+      "sha256": "9c492f0a0a00854f1027665201988bb438ebf2d611cb71573ecac7409c9310c9"
     },
     {
       "path": "research/xdf-sw914-v27/build.py",
