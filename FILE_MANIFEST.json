@@ -27,8 +27,8 @@
     },
     {
       "path": "README.md",
-      "size_bytes": 6485,
-      "sha256": "b0593f7d392f68502c1b22d01caf247df9101f6ec9ce503b8a5cd5710deabe38"
+      "size_bytes": 6597,
+      "sha256": "6e7b4d0a9303ac8f10dbe1aa949e27e8fd7c51bc04b94d8181b829bacda9d554"
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
@@ -52,8 +52,8 @@
     },
     {
       "path": "docs/RELEASES.md",
-      "size_bytes": 2604,
-      "sha256": "297dee1e6c038d9b32acccaf6eeadafcf71189829ef3ce2848cdcc1cb3515063"
+      "size_bytes": 2585,
+      "sha256": "70b69df4dda5bb07eddf6fe08caca28aece98138bbe801ba13f62a082c37643b"
     },
     {
       "path": "docs/ROM_READER_ENGLISH.md",
@@ -72,8 +72,8 @@
     },
     {
       "path": "docs/VALIDATION.md",
-      "size_bytes": 4018,
-      "sha256": "4030cc1da4134900aea2d89b55bb4432f7a128d1f6e669ff1d0cb5d845b8dfe8"
+      "size_bytes": 4878,
+      "sha256": "b5c611e2fcc2d65d6c225497a20361afc4ce2c092d0d156ba8cb6784575ce32f"
     },
     {
       "path": "docs/XDF_STATUS.md",
@@ -599,6 +599,181 @@
       "path": "research/xdf-sw914-v12/verify_checksum_914.py",
       "size_bytes": 1400,
       "sha256": "79428ff06a87e603bf7a180073531f136d41bb875083ae82e638b152d7610d9c"
+    },
+    {
+      "path": "research/xdf-sw914-v13/LICENSE",
+      "size_bytes": 1092,
+      "sha256": "0aab7b211ac3d96fd1e57d1e6d1c299a0b5ca9c14f96814c30435fce0770b75e"
+    },
+    {
+      "path": "research/xdf-sw914-v13/M43B16_276_SW914_TEST_v13.xdf",
+      "size_bytes": 498747,
+      "sha256": "3a6d77cfad205710c5c1d9fd71f6c4e4af121c1c490745e2a88a905a14d7146f"
+    },
+    {
+      "path": "research/xdf-sw914-v13/README.md",
+      "size_bytes": 8838,
+      "sha256": "ec88ca6c5f972871a17a8d5615673fbca98a86eed4669a26739f1c21a4a490d2"
+    },
+    {
+      "path": "research/xdf-sw914-v13/genera_xdf.py",
+      "size_bytes": 5334,
+      "sha256": "722e45b435e17360726c03231a477bf0d26208b8bbbc983f9926793905cd9ef1"
+    },
+    {
+      "path": "research/xdf-sw914-v13/mcs51_subset.py",
+      "size_bytes": 7500,
+      "sha256": "50a88362cd2b6e95cc1d596f3461a897139dc060a0efe0c2b285cab278b51d9c"
+    },
+    {
+      "path": "research/xdf-sw914-v13/verifica.py",
+      "size_bytes": 2371,
+      "sha256": "332d95e0be4ab50463f31c2a658837a9b6577492a52be00c828aea798b677df8"
+    },
+    {
+      "path": "research/xdf-sw914-v13/verifica_aria.py",
+      "size_bytes": 1429,
+      "sha256": "20af01734e82ddab12d0b79d9b332210c6c961814dc4352e3ecc14a85221927a"
+    },
+    {
+      "path": "research/xdf-sw914-v13/verifica_calo.py",
+      "size_bytes": 960,
+      "sha256": "e7f253b1537d5d0cccb0cd0b929159a423efed3b3564211fd3558eaf8093bcde"
+    },
+    {
+      "path": "research/xdf-sw914-v13/verifica_errore_regime.py",
+      "size_bytes": 1199,
+      "sha256": "b96f5d726fd0ac84c6cbe39b467e4dfe3b2dfdcc73ff27ca343419eb95aedd0f"
+    },
+    {
+      "path": "research/xdf-sw914-v13/verifica_farfalla.py",
+      "size_bytes": 943,
+      "sha256": "4d0f38b24d42740117bd469465f3d7d0e336897b4bea7b208de62ad9c4d56cc2"
+    },
+    {
+      "path": "research/xdf-sw914-v13/verifica_telegrammi.py",
+      "size_bytes": 2524,
+      "sha256": "d53a739ad4da675fa5236039a25c740628bef788937b63e2b04a02511c7d984a"
+    },
+    {
+      "path": "research/xdf-sw914-v13/verifica_tempo.py",
+      "size_bytes": 1454,
+      "sha256": "00320f6dfe1ebca3a774de1efb40b0ca61c8e59dfa0b4799ece03cebe37b97ca"
+    },
+    {
+      "path": "research/xdf-sw914-v14/M43B16_276_SW914_TEST_v14.xdf",
+      "size_bytes": 498840,
+      "sha256": "f81bbcb581fbba24f26fdf2ba5f4114042e65d57b7a8b8b2287cda1cd82f67d5"
+    },
+    {
+      "path": "research/xdf-sw914-v14/README.md",
+      "size_bytes": 688,
+      "sha256": "801c56a947e705b34e03f16c3ec6d0e8a146f96647e1eb58f7ffec22f203ed29"
+    },
+    {
+      "path": "research/xdf-sw914-v15/M43B16_276_SW914_TEST_v15.xdf",
+      "size_bytes": 499634,
+      "sha256": "dd73fe4d6ddbef58077f39ab18269ba7bc95b96748ff5e9918207a6bd6177074"
+    },
+    {
+      "path": "research/xdf-sw914-v16/M43B16_276_SW914_TEST_v16.xdf",
+      "size_bytes": 503616,
+      "sha256": "8c2a99c122f6d729507cc468817365c7e36f1762022e914dffa3aad063c09f2b"
+    },
+    {
+      "path": "research/xdf-sw914-v17/M43B16_276_SW914_TEST_v17.xdf",
+      "size_bytes": 505499,
+      "sha256": "1c434a433fe676d599f4cb9c9600131953bb5c48df29f974c0a2505e3b817cc3"
+    },
+    {
+      "path": "research/xdf-sw914-v18/M43B16_276_SW914_TEST_v18.xdf",
+      "size_bytes": 509394,
+      "sha256": "53a09d653f19ffbd9cd7365e1c8db17e4cd4e99b778a3793736f605598c5d796"
+    },
+    {
+      "path": "research/xdf-sw914-v19/M43B16_276_SW914_TEST_v19.xdf",
+      "size_bytes": 513570,
+      "sha256": "1fcce333500967d7c0dc87c4ab7076d75b70f9522fa7e0a3413b6a980c4b0329"
+    },
+    {
+      "path": "research/xdf-sw914-v20/M43B16_276_SW914_TEST_v20.xdf",
+      "size_bytes": 515389,
+      "sha256": "4c20a11e86886e577f5b9fff1ef13248f472d11773b017dbc2f9c9d5b30557a4"
+    },
+    {
+      "path": "research/xdf-sw914-v21/M43B16_276_SW914_TEST_v21.xdf",
+      "size_bytes": 524172,
+      "sha256": "d3d278a708a9758d7c96d471066379e0f5eaa6a38458ef0be6ad99e2ea3b26d0"
+    },
+    {
+      "path": "research/xdf-sw914-v22/M43B16_276_SW914_TEST_v22.xdf",
+      "size_bytes": 541212,
+      "sha256": "fc2644f63ae2942bc9c39c95a792380caffc20a88155a461182176cf78055223"
+    },
+    {
+      "path": "research/xdf-sw914-v23/M43B16_276_SW914_TEST_v23.xdf",
+      "size_bytes": 542563,
+      "sha256": "85754b82215a25bed626a8f23dd43e3c16887aa9571554c2870ef6239f898165"
+    },
+    {
+      "path": "research/xdf-sw914-v23/M43B16_276_SW914_TEST_v23_COMPAT.xdf",
+      "size_bytes": 458404,
+      "sha256": "1e0eea92f84aeedd81b00ebf85bfadbbd6bec144893d58bb6ebddf861086ef6b"
+    },
+    {
+      "path": "research/xdf-sw914-v23/README.md",
+      "size_bytes": 756,
+      "sha256": "a2189e188eb29f7141f5c0e1f48aac8d253fe2eecc07e1b3f98e14e659299dd4"
+    },
+    {
+      "path": "research/xdf-sw914-v24/M43B16_276_SW914_TEST_v24.xdf",
+      "size_bytes": 429712,
+      "sha256": "9c4d8324a4a1bc9e955fedaeb0c62c937ca16fe94486a582564e5cb7c9bb1dee"
+    },
+    {
+      "path": "research/xdf-sw914-v24/README.md",
+      "size_bytes": 249,
+      "sha256": "da0c3ceb18a1dcfab18c2838344e620a9f1ff4ae64b18bdbc9078b90b9ed3546"
+    },
+    {
+      "path": "research/xdf-sw914-v25/M43B16_276_SW914_TEST_v25.xdf",
+      "size_bytes": 434054,
+      "sha256": "7e9043145ef5c7131b6f8f26b5139f6a6eb09c2a27c011ad28f3379a56ff7190"
+    },
+    {
+      "path": "research/xdf-sw914-v25/README.md",
+      "size_bytes": 3171,
+      "sha256": "d4d3919b002d8ec6daa478de16ac0c37f967d1e19db90de11a35a132e2091813"
+    },
+    {
+      "path": "research/xdf-sw914-v25/build.py",
+      "size_bytes": 9812,
+      "sha256": "d1f320b701e36b4059cc4c615bf5a7636013e75142e2b2c286bf3d3593a81704"
+    },
+    {
+      "path": "research/xdf-sw914-v25/mcs51_subset.py",
+      "size_bytes": 8538,
+      "sha256": "fcc56f9a8b36234d0f8869e912fe61cf7420c43e062f730aa8825912a90cd8be"
+    },
+    {
+      "path": "research/xdf-sw914-v26/M43B16_276_SW914_TEST_v26.xdf",
+      "size_bytes": 435125,
+      "sha256": "de20db6bbcf2636f9b382351aa46122c69880273d36e10a23569e5d3f14e9913"
+    },
+    {
+      "path": "research/xdf-sw914-v26/README.md",
+      "size_bytes": 3313,
+      "sha256": "c7d7aa46925f586acfca1fdcbb56d5fb11dc28879305054c53c164bac73d5aad"
+    },
+    {
+      "path": "research/xdf-sw914-v26/build.py",
+      "size_bytes": 4900,
+      "sha256": "add52db99e93e3b8505dc9bf3612ed0a40fcc96777795ac5079a743587b78875"
+    },
+    {
+      "path": "research/xdf-sw914-v26/mcs51_subset.py",
+      "size_bytes": 8538,
+      "sha256": "fcc56f9a8b36234d0f8869e912fe61cf7420c43e062f730aa8825912a90cd8be"
     },
     {
       "path": "research/xdf-sw914-v9/ADDRESS_AUDIT.csv",

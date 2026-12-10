@@ -40,6 +40,18 @@ calculated = stored = 0xC6A2
 
 The internal contribution is now measured from the captured bytes. Earlier XDF notes correctly described it as inferred at that earlier stage. This independent consistency check strengthens the ROM/EPROM pairing but does not prove every routine's meaning or absolute read access coverage beyond the captured range.
 
+## 1000 rpm idle-reference test
+
+The comparison uses a 32 KiB SW914 test EPROM for Bosch 0261203276. The engine-speed references below use the XDF conversion of 10 rpm per raw count.
+
+| Table header | Cell offset | Original reference (rpm) | Test reference (rpm) |
+|---|---|---|---|
+| `0x53F5` | `0x53FB` | 1200 / 900 / 760 / 760 | 1200 / 1000 / 1000 / 1000 |
+| `0x53FF` | `0x5405` | 1200 / 900 / 820 / 820 | 1200 / 1000 / 1000 / 1000 |
+| `0x5409` | `0x540F` | 1200 / 1000 / 850 / 850 | 1200 / 1000 / 1000 / 1000 |
+
+The binary comparison found eight changed table bytes and two checksum bytes. Using the verified internal ROM, the calculated checksum and the word stored at `0x1F00` both equal `0xC728`. The table axes retain their original bytes. These are offline checks of the file. The active reference and idle response on the vehicle remain unverified.
+
 ## Reproduce the checks
 
 After extracting the private capture archive:

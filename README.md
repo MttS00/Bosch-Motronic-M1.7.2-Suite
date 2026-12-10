@@ -17,6 +17,7 @@ The directly read ROM has SUM16 **`B51F`**, confirming the aggregate previously 
 | Trace the ADS setup and INPA experiments | [ADS documentation index](docs/ads-interface/README.md) |
 | Find current source versions and test releases | [Software and XDF versions](docs/RELEASES.md) |
 | Download the original SW914 data | [32 KiB EPROM](firmware/sw914/Original_SW914.bin), [verified 8 KiB internal ROM](firmware/sw914/ROM_0000_1FFF_VERIFIED.bin) |
+| Review the 1000 rpm idle-reference test | [Binary comparison](docs/VALIDATION.md#1000-rpm-idle-reference-test) |
 | Evaluate the latest SW914 definitions | [TunerPro TEST v14](research/xdf-sw914-v14/README.md) |
 | Repeat the successful extraction | [Setup and ROM extraction](docs/SETUP_AND_EXTRACTION.md) |
 | Understand the failures and successful fix | [Experiment history](docs/EXPERIMENTS.md) |
