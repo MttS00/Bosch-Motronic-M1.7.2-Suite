@@ -27,8 +27,8 @@
     },
     {
       "path": "README.md",
-      "size_bytes": 6597,
-      "sha256": "dbffed7dc9ffd5534a78d45e0b91af13a125e0e3aa218f5a246a8e5357d5d075"
+      "size_bytes": 6701,
+      "sha256": "80e0b37063a762691b06931f3c1ba053a10f452dc54ecc7ae20db7f621c56cd2"
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
@@ -51,9 +51,14 @@
       "sha256": "ad217809e33a7b705c1420debd66a42374b21eeaaaba3fc00d4cb5990703edc3"
     },
     {
+      "path": "docs/INJECTOR_CONFIGURATION.md",
+      "size_bytes": 4849,
+      "sha256": "20032fb4b08a9b56144ec18e488e9f4e8263421b24f0be77da7041c7813dffda"
+    },
+    {
       "path": "docs/RELEASES.md",
-      "size_bytes": 2598,
-      "sha256": "894c7b749984a0488bd8fdd670c01843b22ca83b018de1cc51b96c66304d63eb"
+      "size_bytes": 2733,
+      "sha256": "dc4300022d51c77db85e56c6811bc2e88b009f00c7885d956ec5a76b9b61edb5"
     },
     {
       "path": "docs/ROM_READER_ENGLISH.md",

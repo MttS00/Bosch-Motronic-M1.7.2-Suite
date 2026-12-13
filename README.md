@@ -19,6 +19,7 @@ The directly read ROM has SUM16 **`B51F`**, confirming the aggregate previously 
 | Download the original SW914 data | [32 KiB EPROM](firmware/sw914/Original_SW914.bin), [verified 8 KiB internal ROM](firmware/sw914/ROM_0000_1FFF_VERIFIED.bin) |
 | Review the 1000 rpm idle-reference test | [Binary comparison](docs/VALIDATION.md#1000-rpm-idle-reference-test) |
 | Evaluate the latest SW914 definitions | [TunerPro TEST v27](research/xdf-sw914-v27/README.md) |
+| Configure replacement injectors on SW914 | [Injector configuration](docs/INJECTOR_CONFIGURATION.md) |
 | Repeat the successful extraction | [Setup and ROM extraction](docs/SETUP_AND_EXTRACTION.md) |
 | Understand the failures and successful fix | [Experiment history](docs/EXPERIMENTS.md) |
 | Reproduce the exact DLL patch | [ADS DLL patch](docs/API32_PATCH.md) |

@@ -15,6 +15,8 @@ The TEST v12 definitions target Bosch **0261203276**, software **1267357914**, w
 
 The repository includes original sources, reproducible XDFs, aggregate evidence and a simulated Viewer sample. See the [third-party notices](../THIRD_PARTY_NOTICES.md) for runtime and firmware handling.
 
+See [Injector configuration](INJECTOR_CONFIGURATION.md) for the SW914 flow scalars, voltage-offset curve and recorded injector tests.
+
 ## File manifest
 
 The [root manifest](../FILE_MANIFEST.json) hashes the bytes stored in Git. For text converted to CRLF on checkout, use `git show HEAD:<path>` or a repository source archive to verify those bytes. The manifest omits its own entry.
