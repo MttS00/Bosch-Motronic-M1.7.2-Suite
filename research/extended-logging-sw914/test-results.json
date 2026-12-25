@@ -1,0 +1,15 @@
+{
+  "scope": "offline host application payload only; no ECU simulation or wire transport",
+  "passed": 1038,
+  "payload_size_bytes": 14,
+  "channels": [
+    "ram36",
+    "ram37",
+    "ram38",
+    "ram3B",
+    "ram3C",
+    "ram40",
+    "ram50"
+  ],
+  "crc_check": "29B1"
+}

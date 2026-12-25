@@ -1,0 +1,754 @@
+{
+  "scope": "Stock static direct control flow; no hardware, execution, timing or memory-availability claim",
+  "firmware_sha256": {
+    "external": "defae62c6a917e3383346219a8ac76e8f3253178429f01fb1c8768e3f2cb790a",
+    "internal": "7091b4dea15a6c35b52609a3ac5db0f4f8196629f0bd2cd388b112c7e2396e62"
+  },
+  "stock_checksum": "C6A2",
+  "serial_vector": [
+    {
+      "code": "0023",
+      "origin": "internal ROM",
+      "file_offset": "0023",
+      "bytes": "02 20 60",
+      "kind": "jump",
+      "destinations": [
+        "2060"
+      ]
+    },
+    {
+      "code": "0B68",
+      "origin": "internal ROM",
+      "file_offset": "0B68",
+      "bytes": "C2 AC",
+      "kind": "linear",
+      "destinations": [
+        "0B6A"
+      ]
+    },
+    {
+      "code": "0B6A",
+      "origin": "internal ROM",
+      "file_offset": "0B6A",
+      "bytes": "75 98 90",
+      "kind": "linear",
+      "destinations": [
+        "0B6D"
+      ]
+    },
+    {
+      "code": "0B6D",
+      "origin": "internal ROM",
+      "file_offset": "0B6D",
+      "bytes": "30 4A 03",
+      "kind": "conditional",
+      "destinations": [
+        "0B73",
+        "0B70"
+      ]
+    },
+    {
+      "code": "0B70",
+      "origin": "internal ROM",
+      "file_offset": "0B70",
+      "bytes": "75 98 FA",
+      "kind": "linear",
+      "destinations": [
+        "0B73"
+      ]
+    },
+    {
+      "code": "0B73",
+      "origin": "internal ROM",
+      "file_offset": "0B73",
+      "bytes": "32",
+      "kind": "return",
+      "destinations": []
+    },
+    {
+      "code": "2060",
+      "origin": "external EPROM",
+      "file_offset": "2060",
+      "bytes": "02 0B 68",
+      "kind": "jump",
+      "destinations": [
+        "0B68"
+      ]
+    }
+  ],
+  "serial_interrupt_incoming_to_2060": [
+    {
+      "code": "0023",
+      "origin": "internal ROM",
+      "file_offset": "0023",
+      "bytes": "02 20 60",
+      "kind": "jump",
+      "destinations": [
+        "2060"
+      ]
+    }
+  ],
+  "global_decoded_instruction_starts": 15559,
+  "unresolved_indirect_jumps": [
+    "9032",
+    "907A",
+    "918A",
+    "91CF"
+  ],
+  "candidate_uart_direct_operands": [
+    {
+      "code": "06BA",
+      "origin": "internal ROM",
+      "file_offset": "06BA",
+      "bytes": "75 98 E8",
+      "kind": "linear",
+      "destinations": [
+        "06BD"
+      ],
+      "operand": "98",
+      "access": "write"
+    },
+    {
+      "code": "06CC",
+      "origin": "internal ROM",
+      "file_offset": "06CC",
+      "bytes": "75 99 55",
+      "kind": "linear",
+      "destinations": [
+        "06CF"
+      ],
+      "operand": "99",
+      "access": "write"
+    },
+    {
+      "code": "06E4",
+      "origin": "internal ROM",
+      "file_offset": "06E4",
+      "bytes": "75 98 E8",
+      "kind": "linear",
+      "destinations": [
+        "06E7"
+      ],
+      "operand": "98",
+      "access": "write"
+    },
+    {
+      "code": "06EA",
+      "origin": "internal ROM",
+      "file_offset": "06EA",
+      "bytes": "F5 99",
+      "kind": "linear",
+      "destinations": [
+        "06EC"
+      ],
+      "operand": "99",
+      "access": "write"
+    },
+    {
+      "code": "071E",
+      "origin": "internal ROM",
+      "file_offset": "071E",
+      "bytes": "B5 99 17",
+      "kind": "conditional",
+      "destinations": [
+        "0738",
+        "0721"
+      ],
+      "operand": "99",
+      "access": "read"
+    },
+    {
+      "code": "0B35",
+      "origin": "internal ROM",
+      "file_offset": "0B35",
+      "bytes": "75 98 90",
+      "kind": "linear",
+      "destinations": [
+        "0B38"
+      ],
+      "operand": "98",
+      "access": "write"
+    },
+    {
+      "code": "0B3A",
+      "origin": "internal ROM",
+      "file_offset": "0B3A",
+      "bytes": "75 98 68",
+      "kind": "linear",
+      "destinations": [
+        "0B3D"
+      ],
+      "operand": "98",
+      "access": "write"
+    },
+    {
+      "code": "0B3D",
+      "origin": "internal ROM",
+      "file_offset": "0B3D",
+      "bytes": "85 35 99",
+      "kind": "linear",
+      "destinations": [
+        "0B40"
+      ],
+      "operand": "99",
+      "access": "write"
+    },
+    {
+      "code": "0B5E",
+      "origin": "internal ROM",
+      "file_offset": "0B5E",
+      "bytes": "75 98 90",
+      "kind": "linear",
+      "destinations": [
+        "0B61"
+      ],
+      "operand": "98",
+      "access": "write"
+    },
+    {
+      "code": "0B6A",
+      "origin": "internal ROM",
+      "file_offset": "0B6A",
+      "bytes": "75 98 90",
+      "kind": "linear",
+      "destinations": [
+        "0B6D"
+      ],
+      "operand": "98",
+      "access": "write"
+    },
+    {
+      "code": "0B70",
+      "origin": "internal ROM",
+      "file_offset": "0B70",
+      "bytes": "75 98 FA",
+      "kind": "linear",
+      "destinations": [
+        "0B73"
+      ],
+      "operand": "98",
+      "access": "write"
+    },
+    {
+      "code": "344E",
+      "origin": "external EPROM",
+      "file_offset": "344E",
+      "bytes": "F5 99",
+      "kind": "linear",
+      "destinations": [
+        "3450"
+      ],
+      "operand": "99",
+      "access": "write"
+    },
+    {
+      "code": "3479",
+      "origin": "external EPROM",
+      "file_offset": "3479",
+      "bytes": "F5 99",
+      "kind": "linear",
+      "destinations": [
+        "347B"
+      ],
+      "operand": "99",
+      "access": "write"
+    },
+    {
+      "code": "60E2",
+      "origin": "external EPROM",
+      "file_offset": "60E2",
+      "bytes": "75 98 90",
+      "kind": "linear",
+      "destinations": [
+        "60E5"
+      ],
+      "operand": "98",
+      "access": "write"
+    },
+    {
+      "code": "7315",
+      "origin": "external EPROM",
+      "file_offset": "7315",
+      "bytes": "E5 99",
+      "kind": "linear",
+      "destinations": [
+        "7317"
+      ],
+      "operand": "99",
+      "access": "read"
+    },
+    {
+      "code": "733F",
+      "origin": "external EPROM",
+      "file_offset": "733F",
+      "bytes": "F5 99",
+      "kind": "linear",
+      "destinations": [
+        "7341"
+      ],
+      "operand": "99",
+      "access": "write"
+    },
+    {
+      "code": "7480",
+      "origin": "external EPROM",
+      "file_offset": "7480",
+      "bytes": "E5 99",
+      "kind": "linear",
+      "destinations": [
+        "7482"
+      ],
+      "operand": "99",
+      "access": "read"
+    },
+    {
+      "code": "752F",
+      "origin": "external EPROM",
+      "file_offset": "752F",
+      "bytes": "F5 99",
+      "kind": "linear",
+      "destinations": [
+        "7531"
+      ],
+      "operand": "99",
+      "access": "write"
+    },
+    {
+      "code": "7C6D",
+      "origin": "external EPROM",
+      "file_offset": "7C6D",
+      "bytes": "75 98 70",
+      "kind": "linear",
+      "destinations": [
+        "7C70"
+      ],
+      "operand": "98",
+      "access": "write"
+    },
+    {
+      "code": "7F42",
+      "origin": "external EPROM",
+      "file_offset": "7F42",
+      "bytes": "F5 99",
+      "kind": "linear",
+      "destinations": [
+        "7F44"
+      ],
+      "operand": "99",
+      "access": "write"
+    },
+    {
+      "code": "7F47",
+      "origin": "external EPROM",
+      "file_offset": "7F47",
+      "bytes": "53 98 FC",
+      "kind": "linear",
+      "destinations": [
+        "7F4A"
+      ],
+      "operand": "98",
+      "access": "read/write"
+    },
+    {
+      "code": "7F94",
+      "origin": "external EPROM",
+      "file_offset": "7F94",
+      "bytes": "E5 99",
+      "kind": "linear",
+      "destinations": [
+        "7F96"
+      ],
+      "operand": "99",
+      "access": "read"
+    },
+    {
+      "code": "821D",
+      "origin": "external EPROM",
+      "file_offset": "021D",
+      "bytes": "B5 99 08",
+      "kind": "conditional",
+      "destinations": [
+        "8228",
+        "8220"
+      ],
+      "operand": "99",
+      "access": "read"
+    },
+    {
+      "code": "8285",
+      "origin": "external EPROM",
+      "file_offset": "0285",
+      "bytes": "85 99 35",
+      "kind": "linear",
+      "destinations": [
+        "8288"
+      ],
+      "operand": "99",
+      "access": "read"
+    },
+    {
+      "code": "831A",
+      "origin": "external EPROM",
+      "file_offset": "031A",
+      "bytes": "85 99 35",
+      "kind": "linear",
+      "destinations": [
+        "831D"
+      ],
+      "operand": "99",
+      "access": "read"
+    }
+  ],
+  "diagnostic_candidate_direct_ram_writes": [
+    {
+      "code": "2B01",
+      "origin": "external EPROM",
+      "file_offset": "2B01",
+      "bytes": "F5 50",
+      "kind": "linear",
+      "destinations": [
+        "2B03"
+      ],
+      "operand": "50",
+      "access": "write"
+    },
+    {
+      "code": "2CBA",
+      "origin": "external EPROM",
+      "file_offset": "2CBA",
+      "bytes": "F5 50",
+      "kind": "linear",
+      "destinations": [
+        "2CBC"
+      ],
+      "operand": "50",
+      "access": "write"
+    },
+    {
+      "code": "380A",
+      "origin": "external EPROM",
+      "file_offset": "380A",
+      "bytes": "F5 50",
+      "kind": "linear",
+      "destinations": [
+        "380C"
+      ],
+      "operand": "50",
+      "access": "write"
+    },
+    {
+      "code": "62F9",
+      "origin": "external EPROM",
+      "file_offset": "62F9",
+      "bytes": "8F 3B",
+      "kind": "linear",
+      "destinations": [
+        "62FB"
+      ],
+      "operand": "3B",
+      "access": "write"
+    },
+    {
+      "code": "6304",
+      "origin": "external EPROM",
+      "file_offset": "6304",
+      "bytes": "8F 3C",
+      "kind": "linear",
+      "destinations": [
+        "6306"
+      ],
+      "operand": "3C",
+      "access": "write"
+    },
+    {
+      "code": "630A",
+      "origin": "external EPROM",
+      "file_offset": "630A",
+      "bytes": "F5 40",
+      "kind": "linear",
+      "destinations": [
+        "630C"
+      ],
+      "operand": "40",
+      "access": "write"
+    },
+    {
+      "code": "64E8",
+      "origin": "external EPROM",
+      "file_offset": "64E8",
+      "bytes": "8F 3B",
+      "kind": "linear",
+      "destinations": [
+        "64EA"
+      ],
+      "operand": "3B",
+      "access": "write"
+    },
+    {
+      "code": "64FC",
+      "origin": "external EPROM",
+      "file_offset": "64FC",
+      "bytes": "8F 3C",
+      "kind": "linear",
+      "destinations": [
+        "64FE"
+      ],
+      "operand": "3C",
+      "access": "write"
+    },
+    {
+      "code": "6568",
+      "origin": "external EPROM",
+      "file_offset": "6568",
+      "bytes": "F5 40",
+      "kind": "linear",
+      "destinations": [
+        "656A"
+      ],
+      "operand": "40",
+      "access": "write"
+    },
+    {
+      "code": "76A9",
+      "origin": "external EPROM",
+      "file_offset": "76A9",
+      "bytes": "F5 36",
+      "kind": "linear",
+      "destinations": [
+        "76AB"
+      ],
+      "operand": "36",
+      "access": "write"
+    },
+    {
+      "code": "85EF",
+      "origin": "external EPROM",
+      "file_offset": "05EF",
+      "bytes": "F5 3B",
+      "kind": "linear",
+      "destinations": [
+        "85F1"
+      ],
+      "operand": "3B",
+      "access": "write"
+    },
+    {
+      "code": "860A",
+      "origin": "external EPROM",
+      "file_offset": "060A",
+      "bytes": "75 3B 00",
+      "kind": "linear",
+      "destinations": [
+        "860D"
+      ],
+      "operand": "3B",
+      "access": "write"
+    },
+    {
+      "code": "8751",
+      "origin": "external EPROM",
+      "file_offset": "0751",
+      "bytes": "F5 37",
+      "kind": "linear",
+      "destinations": [
+        "8753"
+      ],
+      "operand": "37",
+      "access": "write"
+    },
+    {
+      "code": "876A",
+      "origin": "external EPROM",
+      "file_offset": "076A",
+      "bytes": "85 37 38",
+      "kind": "linear",
+      "destinations": [
+        "876D"
+      ],
+      "operand": "38",
+      "access": "write"
+    },
+    {
+      "code": "8772",
+      "origin": "external EPROM",
+      "file_offset": "0772",
+      "bytes": "F5 38",
+      "kind": "linear",
+      "destinations": [
+        "8774"
+      ],
+      "operand": "38",
+      "access": "write"
+    },
+    {
+      "code": "9CF8",
+      "origin": "external EPROM",
+      "file_offset": "1CF8",
+      "bytes": "F5 37",
+      "kind": "linear",
+      "destinations": [
+        "9CFA"
+      ],
+      "operand": "37",
+      "access": "write"
+    },
+    {
+      "code": "9D01",
+      "origin": "external EPROM",
+      "file_offset": "1D01",
+      "bytes": "F5 38",
+      "kind": "linear",
+      "destinations": [
+        "9D03"
+      ],
+      "operand": "38",
+      "access": "write"
+    }
+  ],
+  "ff_runs_16_bytes_or_more": [
+    {
+      "code_start": "2015",
+      "code_end": "202F",
+      "eprom_offset": "2015",
+      "bytes": 27,
+      "decoded_bytes": 0,
+      "incoming": [],
+      "dptr_immediates": [],
+      "mapswitch_reserved_ranges": []
+    },
+    {
+      "code_start": "203E",
+      "code_end": "204F",
+      "eprom_offset": "203E",
+      "bytes": 18,
+      "decoded_bytes": 0,
+      "incoming": [],
+      "dptr_immediates": [],
+      "mapswitch_reserved_ranges": []
+    },
+    {
+      "code_start": "3EC2",
+      "code_end": "3FFF",
+      "eprom_offset": "3EC2",
+      "bytes": 318,
+      "decoded_bytes": 0,
+      "incoming": [],
+      "dptr_immediates": [],
+      "mapswitch_reserved_ranges": [
+        "3EC2-3FFF"
+      ]
+    },
+    {
+      "code_start": "415A",
+      "code_end": "4240",
+      "eprom_offset": "415A",
+      "bytes": 231,
+      "decoded_bytes": 0,
+      "incoming": [],
+      "dptr_immediates": [
+        {
+          "from": "7307",
+          "to": "4240"
+        },
+        {
+          "from": "744C",
+          "to": "4240"
+        },
+        {
+          "from": "7495",
+          "to": "4240"
+        }
+      ],
+      "mapswitch_reserved_ranges": []
+    },
+    {
+      "code_start": "424E",
+      "code_end": "428F",
+      "eprom_offset": "424E",
+      "bytes": 66,
+      "decoded_bytes": 0,
+      "incoming": [],
+      "dptr_immediates": [],
+      "mapswitch_reserved_ranges": []
+    },
+    {
+      "code_start": "4525",
+      "code_end": "458F",
+      "eprom_offset": "4525",
+      "bytes": 107,
+      "decoded_bytes": 0,
+      "incoming": [],
+      "dptr_immediates": [],
+      "mapswitch_reserved_ranges": []
+    },
+    {
+      "code_start": "5FD1",
+      "code_end": "5FFF",
+      "eprom_offset": "5FD1",
+      "bytes": 47,
+      "decoded_bytes": 0,
+      "incoming": [],
+      "dptr_immediates": [],
+      "mapswitch_reserved_ranges": []
+    },
+    {
+      "code_start": "7FBA",
+      "code_end": "7FFF",
+      "eprom_offset": "7FBA",
+      "bytes": 70,
+      "decoded_bytes": 0,
+      "incoming": [],
+      "dptr_immediates": [],
+      "mapswitch_reserved_ranges": [
+        "7FBA-7FFF"
+      ]
+    },
+    {
+      "code_start": "9D1C",
+      "code_end": "9EE4",
+      "eprom_offset": "1D1C",
+      "bytes": 457,
+      "decoded_bytes": 0,
+      "incoming": [],
+      "dptr_immediates": [],
+      "mapswitch_reserved_ranges": [
+        "9D1C-9EE4"
+      ]
+    },
+    {
+      "code_start": "9F26",
+      "code_end": "9F36",
+      "eprom_offset": "1F26",
+      "bytes": 17,
+      "decoded_bytes": 0,
+      "incoming": [],
+      "dptr_immediates": [],
+      "mapswitch_reserved_ranges": []
+    },
+    {
+      "code_start": "9F5A",
+      "code_end": "9FBF",
+      "eprom_offset": "1F5A",
+      "bytes": 102,
+      "decoded_bytes": 0,
+      "incoming": [],
+      "dptr_immediates": [
+        {
+          "from": "762D",
+          "to": "9F90"
+        }
+      ],
+      "mapswitch_reserved_ranges": []
+    },
+    {
+      "code_start": "9FCB",
+      "code_end": "9FFF",
+      "eprom_offset": "1FCB",
+      "bytes": 53,
+      "decoded_bytes": 0,
+      "incoming": [],
+      "dptr_immediates": [],
+      "mapswitch_reserved_ranges": []
+    }
+  ]
+}

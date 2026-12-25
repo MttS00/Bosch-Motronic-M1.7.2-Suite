@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-25 — SW914 Extended Logging 0.1 research
+
+- Added a dedicated research section with hash-locked serial-vector and candidate raw-signal static audit.
+- Identified the seven-instruction serial interrupt path and documented why the external trampoline is not yet a logging command hook.
+- Recorded FF-run conflicts with MapSwitch, unresolved data references, and raw signal verification gates.
+- Added a transport-independent synthetic snapshot codec with 1,038 passing offline tests. No ECU access, modified EPROM, measured logging rate or OBD-II compatibility is claimed.
+
 ## 2026-12-25 — SW914 Map Switching research
 
 - Added a dedicated research section preserving v0.1 and v0.2 notes, original project test sources and reproducible offline evidence.

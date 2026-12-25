@@ -17,8 +17,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "size_bytes": 3060,
-      "sha256": "db1c791523b5a304d18d96d4700ce7d4b27b4b116a76729a9b3aa53fe97db5cd"
+      "size_bytes": 3645,
+      "sha256": "002f5f9ae4684b91d72a6bb1a5b427f464ad5881109c9e46164ed31a03595c75"
     },
     {
       "path": "LICENSE",
@@ -27,8 +27,8 @@
     },
     {
       "path": "README.md",
-      "size_bytes": 7001,
-      "sha256": "4f69c02714fdd4d325b2cbf696c9f0764e03101b2a3de9d5f62af83b2171cbe2"
+      "size_bytes": 7326,
+      "sha256": "7c2a63e38205a51dd71d91ee005a3b046e0d244713f6282ca21f9eb7e5152130"
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
@@ -324,6 +324,41 @@
       "path": "legacy/rom-reader-python-v0.5/tiny_ads.py",
       "size_bytes": 1767,
       "sha256": "c970b47dbe37598fcd038d011861ec777fd2a6863a5a4267f0d401c29b43b466"
+    },
+    {
+      "path": "research/extended-logging-sw914/README.md",
+      "size_bytes": 2777,
+      "sha256": "fe86b020b276fec90e33c60baf201eb2baddbbf5b7670c382f9b1043fa2a4a0c"
+    },
+    {
+      "path": "research/extended-logging-sw914/V0.1_RESEARCH.md",
+      "size_bytes": 8778,
+      "sha256": "4572d83377e88074f43b1cc6f7b28676d9a98005428017917849f32b915a00fa"
+    },
+    {
+      "path": "research/extended-logging-sw914/audit_serial.js",
+      "size_bytes": 6504,
+      "sha256": "1e56f90f23bd1c8373d2d9803c0be6b0d51cc4df432f304dfdd163d24cff1b15"
+    },
+    {
+      "path": "research/extended-logging-sw914/serial-audit.json",
+      "size_bytes": 15545,
+      "sha256": "44e876eea9110f2d9bd876e1ff9acdb74306b731347b803c90f0b0cfd8a95988"
+    },
+    {
+      "path": "research/extended-logging-sw914/snapshot.js",
+      "size_bytes": 2392,
+      "sha256": "c5fac899185f7143957677a00464f306029d23f949714f5b9e3c8794806ba9f3"
+    },
+    {
+      "path": "research/extended-logging-sw914/test-results.json",
+      "size_bytes": 272,
+      "sha256": "b945b3f2745fee88d94565a3304bcb8431223dfa6b4005a4ce8efa34c1f01649"
+    },
+    {
+      "path": "research/extended-logging-sw914/test_snapshot.js",
+      "size_bytes": 1761,
+      "sha256": "595c7ddc10cb629bb59aeebede43398d296e87205178121dda75d62462db9be0"
     },
     {
       "path": "research/mapswitch-sw914/FIRMWARE_BOUNDARIES.md",
