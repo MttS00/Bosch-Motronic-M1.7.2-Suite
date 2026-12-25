@@ -17,8 +17,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "size_bytes": 5041,
-      "sha256": "90bbf90101ad1dbe4ee12e2e798e3594f41cf729fdda53d6be026d058c20f027"
+      "size_bytes": 5748,
+      "sha256": "c3789a6c337f91d750a0a42ab38b544afc6a1bed8137ccb16392263577e0822c"
     },
     {
       "path": "LICENSE",
@@ -27,8 +27,8 @@
     },
     {
       "path": "README.md",
-      "size_bytes": 7414,
-      "sha256": "2e83e8f97d06a3de758f6a21f57cbc297faeb9e3e3a71dc3598b8d95ad290292"
+      "size_bytes": 7384,
+      "sha256": "fd8415625648ca95c82ba781d2a3a08d3fefec2b99564f55e3952afce567b93c"
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
@@ -332,8 +332,8 @@
     },
     {
       "path": "research/extended-logging-sw914/README.md",
-      "size_bytes": 3712,
-      "sha256": "a6607661152293639e871746181eef923f9563a36e4ca7898eb22871679f9b9c"
+      "size_bytes": 3968,
+      "sha256": "9229da411a5b02b81f2b85644e70af6dc632c0f8b9531c8485524ccdd731acd9"
     },
     {
       "path": "research/extended-logging-sw914/V0.1_RESEARCH.md",
@@ -351,6 +351,11 @@
       "sha256": "cdb18a95aa592e0e64203a1872d68e0dcecee419a67f6dbc7c81aa5be8cbf5bf"
     },
     {
+      "path": "research/extended-logging-sw914/V0.4_KLINE_WAKE.md",
+      "size_bytes": 9850,
+      "sha256": "be381c1080f6c333ab1937f1703f213e557a8057713e95323b1cb5b4a1679739"
+    },
+    {
       "path": "research/extended-logging-sw914/audit_dispatcher_v02.js",
       "size_bytes": 3754,
       "sha256": "d23b0045681d23764cf11a34355b562612eec761a8b4a4baee5648e10daa0b1c"
@@ -364,6 +369,11 @@
       "path": "research/extended-logging-sw914/audit_wake_v03.js",
       "size_bytes": 2066,
       "sha256": "8b10b047a8f7c3b2a319bfd9620162833e90f20f982a2d5d4f49a1b90f25a07e"
+    },
+    {
+      "path": "research/extended-logging-sw914/compact-results-v04.json",
+      "size_bytes": 861,
+      "sha256": "2bd92e9ab40fbd8c53bb9c0950b77e0b2548ecbaae9cedca5ccc2a44c6e3f747"
     },
     {
       "path": "research/extended-logging-sw914/diag_disasm.js",
@@ -412,8 +422,8 @@
     },
     {
       "path": "research/extended-logging-sw914/kline_session_v03.js",
-      "size_bytes": 4956,
-      "sha256": "24b1f02763b1365ba94ae771f94ec23d6e97f86001f1052c4a455c9d8e4ef92d"
+      "size_bytes": 5771,
+      "sha256": "268e67b8fd2269f56767e499d0936e371dd9d7e402015cb134b7d6f7ce0398c5"
     },
     {
       "path": "research/extended-logging-sw914/serial-audit.json",
@@ -422,8 +432,8 @@
     },
     {
       "path": "research/extended-logging-sw914/serial_session_v03.js",
-      "size_bytes": 3966,
-      "sha256": "5bb9b5c7ab358f5f4d14298f603d5ae792ce66e6873788724bc74acc020d52e6"
+      "size_bytes": 4007,
+      "sha256": "8f809a622954f9c6f22612b192a03b5193717282fb7e4aef8d2e9df7708626a2"
     },
     {
       "path": "research/extended-logging-sw914/snapshot.js",
@@ -436,9 +446,14 @@
       "sha256": "b945b3f2745fee88d94565a3304bcb8431223dfa6b4005a4ce8efa34c1f01649"
     },
     {
+      "path": "research/extended-logging-sw914/test_compact_v04.js",
+      "size_bytes": 4548,
+      "sha256": "74ea595fd4baf0c377e204297da54db27984f5ffd0c039196241ba4a8c33eadc"
+    },
+    {
       "path": "research/extended-logging-sw914/test_handler_v02.js",
-      "size_bytes": 20461,
-      "sha256": "b446fcf33225cb2e16ed4984149d7d620f275dbc0b4459116bb82041f3add7f2"
+      "size_bytes": 20712,
+      "sha256": "2ffe27bb5b4f0fc30cae675c7724ab5ada8a587421a437b7b0dee9a24e72d34b"
     },
     {
       "path": "research/extended-logging-sw914/test_host_block_v02.js",
@@ -461,9 +476,29 @@
       "sha256": "595c7ddc10cb629bb59aeebede43398d296e87205178121dda75d62462db9be0"
     },
     {
+      "path": "research/extended-logging-sw914/test_wake_v04.js",
+      "size_bytes": 10004,
+      "sha256": "f7f7a0911754f1418824fc19aaa64808dbdf5da2cdc59bd546bb207728f95c49"
+    },
+    {
       "path": "research/extended-logging-sw914/wake-evidence-v03.json",
       "size_bytes": 22667,
       "sha256": "b90ac2d0b2e9b7d9cb49fce93d1523b95f14ac67596262122c2006f88e3edd4a"
+    },
+    {
+      "path": "research/extended-logging-sw914/wake-results-v04.json",
+      "size_bytes": 2472,
+      "sha256": "e8947f439f657dd143fbb5ce48785e8d11f9c907712f736abc2e55597f967820"
+    },
+    {
+      "path": "research/extended-logging-sw914/wake_model_v04.js",
+      "size_bytes": 1902,
+      "sha256": "b0279fc12ec3e73efb4c1be50bfa126ed2cfaa77752365998c1948c8391d1fa0"
+    },
+    {
+      "path": "research/extended-logging-sw914/wake_v04.js",
+      "size_bytes": 12932,
+      "sha256": "e597cc548ad23128015aa7b962c955920ee91daf97c53094e4a75ffd6a463a1f"
     },
     {
       "path": "research/mapswitch-sw914/FIRMWARE_BOUNDARIES.md",

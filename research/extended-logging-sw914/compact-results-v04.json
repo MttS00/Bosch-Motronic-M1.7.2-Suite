@@ -1,0 +1,42 @@
+{
+  "scope": "synthetic only; fragment size fit is not a physical allocation or a relocated image",
+  "stats": {
+    "service_titles": 256,
+    "fixed_window_cases": 2560,
+    "invalid_parser_cases": 7,
+    "legacy_titles": 256,
+    "legacy_sessions": 2,
+    "compact_sessions": 2,
+    "snapshots": 256,
+    "wire_event_checks": 256,
+    "disabled_e1_nacks": 2
+  },
+  "sizes": {
+    "wake": 198,
+    "filter": 101,
+    "filter-payload": 42,
+    "reset": 30
+  },
+  "total": 371,
+  "placement": [
+    {
+      "candidate": "415A-423F",
+      "capacity": 230,
+      "size": 228
+    },
+    {
+      "candidate": "4525-458F",
+      "capacity": 107,
+      "size": 101
+    },
+    {
+      "candidate": "5FD1-5FFF",
+      "capacity": 47,
+      "size": 42
+    }
+  ],
+  "modeled_wire_bytes_per_snapshot": 92,
+  "atomic": false,
+  "ecu_crc": false,
+  "ecu_sequence": false
+}

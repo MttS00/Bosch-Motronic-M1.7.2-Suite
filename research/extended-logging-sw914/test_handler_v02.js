@@ -54,16 +54,20 @@ class CPU {
       else if(o===0x15){this.put(a,this.get(a)-1);n=2;}
       else if(o>=0x18&&o<=0x1f)this.wr(o&7,this.reg(o&7)-1);
       else if(o===0x54){this.a&=a;n=2;}
+      else if(o===0x53){this.put(a,this.get(a)&b);n=3;}
+      else if(o===0x43){this.put(a,this.get(a)|b);n=3;}
       else if(o===0x45){this.a|=this.get(a);n=2;}
       else if(o===0x64){this.a^=a;n=2;}
       else if(o===0x65){this.a^=this.get(a);n=2;}
       else if(o>=0x68&&o<=0x6f)this.a^=this.reg(o&7);
       else if(o===0x24){const v=this.a+a;this.carry=v>255;this.a=v;n=2;}
+      else if(o===0x95){const v=this.a-this.get(a)-this.carry;this.carry=v<0;this.a=v;n=2;}
       else if(o===0xe4)this.a=0;
       else if(o===4)this.a++;
       else if(o===0x14)this.a--;
       else if(o===0xc3)this.carry=0;
       else if(o===0xd3)this.carry=1;
+      else if(o===0xb3)this.carry=!this.carry;
       else if(o===0xf4)this.a^=255;
       else if(o===0xc2||o===0xd2){this.putBit(a,o===0xd2);n=2;}
       else if(o===0xa2){this.carry=this.bit(a);n=2;}

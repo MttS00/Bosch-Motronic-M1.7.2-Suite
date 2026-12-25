@@ -1,6 +1,6 @@
 # SW914 Extended Logging — development research
 
-**Milestone 0.3: K+DCAN/K-Line target, stock wake decoder and byte-session emulation; offline only.**
+**Milestone 0.4: K-Line wake and compact read-only prototype; offline only.**
 Target: Bosch 0 261 203 276 / BMW M43B16 / SW 1267357914 (SW914).
 The objective is fast, read-only logging without breaking stock diagnostics,
 eventually usable from a laptop or mobile logger using the existing K+DCAN
@@ -20,7 +20,8 @@ EPROM; the verified 8 KiB internal ROM is an immutable reference. See the
 | 0.1 | Complete offline | [Serial and signal investigation](V0.1_RESEARCH.md), [static results](serial-audit.json), [host payload tests](test-results.json) |
 | 0.2 | Complete offline prototype | [Handler and evidence](V0.2_DEVELOPMENT.md), [dispatcher audit](dispatcher-evidence-v02.json), [handler tests](handler-results-v02.json), [host block tests](host-block-results-v02.json) |
 | 0.3 | Offline byte-session prototype complete; hardware gates open | [K+DCAN development](V0.3_KDCAN.md), [stock wake audit](wake-evidence-v03.json), [session results](kline-session-results-v03.json), [capture validation](kline-capture-results-v03.json) |
-| 0.4 | Pending | Only after those gates pass, construct a bench-only EPROM, verify checksum and bounds, and measure timing with actual peripherals |
+| 0.4 | Four offline wake profiles tested; physical gates remain open | [Wake prototypes and compact design](V0.4_KLINE_WAKE.md), [wake tests](wake-results-v04.json), [compact tests](compact-results-v04.json) |
+| 0.5 | Pending physical evidence and verified memory allocation | Passive stock wake and UART capture, cable feasibility, relocation and timing proof before bench EPROM |
 | 1.0 | Pending | Hardware tests of unmodified and experimental ECU, then vehicle validation |
 
 ## Reproduce the offline results
@@ -36,6 +37,8 @@ node test_host_block_v02.js
 node audit_wake_v03.js
 node test_kline_session_v03.js
 node test_kline_capture_v03.js
+node test_wake_v04.js
+node test_compact_v04.js
 ```
 
 The audit accepts an optional directory containing known original firmware files.

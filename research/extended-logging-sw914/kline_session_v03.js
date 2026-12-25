@@ -64,6 +64,17 @@ class KLineSession {
     const reply=await this.receiveBlock();assert.equal(reply[2],0xfe,'RAM response service');assert.equal(reply.length,6,'RAM response length');
     await this.acknowledge();await this.expectReady();return {ram36:reply[3],ram37:reply[4]};
   });}
+  async stockSnapshot(){return this.exclusive('ready',async()=>{
+    // Compact v0.4 alternative: no new ECU snapshot handler required. Two
+    // fixed stock reads, sequential/non-atomic; no ECU snapshot CRC/sequence.
+    const read=async(count,address)=>{
+      await this.sendBlock(block(this.next(),1,Buffer.from([count,0,address])));
+      const reply=await this.receiveBlock();assert.equal(reply[2],0xfe,'RAM response service');assert.equal(reply.length,count+4,'RAM response length');
+      await this.acknowledge();await this.expectReady();return reply.subarray(3,-1);
+    };
+    const a=await read(11,0x36),b=await read(1,0x50);
+    return {sample:{ram36:a[0],ram37:a[1],ram38:a[2],ram3B:a[5],ram3C:a[6],ram40:a[10],ram50:b[0]},source:'two_stock_reads',atomic:false,ecuCrc:false,ecuSequence:false};
+  });}
   async snapshot(sequence){
     assert(this.experimental,'experimental service disabled');return this.exclusive('ready',async()=>{
       const req=modelRequest(this.next(),sequence);await this.sendBlock(req);

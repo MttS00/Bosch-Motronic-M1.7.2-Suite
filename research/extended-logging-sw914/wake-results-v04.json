@@ -1,0 +1,126 @@
+{
+  "scope": "virtual CODE/XDATA and logical byte/pin samples only; no physical allocation, actual UART, timing or ECU access",
+  "stats": {
+    "byte_mutations": 2040,
+    "wrong_mark": 8,
+    "idle_guard_rejects": 19,
+    "token_timeout_cases": 2,
+    "token_successes": 2,
+    "sampled_addresses": 256,
+    "sampled_bad_framing": 3,
+    "source_arbitration": 3,
+    "source_abort": 1,
+    "filter_all_titles": 768,
+    "filter_invalid_payloads": 33,
+    "stock_dispatch_abi": 768,
+    "reset_paths": 12,
+    "legacy_trace_equivalences": 12,
+    "full_custom_sessions": 6,
+    "fixed_pair_reads": 48,
+    "extended_snapshots": 768,
+    "full_session_rejections": 24,
+    "max_modeled_stack_bytes": 12
+  },
+  "sizes": {
+    "stock-listener": {
+      "modules": [
+        {
+          "name": "gate",
+          "bytes": 87
+        },
+        {
+          "name": "builder",
+          "bytes": 66
+        },
+        {
+          "name": "crc-loop",
+          "bytes": 47
+        },
+        {
+          "name": "tail",
+          "bytes": 20
+        },
+        {
+          "name": "wake",
+          "bytes": 302
+        },
+        {
+          "name": "filter",
+          "bytes": 150
+        },
+        {
+          "name": "reset",
+          "bytes": 30
+        }
+      ],
+      "total": 702
+    },
+    "low-rate-listener": {
+      "modules": [
+        {
+          "name": "gate",
+          "bytes": 87
+        },
+        {
+          "name": "builder",
+          "bytes": 66
+        },
+        {
+          "name": "crc-loop",
+          "bytes": 47
+        },
+        {
+          "name": "tail",
+          "bytes": 20
+        },
+        {
+          "name": "wake",
+          "bytes": 430
+        },
+        {
+          "name": "filter",
+          "bytes": 150
+        },
+        {
+          "name": "reset",
+          "bytes": 30
+        }
+      ],
+      "total": 830
+    },
+    "sampled-rxd": {
+      "modules": [
+        {
+          "name": "gate",
+          "bytes": 87
+        },
+        {
+          "name": "builder",
+          "bytes": 66
+        },
+        {
+          "name": "crc-loop",
+          "bytes": 47
+        },
+        {
+          "name": "tail",
+          "bytes": 20
+        },
+        {
+          "name": "wake",
+          "bytes": 198
+        },
+        {
+          "name": "filter",
+          "bytes": 150
+        },
+        {
+          "name": "reset",
+          "bytes": 30
+        }
+      ],
+      "total": 598
+    }
+  },
+  "virtual_scratch_bytes": 4
+}

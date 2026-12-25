@@ -38,7 +38,7 @@ class SerialCPU extends CPU {
   get state(){return {counter:this.xdata[0x95],service:this.xdata[0x9a],phase:this.xdata[0x9b],cursor:this.xdata[0x97]};}
 }
 class BenchModel {
-  constructor(code){this.cpu=new SerialCPU(code);this.events=[];this.ticks=0;this.nextByte=undefined;this.cpu.afterWake();}
+  constructor(code,{cpu=new SerialCPU(code),afterWake=true}={}){this.cpu=cpu;this.events=[];this.ticks=0;this.nextByte=undefined;if(afterWake)this.cpu.afterWake();}
   event(dir,byte){this.events.push({tick:this.ticks,dir,byte});}
   tick(input){if(input!==undefined)this.event('host',input);this.ticks++;const b=this.cpu.tick(input);if(b!==undefined)this.event('ecu',b);return b;}
   ecuByte(){for(let i=0;i<1000;i++){const b=this.tick();if(b!==undefined)return b;}throw Error('CPU model timed out');}

@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-26 — SW914 Extended Logging 0.4 K-Line wake prototypes
+
+- Implemented and tested three virtual wake approaches; prioritize the sampled candidate RXD path which reuses the original slow-word decoder and gives legacy ADS wake priority.
+- Added a provenance-aware read-only dispatch guard and compact stock RAM acquisition alternative, with 371 modeled bytes across a 384-byte unallocated candidate set.
+- Verified 768 extended and 256 compact synthetic snapshots, exhaustive service-title and bounded-window checks, exact legacy trace comparisons and identical v0.1–0.3 regression results.
+- No physical allocation, modified BIN, measured timing, cable validation, or live driver is released.
+
 ## 2026-12-26 — SW914 Extended Logging 0.3 K+DCAN target
 
 - Identified and emulated the original stable-sample wake decoder, synchronization, five identification blocks, and byte-complement exchanges using the stock scheduler.
