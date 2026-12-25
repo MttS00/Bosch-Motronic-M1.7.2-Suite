@@ -1,10 +1,11 @@
 # SW914 Extended Logging — development research
 
-**Milestone 0.2: isolated application-handler and stock parser emulation, offline only.**
+**Milestone 0.3: K+DCAN/K-Line target, stock wake decoder and byte-session emulation; offline only.**
 Target: Bosch 0 261 203 276 / BMW M43B16 / SW 1267357914 (SW914).
 The objective is fast, read-only logging without breaking stock diagnostics,
-eventually usable from a laptop or mobile logger. Standard OBD-II compatibility
-is a separate later investigation, not a feature of this milestone.
+eventually usable from a laptop or mobile logger using the existing K+DCAN
+adapter's K-Line side. Native D-CAN and standard OBD-II compatibility are
+separate later investigations, not features of this milestone.
 
 **Do not program this into an ECU.** The experimental handler is assembled only
 in memory for tests; no modified firmware or live transport implementation is
@@ -18,7 +19,7 @@ EPROM; the verified 8 KiB internal ROM is an immutable reference. See the
 |---|---|---|
 | 0.1 | Complete offline | [Serial and signal investigation](V0.1_RESEARCH.md), [static results](serial-audit.json), [host payload tests](test-results.json) |
 | 0.2 | Complete offline prototype | [Handler and evidence](V0.2_DEVELOPMENT.md), [dispatcher audit](dispatcher-evidence-v02.json), [handler tests](handler-results-v02.json), [host block tests](host-block-results-v02.json) |
-| 0.3 | Pending | Validate stock serial captures, physical signal scaling, scheduler/stack safety, and computed table accesses; establish a joint allocation with MapSwitch |
+| 0.3 | Offline byte-session prototype complete; hardware gates open | [K+DCAN development](V0.3_KDCAN.md), [stock wake audit](wake-evidence-v03.json), [session results](kline-session-results-v03.json), [capture validation](kline-capture-results-v03.json) |
 | 0.4 | Pending | Only after those gates pass, construct a bench-only EPROM, verify checksum and bounds, and measure timing with actual peripherals |
 | 1.0 | Pending | Hardware tests of unmodified and experimental ECU, then vehicle validation |
 
@@ -32,6 +33,9 @@ node test_snapshot.js
 node audit_dispatcher_v02.js
 node test_handler_v02.js
 node test_host_block_v02.js
+node audit_wake_v03.js
+node test_kline_session_v03.js
+node test_kline_capture_v03.js
 ```
 
 The audit accepts an optional directory containing known original firmware files.
@@ -40,7 +44,10 @@ an analysis-only CODE image in memory. It prints evidence to stdout and does
 not write any binary. The handler test models selected MCS-51 instructions,
 including the original parser, memory-read and response paths; it is not a full
 ECU emulator. The host codec has no serial dependency and cannot talk to a real
-ECU. Its tests use synthetic samples only.
+ECU. Its tests use synthetic samples only. The v0.3 host byte-session engine
+requires an explicitly supplied backend and has no physical I/O implementation.
+The capture analyzer is passive, accepts direction-tagged post-wake records,
+and rejects unknown profiles. The Windows COM inventory helper opens no ports.
 
 ## Maintenance and integration
 

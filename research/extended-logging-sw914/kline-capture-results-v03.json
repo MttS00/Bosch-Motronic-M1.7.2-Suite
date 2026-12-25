@@ -1,0 +1,7 @@
+{
+  "scope": "synthetic direction-tagged model events only; no actual captured data",
+  "passed_complete_exchanges": 4,
+  "rejected_cases": 453,
+  "events": 309,
+  "blocks": 23
+}

@@ -1,0 +1,23 @@
+{
+  "scope": "synthetic UART byte events executing original MCS-51 scheduler after wake; no line, timing or physical ECU validation",
+  "stats": {
+    "stock_initializations": 2,
+    "experimental_initializations": 2,
+    "stock_pair_reads": 64,
+    "stock_trace_equivalences": 34,
+    "extended_snapshots": 512,
+    "echo_modes": 2,
+    "counter_wraps": 8,
+    "sequence_wraps": 2,
+    "negative_cases": 11,
+    "modeled_snapshot_bytes": 62,
+    "maximum_modeled_ticks": 36
+  },
+  "minimum_wire_bytes": {
+    "request": 13,
+    "reply": 35,
+    "host_ack": 7,
+    "ecu_ready": 7,
+    "total": 62
+  }
+}

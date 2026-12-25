@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-26 — SW914 Extended Logging 0.3 K+DCAN target
+
+- Identified and emulated the original stable-sample wake decoder, synchronization, five identification blocks, and byte-complement exchanges using the stock scheduler.
+- Added the driver-neutral host session engine with explicit echo policy, timeout/abort behavior, strict counters, passive capture analyzer and read-only Windows COM inventory.
+- Verified 512 repeated experimental snapshots, 34 exact stock trace equivalences and all v0.2 regression results. Physical K-Line wake, framing, timing and adapter compatibility remain unverified.
+- No new firmware image, live serial driver or OBD-II/D-CAN compatibility is released.
+
 ## 2026-12-25 — SW914 Extended Logging 0.2 offline handler
 
 - Traced the original diagnostic parser, dispatch and response paths; added a guarded experimental application handler and strict host block codec.

@@ -19,6 +19,7 @@ class CPU {
   regAddr(r){return (this.get(0xd0)&0x18)+(r&7);}
   reg(r){return this.iram[this.regAddr(r)];}wr(r,v){this.iram[this.regAddr(r)]=v&255;}
   bit(n){return (this.get(n<0x80?0x20+(n>>3):n&0xf8)>>(n&7))&1;}
+  putBit(n,v){const addr=n<0x80?0x20+(n>>3):n&0xf8,mask=1<<(n&7);this.put(addr,(this.get(addr)&~mask)|(v?mask:0));}
   push(v){assert(this.sp<255,'stack overflow');this.put(0x81,this.sp+1);this.iram[this.sp]=v;this.maxsp=Math.max(this.maxsp,this.sp);}
   pop(){assert(this.sp>0,'stack underflow');const v=this.iram[this.sp];this.put(0x81,this.sp-1);return v;}
   readx(addr){this.xreads.push(addr);return this.xdata[addr];}writex(addr,v){this.xwrites.push(addr);this.xdata[addr]=v;}
@@ -31,7 +32,8 @@ class CPU {
       const cjne=(l,r,v,k)=>{this.carry=l<r;if(l!==r)rel(v,k);else n=k;};
       if(o===2)jump(a*256+b);
       else if(o===0x12){this.push((p+3)&255);this.push((p+3)>>8);jump(a*256+b);}
-      else if(o===0x22){const hi=this.pop(),lo=this.pop();jump(hi*256+lo);}
+      else if(o===0x22||o===0x32){const hi=this.pop(),lo=this.pop();jump(hi*256+lo);}
+      else if(o===0x00){}
       else if(o===0xc0){this.push(this.get(a));n=2;}
       else if(o===0xd0){this.put(a,this.pop());n=2;}
       else if(o===0x90){this.dptr=a*256+b;n=3;}
@@ -40,6 +42,7 @@ class CPU {
       else if(o===0xf5){this.put(a,this.a);n=2;}
       else if(o===0x75){this.put(a,b);n=3;}
       else if(o===0x85){this.put(b,this.get(a));n=3;}
+      else if(o===0x86||o===0x87){this.put(a,this.iram[this.reg(o&1)]);n=2;}
       else if(o===0x74){this.a=a;n=2;}
       else if(o>=0x78&&o<=0x7f){this.wr(o&7,a);n=2;}
       else if(o>=0xe8&&o<=0xef)this.a=this.reg(o&7);
@@ -48,6 +51,8 @@ class CPU {
       else if(o>=0xa8&&o<=0xaf){this.wr(o&7,this.get(a));n=2;}
       else if(o===0x05){this.put(a,this.get(a)+1);n=2;}
       else if(o>=8&&o<=15)this.wr(o&7,this.reg(o&7)+1);
+      else if(o===0x15){this.put(a,this.get(a)-1);n=2;}
+      else if(o>=0x18&&o<=0x1f)this.wr(o&7,this.reg(o&7)-1);
       else if(o===0x54){this.a&=a;n=2;}
       else if(o===0x45){this.a|=this.get(a);n=2;}
       else if(o===0x64){this.a^=a;n=2;}
@@ -58,6 +63,11 @@ class CPU {
       else if(o===4)this.a++;
       else if(o===0x14)this.a--;
       else if(o===0xc3)this.carry=0;
+      else if(o===0xd3)this.carry=1;
+      else if(o===0xf4)this.a^=255;
+      else if(o===0xc2||o===0xd2){this.putBit(a,o===0xd2);n=2;}
+      else if(o===0xa2){this.carry=this.bit(a);n=2;}
+      else if(o===0x92){this.putBit(a,this.carry);n=2;}
       else if(o===0x33){const v=this.a,ci=this.carry;this.a=(v<<1)|ci;this.carry=v>>7;}
       else if(o===0x13){const v=this.a,ci=this.carry;this.a=(v>>1)|(ci<<7);this.carry=v&1;}
       else if(o===0x03){const v=this.a;this.a=(v>>1)|(v<<7);}
@@ -65,15 +75,18 @@ class CPU {
       else if(o===0xc4)this.a=(this.a>>4)|(this.a<<4);
       else if(o>=0xc8&&o<=0xcf){const v=this.reg(o&7);this.wr(o&7,this.a);this.a=v;}
       else if(o===0xe0)this.a=this.readx(this.dptr);
+      else if(o===0xf0)this.writex(this.dptr,this.a);
       else if(o===0xe2||o===0xe3)this.a=this.readx((this.get(0xa0)<<8)|this.reg(o&1));
       else if(o===0xf2||o===0xf3)this.writex((this.get(0xa0)<<8)|this.reg(o&1),this.a);
       else if(o===0xe6||o===0xe7)this.a=this.iram[this.reg(o&1)];
+      else if(o===0xf6||o===0xf7)this.iram[this.reg(o&1)]=this.a;
       else if(o===0x93)this.a=this.code[(this.a+this.dptr)&0xffff];
       else if(o===0xb4)cjne(this.a,a,b,3);
       else if(o===0xb5)cjne(this.a,this.get(a),b,3);
       else if(o>=0xb8&&o<=0xbf)cjne(this.reg(o&7),a,b,3);
       else if(o===0x70||o===0x60||o===0x50||o===0x40||o===0x80){const yes=o===0x70?this.a!==0:o===0x60?this.a===0:o===0x50?!this.carry:o===0x40?this.carry:true;if(yes)rel(a,2);else n=2;}
       else if(o===0x20||o===0x30){if(this.bit(a)===(o===0x20?1:0))rel(b,3);else n=3;}
+      else if(o===0x10){if(this.bit(a)){this.putBit(a,0);rel(b,3);}else n=3;}
       else if(o===0xd5){this.put(a,this.get(a)-1);if(this.get(a))rel(b,3);else n=3;}
       else if(o>=0xd8&&o<=0xdf){this.wr(o&7,this.reg(o&7)-1);if(this.reg(o&7))rel(a,2);else n=2;}
       else throw Error(`unsupported opcode ${o.toString(16)} at ${p.toString(16)}`);
