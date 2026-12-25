@@ -1,0 +1,314 @@
+{
+  "target": "Bosch 0261203276 SW914",
+  "analysis_only": true,
+  "hardware_tested": false,
+  "firmware_written": false,
+  "sha256": {
+    "internal": "7091b4dea15a6c35b52609a3ac5db0f4f8196629f0bd2cd388b112c7e2396e62",
+    "external": "defae62c6a917e3383346219a8ac76e8f3253178429f01fb1c8768e3f2cb790a",
+    "combined": "16b883d6cc014420add220d676bba7a75768ecb20b91ec20ff22642983efe51a"
+  },
+  "checksum": {
+    "internal_sum": "B51F",
+    "calculated": "C6A2",
+    "stored": "C6A2"
+  },
+  "checks_passed": 35,
+  "checks": [
+    {
+      "name": "internal reset",
+      "code": "0000",
+      "source": "internal",
+      "file_offset": "0000",
+      "bytes": "020073"
+    },
+    {
+      "name": "serial vector ROM",
+      "code": "0023",
+      "source": "internal",
+      "file_offset": "0023",
+      "bytes": "022060"
+    },
+    {
+      "name": "external serial vector",
+      "code": "2060",
+      "source": "external",
+      "file_offset": "2060",
+      "bytes": "020B68"
+    },
+    {
+      "name": "serial vector handler",
+      "code": "0B68",
+      "source": "internal",
+      "file_offset": "0B68",
+      "bytes": "C2AC759890304A037598FA32"
+    },
+    {
+      "name": "startup serial mode",
+      "code": "60E2",
+      "source": "external",
+      "file_offset": "60E2",
+      "bytes": "75989075D8C0"
+    },
+    {
+      "name": "bootstrap UART setup",
+      "code": "7C6D",
+      "source": "external",
+      "file_offset": "7C6D",
+      "bytes": "75987075878043D880"
+    },
+    {
+      "name": "bootstrap transmit and wait for RI",
+      "code": "7F42",
+      "source": "external",
+      "file_offset": "7F42",
+      "bytes": "F5993098FD5398FC"
+    },
+    {
+      "name": "bootstrap receive RI test",
+      "code": "7F89",
+      "source": "external",
+      "file_offset": "7F89",
+      "bytes": "209808"
+    },
+    {
+      "name": "wake sample",
+      "code": "0085",
+      "source": "internal",
+      "file_offset": "0085",
+      "bytes": "75A0A07840E2649EF520"
+    },
+    {
+      "name": "wake state transition",
+      "code": "1D33",
+      "source": "internal",
+      "file_offset": "1D33",
+      "bytes": "742D93B5322BD24AC253120B74"
+    },
+    {
+      "name": "main call to wake handling",
+      "code": "6616",
+      "source": "external",
+      "file_offset": "6616",
+      "bytes": "12809D"
+    },
+    {
+      "name": "main call to diagnostics",
+      "code": "661C",
+      "source": "external",
+      "file_offset": "661C",
+      "bytes": "128105"
+    },
+    {
+      "name": "main call to optional routine",
+      "code": "661F",
+      "source": "external",
+      "file_offset": "661F",
+      "bytes": "127252"
+    },
+    {
+      "name": "diagnostics trampoline",
+      "code": "21C9",
+      "source": "external",
+      "file_offset": "21C9",
+      "bytes": "028105"
+    },
+    {
+      "name": "dispatcher entry",
+      "code": "8105",
+      "source": "external",
+      "file_offset": "0105",
+      "bytes": "205305204A03800422"
+    },
+    {
+      "name": "poll RX",
+      "code": "811F",
+      "source": "external",
+      "file_offset": "011F",
+      "bytes": "A29892D5"
+    },
+    {
+      "name": "handshake sync byte",
+      "code": "06CC",
+      "source": "internal",
+      "file_offset": "06CC",
+      "bytes": "759955"
+    },
+    {
+      "name": "check complemented byte",
+      "code": "821A",
+      "source": "external",
+      "file_offset": "021A",
+      "bytes": "E535F4B59908"
+    },
+    {
+      "name": "length limit",
+      "code": "8288",
+      "source": "external",
+      "file_offset": "0288",
+      "bytes": "E535B411004011"
+    },
+    {
+      "name": "receive buffer",
+      "code": "82A9",
+      "source": "external",
+      "file_offset": "02A9",
+      "bytes": "A930E535F3"
+    },
+    {
+      "name": "block terminator",
+      "code": "8337",
+      "source": "external",
+      "file_offset": "0337",
+      "bytes": "A830E2B40302"
+    },
+    {
+      "name": "RAM-read state",
+      "code": "838F",
+      "source": "external",
+      "file_offset": "038F",
+      "bytes": "740093B5F006753305"
+    },
+    {
+      "name": "CODE-read state",
+      "code": "8486",
+      "source": "external",
+      "file_offset": "0486",
+      "bytes": "740293B5F006753306"
+    },
+    {
+      "name": "memory-read handler",
+      "code": "083E",
+      "source": "internal",
+      "file_offset": "083E",
+      "bytes": "78A4E2FC0879B1"
+    },
+    {
+      "name": "internal RAM read",
+      "code": "0858",
+      "source": "internal",
+      "file_offset": "0858",
+      "bytes": "E2F8E6F30809DCFA"
+    },
+    {
+      "name": "CODE read",
+      "code": "0961",
+      "source": "internal",
+      "file_offset": "0961",
+      "bytes": "78B4E493F208A3DDF9"
+    },
+    {
+      "name": "optional routine call",
+      "code": "7252",
+      "source": "external",
+      "file_offset": "7252",
+      "bytes": "1272FF"
+    },
+    {
+      "name": "optional routine gate",
+      "code": "72FF",
+      "source": "external",
+      "file_offset": "72FF",
+      "bytes": "9044C3E493700122"
+    },
+    {
+      "name": "optional gate byte",
+      "code": "44C3",
+      "source": "external",
+      "file_offset": "44C3",
+      "bytes": "00"
+    },
+    {
+      "name": "optional flags byte",
+      "code": "4240",
+      "source": "external",
+      "file_offset": "4240",
+      "bytes": "FF"
+    },
+    {
+      "name": "optional RX",
+      "code": "7310",
+      "source": "external",
+      "file_offset": "7310",
+      "bytes": "C299309833E599"
+    },
+    {
+      "name": "optional direct IRAM read",
+      "code": "7331",
+      "source": "external",
+      "file_offset": "7331",
+      "bytes": "F8E6800A"
+    },
+    {
+      "name": "optional TX and wait for TI",
+      "code": "733F",
+      "source": "external",
+      "file_offset": "733F",
+      "bytes": "F5993099FDC299C29822"
+    },
+    {
+      "name": "checksum routine start",
+      "code": "860E",
+      "source": "external",
+      "file_offset": "060E",
+      "bytes": "7B007A9F900000"
+    },
+    {
+      "name": "checksum stored word",
+      "code": "9F00",
+      "source": "external",
+      "file_offset": "1F00",
+      "bytes": "C6A2"
+    }
+  ],
+  "static_cfg": {
+    "seed_vectors": [
+      "0000",
+      "0003",
+      "000B",
+      "0013",
+      "001B",
+      "0023",
+      "002B",
+      "0043",
+      "004B",
+      "0053",
+      "005B",
+      "0063",
+      "006B"
+    ],
+    "decoded_starts": 15425,
+    "overlap_starts": [],
+    "indirect_jumps": [
+      "1DB7",
+      "9032",
+      "907A",
+      "918A",
+      "91CF"
+    ],
+    "unknown_opcode_starts": [],
+    "unmapped_targets": [],
+    "note": "Conservative recursive traversal; calls assumed to return, indirect targets unresolved, possible data/false paths; not a proof of reachability or free space."
+  },
+  "protocol_table": {
+    "code": "4431",
+    "bytes": "0102030405060708090A0B0CFEFDFCFBFAF9F601020A0201008100000000140A0501020A0C1032190A050A641410050A320A190A190A050A050A190A190AFF04",
+    "wake_timing_count": "14",
+    "wake_match": "10",
+    "optional_gate": "00",
+    "optional_flags": "FF"
+  },
+  "references": {
+    "dispatcher": [
+      "21C9",
+      "2223",
+      "661C"
+    ],
+    "optional": [
+      "7252"
+    ],
+    "call_optional_wrapper": [
+      "661F"
+    ]
+  }
+}
