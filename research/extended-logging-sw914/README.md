@@ -1,13 +1,14 @@
 # SW914 Extended Logging — development research
 
-**Milestone 0.1: static investigation and offline host prototype only.**
+**Milestone 0.2: isolated application-handler and stock parser emulation, offline only.**
 Target: Bosch 0 261 203 276 / BMW M43B16 / SW 1267357914 (SW914).
 The objective is fast, read-only logging without breaking stock diagnostics,
 eventually usable from a laptop or mobile logger. Standard OBD-II compatibility
 is a separate later investigation, not a feature of this milestone.
 
-**Do not program this into an ECU.** No modified firmware or transport command
-is produced. The prospective programmable artifact remains the 32 KiB external
+**Do not program this into an ECU.** The experimental handler is assembled only
+in memory for tests; no modified firmware or live transport implementation is
+produced. The prospective programmable artifact remains the 32 KiB external
 EPROM; the verified 8 KiB internal ROM is an immutable reference. See the
 [firmware boundaries](../mapswitch-sw914/FIRMWARE_BOUNDARIES.md).
 
@@ -16,9 +17,9 @@ EPROM; the verified 8 KiB internal ROM is an immutable reference. See the
 | Stage | Status | Evidence |
 |---|---|---|
 | 0.1 | Complete offline | [Serial and signal investigation](V0.1_RESEARCH.md), [static results](serial-audit.json), [host payload tests](test-results.json) |
-| 0.2 | Pending | Trace the real diagnostic command dispatcher and memory-read service; identify a writable hook and its exact calling contract |
-| 0.3 | Pending | Confirm signal producers, widths and timing; validate application frame capture/transport and allocate memory jointly with MapSwitch |
-| 0.4 | Pending | Implement and emulate isolated read-only handler, verify checksum, latency and resource usage; only then consider a bench-only EPROM |
+| 0.2 | Complete offline prototype | [Handler and evidence](V0.2_DEVELOPMENT.md), [dispatcher audit](dispatcher-evidence-v02.json), [handler tests](handler-results-v02.json), [host block tests](host-block-results-v02.json) |
+| 0.3 | Pending | Validate stock serial captures, physical signal scaling, scheduler/stack safety, and computed table accesses; establish a joint allocation with MapSwitch |
+| 0.4 | Pending | Only after those gates pass, construct a bench-only EPROM, verify checksum and bounds, and measure timing with actual peripherals |
 | 1.0 | Pending | Hardware tests of unmodified and experimental ECU, then vehicle validation |
 
 ## Reproduce the offline results
@@ -28,13 +29,18 @@ Node.js 18+; no dependencies. From this directory in the repository:
 ```sh
 node audit_serial.js
 node test_snapshot.js
+node audit_dispatcher_v02.js
+node test_handler_v02.js
+node test_host_block_v02.js
 ```
 
 The audit accepts an optional directory containing known original firmware files.
 It verifies both SHA-256 hashes, lengths and stock checksum before constructing
 an analysis-only CODE image in memory. It prints evidence to stdout and does
-not write any binary. The host codec has no serial dependency and cannot talk
-to a real ECU. Its tests use synthetic samples only.
+not write any binary. The handler test models selected MCS-51 instructions,
+including the original parser, memory-read and response paths; it is not a full
+ECU emulator. The host codec has no serial dependency and cannot talk to a real
+ECU. Its tests use synthetic samples only.
 
 ## Maintenance and integration
 

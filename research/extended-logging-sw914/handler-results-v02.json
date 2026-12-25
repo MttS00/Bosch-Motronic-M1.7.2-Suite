@@ -1,0 +1,90 @@
+{
+  "scope": "synthetic isolated MCS-51 instructions; no ECU/peripheral/real-time test, no firmware file written",
+  "hook": "83A3",
+  "original_target": "8486",
+  "stock_send_reentry": "080A",
+  "stats": {
+    "fallback": 1068,
+    "accepted": 837,
+    "parserAccepted": 256,
+    "parserRejected": 96,
+    "stockParserEquivalence": 96,
+    "stockTail": 1093,
+    "stockRam": 64,
+    "stockRom": 96,
+    "repeatedSession": 256,
+    "speedProducer": 3584,
+    "speedRatio": 910,
+    "maxGateStack": 4,
+    "maxHandlerStack": 4,
+    "minHandlerSteps": 394,
+    "maxHandlerSteps": 394,
+    "maxParserSteps": 430
+  },
+  "crc_instruction_comparison": {
+    "bitwise_min": 1288,
+    "bitwise_max": 1432,
+    "bytewise_min": 394,
+    "bytewise_max": 394,
+    "cases": 256
+  },
+  "candidate_layout": [
+    {
+      "name": "gate",
+      "code_start": "415A",
+      "code_end": "41B0",
+      "bytes": 87
+    },
+    {
+      "name": "builder",
+      "code_start": "41B1",
+      "code_end": "41F2",
+      "bytes": 66
+    },
+    {
+      "name": "crc-loop",
+      "code_start": "41F3",
+      "code_end": "4221",
+      "bytes": 47
+    },
+    {
+      "name": "tail",
+      "code_start": "4222",
+      "code_end": "4235",
+      "bytes": 20
+    }
+  ],
+  "split_layout_exact_stock_only": [
+    {
+      "name": "gate",
+      "code_start": "4525",
+      "code_end": "457B",
+      "bytes": 87
+    },
+    {
+      "name": "builder",
+      "code_start": "424E",
+      "code_end": "428F",
+      "bytes": 66
+    },
+    {
+      "name": "crc-loop",
+      "code_start": "5FD1",
+      "code_end": "5FFF",
+      "bytes": 47
+    },
+    {
+      "name": "tail",
+      "code_start": "457C",
+      "code_end": "458F",
+      "bytes": 20
+    }
+  ],
+  "code_module_bytes": 220,
+  "candidate_ff_bytes": 230,
+  "known_flag_4240_unchanged": true,
+  "stock_descriptor_4241_424d_unchanged": true,
+  "changed_code_bytes_in_simulation": 220,
+  "internal_rom_identical": true,
+  "stock_input_hash_before_and_after": "16b883d6cc014420add220d676bba7a75768ecb20b91ec20ff22642983efe51a"
+}

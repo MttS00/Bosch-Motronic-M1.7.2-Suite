@@ -17,8 +17,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "size_bytes": 3645,
-      "sha256": "002f5f9ae4684b91d72a6bb1a5b427f464ad5881109c9e46164ed31a03595c75"
+      "size_bytes": 4349,
+      "sha256": "e36848477a1e81b7b762b02ad657afa69f235331c8b3721484342df81447da45"
     },
     {
       "path": "LICENSE",
@@ -27,8 +27,8 @@
     },
     {
       "path": "README.md",
-      "size_bytes": 7326,
-      "sha256": "7c2a63e38205a51dd71d91ee005a3b046e0d244713f6282ca21f9eb7e5152130"
+      "size_bytes": 7383,
+      "sha256": "6a39f66417a9975bdb3abb8be1c6fe50f8fd8a980f226a393c273f8e5537d178"
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
@@ -327,8 +327,8 @@
     },
     {
       "path": "research/extended-logging-sw914/README.md",
-      "size_bytes": 2777,
-      "sha256": "fe86b020b276fec90e33c60baf201eb2baddbbf5b7670c382f9b1043fa2a4a0c"
+      "size_bytes": 3197,
+      "sha256": "ff01a4574b92e5fc262653736bd74c9167aa2f7308ffa3851c181e1870952b37"
     },
     {
       "path": "research/extended-logging-sw914/V0.1_RESEARCH.md",
@@ -336,9 +336,49 @@
       "sha256": "4572d83377e88074f43b1cc6f7b28676d9a98005428017917849f32b915a00fa"
     },
     {
+      "path": "research/extended-logging-sw914/V0.2_DEVELOPMENT.md",
+      "size_bytes": 8938,
+      "sha256": "e261da2821571756dc8bf31bcf10ff1d886e5489a00b05b8e3ac70ba97d60ac1"
+    },
+    {
+      "path": "research/extended-logging-sw914/audit_dispatcher_v02.js",
+      "size_bytes": 3754,
+      "sha256": "d23b0045681d23764cf11a34355b562612eec761a8b4a4baee5648e10daa0b1c"
+    },
+    {
       "path": "research/extended-logging-sw914/audit_serial.js",
       "size_bytes": 6504,
       "sha256": "1e56f90f23bd1c8373d2d9803c0be6b0d51cc4df432f304dfdd163d24cff1b15"
+    },
+    {
+      "path": "research/extended-logging-sw914/diag_disasm.js",
+      "size_bytes": 4561,
+      "sha256": "3138d8f885a446259a673bc39ac77ec4c203b9d6702bd21cd85e6068420061ba"
+    },
+    {
+      "path": "research/extended-logging-sw914/dispatcher-evidence-v02.json",
+      "size_bytes": 35983,
+      "sha256": "9f94f1fb4a9f33285943fb8e1b8f63eb8cd4d428f6c15c97d6cb9748aa583fbe"
+    },
+    {
+      "path": "research/extended-logging-sw914/handler-results-v02.json",
+      "size_bytes": 2036,
+      "sha256": "59ab0f618db4b084710629fe81865adcfd0c4a63fd7dbf31a771470890dd9005"
+    },
+    {
+      "path": "research/extended-logging-sw914/handler_v02.js",
+      "size_bytes": 5795,
+      "sha256": "395dc21edbd030a0a23d1594a62500d0adfb1c2036c7f257799eaf755dfd0e0a"
+    },
+    {
+      "path": "research/extended-logging-sw914/host-block-results-v02.json",
+      "size_bytes": 128,
+      "sha256": "38b978e56799d524d17633c080ba6d864852d27bb92bdc847bea4ed18cb3b041"
+    },
+    {
+      "path": "research/extended-logging-sw914/host_block_v02.js",
+      "size_bytes": 1305,
+      "sha256": "a31e318315196fd2b7c7cd5413d0ad7a4d31b6c41884fa5116f7e99cc84d01b8"
     },
     {
       "path": "research/extended-logging-sw914/serial-audit.json",
@@ -354,6 +394,16 @@
       "path": "research/extended-logging-sw914/test-results.json",
       "size_bytes": 272,
       "sha256": "b945b3f2745fee88d94565a3304bcb8431223dfa6b4005a4ce8efa34c1f01649"
+    },
+    {
+      "path": "research/extended-logging-sw914/test_handler_v02.js",
+      "size_bytes": 19671,
+      "sha256": "2a0f1df3a90bbff1c76d54cfefffed0194118b71399a2b906827a6ce354c8e33"
+    },
+    {
+      "path": "research/extended-logging-sw914/test_host_block_v02.js",
+      "size_bytes": 1691,
+      "sha256": "3274fa4a286784b20b926098f95bbdbe8bf14e7f84be509bdef36c9670e10dde"
     },
     {
       "path": "research/extended-logging-sw914/test_snapshot.js",

@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-25 — SW914 Extended Logging 0.2 offline handler
+
+- Traced the original diagnostic parser, dispatch and response paths; added a guarded experimental application handler and strict host block codec.
+- Added reproducible MCS-51 subset tests covering the original parser, fallback, memory reads, shared response tail and repeated modeled sessions; optimized the CRC implementation.
+- Investigated the adjacent high-range engine-speed raw byte and a contiguous 220-byte candidate module layout, retaining unresolved table, stack and scheduler risks.
+- All testing is offline. No modified BIN, on-wire service assignment, live transport, measured logging rate or OBD-II compatibility is claimed.
+
 ## 2026-12-25 — SW914 Extended Logging 0.1 research
 
 - Added a dedicated research section with hash-locked serial-vector and candidate raw-signal static audit.

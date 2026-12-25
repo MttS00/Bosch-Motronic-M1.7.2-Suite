@@ -37,7 +37,7 @@ The directly read ROM has SUM16 **`B51F`**, confirming the aggregate previously 
 - `src/logger/` and `src/log-viewer/`: Windows source releases for raw/converted ADS logging and offline CSV viewing.
 - `research/rom-sw914-v1.3/` and `research/xdf-sw914-v12/`: captured-ROM research and the v12 candidate Test XDF, with a raw reference.
 - `research/mapswitch-sw914/`: MapSwitch development v0.1–0.2, executable offline tests, candidate ROM layout and firmware boundaries. No programmable modified BIN is released.
-- `research/extended-logging-sw914/`: Extended Logging 0.1 static serial/IRAM audit and synthetic host-side snapshot codec. No ECU handler, transport command or modified BIN is released.
+- `research/extended-logging-sw914/`: Extended Logging 0.2 experimental read-only application handler, original dispatcher and response-path emulation, and offline host codec. No live transport, modified BIN or hardware validation is released.
 - `research/xdf-sw914-v9/`: unchanged research snapshot: XDF with 183 tables / 47 scalar definitions, checksum plugin 1.1.0, plugin source, audits and research scripts.
 - `legacy/rom-reader-python-v0.5/`: earlier Python/Tkinter serial/BMR1 prototype and tests. It is not the successful extraction method.
 - `evidence/`: hashes, measured validation results and a sanitized extract of the initial failed handshake.

@@ -1,0 +1,6 @@
+{
+  "scope": "offline model blocks only; no ADS/KWP/OBD wire I/O",
+  "passed": 194,
+  "request_bytes": 7,
+  "reply_bytes": 18
+}
