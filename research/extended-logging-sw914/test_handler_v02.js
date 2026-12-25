@@ -57,6 +57,9 @@ class CPU {
       else if(o===0x53){this.put(a,this.get(a)&b);n=3;}
       else if(o===0x43){this.put(a,this.get(a)|b);n=3;}
       else if(o===0x45){this.a|=this.get(a);n=2;}
+      else if(o>=0x48&&o<=0x4f)this.a|=this.reg(o&7);
+      else if(o>=0x28&&o<=0x2f){const v=this.a+this.reg(o&7);this.carry=v>255;this.a=v&255;}
+      else if(o>=0x98&&o<=0x9f){const v=this.a-this.reg(o&7)-this.carry;this.carry=v<0;this.a=v&255;}
       else if(o===0x64){this.a^=a;n=2;}
       else if(o===0x65){this.a^=this.get(a);n=2;}
       else if(o>=0x68&&o<=0x6f)this.a^=this.reg(o&7);
@@ -85,6 +88,7 @@ class CPU {
       else if(o===0xe6||o===0xe7)this.a=this.iram[this.reg(o&1)];
       else if(o===0xf6||o===0xf7)this.iram[this.reg(o&1)]=this.a;
       else if(o===0x93)this.a=this.code[(this.a+this.dptr)&0xffff];
+      else if(o===0x73)jump((this.a+this.dptr)&0xffff);
       else if(o===0xb4)cjne(this.a,a,b,3);
       else if(o===0xb5)cjne(this.a,this.get(a),b,3);
       else if(o>=0xb8&&o<=0xbf)cjne(this.reg(o&7),a,b,3);

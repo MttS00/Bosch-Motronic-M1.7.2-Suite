@@ -1,0 +1,73 @@
+{
+  "scope": "bench-only RXD candidate; no physical compatibility or safe engine operation validated",
+  "injector_sha256": "9be985d7473bc1be054026096bb8f1998128f59091e26a2a453fcc43bb18e111",
+  "sha256": "3494fa9dd387b24b7c2273bb8caec54b6e5ddf39faa2d79458b6e97d55ed9991",
+  "size_bytes": 32768,
+  "checksum": "751A",
+  "changed_bytes_from_injector_base": 159,
+  "placement": [
+    {
+      "name": "wake",
+      "code_start": 24529,
+      "code_end_inclusive": 24574,
+      "eprom_offset": 24529,
+      "bytes": 46,
+      "capacity": 47
+    },
+    {
+      "name": "filter",
+      "code_start": 17701,
+      "code_end_inclusive": 17806,
+      "eprom_offset": 17701,
+      "bytes": 106,
+      "capacity": 107
+    }
+  ],
+  "hooks": [
+    {
+      "at": 32928,
+      "old": "021cc9",
+      "target": 24529
+    },
+    {
+      "at": 33602,
+      "old": "78a3e2",
+      "target": 17701
+    }
+  ],
+  "persistent_ram_bytes": 0,
+  "legacy_services_restricted": true,
+  "stats": {
+    "full_wake_addresses": 256,
+    "bad_framing": 3,
+    "source_only_cases": 2,
+    "stock_speed_fallback_cases": 2,
+    "service_titles": 256,
+    "fixed_window_count_cases": 2560,
+    "high_address_cases": 512,
+    "length_cursor_cases": 512,
+    "invalid_parser_cases": 5,
+    "full_custom_sessions": 2,
+    "stock_ready_trace_equivalences": 2,
+    "compact_snapshots": 256,
+    "wire_event_checks": 256,
+    "full_session_nacks": 16,
+    "max_modeled_stack_bytes": 11
+  },
+  "stock_checksum_routine": {
+    "stock": {
+      "steps": 506075,
+      "computed": "C6A2"
+    },
+    "bench": {
+      "steps": 505994,
+      "computed": "751A"
+    },
+    "corrupted_negative_control": {
+      "steps": 505994,
+      "computed": "751B"
+    }
+  },
+  "wire_bytes_per_snapshot": 92,
+  "notes": "CPU subset model only; no asynchronous interrupt nesting, analog input or physical serial timing modeled."
+}

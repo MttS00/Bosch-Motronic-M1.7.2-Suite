@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-26 — SW914 Extended Logging 0.5 bench candidate
+
+- Constructed the first 32 KiB checksum-corrected external EPROM candidate from the exact owner-tested D3761FA injector calibration (eight 62h scalars; stock battery offset curve retained).
+- Relocated a 152-byte RXD-only wrapper and global read-only stock-RAM guard into two conservative candidate runs, without new persistent RAM. Full ADS coexistence and the physical transport are deferred.
+- Executed the stock checksum routine on the relocated candidate (751Ah), tested corruption rejection and 256 full-session compact snapshots, and reproduced all ten earlier offline test outputs exactly.
+- Owner bench-only BIN is private; no vehicle operation, measured cable compatibility or live driver is claimed.
+
 ## 2026-12-26 — SW914 Extended Logging 0.4 K-Line wake prototypes
 
 - Implemented and tested three virtual wake approaches; prioritize the sampled candidate RXD path which reuses the original slow-word decoder and gives legacy ADS wake priority.

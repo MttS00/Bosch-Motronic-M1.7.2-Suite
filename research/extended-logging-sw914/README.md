@@ -1,16 +1,15 @@
 # SW914 Extended Logging — development research
 
-**Milestone 0.4: K-Line wake and compact read-only prototype; offline only.**
+**Milestone 0.5: first checksum-corrected RXD-only read-only bench EPROM candidate. Hardware unvalidated.**
 Target: Bosch 0 261 203 276 / BMW M43B16 / SW 1267357914 (SW914).
 The objective is fast, read-only logging without breaking stock diagnostics,
 eventually usable from a laptop or mobile logger using the existing K+DCAN
 adapter's K-Line side. Native D-CAN and standard OBD-II compatibility are
 separate later investigations, not features of this milestone.
 
-**Do not program this into an ECU.** The experimental handler is assembled only
-in memory for tests; no modified firmware or live transport implementation is
-produced. The prospective programmable artifact remains the 32 KiB external
-EPROM; the verified 8 KiB internal ROM is an immutable reference. See the
+**Do not use the candidate on a vehicle or running engine.** V0.5 builds a
+32 KiB external EPROM bench candidate, without a live transport driver.
+The verified 8 KiB internal ROM is an immutable reference. See the
 [firmware boundaries](../mapswitch-sw914/FIRMWARE_BOUNDARIES.md).
 
 ## Milestones
@@ -21,7 +20,8 @@ EPROM; the verified 8 KiB internal ROM is an immutable reference. See the
 | 0.2 | Complete offline prototype | [Handler and evidence](V0.2_DEVELOPMENT.md), [dispatcher audit](dispatcher-evidence-v02.json), [handler tests](handler-results-v02.json), [host block tests](host-block-results-v02.json) |
 | 0.3 | Offline byte-session prototype complete; hardware gates open | [K+DCAN development](V0.3_KDCAN.md), [stock wake audit](wake-evidence-v03.json), [session results](kline-session-results-v03.json), [capture validation](kline-capture-results-v03.json) |
 | 0.4 | Four offline wake profiles tested; physical gates remain open | [Wake prototypes and compact design](V0.4_KLINE_WAKE.md), [wake tests](wake-results-v04.json), [compact tests](compact-results-v04.json) |
-| 0.5 | Pending physical evidence and verified memory allocation | Passive stock wake and UART capture, cable feasibility, relocation and timing proof before bench EPROM |
+| 0.5 | Physically sized, checksum-corrected candidate; bench only and hardware unvalidated | [Bench candidate](V0.5_BENCH.md), [results](bench-results-v05.json) |
+| 0.6 | Pending | Physical wake and UART capture, cable feasibility, bench isolation and full ADS coexistence |
 | 1.0 | Pending | Hardware tests of unmodified and experimental ECU, then vehicle validation |
 
 ## Reproduce the offline results
@@ -39,12 +39,13 @@ node test_kline_session_v03.js
 node test_kline_capture_v03.js
 node test_wake_v04.js
 node test_compact_v04.js
+node test_bench_v05.js
 ```
 
-The audit accepts an optional directory containing known original firmware files.
+The tests and audit accept an optional directory containing known original firmware files. The v0.5 builder requires an explicit bench-only invocation and a matching owner injector input; see its milestone page.
 It verifies both SHA-256 hashes, lengths and stock checksum before constructing
 an analysis-only CODE image in memory. It prints evidence to stdout and does
-not write any binary. The handler test models selected MCS-51 instructions,
+not write any binary. The v0.1–0.4 tests do not write binaries; the v0.5 builder is a separate explicit operation. The handler test models selected MCS-51 instructions,
 including the original parser, memory-read and response paths; it is not a full
 ECU emulator. The host codec has no serial dependency and cannot talk to a real
 ECU. Its tests use synthetic samples only. The v0.3 host byte-session engine
