@@ -1,0 +1,227 @@
+{
+  "status": "PASS - host-bridged menu and gate, separate emulated contexts",
+  "candidate_menu_code": "9D52-9E19",
+  "candidate_menu_eprom": "1D52-1E19",
+  "candidate_rom_bytes": 845,
+  "allocated_rom_bytes": 823,
+  "remaining_in_these_regions": 22,
+  "menu_bytes": 200,
+  "rewrite_existing_call_bytes": 6,
+  "regions": [
+    [
+      "9E1C",
+      "9EE4",
+      201
+    ],
+    [
+      "3EC2",
+      "3FE8",
+      295
+    ],
+    [
+      "9D1C",
+      "9D51",
+      54
+    ],
+    [
+      "3FE9",
+      "3FFA",
+      18
+    ],
+    [
+      "7FBA",
+      "7FF0",
+      55
+    ],
+    [
+      "9D52",
+      "9E19",
+      200
+    ]
+  ],
+  "host_bridge_observations": [
+    {
+      "stage": "boot",
+      "slot": 1,
+      "calls": [
+        [
+          "3B65",
+          "58DD",
+          "58DD"
+        ],
+        [
+          "3B65",
+          "5872",
+          "5872"
+        ],
+        [
+          "379B",
+          "5DC8",
+          "5DC8"
+        ],
+        [
+          "379B",
+          "5D1B",
+          "5D1B"
+        ]
+      ]
+    },
+    {
+      "stage": "pending_2_unconfirmed",
+      "slot": 1,
+      "calls": [
+        [
+          "3B65",
+          "58DD",
+          "58DD"
+        ],
+        [
+          "3B65",
+          "5872",
+          "5872"
+        ],
+        [
+          "379B",
+          "5DC8",
+          "5DC8"
+        ],
+        [
+          "379B",
+          "5D1B",
+          "5D1B"
+        ]
+      ]
+    },
+    {
+      "stage": "confirmed_2",
+      "slot": 2,
+      "calls": [
+        [
+          "3B65",
+          "58DD",
+          "9E87"
+        ],
+        [
+          "3B65",
+          "5872",
+          "9E1C"
+        ],
+        [
+          "379B",
+          "5DC8",
+          "3F6F"
+        ],
+        [
+          "379B",
+          "5D1B",
+          "3EC2"
+        ]
+      ]
+    },
+    {
+      "stage": "pending_1_unconfirmed",
+      "slot": 2,
+      "calls": [
+        [
+          "3B65",
+          "58DD",
+          "9E87"
+        ],
+        [
+          "3B65",
+          "5872",
+          "9E1C"
+        ],
+        [
+          "379B",
+          "5DC8",
+          "3F6F"
+        ],
+        [
+          "379B",
+          "5D1B",
+          "3EC2"
+        ]
+      ]
+    },
+    {
+      "stage": "aborted_keeps_2",
+      "slot": 2,
+      "calls": [
+        [
+          "3B65",
+          "58DD",
+          "9E87"
+        ],
+        [
+          "3B65",
+          "5872",
+          "9E1C"
+        ],
+        [
+          "379B",
+          "5DC8",
+          "3F6F"
+        ],
+        [
+          "379B",
+          "5D1B",
+          "3EC2"
+        ]
+      ]
+    },
+    {
+      "stage": "confirmed_1",
+      "slot": 1,
+      "calls": [
+        [
+          "3B65",
+          "58DD",
+          "58DD"
+        ],
+        [
+          "3B65",
+          "5872",
+          "5872"
+        ],
+        [
+          "379B",
+          "5DC8",
+          "5DC8"
+        ],
+        [
+          "379B",
+          "5D1B",
+          "5D1B"
+        ]
+      ]
+    },
+    {
+      "stage": "reset_defaults_1",
+      "slot": 1,
+      "calls": [
+        [
+          "3B65",
+          "58DD",
+          "58DD"
+        ],
+        [
+          "3B65",
+          "5872",
+          "5872"
+        ],
+        [
+          "379B",
+          "5DC8",
+          "5DC8"
+        ],
+        [
+          "379B",
+          "5D1B",
+          "5D1B"
+        ]
+      ]
+    }
+  ],
+  "warning": "Candidate layout only. 22 remaining bytes here do not include scheduler, real I/O adapter, state reservation or interrupt mitigation."
+}

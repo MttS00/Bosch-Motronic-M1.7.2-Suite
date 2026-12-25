@@ -1,0 +1,65 @@
+# SW914 MapSwitch — development research
+
+Target: BMW E36 M43B16, Bosch 0 261 203 276, external software 1267357914
+(SW914; 32 KiB). **Current milestone: 0.2, offline development only.**
+
+**DO NOT PROGRAM AN ECU WITH THIS RESEARCH.** No modified EPROM BIN is
+provided. The prototypes operate on analysis buffers, not on a vehicle.
+Their synthetic selector bit and RAM locations are already used by the
+original firmware. A physical implementation requires further validation.
+
+## Status and documents
+
+| Milestone | Document | Evidence |
+|---|---|---|
+| 0.1 | [Isolated dispatcher proof of concept](V0.1_POC.md) | [Results](results.json) |
+| 0.2 | [Guarded hooks, shared calibration groups and menu](V0.2_DEVELOPMENT.md) | [Dispatcher](results-v02.json), [menu](menu-results-v02.json), [layout and host bridge](integration-results-v02.json), [static audit](audit-v02.json) |
+| Next | [Hardware boundaries and integration gates](FIRMWARE_BOUNDARIES.md) | Pending bench evidence |
+
+The original ECU ROM/EPROM files have not been modified. All experiments
+use the [owner's verified firmware pair](../../firmware/sw914/):
+the captured 8 KiB internal ROM and the original 32 KiB external EPROM.
+The eventual programmable image is intended to be **only the external
+32 KiB EPROM**, not the combined CODE reconstruction.
+
+## Project direction
+
+- Two selectable calibrations with independent main fuel/spark maps.
+- Brake-pedal selection: hold to enter, short press to advance, hold to
+  confirm. Initial prototype limited to ignition on with engine stopped
+  and vehicle stationary; invalid or stale inputs must inhibit selection.
+- Preserve the original diagnostic services, original corrections
+  and normal engine operation.
+- Future XDF, diagnostics and the separate SW914X Extended Logging
+  workstream must coordinate code caves, RAM, scheduler and checksums.
+- No on-car test or hardware compatibility claim until the release
+  gates in the development notes are met.
+
+## Run offline
+
+Python 3.10+; no external dependencies; do not use `python -O`.
+From this directory:
+
+```sh
+python mapswitch_poc.py
+python sw914_audit.py
+python mapswitch_v02.py
+python menu_v02.py
+python integration_v02.py
+```
+
+The loader uses the original BINs in `../../firmware/sw914/` when run
+in the repository, or accepts the same two verified files beside the
+scripts when run in a standalone research folder. It checks their exact
+SHA-256 hashes and original checksum `C6A2`. No source firmware is
+modified. Scripts write only the JSON research results listed above.
+The MCS-51 subset model was developed for isolated routines and does not
+simulate the ECU hardware, peripherals, interrupts or real-time scheduling.
+
+## Maintenance
+
+Preserve milestone evidence and label new observations as static,
+isolated executable tests, or hardware measurements. Update this index
+and the root release catalog as milestones are validated. Keep
+unvalidated BINs and private raw diagnostic traces outside the public
+source tree. A completed offline test is not a flash recommendation.

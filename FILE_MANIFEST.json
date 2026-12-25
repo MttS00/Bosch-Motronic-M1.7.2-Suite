@@ -17,8 +17,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "size_bytes": 2359,
-      "sha256": "5accaa5776ff395df31fa9cfc139b86fb22ff28e1235b781540895ea28561e0a"
+      "size_bytes": 3060,
+      "sha256": "db1c791523b5a304d18d96d4700ce7d4b27b4b116a76729a9b3aa53fe97db5cd"
     },
     {
       "path": "LICENSE",
@@ -27,8 +27,8 @@
     },
     {
       "path": "README.md",
-      "size_bytes": 6701,
-      "sha256": "80e0b37063a762691b06931f3c1ba053a10f452dc54ecc7ae20db7f621c56cd2"
+      "size_bytes": 7001,
+      "sha256": "4f69c02714fdd4d325b2cbf696c9f0764e03101b2a3de9d5f62af83b2171cbe2"
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
@@ -57,8 +57,8 @@
     },
     {
       "path": "docs/RELEASES.md",
-      "size_bytes": 2733,
-      "sha256": "dc4300022d51c77db85e56c6811bc2e88b009f00c7885d956ec5a76b9b61edb5"
+      "size_bytes": 2936,
+      "sha256": "33698a46cc708c7d5d308f3cac032e9848d4c81cfe96f710fe60c869597056e6"
     },
     {
       "path": "docs/ROM_READER_ENGLISH.md",
@@ -324,6 +324,81 @@
       "path": "legacy/rom-reader-python-v0.5/tiny_ads.py",
       "size_bytes": 1767,
       "sha256": "c970b47dbe37598fcd038d011861ec777fd2a6863a5a4267f0d401c29b43b466"
+    },
+    {
+      "path": "research/mapswitch-sw914/FIRMWARE_BOUNDARIES.md",
+      "size_bytes": 3351,
+      "sha256": "7c0a758af2c39d98ffdd2903b30d8fcf9d4197c9a1f524e91e46277eb1d14fcd"
+    },
+    {
+      "path": "research/mapswitch-sw914/README.md",
+      "size_bytes": 3051,
+      "sha256": "10b3a6fd79efe12feb40f357139c76e748fa91e6e6592b019c464c1893cf5c25"
+    },
+    {
+      "path": "research/mapswitch-sw914/V0.1_POC.md",
+      "size_bytes": 3161,
+      "sha256": "69162e948ce53f5c445d7a9ac9b7ff5b74d412ef8aff07eb99fb8f6b780a9aba"
+    },
+    {
+      "path": "research/mapswitch-sw914/V0.2_DEVELOPMENT.md",
+      "size_bytes": 8690,
+      "sha256": "715eab647c7fb9a16e529c434a12ea95f17c7e6c45e0b2a7d779fab6cf3beb1a"
+    },
+    {
+      "path": "research/mapswitch-sw914/audit-v02.json",
+      "size_bytes": 261654,
+      "sha256": "120c7d204d98cc4d81f6a893ef29b0fcd73367c07fd39fb0aa720799bf7d8114"
+    },
+    {
+      "path": "research/mapswitch-sw914/integration-results-v02.json",
+      "size_bytes": 3500,
+      "sha256": "86ab6e0380be0ea2a5adac184bd4e91841668f2b1d5982ac0a9abfefa3d769bb"
+    },
+    {
+      "path": "research/mapswitch-sw914/integration_v02.py",
+      "size_bytes": 3631,
+      "sha256": "c5a7ceacf1d1bfa2a2427191d337cb60d1fa26dd45b862df42d51bf24ee674de"
+    },
+    {
+      "path": "research/mapswitch-sw914/mapswitch_poc.py",
+      "size_bytes": 5549,
+      "sha256": "f546349992e20f983684f1ad9e826ccd259007f3517d8edbaa6c14456cab297f"
+    },
+    {
+      "path": "research/mapswitch-sw914/mapswitch_v02.py",
+      "size_bytes": 9214,
+      "sha256": "701e0771a6e57182a55675e9e736b3234873f39958b2d194e9b02c3dc5fda581"
+    },
+    {
+      "path": "research/mapswitch-sw914/mcs51_subset.py",
+      "size_bytes": 7179,
+      "sha256": "d2c9c0136465b45eeb0fbb09a21278d22be28e2951dad6d51dd49cb9ba5d1b0e"
+    },
+    {
+      "path": "research/mapswitch-sw914/menu-results-v02.json",
+      "size_bytes": 1058,
+      "sha256": "9a5337d77d840f0edb3c6e2dbdfa79ee7d8136e576c31b2e680bedee18c34323"
+    },
+    {
+      "path": "research/mapswitch-sw914/menu_v02.py",
+      "size_bytes": 8207,
+      "sha256": "726d03a13078c6dca88185594abb32cdf51e49a856aafdcdf3b9cdf6cf56372d"
+    },
+    {
+      "path": "research/mapswitch-sw914/results-v02.json",
+      "size_bytes": 1402,
+      "sha256": "ecae14d6c4cd69769530e58a685644f3702d5c181a666395f12c2b29b34b15b3"
+    },
+    {
+      "path": "research/mapswitch-sw914/results.json",
+      "size_bytes": 1077,
+      "sha256": "e590c9455bf611e2e2dc332af5cbace951ad6e1e158d1bab1583878c8e28b8e3"
+    },
+    {
+      "path": "research/mapswitch-sw914/sw914_audit.py",
+      "size_bytes": 7125,
+      "sha256": "87046a04e7afebaae12a0d5b3bbe4b094f11773b8dc3f8cc684310cf5808bf89"
     },
     {
       "path": "research/rom-sw914-v1.3/.gitignore",

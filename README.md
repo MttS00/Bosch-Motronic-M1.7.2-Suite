@@ -19,6 +19,7 @@ The directly read ROM has SUM16 **`B51F`**, confirming the aggregate previously 
 | Download the original SW914 data | [32 KiB EPROM](firmware/sw914/Original_SW914.bin), [verified 8 KiB internal ROM](firmware/sw914/ROM_0000_1FFF_VERIFIED.bin) |
 | Review the 1000 rpm idle-reference test | [Binary comparison](docs/VALIDATION.md#1000-rpm-idle-reference-test) |
 | Evaluate the latest SW914 definitions | [TunerPro TEST v27](research/xdf-sw914-v27/README.md) |
+| Follow SW914X Map Switching development | [MapSwitch research and offline tests](research/mapswitch-sw914/README.md) |
 | Configure replacement injectors on SW914 | [Injector configuration](docs/INJECTOR_CONFIGURATION.md) |
 | Repeat the successful extraction | [Setup and ROM extraction](docs/SETUP_AND_EXTRACTION.md) |
 | Understand the failures and successful fix | [Experiment history](docs/EXPERIMENTS.md) |
@@ -34,6 +35,7 @@ The directly read ROM has SUM16 **`B51F`**, confirming the aggregate previously 
 - `tools/`: Python patch and capture verification utilities, plus INPA capture and local test wrappers.
 - `src/logger/` and `src/log-viewer/`: Windows source releases for raw/converted ADS logging and offline CSV viewing.
 - `research/rom-sw914-v1.3/` and `research/xdf-sw914-v12/`: captured-ROM research and the v12 candidate Test XDF, with a raw reference.
+- `research/mapswitch-sw914/`: MapSwitch development v0.1–0.2, executable offline tests, candidate ROM layout and firmware boundaries. No programmable modified BIN is released.
 - `research/xdf-sw914-v9/`: unchanged research snapshot: XDF with 183 tables / 47 scalar definitions, checksum plugin 1.1.0, plugin source, audits and research scripts.
 - `legacy/rom-reader-python-v0.5/`: earlier Python/Tkinter serial/BMR1 prototype and tests. It is not the successful extraction method.
 - `evidence/`: hashes, measured validation results and a sanitized extract of the initial failed handshake.

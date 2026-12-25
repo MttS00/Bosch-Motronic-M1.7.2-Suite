@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-25 — SW914 Map Switching research
+
+- Added a dedicated research section preserving v0.1 and v0.2 notes, original project test sources and reproducible offline evidence.
+- Documented four distinct calibration blocks across 16 main stock header associations, two guarded external call-site experiments, and the 200-byte synthetic pedal-menu routine.
+- Recorded 12,288 dispatcher equivalence comparisons, 103,739 menu tick comparisons and the memory/physical-input/interrupt blockers.
+- Clarified that the intended eventual programming artifact is the external 32 KiB EPROM only; the captured internal ROM remains read-only. No modified BIN, hardware test or road-ready release is claimed.
+
 ## 2026-12-06 — Public documentation and source updates
 
 - Added an index for existing ADS documentation and a catalog of current tools.
