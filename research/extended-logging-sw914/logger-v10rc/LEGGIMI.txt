@@ -1,0 +1,37 @@
+SW914 EXTENDED LOGGING 1.0 RC1 - WINDOWS PORTATILE
+Bosch Motronic M1.7.2 - 0261203276 - SW914
+Release candidate; trasporto ECU bloccato.
+
+Estrai lo ZIP e avvia SW914-Logger-1.0-rc1.exe.
+Windows, .NET Framework 4.8; eseguibile non firmato.
+
+PROVA FACOLTATIVA DEL CAVO - SOLO USB
+1. Scollega completamente OBD e adattatore 20 pin dall'auto.
+   Lascia il K+DCAN collegato soltanto via USB.
+2. Avvia il programma, scheda Test USB FTDI, Rileva FTDI.
+3. Seleziona la COM FT232R e il riferimento visivo del selettore.
+4. Conferma lo scollegamento e premi Test attese RX.
+5. Il test tenta apertura/chiusura 9600 e 10400 baud,
+   e tre attese per ciascun timeout richiesto 20/50/100 ms.
+   Non trasmette byte. RX inatteso o errore interrompe il test.
+6. Esporta test USB. Risultati visibili anche in Qualifica 1.0.
+
+Il driver puo modificare DTR/RTS in apertura. Non utilizzare il
+test con cavo collegato al veicolo. Le durate sono del software
+host; non sono latenza FTDI sul filo o limiti della centralina.
+
+QUALIFICA 1.0 (offline)
+Importa report test USB 0.7/0.8/0.9/1.0 RC1 oppure cattura JSON
+normalizzata con origine e direzione esplicite. Carica demo
+per provare il controllo del protocollo offline. Il dossier
+riassume evidenze, dati mancanti e risultati dichiarati; esporta
+solo statistiche e stati, senza payload o dati identificativi.
+Trace IFH testuali: scheda Confronto ADS / IFH separata.
+
+Compatibilita ECU non dimostrata; nessun wake fisico, TX ECU,
+nuovo BIN o modifica hardware. Il profilo seriale non si applica
+alla vettura. Mantieni la EPROM D3761FA gia collaudata.
+Non installare il BIN 0.5 bench-only nell'auto.
+
+Sorgenti e documentazione:
+https://github.com/MttS00/Bosch-Motronic-M1.7.2-Suite/tree/main/research/extended-logging-sw914/logger-v10rc
