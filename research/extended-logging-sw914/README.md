@@ -1,6 +1,6 @@
 # SW914 Extended Logging — development research
 
-**Milestone 1.0 RC6: complex ISR qualification, pre-reset stack and interprocedural XDATA audit of unchanged exclusive logging model. Physical RAM and ECU transport remain locked.**
+**Milestone 1.0 RC7: additional stock ISR/context barrier qualification and conditional physical XDATA alias analysis of unchanged exclusive logging model. Physical RAM and ECU transport remain locked.**
 Target: Bosch 0 261 203 276 / BMW M43B16 / SW 1267357914 (SW914).
 The objective is fast, read-only logging without breaking stock diagnostics,
 eventually usable from a laptop or mobile logger using the existing K+DCAN
@@ -31,6 +31,7 @@ The verified 8 KiB internal ROM is an immutable reference. V0.6 introduces no ne
 | 1.0 RC4 | Scheduler cancellation tested offline; expanded XDATA audit; no programming image | [RC4 evidence and release gates](V1.0_RC4_WAKE_AUDIT.md), [results](wake-audit-results-rc4.json) |
 | 1.0 RC5 | Exclusive logging layout; quarantine recovery and limited interrupt/dataflow audit; no programming image | [RC5 evidence and release gates](V1.0_RC5_WAKE_AUDIT.md), [results](wake-audit-results-rc5.json) |
 | 1.0 RC6 | Additional ISR qualification and stack/RAM exclusion audit; no programming image | [RC6 qualification and release gates](V1.0_RC6_QUALIFICATION.md), [results](wake-audit-results-rc6.json) |
+| 1.0 RC7 | Stock interrupt and context barrier trials; conditional RAM alias audit; no programming image | [RC7 qualification and release gates](V1.0_RC7_QUALIFICATION.md), [results](wake-audit-results-rc7.json) |
 | 1.0 stable | Pending physical validation | Hardware tests of unmodified and experimental ECU, then vehicle validation |
 
 ## Reproduce the offline results
@@ -54,6 +55,7 @@ node test_wake_rc3.js
 node test_wake_rc4.js
 node test_wake_rc5.js
 node test_wake_rc6.js
+node test_wake_rc7.js
 ```
 
 The tests and audit accept an optional directory containing known original firmware files. The v0.5 builder requires an explicit bench-only invocation and a matching owner injector input; see its milestone page.

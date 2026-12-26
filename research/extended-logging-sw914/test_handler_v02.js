@@ -66,7 +66,7 @@ class CPU {
       else if(o>=0x68&&o<=0x6f)this.a^=this.reg(o&7);
       else if(o===0x24){const v=this.a+a;this.carry=v>255;this.a=v;n=2;}
       else if(o===0x25||o===0x35){const l=this.a,r=this.get(a),ci=o===0x35?this.carry:0,v=l+r+ci;const psw=this.get(0xd0);const ac=((l&15)+(r&15)+ci)>15,ov=((l&127)+(r&127)+ci>127)!==(v>255);this.put(0xd0,(psw&0x3b)|(v>255?0x80:0)|(ac?0x40:0)|(ov?4:0));this.a=v;n=2;}
-      else if(o===0x95){const v=this.a-this.get(a)-this.carry;this.carry=v<0;this.a=v;n=2;}
+      else if(o>=0x94&&o<=0x97){const l=this.a,r=o===0x94?a:o===0x95?this.get(a):this.iram[this.reg(o&1)],ci=this.carry,v=l-r-ci;const psw=this.get(0xd0),ac=(l&15)<((r&15)+ci),ov=((l&127)<((r&127)+ci))!==(v<0);this.put(0xd0,(psw&0x3b)|(v<0?0x80:0)|(ac?0x40:0)|(ov?4:0));this.a=v;n=o<=0x95?2:1;}
       else if(o===0xe4)this.a=0;
       else if(o===4)this.a++;
       else if(o===0x14)this.a--;
@@ -83,6 +83,7 @@ class CPU {
       else if(o===0x03){const v=this.a;this.a=(v>>1)|(v<<7);}
       else if(o===0x23){const v=this.a;this.a=(v<<1)|(v>>7);}
       else if(o===0xc4)this.a=(this.a>>4)|(this.a<<4);
+      else if(o===0xc5){const v=this.get(a);this.put(a,this.a);this.a=v;n=2;}
       else if(o>=0xc8&&o<=0xcf){const v=this.reg(o&7);this.wr(o&7,this.a);this.a=v;}
       else if(o===0xe0)this.a=this.readx(this.dptr);
       else if(o===0xf0)this.writex(this.dptr,this.a);
@@ -91,6 +92,7 @@ class CPU {
       else if(o===0xe6||o===0xe7)this.a=this.iram[this.reg(o&1)];
       else if(o===0xf6||o===0xf7)this.iram[this.reg(o&1)]=this.a;
       else if(o===0x16||o===0x17){const addr=this.reg(o&1);this.iram[addr]=(this.iram[addr]-1)&255;}
+      else if(o===0xa6||o===0xa7){this.iram[this.reg(o&1)]=this.get(a);n=2;}
       else if(o===0x76||o===0x77){this.iram[this.reg(o&1)]=a;n=2;}
       else if(o===0x93)this.a=this.code[(this.a+this.dptr)&0xffff];
       else if(o===0x73)jump((this.a+this.dptr)&0xffff);
@@ -278,4 +280,5 @@ function execute(dir){
 }
 if(require.main===module)console.log(JSON.stringify(execute(process.argv[2]||require('node:path').resolve(__dirname,'../../firmware/sw914')),null,2));
 module.exports={execute,CPU};
+
 
