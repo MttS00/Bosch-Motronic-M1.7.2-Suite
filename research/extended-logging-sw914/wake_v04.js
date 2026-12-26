@@ -110,11 +110,11 @@ function buildFilter(minimal=false){const a=new Asm(VIRTUAL.filter);a.save();a.r
   a.label('reject');a.restore();a.jump(0x853b);
   a.label('original');a.restore();a.e(0x78,0xa3,0xe2);a.jump(0x8345);return a.finish();}
 function buildReset(){const a=new Asm(VIRTUAL.reset);a.save();a.dptr(STAGE);a.e(0xe4,0xf0,0xa3,0xf0,0xa3,0xf0,0xa3,0xf0);a.restore();a.jump(0x75a5);return a.finish();}
-function buildMinimalFilterSplit(layout=VIRTUAL,mode=MODE){
+function buildMinimalFilterSplit(layout=VIRTUAL,mode=MODE,globalReadOnly=false){
   // Two independently located virtual fragments, retaining the pushed
   // original context across the jump. This quantifies a potential compact
   // layout without assigning either fragment physical CODE space.
-  const a=new Asm(layout.filter);a.save();a.read(mode);a.br(0x60,[],'original');a.br(0xb4,[TAG],'reject');
+  const a=new Asm(layout.filter);a.save();a.read(mode);a.br(0x60,[],globalReadOnly?'restricted':'original');a.br(0xb4,[TAG],'reject');a.label('restricted');
   a.e(0xe5,0x34);a.br(0xb4,[6],'reject');a.e(0xe5,0xa0);a.br(0x70,[],'reject');a.read(0x110);a.br(0x70,[],'reject');
   a.read(0xa3);a.br(0xb4,[9],'ram');a.read(0xa1);a.br(0xb4,[3],'reject');a.e(0xe5,0x30);a.br(0xb4,[0xa4],'reject');a.jump('original');
   a.label('ram');a.br(0xb4,[1],'reject');a.e(0xe5,0x33);a.br(0xb4,[3],'reject');a.e(0xe5,0x30);a.br(0xb4,[0xa7],'reject');a.read(0xa1);a.br(0xb4,[6],'reject');
@@ -161,4 +161,5 @@ function simulatedWakeImage(stock,profile){
   assert(image.subarray(0,0x2000).equals(stock.subarray(0,0x2000)));return {image,modules:[...modules,...added]};
 }
 module.exports={TOKEN,TTL,TAG,STAGE,TIMER,MODE,LISTENER,VIRTUAL,HOOKS,SAMPLED_HOOKS,simulatedWakeImage,Asm,buildMinimalFilterSplit};
+
 

@@ -26,7 +26,7 @@ function wake(strictPending=false,quarantine=false){
 function reset(origin){const a=new W.Asm(origin);a.save();a.dptr(STATE);a.e(0xe4,0xf0);a.restore();a.jump(0x75a5);return a.finish();}
 function buildModel(dir,options={}){
   const {stock,internal,external:base}=makeBase(dir),w=wake(options.strictPending,options.quarantine),positions={...layout,reset:layout.wake+w.length};
-  const modules=[{name:'wake',address:layout.wake,bytes:w},{name:'reset',address:positions.reset,bytes:reset(positions.reset)},...W.buildMinimalFilterSplit(positions,STATE),...(options.extraModules||[])];
+  const modules=[{name:'wake',address:layout.wake,bytes:w},{name:'reset',address:positions.reset,bytes:reset(positions.reset)},...W.buildMinimalFilterSplit(positions,STATE,options.globalReadOnly===true),...(options.extraModules||[])];
   const runs=[[0x415a,0x4240],[0x4525,0x4590],[0x5fd1,0x6000],...(options.extraRuns||[])],reserved=[...(options.exclusiveLogging?[]:[[0x3ec2,0x4000]]),[0x7fba,0x8000],[0x9d1c,0x9ee5]];
   const {seen,incoming}=graph(stock),out=Buffer.from(base),allowed=new Set([0x1f00,0x1f01]),placement=[],rawOperandHits=[];
   const starts=new Set(),occupied=new Set();
@@ -47,4 +47,5 @@ function buildModel(dir,options={}){
   return {image,stock,modules,report:{scope:'relocated CODE model in process only, unverified virtual XDATA, no export',state_bytes:1,state_address:STATE,physical_ram_verified:false,state_values:{idle_or_legacy:0,pending:PENDING,alternate_active:ACTIVE},code_bytes:occupied.size,capacity:runs.reduce((n,[a,b])=>n+b-a,0),placement,changed_bytes_from_injector_base:changed,internal_rom_unchanged:true,injector_base_checksum:'C5B2',static:{unresolved_indirect_jumps:audit.unresolved_indirect_jumps,p2_immediate_pages:pages,virtual_state_page_observed:pages.includes(STATE>>8),raw_operand_hits:rawOperandHits,ram_aliasing_unknown:true}}};
 }
 module.exports={buildModel,STATE,PENDING,ACTIVE};
+
 
