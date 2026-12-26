@@ -27,8 +27,8 @@
     },
     {
       "path": "README.md",
-      "size_bytes": 7445,
-      "sha256": "3763a8598584ba2f70bea279404014f7916235b36acc72800547fb363db44a0e"
+      "size_bytes": 7451,
+      "sha256": "4cf4c5c4d4b00d9467dcd407c514cb86a278ccba27ca68f9824248e799f49b7d"
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
@@ -57,8 +57,8 @@
     },
     {
       "path": "docs/RELEASES.md",
-      "size_bytes": 2936,
-      "sha256": "33698a46cc708c7d5d308f3cac032e9848d4c81cfe96f710fe60c869597056e6"
+      "size_bytes": 3572,
+      "sha256": "895d9363ee12e3120c8f0f7b461a9d5072b4f8d44650a9c98e4aa739032626ed"
     },
     {
       "path": "docs/ROM_READER_ENGLISH.md",
@@ -1119,6 +1119,41 @@
       "path": "research/xdf-sw914-v27/mcs51_subset.py",
       "size_bytes": 8657,
       "sha256": "45553e09f4fc8ae602174a84086fdfc711f6505e020935c1aefb90f8ba023e94"
+    },
+    {
+      "path": "research/xdf-sw914-v28/M43B16_276_SW914_TEST_v28.xdf",
+      "size_bytes": 434280,
+      "sha256": "4a9491ef4dff94f3103aeb28185533cbb75e29a595d1089f9e91ff7a232d93a8"
+    },
+    {
+      "path": "research/xdf-sw914-v28/README.md",
+      "size_bytes": 1733,
+      "sha256": "fa7d2b7a60348deb836b16a8f68f743a7d53fefa13bdd6f54ba2a479b5bbf84f"
+    },
+    {
+      "path": "research/xdf-sw914-v28/organize_categories.py",
+      "size_bytes": 5157,
+      "sha256": "3b35711905b167c350d593b9e8463189bbdc96222c06cba0847e724f472cfdc0"
+    },
+    {
+      "path": "research/xdf-sw914-v29/M43B16_276_SW914_TEST_v29.xdf",
+      "size_bytes": 435014,
+      "sha256": "50e06460451d4e1dd760c0f74b43add0e61a41e96a16cdf702f41f31fa52e598"
+    },
+    {
+      "path": "research/xdf-sw914-v29/README.md",
+      "size_bytes": 999,
+      "sha256": "913b87e0f03b965187d72ae666da30f5df09d2a3c9fc92aaf9d8e2a7fc8fd494"
+    },
+    {
+      "path": "research/xdf-sw914-v30/M43B16_276_SW914_TEST_v30_Airflow.xdf",
+      "size_bytes": 441402,
+      "sha256": "1aa2c8ba6abe61972f8e636942682a016506f86b3ba6f1d41d204064df860194"
+    },
+    {
+      "path": "research/xdf-sw914-v30/README.md",
+      "size_bytes": 646,
+      "sha256": "37a0f202123b7caa38e2dd15c6453a3f2fd9c485d441c3c5d76524793fde823f"
     },
     {
       "path": "research/xdf-sw914-v9/ADDRESS_AUDIT.csv",
