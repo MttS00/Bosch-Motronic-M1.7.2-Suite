@@ -1,0 +1,33 @@
+SW914 EXTENDED LOGGING 0.8 - WINDOWS PORTATILE
+Bosch Motronic M1.7.2 - 0261203276 - SW914
+
+Estrai lo ZIP e avvia SW914-Logger-0.8.exe.
+Windows, .NET Framework 4.8; eseguibile non firmato.
+
+NOVITA: CONFRONTO ADS / IFH
+1. Apri la scheda Confronto ADS / IFH.
+2. Premi Storico dicembre e scegli uno dei tre tentativi:
+   ADS nativo COM1, USB Prolific, wrapper anomalo.
+3. Il confronto distingue byte riportati, dati mancanti e
+   divergenze rispetto al modello stock SW914.
+4. Se disponibili, importa i vecchi trace IFH in formato
+   TRC/LOG/TXT (estrai prima gli eventuali ZIP).
+5. Esporta confronto produce un JSON senza payload ID/VIN,
+   nome/percorso del file o testo grezzo.
+
+Lo storico contiene sintesi documentate, non i trace originali.
+L'import riconosce marker IFH selezionati; non e una cattura fisica.
+Gli ACK normalizzati, i gruppi e gli aggregati non diventano byte
+TX/RX individuali; un confronto incompleto non prova compatibilita.
+
+TEST USB ISOLATO (invariato dalla 0.7)
+Solo con OBD scollegato dal veicolo: rileva FTDI, seleziona la COM,
+conferma lo scollegamento, quindi Test apertura USB.
+Apertura/chiusura 9600 e 10400 baud senza scrivere byte.
+Nessuna misura elettrica o modifica permanente al driver.
+
+Nessun comando ECU; nessun nuovo BIN. Mantieni l'EPROM D3761FA
+gia collaudata. Non installare il BIN 0.5 bench-only nell'auto.
+
+Sorgenti e documentazione:
+https://github.com/MttS00/Bosch-Motronic-M1.7.2-Suite/tree/main/research/extended-logging-sw914/logger-v08
