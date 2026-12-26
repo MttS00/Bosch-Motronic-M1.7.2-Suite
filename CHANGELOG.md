@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-26 — SW914 Extended Logging 0.6 Windows logger
+
+- Added a portable Windows WinForms logger with non-opening adapter inventory and candidate serial profile export; registry-ID fallback omits unique USB instance identifiers.
+- Added a read-only C# post-wake host session over synthetic replay with explicit echo policy, abort on mismatch, strict directional trace analysis, raw seven-channel replay, CSV export and legacy ADS log import.
+- Verified 121 model-derived records, two echo behaviours, 11,225 logical wire events, 561 invalid cases and a Windows UI smoke test. Existing owner ADS CSV was tested locally; no private data is published.
+- No physical port opening, wake transmission, ECU access, updated BIN or measured hardware compatibility is released. Retain the proven D3761FA calibration on the vehicle.
+
 ## 2026-12-26 — SW914 Extended Logging 0.5 bench candidate
 
 - Constructed the first 32 KiB checksum-corrected external EPROM candidate from the exact owner-tested D3761FA injector calibration (eight 62h scalars; stock battery offset curve retained).

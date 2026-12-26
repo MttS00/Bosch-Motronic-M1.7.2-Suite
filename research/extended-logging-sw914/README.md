@@ -1,6 +1,6 @@
 # SW914 Extended Logging — development research
 
-**Milestone 0.5: first checksum-corrected RXD-only read-only bench EPROM candidate. Hardware unvalidated.**
+**Milestone 0.6: portable Windows logger and non-opening K+DCAN inventory. Hardware unvalidated.**
 Target: Bosch 0 261 203 276 / BMW M43B16 / SW 1267357914 (SW914).
 The objective is fast, read-only logging without breaking stock diagnostics,
 eventually usable from a laptop or mobile logger using the existing K+DCAN
@@ -9,7 +9,7 @@ separate later investigations, not features of this milestone.
 
 **Do not use the candidate on a vehicle or running engine.** V0.5 builds a
 32 KiB external EPROM bench candidate, without a live transport driver.
-The verified 8 KiB internal ROM is an immutable reference. See the
+The verified 8 KiB internal ROM is an immutable reference. V0.6 introduces no new firmware image and does not open a physical COM port. See the
 [firmware boundaries](../mapswitch-sw914/FIRMWARE_BOUNDARIES.md).
 
 ## Milestones
@@ -21,7 +21,8 @@ The verified 8 KiB internal ROM is an immutable reference. See the
 | 0.3 | Offline byte-session prototype complete; hardware gates open | [K+DCAN development](V0.3_KDCAN.md), [stock wake audit](wake-evidence-v03.json), [session results](kline-session-results-v03.json), [capture validation](kline-capture-results-v03.json) |
 | 0.4 | Four offline wake profiles tested; physical gates remain open | [Wake prototypes and compact design](V0.4_KLINE_WAKE.md), [wake tests](wake-results-v04.json), [compact tests](compact-results-v04.json) |
 | 0.5 | Physically sized, checksum-corrected candidate; bench only and hardware unvalidated | [Bench candidate](V0.5_BENCH.md), [results](bench-results-v05.json) |
-| 0.6 | Pending | Physical wake and UART capture, cable feasibility, bench isolation and full ADS coexistence |
+| 0.6 | Windows portable logger; offline only | [Logger and adapter inventory](logger-v06/README.md), [tests](logger-v06/logger-results-v06.json) |
+| 0.7 | Pending physical evidence | Adapter inventory, stock wake and UART capture, measured read-only transport and ADS coexistence |
 | 1.0 | Pending | Hardware tests of unmodified and experimental ECU, then vehicle validation |
 
 ## Reproduce the offline results

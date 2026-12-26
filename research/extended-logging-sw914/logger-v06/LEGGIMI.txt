@@ -1,0 +1,30 @@
+SW914 EXTENDED LOGGING 0.6 - WINDOWS PORTATILE
+Bosch Motronic M1.7.2 - 0261203276 - SW914
+
+Estrai tutto lo ZIP in una cartella e avvia SW914-Logger-0.6.exe.
+Richiede Windows con .NET Framework 4.8. Non richiede Node.js o installazione.
+Eseguibile non firmato digitalmente.
+
+PRIMO TEST K+DCAN (senza auto)
+1. Collega il cavo K+DCAN soltanto alla USB del PC.
+2. Apri Interfaccia K+DCAN e usa Rileva porte COM.
+3. Esporta inventario. Inviami il JSON SW914-KDcan-inventario.json.
+   Se ci sono piu porte, confronta l'inventario prima e dopo il collegamento.
+   Lascia baud, bit, parita e stop bit non definiti se non misurati.
+
+DEMO E LOG
+- Acquisizione e replay: Demo stock, Avvia replay, Pausa, Esporta CSV.
+  La demo contiene 121 campioni generati in emulazione, NON dati reali.
+- Importa traccia: analizza JSON direzionali completi gia acquisiti
+  esternamente, con eco locale rimossa.
+- Log ADS esistenti: importa i CSV del tuo precedente Logger ADS,
+  filtra per risultato ed esporta i valori EDIABAS e raw.
+
+SICUREZZA E STATO
+La 0.6 non apre porte COM, non trasmette comandi e non flascia la ECU.
+La comunicazione fisica K+DCAN/SW914 non e ancora verificata.
+Mantieni la EPROM attuale gia collaudata con gli iniettori D3761FA.
+NON installare il BIN 0.5 bench-only nell'auto.
+
+Sorgenti e documentazione:
+https://github.com/MttS00/Bosch-Motronic-M1.7.2-Suite/tree/main/research/extended-logging-sw914/logger-v06

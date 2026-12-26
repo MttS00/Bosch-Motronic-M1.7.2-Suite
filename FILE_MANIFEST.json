@@ -17,8 +17,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "size_bytes": 6522,
-      "sha256": "bf61a61df6ad8ef376ee439e8d9eda43849dc97f7092e52ae2f598b29d0ad435"
+      "size_bytes": 7352,
+      "sha256": "1e872dd36b90477b41427afea01ee59e8460fe7fe1c756b3203b1c7f4f569f86"
     },
     {
       "path": "LICENSE",
@@ -28,7 +28,7 @@
     {
       "path": "README.md",
       "size_bytes": 7445,
-      "sha256": "8913aa36df81a9b63b826978fb9a398a79a6b586ef02e9756a0a3593d881fd60"
+      "sha256": "3763a8598584ba2f70bea279404014f7916235b36acc72800547fb363db44a0e"
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
@@ -332,8 +332,8 @@
     },
     {
       "path": "research/extended-logging-sw914/README.md",
-      "size_bytes": 4256,
-      "sha256": "f6d6c572514ede6e3ada6d5e8a396e9199c1785e8d0c829bba01ba28b5d3acbf"
+      "size_bytes": 4495,
+      "sha256": "91c6545361d9f1a093dfd4194283185665b54d40e30d7a11a787bda7e0d1c1c5"
     },
     {
       "path": "research/extended-logging-sw914/V0.1_RESEARCH.md",
@@ -439,6 +439,56 @@
       "path": "research/extended-logging-sw914/kline_session_v03.js",
       "size_bytes": 5771,
       "sha256": "268e67b8fd2269f56767e499d0936e371dd9d7e402015cb134b7d6f7ce0398c5"
+    },
+    {
+      "path": "research/extended-logging-sw914/logger-v06/Build-Logger.ps1",
+      "size_bytes": 2158,
+      "sha256": "233a0f9fdb6c79c38064a9180ffb09df021906ab49e5115822c7518f0c2445a4"
+    },
+    {
+      "path": "research/extended-logging-sw914/logger-v06/Inventory.cs",
+      "size_bytes": 6787,
+      "sha256": "b8c9554c3126fc7c8ef2bfb097366f9e76e2dbb89cc5c67b94b2baf1f0039a91"
+    },
+    {
+      "path": "research/extended-logging-sw914/logger-v06/LEGGIMI.txt",
+      "size_bytes": 1413,
+      "sha256": "1aba1912c93ea00ce849f28efcd24e7d387221bf5b5702ae5b15b2e470ed1fb7"
+    },
+    {
+      "path": "research/extended-logging-sw914/logger-v06/Program.cs",
+      "size_bytes": 25349,
+      "sha256": "c748b9560af70f504799dda9df5c2a879b71e8549c593c75a420ac62aad484fa"
+    },
+    {
+      "path": "research/extended-logging-sw914/logger-v06/Protocol.cs",
+      "size_bytes": 11934,
+      "sha256": "48d411a0e18b1c088cec6b3aa5f8fc8f7eae936e6ca0d13a70a46beef83aab87"
+    },
+    {
+      "path": "research/extended-logging-sw914/logger-v06/README.md",
+      "size_bytes": 6097,
+      "sha256": "56ab70cdb03a99abea2e2b7806e12e8559c34d194e2c2f3200cca1ae1010e1d9"
+    },
+    {
+      "path": "research/extended-logging-sw914/logger-v06/Session.cs",
+      "size_bytes": 5336,
+      "sha256": "7463d1a6ad13ea5d97b36f1e43455e235727a9561b9a0897c506c3f66e5b2589"
+    },
+    {
+      "path": "research/extended-logging-sw914/logger-v06/Tests.cs",
+      "size_bytes": 6953,
+      "sha256": "1fe75c061abd46dd0cb27f9d7dd5504fb1703403a4fad556e34d3f9357bc39a1"
+    },
+    {
+      "path": "research/extended-logging-sw914/logger-v06/logger-results-v06.json",
+      "size_bytes": 521,
+      "sha256": "019cfc642a983c374f4f9ce9424d625be37a9453c83e2b2a520b57fdd7a543d2"
+    },
+    {
+      "path": "research/extended-logging-sw914/logger-v06/make_demo.js",
+      "size_bytes": 2023,
+      "sha256": "bb56e0969ec2c9622551ffb4c65a4931ba5d9915906860bb36647110f37054a5"
     },
     {
       "path": "research/extended-logging-sw914/serial-audit.json",
