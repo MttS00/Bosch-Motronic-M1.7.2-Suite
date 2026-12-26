@@ -1,0 +1,77 @@
+{
+  "date": "2026-12-26",
+  "repository": "MttS00/Bosch-Motronic-M1.7.2-Suite",
+  "checked_branch": "main",
+  "checked_commit": "b72c0e031f3c8c54d654e0743e6952dce5eb95ad",
+  "current_versions": {
+    "ADS ROM Reader": "1.3 English",
+    "ADS Logger": "1.2 Raw",
+    "SW914 Extended Logging": "0.9 Windows"
+  },
+  "compared_saved_archives": [
+    {
+      "filename": "MappaB16-Logger-v1.2-Raw.zip",
+      "size_bytes": 348965,
+      "sha256": "0e1cf337c53f044e3e92e671378bbe87ac6fa5b4ae9590d79186841f5b9263d4"
+    },
+    {
+      "filename": "MappaB16-ROM-Reader-ADS-v1.3-English.zip",
+      "size_bytes": 7548,
+      "sha256": "ea6851a110ab6ac0e373f40535a38017d5258b6f7967d0d41b65169817cc33fa"
+    },
+    {
+      "filename": "SW914-Extended-Logging-0.8-Windows.zip",
+      "size_bytes": 149488,
+      "sha256": "7b631b243ecda2620deb86c6e848665478cdb2e012f388717c2edf076c466b45"
+    },
+    {
+      "filename": "SW914-Extended-Logging-0.9-Windows.zip",
+      "size_bytes": 165022,
+      "sha256": "2a39434708cf68cb4168ba5a171e5c8651f34f7c91733c9ae45e98c604428c77"
+    }
+  ],
+  "comparison": {
+    "reader_version": "1.3 English",
+    "ads_logger_version": "1.2 Raw",
+    "extended_logger_version": "0.9",
+    "source_checks": [
+      {
+        "file": "src/rom-reader-ads/RomReader.cs",
+        "release": "MappaB16-ROM-Reader-ADS-v1.3-English",
+        "code_structure_matches": true
+      },
+      {
+        "file": "src/logger/source/Acquisition.cs",
+        "release": "MappaB16-Logger-v1.2-Raw",
+        "code_structure_matches": true
+      },
+      {
+        "file": "src/logger/source/AdsSettings.cs",
+        "release": "MappaB16-Logger-v1.2-Raw",
+        "code_structure_matches": true
+      },
+      {
+        "file": "src/logger/source/Main.cs",
+        "release": "MappaB16-Logger-v1.2-Raw",
+        "code_structure_matches": true
+      },
+      {
+        "file": "src/logger/source/RawCapture.cs",
+        "release": "MappaB16-Logger-v1.2-Raw",
+        "code_structure_matches": true
+      }
+    ],
+    "extended_release_validation_identical": true,
+    "extended_v09_release_validation_identical": true,
+    "extended_v09_timing_checks_reported": 33
+  },
+  "comparison_method": "Compare C# structure after masking comments/literals and normalizing the existing LettoreRom-to-RomReader class rename; separately preserve diagnostic identifiers and exact DLL/PRG hash guards. Extended Logging 0.8 and 0.9 release validation JSON compared exactly.",
+  "application_sources_changed": false,
+  "new_build_or_hardware_test": false,
+  "scope": "Version/publication audit and documentation/manifest maintenance. Existing English source/UI filenames are retained. The source-only repository supplies build scripts; the archived executable is not newly uploaded.",
+  "validation_boundaries": {
+    "ADS ROM Reader": "1.2 performed the original successful double capture; 1.3 is the English adaptation.",
+    "ADS Logger": "Raw values are saved with converted results; physical signal units and interface limits remain as documented.",
+    "SW914 Extended Logging": "The v0.9 virtual timing lab, USB-only host preflight and offline replay/comparison are available; live ECU transport remains unvalidated."
+  }
+}

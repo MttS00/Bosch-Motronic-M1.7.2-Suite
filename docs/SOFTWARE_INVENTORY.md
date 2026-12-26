@@ -1,6 +1,6 @@
 # Software and artifact inventory
 
-[Current project versions](RELEASES.md) links to the Logger, Viewer, INPA tools, ROM research and SW914 TEST v12. The table below records the original ROM extraction environment and research provenance.
+[Current project versions](RELEASES.md) links to the ROM Reader, ADS Logger, offline Viewer, experimental Extended Logging application, INPA tools, ROM research and current SW914 XDF releases. The table below records the original ROM extraction environment and research provenance.
 
 | Component | Role | Location / dependency | Status |
 |---|---|---|---|
@@ -11,6 +11,8 @@
 | DME13_4.prg rev. 1.0 | Job definitions and decoder | Owner's DME.zip, private archive | Successful IDENT/ROM reads despite historical test label |
 | Other PRG/IPO candidates | Variant investigation | Private archive | Not all are compatible or physically tested |
 | ADS reader v1.3 (English) | Automated two-pass read | `src/rom-reader-ads/`; .NET Framework 4, csc, x86 | Presentation update of hardware-tested v1.2; no new ECU run |
+| ADS Logger v1.2 Raw | Live STATUS acquisition with interpreted and captured raw CSV columns | `src/logger/`; .NET Framework 4, csc, x86; matching locally supplied runtime and PRG | Current ADS acquisition source; raw capture and quality limits documented in its README |
+| SW914 Extended Logging v0.9 | Virtual K-Line timing lab, USB-only preflight, offline replay and ADS/IFH comparison | `research/extended-logging-sw914/logger-v09/`; build script and offline tests | Current experimental host milestone; virtual scenarios are not measured ECU timing; live ECU transport remains unvalidated |
 | ADS reader v1.2 (historical) | Original two-pass capture | Exact original release in the private archive | Successful full physical extraction |
 | ADS readers v1/v1.1 | Earlier launchers | Private release archives | PowerShell startup failures; superseded |
 | Python ROM reader v0.1–0.5 | Synthetic core, BMR1 reception, serial observation | Latest source in legacy; original releases private | Exploratory, not the successful extraction method |
@@ -31,7 +33,7 @@
 
 Current extraction and new verification do not need a newly programmed EPROM or a BMR1 transmitter. Old prototype tests may use synthetic memory; old research builders may expect a SW591 reference and the original workspace layout. Do not assume that preserving a script and its historical result file makes all external inputs available.
 
-The public source tree contains no Api32 runtime, BMW PRG/IPO or ECU BIN. The separate private archive retains the exact originals provided in this project, including original release packages. Hash inventories enable later comparison without treating filenames as proof of identity.
+The publication-oriented source tree excludes the Api32 runtime and BMW diagnostic PRG/IPO files. The owner-authorized original SW914 EPROM and verified internal-ROM backup are published under `firmware/sw914/`; original working runtime packages remain separate. The private archive retains the supplied originals and earlier release packages. Hash inventories enable later comparison without treating filenames as proof of identity.
 
 ## Reference links
 

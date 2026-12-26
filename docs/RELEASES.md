@@ -4,6 +4,7 @@
 |---|---|---|
 | ADS ROM Reader | v1.3 English | [C# reader and launcher](../src/rom-reader-ads/README.md), [release notes](ROM_READER_ENGLISH.md). The double ROM capture was performed with v1.2. |
 | ADS Logger | v1.2 Raw | [Live acquisition and raw CSV export](../src/logger/README.md). Saves EDIABAS values and, when captured, the raw fields. Requires a local EdiabasLib wrapper and PRG for live use. |
+| SW914 Extended Logging | v0.9 Windows, experimental | [Virtual K-Line timing lab and logger](../research/extended-logging-sw914/logger-v09/README.md), [milestone history](../research/extended-logging-sw914/README.md). Virtual timing/failure scenarios, USB-only preflight and historical ADS/IFH comparison are available; live ECU transport remains unvalidated. |
 | Log Viewer | v1.0 | [Offline Windows CSV viewer](../src/log-viewer/README.md). Opens Logger v1.2 CSVs and plots `value_ediabas`. The `raw_*` fields remain available in the CSV. |
 | INPA capture | v1.2 | [PowerShell capture tool](../tools/inpa-capture/Readme.md). Use with a local INPA/Tool32 installation. |
 | INPA portable diagnostic wrapper | v1.5 English | [Launcher and read-only probe](../tools/inpa-portable/Readme.md). Supply the matching runtime files locally. The earlier attempts are recorded in the [ADS documentation index](ads-interface/README.md). |
@@ -27,6 +28,12 @@ See [Injector configuration](INJECTOR_CONFIGURATION.md) for the SW914 flow scala
 | [TEST v28](../research/xdf-sw914-v28/README.md) | Reorganizes the TunerPro categories by function. |
 | [TEST v27](../research/xdf-sw914-v27/README.md) | ADC7 detection and spark retard research. |
 | [TEST v26](../research/xdf-sw914-v26/README.md) | Standard calibration reference. |
+
+## ROM reader and logger version check
+
+On 26 December 2026, the published ROM Reader v1.3 English and ADS Logger v1.2 Raw source implementations were compared with their latest saved release archives. Their executable code structure and diagnostic identifiers/hash guards match after the existing English filename and UI adaptations. Extended Logging 0.9 was published during this audit and is also already present, including its timing-lab sources and offline results. The archived 0.8 and 0.9 validation records were checked against their repository copies. No application source update was needed for this check.
+
+See the [version audit](../evidence/SOFTWARE_VERSION_AUDIT_2026-12-26.json) for the checked repository commit, archive hashes and scope. The ADS Logger, offline Log Viewer and experimental Extended Logging application are separate components with separate version numbers.
 
 ## File manifest
 

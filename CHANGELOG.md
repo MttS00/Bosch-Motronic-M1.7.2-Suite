@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-26 — ROM reader and logger version audit
+
+- Confirmed that ROM Reader v1.3 English and ADS Logger v1.2 Raw are already published, including the raw CSV decoder and existing English adaptation.
+- Confirmed that the experimental Extended Logging 0.9 source and offline timing results are already present.
+- Updated the release index, inventory and root README to show the current components and their separate validation status.
+- Recorded archive/source comparison evidence and refreshed the manifest to include the existing Extended Logging 0.7/0.8/0.9 files. Application code was not changed.
+
 ## 2026-12-26 — SW914 Extended Logging 0.6 Windows logger
 
 - Added a portable Windows WinForms logger with non-opening adapter inventory and candidate serial profile export; registry-ID fallback omits unique USB instance identifiers.
