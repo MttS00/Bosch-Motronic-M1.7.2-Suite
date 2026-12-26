@@ -1,0 +1,98 @@
+{
+  "scope": "relocated CODE model in process only, unverified virtual XDATA, no export",
+  "state_bytes": 1,
+  "state_address": 61442,
+  "physical_ram_verified": false,
+  "state_values": {
+    "idle_or_legacy": 0,
+    "pending": 1,
+    "alternate_active": 165
+  },
+  "code_bytes": 346,
+  "capacity": 384,
+  "placement": [
+    {
+      "module": "wake",
+      "code_start": 16730,
+      "code_end": 16908,
+      "bytes": 179
+    },
+    {
+      "module": "reset",
+      "code_start": 16909,
+      "code_end": 16932,
+      "bytes": 24
+    },
+    {
+      "module": "filter",
+      "code_start": 17701,
+      "code_end": 17801,
+      "bytes": 101
+    },
+    {
+      "module": "filter-payload",
+      "code_start": 24529,
+      "code_end": 24570,
+      "bytes": 42
+    }
+  ],
+  "changed_bytes_from_injector_base": 357,
+  "internal_rom_unchanged": true,
+  "injector_base_checksum": "C5B2",
+  "static": {
+    "unresolved_indirect_jumps": [
+      "9032",
+      "907A",
+      "918A",
+      "91CF"
+    ],
+    "p2_immediate_pages": [
+      0,
+      1,
+      2,
+      4,
+      5,
+      160
+    ],
+    "virtual_state_page_observed": false,
+    "raw_operand_hits": [
+      {
+        "at": 32284,
+        "target": 16930,
+        "owner": 32283,
+        "classification": "operand of decoded instruction, not a decoded reference"
+      }
+    ],
+    "ram_aliasing_unknown": true
+  },
+  "stats": {
+    "legacy_addresses": 256,
+    "k_addresses": 256,
+    "legacy_state_equivalences": 256,
+    "simultaneous_start": 5,
+    "bad_framing": 6,
+    "reset_tests": 8,
+    "unexpected_state_filter": 762,
+    "speed_guard_abort": 1
+  },
+  "compact_regression": {
+    "service_titles": 256,
+    "fixed_window_cases": 2560,
+    "invalid_parser_cases": 7,
+    "legacy_titles": 256,
+    "legacy_sessions": 2,
+    "compact_sessions": 2,
+    "snapshots": 256,
+    "wire_event_checks": 256,
+    "disabled_e1_nacks": 2
+  },
+  "checksum_routine": {
+    "verified": "1206",
+    "corrupt_negative_control": true
+  },
+  "known_gap": {
+    "high_speed_internal_bypass_retains_pending": true,
+    "description": "Raw speed above stock threshold bypasses external hook; stale pending state needs independent cancellation/recovery audit."
+  }
+}
+

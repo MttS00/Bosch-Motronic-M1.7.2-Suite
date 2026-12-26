@@ -52,5 +52,5 @@ function run(dir){
   return {scope:'offline MCS-51 subset; scheduled logical input only; no physical ECU access or firmware output',stats,negative_control_v05:negative,virtual_code_bytes:modules.reduce((n,m)=>n+m.bytes.length,0),virtual_scratch:{start:W.STAGE,end:W.LISTENER,physical_mapping_verified:false},validated_injector_base_sha256:old.report.injector_sha256,staticEvidence};
 }
 if(require.main===module)console.log(JSON.stringify(run(process.argv[2]||require('node:path').resolve(__dirname,'../../firmware/sw914')),null,2));
-module.exports={run};
+module.exports={run,FullInput,word};
 
