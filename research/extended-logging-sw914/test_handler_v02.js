@@ -27,6 +27,7 @@ class CPU {
     this.pc=entry;this.maxsp=Math.max(this.maxsp,this.sp);
     for(let i=0;i<limit;i++){
       if(stops.includes(this.pc))return this.pc;
+      if(this.onInstruction)this.onInstruction(this,this.pc);
       const p=this.pc,o=this.code[p],a=this.code[p+1],b=this.code[p+2];this.steps++;
       let n=1;const jump=(q)=>{this.pc=q&0xffff;n=0;};const rel=(v,k)=>jump(p+k+(v<128?v:v-256));
       const cjne=(l,r,v,k)=>{this.carry=l<r;if(l!==r)rel(v,k);else n=k;};
@@ -72,6 +73,7 @@ class CPU {
       else if(o===0xd3)this.carry=1;
       else if(o===0xb3)this.carry=!this.carry;
       else if(o===0xf4)this.a^=255;
+      else if(o===0xb2){this.putBit(a,!this.bit(a));n=2;}
       else if(o===0xc2||o===0xd2){this.putBit(a,o===0xd2);n=2;}
       else if(o===0xa2){this.carry=this.bit(a);n=2;}
       else if(o===0x92){this.putBit(a,this.carry);n=2;}
@@ -273,3 +275,4 @@ function execute(dir){
 }
 if(require.main===module)console.log(JSON.stringify(execute(process.argv[2]||require('node:path').resolve(__dirname,'../../firmware/sw914')),null,2));
 module.exports={execute,CPU};
+

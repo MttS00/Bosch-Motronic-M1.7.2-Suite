@@ -1,8 +1,7 @@
 'use strict';
 // Conservative local constant tracking only. Never labels unobserved RAM free.
 const {graph}=require('./diag_disasm');
-function auditLocalXdata(stock){
-  const {seen,incoming}=graph(stock),known=new Map();let total=0,paged=0,dptr=0,unresolved=0;
+function transferFactory(stock){
   const empty=()=>({p2:null,lo:null,hi:null,r0:null,r1:null});
   const killDirect=(s,a,v=null)=>{if(a===0xa0)s.p2=v;else if(a===0x82)s.lo=v;else if(a===0x83)s.hi=v;else if(a===0xd0||a<0x20){s.r0=s.r1=null;}};
   function transfer(s,d){const o=d.op,a=stock[d.p+1],b=stock[d.p+2];
@@ -20,6 +19,11 @@ function auditLocalXdata(stock){
     else return empty(); // unknown effects: do not infer through this instruction
     return s;
   }
+  return {empty,transfer,killDirect};
+}
+function auditLocalXdata(stock){
+  const {seen,incoming}=graph(stock),known=new Map();let total=0,paged=0,dptr=0,unresolved=0;
+  const {empty,transfer}=transferFactory(stock);
   for(const d of seen.values()){
     if(![0xe0,0xf0,0xe2,0xe3,0xf2,0xf3].includes(d.op))continue;total++;
     const chain=[];let p=d.p;for(let i=0;i<64;i++){const pred=incoming.get(p)||[];if(pred.length!==1)break;const x=pred[0];if(x.kind!=='linear'||x.p+x.n!==p)break;chain.push(x);p=x.p;}
@@ -30,5 +34,5 @@ function auditLocalXdata(stock){
   }
   return {scope:'straight-line unique-predecessor constant tracking; kills state on unknown instructions, never infers free or physically mapped RAM',total_movx:total,resolved_dptr:dptr,resolved_paged:paged,unresolved_movx:unresolved,distinct_addresses:known.size,addresses:[...known.values()].sort((a,b)=>a.address-b.address),virtual_f002_observed:known.has(0xf002),physical_allocation_verified:false};
 }
-module.exports={auditLocalXdata};
+module.exports={auditLocalXdata,transferFactory};
 

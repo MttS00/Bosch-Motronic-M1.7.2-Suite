@@ -7,12 +7,12 @@ const {makeBase,offset,checksum}=require('./bench_v05');
 const W=require('./wake_v04');
 const STATE=W.MODE, PENDING=1, ACTIVE=W.TAG;
 const layout={wake:0x415a,filter:0x4525,filterPayload:0x5fd1};
-function wake(strictPending=false){
+function wake(strictPending=false,quarantine=false){
   const a=new W.Asm(layout.wake);a.save();a.read(STATE);a.br(0xb4,[PENDING],'unlocked');
   a.br(0x20,[0x4a],strictPending?'ambiguous':'abort');a.br(0x20,[0x53],strictPending?'ambiguous':'abort');a.e(0xe5,0x3b);a.br(0x70,[],'abort');a.jump('feed');
   a.label('abort');a.write(STATE,0);a.restore();a.call(0x1d8e);a.e(0x22);
-  if(strictPending){a.label('ambiguous');a.restore();a.e(0x22);}
-  a.label('unlocked');a.br(0x70,[],'legacy'); // retain ACTIVE or unexpected state until reset
+  if(strictPending){a.label('ambiguous');if(quarantine)a.write(STATE,2);a.label('hold');a.restore();a.e(0x22);}
+  a.label('unlocked');if(quarantine){a.br(0xb4,[2],'normal');a.jump('hold');a.label('normal');}a.br(0x70,[],'legacy'); // retain ACTIVE or unexpected state until reset
   a.br(0x20,[0x4a],'legacy');a.br(0x20,[0x53],'legacy');a.e(0xe5,0x3b);a.br(0x70,[],'legacy');a.e(0xe5,0xa0);a.br(0x70,[],'legacy');
   a.br(0x30,[0x78],'legacy');a.br(0x20,[3],'legacy');a.br(0x20,[0xb0],'legacy');a.write(STATE,PENDING);a.jump('feed');
   a.label('legacy');a.restore();a.jump(0x1cc9);
@@ -25,9 +25,9 @@ function wake(strictPending=false){
 }
 function reset(origin){const a=new W.Asm(origin);a.save();a.dptr(STATE);a.e(0xe4,0xf0);a.restore();a.jump(0x75a5);return a.finish();}
 function buildModel(dir,options={}){
-  const {stock,internal,external:base}=makeBase(dir),w=wake(options.strictPending),positions={...layout,reset:layout.wake+w.length};
+  const {stock,internal,external:base}=makeBase(dir),w=wake(options.strictPending,options.quarantine),positions={...layout,reset:layout.wake+w.length};
   const modules=[{name:'wake',address:layout.wake,bytes:w},{name:'reset',address:positions.reset,bytes:reset(positions.reset)},...W.buildMinimalFilterSplit(positions,STATE),...(options.extraModules||[])];
-  const runs=[[0x415a,0x4240],[0x4525,0x4590],[0x5fd1,0x6000],...(options.extraRuns||[])],reserved=[[0x3ec2,0x4000],[0x7fba,0x8000],[0x9d1c,0x9ee5]];
+  const runs=[[0x415a,0x4240],[0x4525,0x4590],[0x5fd1,0x6000],...(options.extraRuns||[])],reserved=[...(options.exclusiveLogging?[]:[[0x3ec2,0x4000]]),[0x7fba,0x8000],[0x9d1c,0x9ee5]];
   const {seen,incoming}=graph(stock),out=Buffer.from(base),allowed=new Set([0x1f00,0x1f01]),placement=[],rawOperandHits=[];
   const starts=new Set(),occupied=new Set();
   for(const m of modules){const lo=m.address,hi=lo+m.bytes.length;
