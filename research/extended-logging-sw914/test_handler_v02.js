@@ -65,6 +65,7 @@ class CPU {
       else if(o===0x65){this.a^=this.get(a);n=2;}
       else if(o>=0x68&&o<=0x6f)this.a^=this.reg(o&7);
       else if(o===0x24){const v=this.a+a;this.carry=v>255;this.a=v;n=2;}
+      else if(o===0x25||o===0x35){const l=this.a,r=this.get(a),ci=o===0x35?this.carry:0,v=l+r+ci;const psw=this.get(0xd0);const ac=((l&15)+(r&15)+ci)>15,ov=((l&127)+(r&127)+ci>127)!==(v>255);this.put(0xd0,(psw&0x3b)|(v>255?0x80:0)|(ac?0x40:0)|(ov?4:0));this.a=v;n=2;}
       else if(o===0x95){const v=this.a-this.get(a)-this.carry;this.carry=v<0;this.a=v;n=2;}
       else if(o===0xe4)this.a=0;
       else if(o===4)this.a++;
@@ -89,6 +90,8 @@ class CPU {
       else if(o===0xf2||o===0xf3)this.writex((this.get(0xa0)<<8)|this.reg(o&1),this.a);
       else if(o===0xe6||o===0xe7)this.a=this.iram[this.reg(o&1)];
       else if(o===0xf6||o===0xf7)this.iram[this.reg(o&1)]=this.a;
+      else if(o===0x16||o===0x17){const addr=this.reg(o&1);this.iram[addr]=(this.iram[addr]-1)&255;}
+      else if(o===0x76||o===0x77){this.iram[this.reg(o&1)]=a;n=2;}
       else if(o===0x93)this.a=this.code[(this.a+this.dptr)&0xffff];
       else if(o===0x73)jump((this.a+this.dptr)&0xffff);
       else if(o===0xb4)cjne(this.a,a,b,3);

@@ -17,9 +17,7 @@ function prepare(image,state,flags,speed,bank=0){const c=new CPU(image);c.xdata.
 function isolated(c,entry,stops){c.push(0);c.push(0xa0);return c.run(entry,stops);}
 function schedCase(image,state,flags,speed,bank){const c=prepare(image,state,flags,speed,bank),snap=()=>[c.a,c.dptr,c.get(0xd0),c.get(0xa0),c.reg(0),c.get(0xf0)],before=snap();const dest=isolated(c,0x8105,[0x8108,0xa000]);assert.equal(dest,flags&2?0xa000:0x8108);assert.deepEqual(snap(),before);assert.equal(c.sp,flags&2?0xd5:0xd7);
   const cancel=(state===QUARANTINE&&!flags)||(state===PENDING&&!flags&&speed!==0),quarantine=state===PENDING&&flags!==0;assert.equal(c.xdata[STATE],cancel?0:quarantine?QUARANTINE:state);assert.deepEqual(c.xwrites,cancel?[STATE,0x81,0x82,0x83,0x84,0x85]:quarantine?[STATE]:[]);if(cancel)assert.deepEqual([...c.xdata.subarray(0x81,0x86)],[1,10,0,0,20]);assert.equal(c.xdata[STATE-1],0x39);assert.equal(c.xdata[STATE+1],0x39);return c.maxsp-0xd5;}
-// Inject exactly one real stock vector at one patch-instruction boundary, without
-// modeling interrupt enables, priorities, peripheral delivery, or cycle time.
-function interruptSweep(m){const inPatch=p=>m.modules.some(x=>p>=x.address&&p<x.address+x.bytes.length),vectors=[0x0b,0x13,0x23,0x2b,0x43,0x4b,0x63,0x6b],stats={scenarios:0,boundary_vectors:0,max_stack_growth_from_entry:0,per_vector:{}};
+function interruptTasks(m){
   const tasks=[
     {name:'cancel',setup:()=>prepare(m.image,QUARANTINE,0,0),run:c=>isolated(c,0x8105,[0x8108,0xa000])},
     {name:'quarantine',setup:()=>prepare(m.image,PENDING,3,0),run:c=>isolated(c,0x8105,[0x8108,0xa000])},
@@ -30,6 +28,12 @@ function interruptSweep(m){const inPatch=p=>m.modules.some(x=>p>=x.address&&p<x.
   ];
   // Wake path uses initialized state in a real decoder call; hook callback installed only after preparation.
   for(const name of ['wake_pending','wake_legacy'])tasks.push({name,setup:()=>{const w=new FullInput(m.image);w.cpu.invoke(0x1d8e);w.sample(1,1);if(name==='wake_pending')w.sample(0,1);return w.cpu;},run:c=>{c.putBit(0xb0,name==='wake_pending'?0:1);c.xdata[0xa040]=name==='wake_legacy'?0x96:0x9e;c.run(0x85,[0x8f]);c.invoke(0x1c9e);return 0xa000;}});
+  return tasks;
+}
+// Inject exactly one real stock vector at one patch-instruction boundary, without
+// modeling interrupt enables, priorities, peripheral delivery, or cycle time.
+function interruptSweep(m){const inPatch=p=>m.modules.some(x=>p>=x.address&&p<x.address+x.bytes.length),vectors=[0x0b,0x13,0x23,0x2b,0x43,0x4b,0x63,0x6b],stats={scenarios:0,boundary_vectors:0,max_stack_growth_from_entry:0,per_vector:{}};
+  const tasks=interruptTasks(m);
   for(const t of tasks){let base=t.setup(),points=[];base.onInstruction=(_,pc)=>{if(inPatch(pc))points.push(pc);};const expected=t.run(base);assert(points.length>0,t.name);stats.scenarios++;
     for(const vector of vectors)for(let index=0;index<points.length;index++){const c=t.setup();let n=0,fired=false;c.onInstruction=(cpu,pc)=>{if(!inPatch(pc)||fired)return;if(n++!==index)return;assert.equal(pc,points[index]);fired=true;const callback=cpu.onInstruction;cpu.onInstruction=null;const sp=cpu.sp;cpu.push(pc&255);cpu.push(pc>>8);assert.equal(cpu.run(vector,[pc]),pc);assert.equal(cpu.sp,sp);cpu.onInstruction=callback;};
       const dest=t.run(c);assert(fired);assert.equal(dest,expected);assert.equal(c.sp,base.sp);assert.equal(c.xdata[STATE],base.xdata[STATE]);assert.deepEqual(c.xdata,base.xdata);assert.equal(c.get(0xd0),base.get(0xd0));assert.equal(c.a,base.a);assert.equal(c.dptr,base.dptr);assert.equal(c.get(0xa0),base.get(0xa0));assert.equal(c.reg(0),base.reg(0));assert.equal(c.bit(0x4a),base.bit(0x4a));assert.equal(c.bit(0x53),base.bit(0x53));stats.boundary_vectors++;stats.per_vector[vector.toString(16)]=(stats.per_vector[vector.toString(16)]||0)+1;stats.max_stack_growth_from_entry=Math.max(stats.max_stack_growth_from_entry,c.maxsp-0xd5);
@@ -49,5 +53,5 @@ async function run(dir){const m=buildRC5(dir),{image,stock}=m,stats={legacy_word
   const {seen}=graph(stock);const stackWrites=[...seen.values()].filter(d=>d.op===0x75&&stock[d.p+1]===0x81).map(d=>({address:d.p,value:stock[d.p+2],instruction:listing(stock,d.p,d.p+3)[0]}));return {...m.report,stats,compact_regression:regression.stats,interrupt_sweep:interruptSweep(m),stock_stack_immediate_writes:stackWrites,checksum_routine:{verified:sum,corrupt_negative_control:true},ram_audit:auditLocalXdata(stock),flow_ram_audit:auditFlowXdata(stock),interrupt_static:auditInterrupts(stock),release_gates:{global_stack_bound_unknown:true,interrupt_nesting_and_timing_unknown:true,physical_ram_unverified:true,physical_rxd_unverified:true}};
 }
 if(require.main===module)run(process.argv[2]||require('node:path').resolve(__dirname,'../../firmware/sw914')).then(x=>console.log(JSON.stringify(x,null,2)),e=>{console.error(e);process.exitCode=1;});
-module.exports={run};
+module.exports={run,interruptTasks};
 

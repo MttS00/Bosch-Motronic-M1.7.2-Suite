@@ -1,0 +1,38 @@
+'use strict';
+// RC6 qualification: additional real stock vector 005B with supplied peripheral
+// states; no live I/O, no cycle or interrupt eligibility simulation.
+const assert=require('node:assert/strict');
+const {CPU}=require('./test_handler_v02');
+const {buildRC5,STATE}=require('./wake_rc5');
+const {interruptTasks,run:rc5}=require('./test_wake_rc5');
+const {auditCallsXdata}=require('./audit_xdata_rc6');
+const {auditInterruptContext}=require('./audit_interrupt_context_rc6');
+const {auditStackPaths}=require('./audit_stack_rc6');
+function configure(c,v){c.putBit(0x91,v.phase);c.putBit(0xdc,0);c.putBit(0x60,0);c.putBit(0x6c,v.second);c.putBit(0x6d,0);c.putBit(0xff,0);c.iram[0x11]=v.channel;c.iram[0x7a]=v.channel;c.iram[0x8d]=v.counter;c.put(0xd9,0x6b);}
+function snapshot(c){return [c.a,c.get(0xd0),c.dptr,c.get(0xa0),c.reg(0),c.reg(1),c.get(0xf0),c.bit(0x4a),c.bit(0x53),c.xdata[STATE]];}
+function executeISR(c,pc,vector){const hook=c.onInstruction;c.onInstruction=null;const sp=c.sp,before=snapshot(c),start=c.xwrites.length;c.push(pc&255);c.push(pc>>8);assert.equal(c.run(vector,[pc]),pc);assert.equal(c.sp,sp);assert.deepEqual(snapshot(c),before);const writes=c.xwrites.slice(start).map(address=>({address,value:c.xdata[address]}));c.onInstruction=hook;return writes;}
+function sweep(m){const variants=[{name:'timer_normal',phase:0,channel:0,counter:2,second:0},{name:'timer_table_and_timeout',phase:0,channel:1,counter:1,second:0},{name:'adc_one',phase:1,channel:1,counter:2,second:0},{name:'adc_two_wrap',phase:1,channel:0xf0,counter:2,second:1}];
+  const tasks=interruptTasks(m),inside=p=>m.modules.some(x=>p>=x.address&&p<x.address+x.bytes.length);const stats={scenarios:0,variants:variants.length,injections:0,max_stack_growth_from_seed:0,per_variant:{},adc_writes:0};
+  for(const t of tasks)for(const v of variants){const base=t.setup();configure(base,v);const points=[];base.onInstruction=(_,pc)=>{if(inside(pc))points.push(pc);};const expected=t.run(base);assert(points.length>0,t.name);stats.scenarios++;
+    for(let i=0;i<points.length;i++){const c=t.setup();configure(c,v);let n=0,fired=false,writes=[];c.onInstruction=(cpu,pc)=>{if(fired||!inside(pc))return;if(n++!==i)return;assert.equal(pc,points[i]);fired=true;writes=executeISR(cpu,pc,0x5b);};const dest=t.run(c);assert(fired);assert.equal(dest,expected);assert.equal(c.sp,base.sp);assert.deepEqual(snapshot(c),snapshot(base));const expectedX=Buffer.from(base.xdata);
+      if(v.phase){const address=0x400|((0x20+v.channel)&255);assert.deepEqual(writes,[{address,value:0x6b}]);assert(!base.xwrites.includes(address));expectedX[address]=0x6b;stats.adc_writes++;}else assert.deepEqual(writes,[]);
+      assert.deepEqual(c.xdata,expectedX);stats.injections++;stats.per_variant[v.name]=(stats.per_variant[v.name]||0)+1;stats.max_stack_growth_from_seed=Math.max(stats.max_stack_growth_from_seed,c.maxsp-0xd5);
+    }
+  }return {...stats,scope:'forced vector 005B at reached patch boundaries; synthetic ADC flags and conversion-complete state; compare only specified registers/flags/XDATA; not timing, priority, nesting or full hardware coverage'};}
+// Exercise selected returning paths of 001B and the stock reset branch.
+// Force conditions at the boundary, not a claim that those events naturally occur.
+function timerSweep(m){const variants=[{name:'timer_a',toggle:0,mode:0,skip:0},{name:'timer_b',toggle:0,mode:1,skip:0},{name:'timer_skip',toggle:1,mode:0,skip:1}],inside=p=>m.modules.some(x=>p>=x.address&&p<x.address+x.bytes.length);const stats={return_injections:0,reset_path_injections:0,max_stack_growth_from_seed:0,per_variant:{}};
+  for(const t of interruptTasks(m)){const baseline=t.setup(),points=[];baseline.onInstruction=(_,pc)=>{if(inside(pc))points.push(pc);};const expected=t.run(baseline);
+    for(const v of variants)for(let i=0;i<points.length;i++){const c=t.setup();let n=0,fired=false;c.onInstruction=(cpu,pc)=>{if(fired||!inside(pc))return;if(n++!==i)return;fired=true;assert.equal(pc,points[i]);cpu.iram[0x68]=2;cpu.putBit(0x2f,v.toggle);cpu.putBit(0x30,v.mode);cpu.putBit(0x3f,v.skip);const writes=executeISR(cpu,pc,0x1b);assert.deepEqual(writes,[]);};const dest=t.run(c);assert(fired);assert.equal(dest,expected);assert.equal(c.sp,baseline.sp);assert.deepEqual(snapshot(c),snapshot(baseline));assert.deepEqual(c.xdata,baseline.xdata);stats.return_injections++;stats.per_variant[v.name]=(stats.per_variant[v.name]||0)+1;stats.max_stack_growth_from_seed=Math.max(stats.max_stack_growth_from_seed,c.maxsp-0xd5);}
+    // Nonreturning interrupt escape deliberately stops at untouched stock 6000.
+    // Do not resume a patch after the stock reset path.
+    for(let i=0;i<points.length;i++){const c=t.setup();let n=0,fired=false;const RESET=Symbol('stock reset');c.onInstruction=(cpu,pc)=>{if(fired||!inside(pc))return;if(n++!==i)return;fired=true;cpu.onInstruction=null;cpu.iram[0x68]=1;const before=cpu.xdata[STATE];cpu.push(pc&255);cpu.push(pc>>8);assert.equal(cpu.run(0x1b,[0x6000]),0x6000);assert.equal(cpu.bit(0xaf),0);assert.equal(cpu.xdata[0x20c],0xaa);assert.equal(cpu.xdata[0x20b],0);assert.equal(cpu.xdata[STATE],before);throw RESET;};try{t.run(c);assert.fail('expected nonreturning reset branch');}catch(e){if(e!==RESET)throw e;}assert(fired);stats.reset_path_injections++;}
+  }return {...stats,scope:'selected returning 001B branches with forced conditions plus nonreturning stock reset branch; stop at CODE 6000, no startup continuation, no IRQ eligibility/timing/nesting claim'};
+}
+// Isolate all 256 possible logical ADC cursor values in the existing original
+// 005B branch; this identifies an address range that cannot be presumed free.
+function adcFootprint(stock){const addresses=[];for(let cursor=0;cursor<256;cursor++){const c=new CPU(stock);c.put(0x81,0xd5);configure(c,{phase:1,channel:cursor,counter:2,second:0});const writes=executeISR(c,0xa000,0x5b);assert.deepEqual(writes,[{address:0x400|((0x20+cursor)&255),value:0x6b}]);addresses.push(writes[0].address);}return {cases:addresses.length,unique:new Set(addresses).size,min:Math.min(...addresses),max:Math.max(...addresses),scope:'synthetic cursor sweep, not evidence that all cursors occur naturally; entire logical page 04 is unsafe to call unused based on literal references alone'};}
+async function run(dir){const m=buildRC5(dir),regression=await rc5(dir),adc=adcFootprint(m.stock),interrupts=sweep(m);return {scope:'RC6 qualification of unchanged RC5 in-memory exclusive-logging model; no image output or hardware access',firmware_model:{code_bytes:m.report.code_bytes,capacity:m.report.capacity,virtual_state_bytes:m.report.state_bytes,physical_ram_verified:false,internal_rom_unchanged:m.report.internal_rom_unchanged,injector_base_checksum:m.report.injector_base_checksum,mapswitch_policy:m.report.mapswitch_policy},rc5_regression:{stats:regression.stats,compact:regression.compact_regression,short_interrupts:regression.interrupt_sweep,checksum:regression.checksum_routine},complex_interrupt_005b:interrupts,timer_interrupt_001b:timerSweep(m),adc_dynamic_footprint:adc,ram_interprocedural:auditCallsXdata(m.stock),interrupt_context:auditInterruptContext(m.stock),stack_paths:auditStackPaths(m.stock),release_gates:{complex_vectors_still_unqualified:[3,0x53],partially_qualified_vector:0x1b,physical_ram_unverified:true,physical_rxd_unverified:true,global_stack_bound_unknown:true,interrupt_nesting_timing_unknown:true,physical_code_ownership_unverified:true}};}
+if(require.main===module)run(process.argv[2]||require('node:path').resolve(__dirname,'../../firmware/sw914')).then(x=>console.log(JSON.stringify(x,null,2)),e=>{console.error(e);process.exitCode=1;});
+module.exports={run,sweep,adcFootprint};
+
