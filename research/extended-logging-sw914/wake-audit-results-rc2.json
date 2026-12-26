@@ -1,0 +1,71 @@
+{
+  "scope": "offline MCS-51 subset; scheduled logical input only; no physical ECU access or firmware output",
+  "stats": {
+    "stock_legacy": 256,
+    "stock_k": 256,
+    "virtual_legacy": 256,
+    "virtual_k": 256,
+    "legacy_state_equivalence": 256,
+    "mixed_source_cases": 5,
+    "framing_cases": 6
+  },
+  "negative_control_v05": {
+    "legacy_at_idle": false,
+    "k_at_idle": true,
+    "legacy_services_restricted": true
+  },
+  "virtual_code_bytes": 371,
+  "virtual_scratch": {
+    "start": 61440,
+    "end": 61443,
+    "physical_mapping_verified": false
+  },
+  "validated_injector_base_sha256": "9be985d7473bc1be054026096bb8f1998128f59091e26a2a453fcc43bb18e111",
+  "staticEvidence": {
+    "latch": [
+      "0085 75 A0 A0  MOV P2,#A0",
+      "0088 78 40     MOV R0,#40",
+      "008A E2        MOVX A,@R0",
+      "008B 64 9E     XRL A,#9E",
+      "008D F5 20     MOV 20,A"
+    ],
+    "wake_entry": [
+      "1C9E 85 7D 83  MOV DPH,7D",
+      "1CA1 85 6D 82  MOV DPL,6D",
+      "1CA4 74 26     MOV A,#26",
+      "1CA6 93        MOVC A,@A+DPTR",
+      "1CA7 C3        CLR C",
+      "1CA8 95 3B     SUBB A,3B",
+      "1CAA 50 03     JNC 1CAF",
+      "1CAC 02 1D 77  JMP 1D77",
+      "1CAF 78 80     MOV R0,#80",
+      "1CB1 79 2E     MOV R1,#2E",
+      "1CB3 7D 06     MOV R5,#06",
+      "1CB5 12 06 86  CALL 0686",
+      "1CB8 C2 D5     CLR bit D5",
+      "1CBA 74 27     MOV A,#27",
+      "1CBC 93        MOVC A,@A+DPTR",
+      "1CBD B4 FF 03  CJNE A, #FF, 1CC3",
+      "1CC0 02 1C C6  JMP 1CC6",
+      "1CC3 12 1D A2  CALL 1DA2",
+      "1CC6 02 22 3B  JMP 223B"
+    ],
+    "trampoline": [
+      "223B 02 80 A0  JMP 80A0",
+      "80A0 02 1C C9  JMP 1CC9"
+    ],
+    "trampoline_incoming": [
+      {
+        "address": 8763,
+        "instruction": "JMP 80A0"
+      }
+    ],
+    "unresolved_indirect": [
+      36914,
+      36986,
+      37258,
+      37327
+    ]
+  }
+}
+

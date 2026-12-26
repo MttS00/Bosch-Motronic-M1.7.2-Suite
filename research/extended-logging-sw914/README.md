@@ -1,6 +1,6 @@
 # SW914 Extended Logging — development research
 
-**Milestone 1.0 RC1: isolated USB RX-wait diagnostics and offline transport qualification. Physical ECU transport remains locked.**
+**Milestone 1.0 RC2: dual-input wake audit and full ROM input-latch regression; firmware remains model-only. Physical ECU transport remains locked.**
 Target: Bosch 0 261 203 276 / BMW M43B16 / SW 1267357914 (SW914).
 The objective is fast, read-only logging without breaking stock diagnostics,
 eventually usable from a laptop or mobile logger using the existing K+DCAN
@@ -26,6 +26,7 @@ The verified 8 KiB internal ROM is an immutable reference. V0.6 introduces no ne
 | 0.8 | Offline trace comparison implemented; hardware gates remain open | [Logger and comparison](logger-v08/README.md), [historical baseline](V0.8_ADS_HISTORICAL_BASELINE.md), [offline tests](logger-v08/logger-results-v08.json) |
 | 0.9 | Virtual post-wake transport and timing/failure tests complete; hardware gates remain open | [Timing lab](logger-v09/README.md), [offline tests and model-only scenarios](logger-v09/logger-results-v09.json) |
 | 1.0 RC1 | USB-only RX wait confirmed on owner adapter; physical ECU gates remain open | [Qualification and isolated RX tests](logger-v10rc/README.md), [offline results](logger-v10rc/logger-results-v10rc.json), [USB-only RX observations](V1.0_RC1_USB_RX_2026-12-26.md) |
+| 1.0 RC2 | Offline dual-input wake audit; no programming image | [RC2 evidence and release gates](V1.0_RC2_WAKE_AUDIT.md), [results](wake-audit-results-rc2.json) |
 | 1.0 stable | Pending physical validation | Hardware tests of unmodified and experimental ECU, then vehicle validation |
 
 ## Reproduce the offline results
@@ -44,6 +45,7 @@ node test_kline_capture_v03.js
 node test_wake_v04.js
 node test_compact_v04.js
 node test_bench_v05.js
+node test_wake_rc2.js
 ```
 
 The tests and audit accept an optional directory containing known original firmware files. The v0.5 builder requires an explicit bench-only invocation and a matching owner injector input; see its milestone page.
