@@ -1,0 +1,1229 @@
+{
+  "scope": "RC4 relocated offline model; physical placement, RAM, electrical and timing unknown",
+  "state_bytes": 1,
+  "state_address": 61442,
+  "physical_ram_verified": false,
+  "state_values": {
+    "idle_or_legacy": 0,
+    "pending": 1,
+    "alternate_active": 165
+  },
+  "code_bytes": 419,
+  "capacity": 450,
+  "placement": [
+    {
+      "module": "wake",
+      "code_start": 16730,
+      "code_end": 16917,
+      "bytes": 188
+    },
+    {
+      "module": "reset",
+      "code_start": 16918,
+      "code_end": 16941,
+      "bytes": 24
+    },
+    {
+      "module": "filter",
+      "code_start": 17701,
+      "code_end": 17801,
+      "bytes": 101
+    },
+    {
+      "module": "filter-payload",
+      "code_start": 24529,
+      "code_end": 24570,
+      "bytes": 42
+    },
+    {
+      "module": "scheduler",
+      "code_start": 16974,
+      "code_end": 17037,
+      "bytes": 64
+    }
+  ],
+  "changed_bytes_from_injector_base": 433,
+  "internal_rom_unchanged": true,
+  "injector_base_checksum": "C5B2",
+  "static": {
+    "unresolved_indirect_jumps": [
+      "9032",
+      "907A",
+      "918A",
+      "91CF"
+    ],
+    "p2_immediate_pages": [
+      0,
+      1,
+      2,
+      4,
+      5,
+      160
+    ],
+    "virtual_state_page_observed": false,
+    "raw_operand_hits": [
+      {
+        "at": 32284,
+        "target": 16930,
+        "owner": 32283,
+        "classification": "operand of decoded instruction, not a decoded reference"
+      },
+      {
+        "at": 32316,
+        "target": 16940,
+        "owner": 32315,
+        "classification": "operand of decoded instruction, not a decoded reference"
+      }
+    ],
+    "ram_aliasing_unknown": true
+  },
+  "scheduler": {
+    "hook": 33029,
+    "code_address": 16974,
+    "bytes": 64,
+    "stock_resume": [
+      33032
+    ],
+    "stock_ret_equivalent": 33037,
+    "state_policy": "cancel pending at nonzero raw speed if both stock active flags clear; retain ambiguous pending/active tags"
+  },
+  "stats": {
+    "legacy_addresses": 256,
+    "k_addresses": 256,
+    "legacy_state_equivalence": 256,
+    "raw_speed_transition_cases": 510,
+    "midword_high_speed_cases": 66,
+    "restart_cases": 4,
+    "abi_cases": 320,
+    "ambiguous_pending_filter_cases": 3,
+    "ambiguous_wake_cases": 15,
+    "max_modeled_stack_bytes": 10
+  },
+  "compact_regression": {
+    "service_titles": 256,
+    "fixed_window_cases": 2560,
+    "invalid_parser_cases": 7,
+    "legacy_titles": 256,
+    "legacy_sessions": 2,
+    "compact_sessions": 2,
+    "snapshots": 256,
+    "wire_event_checks": 256,
+    "disabled_e1_nacks": 2
+  },
+  "checksum_routine": {
+    "verified": "F11E",
+    "corrupt_negative_control": true
+  },
+  "scheduler_evidence": {
+    "incoming_8105": [
+      {
+        "address": 8649,
+        "instruction": "JMP 8105"
+      },
+      {
+        "address": 8739,
+        "instruction": "JMP 8105"
+      },
+      {
+        "address": 26140,
+        "instruction": "CALL 8105"
+      }
+    ],
+    "internal_path": [
+      "00B2 12 1C 9E  CALL 1C9E",
+      "00B5 12 1B 32  CALL 1B32",
+      "00B8 12 22 23  CALL 2223"
+    ],
+    "external_path": [
+      "6616 12 80 9D  CALL 809D",
+      "6619 12 80 A3  CALL 80A3",
+      "661C 12 81 05  CALL 8105"
+    ],
+    "original_entry": [
+      "8105 20 53 05  JB bit 53, 810D",
+      "8108 20 4A 03  JB bit 4A, 810E",
+      "810B 80 04     SJMP 8111",
+      "810D 22        RET"
+    ]
+  },
+  "ram_audit": {
+    "scope": "only adjacent DPTR-immediate MOVX with unique decoded predecessor, not a complete memory map",
+    "decoded_movx": 1226,
+    "paged_movx": 976,
+    "unambiguous_adjacent_dptr_movx": 84,
+    "other_movx": 1142,
+    "distinct_addresses": 42,
+    "pages": {
+      "02": {
+        "distinct": 9,
+        "read": 15,
+        "write": 12
+      },
+      "a0": {
+        "distinct": 2,
+        "read": 0,
+        "write": 7
+      },
+      "00": {
+        "distinct": 9,
+        "read": 13,
+        "write": 4
+      },
+      "01": {
+        "distinct": 9,
+        "read": 9,
+        "write": 6
+      },
+      "04": {
+        "distinct": 12,
+        "read": 14,
+        "write": 3
+      },
+      "de": {
+        "distinct": 1,
+        "read": 0,
+        "write": 1
+      }
+    },
+    "adjacent_accesses": [
+      {
+        "address": 123,
+        "read": 1,
+        "write": 1
+      },
+      {
+        "address": 124,
+        "read": 1,
+        "write": 1
+      },
+      {
+        "address": 125,
+        "read": 1,
+        "write": 1
+      },
+      {
+        "address": 126,
+        "read": 1,
+        "write": 1
+      },
+      {
+        "address": 127,
+        "read": 2,
+        "write": 0
+      },
+      {
+        "address": 139,
+        "read": 2,
+        "write": 0
+      },
+      {
+        "address": 212,
+        "read": 1,
+        "write": 0
+      },
+      {
+        "address": 236,
+        "read": 2,
+        "write": 0
+      },
+      {
+        "address": 254,
+        "read": 2,
+        "write": 0
+      },
+      {
+        "address": 272,
+        "read": 4,
+        "write": 0
+      },
+      {
+        "address": 337,
+        "read": 1,
+        "write": 0
+      },
+      {
+        "address": 348,
+        "read": 0,
+        "write": 1
+      },
+      {
+        "address": 349,
+        "read": 0,
+        "write": 1
+      },
+      {
+        "address": 350,
+        "read": 0,
+        "write": 1
+      },
+      {
+        "address": 351,
+        "read": 0,
+        "write": 1
+      },
+      {
+        "address": 352,
+        "read": 0,
+        "write": 1
+      },
+      {
+        "address": 353,
+        "read": 1,
+        "write": 1
+      },
+      {
+        "address": 354,
+        "read": 3,
+        "write": 0
+      },
+      {
+        "address": 514,
+        "read": 2,
+        "write": 1
+      },
+      {
+        "address": 515,
+        "read": 2,
+        "write": 2
+      },
+      {
+        "address": 517,
+        "read": 3,
+        "write": 2
+      },
+      {
+        "address": 518,
+        "read": 5,
+        "write": 1
+      },
+      {
+        "address": 519,
+        "read": 1,
+        "write": 1
+      },
+      {
+        "address": 520,
+        "read": 0,
+        "write": 1
+      },
+      {
+        "address": 521,
+        "read": 0,
+        "write": 1
+      },
+      {
+        "address": 560,
+        "read": 1,
+        "write": 0
+      },
+      {
+        "address": 582,
+        "read": 1,
+        "write": 3
+      },
+      {
+        "address": 1027,
+        "read": 0,
+        "write": 1
+      },
+      {
+        "address": 1028,
+        "read": 0,
+        "write": 1
+      },
+      {
+        "address": 1031,
+        "read": 4,
+        "write": 0
+      },
+      {
+        "address": 1032,
+        "read": 2,
+        "write": 0
+      },
+      {
+        "address": 1033,
+        "read": 1,
+        "write": 0
+      },
+      {
+        "address": 1034,
+        "read": 1,
+        "write": 0
+      },
+      {
+        "address": 1035,
+        "read": 1,
+        "write": 1
+      },
+      {
+        "address": 1043,
+        "read": 1,
+        "write": 0
+      },
+      {
+        "address": 1044,
+        "read": 1,
+        "write": 0
+      },
+      {
+        "address": 1047,
+        "read": 1,
+        "write": 0
+      },
+      {
+        "address": 1055,
+        "read": 1,
+        "write": 0
+      },
+      {
+        "address": 1056,
+        "read": 1,
+        "write": 0
+      },
+      {
+        "address": 41024,
+        "read": 0,
+        "write": 1
+      },
+      {
+        "address": 41025,
+        "read": 0,
+        "write": 6
+      },
+      {
+        "address": 56832,
+        "read": 0,
+        "write": 1
+      }
+    ],
+    "virtual_state_address": 61442,
+    "virtual_state_seen": false,
+    "physical_ram_allocated": false
+  },
+  "local_xdata_audit": {
+    "scope": "straight-line unique-predecessor constant tracking; kills state on unknown instructions, never infers free or physically mapped RAM",
+    "total_movx": 1226,
+    "resolved_dptr": 151,
+    "resolved_paged": 207,
+    "unresolved_movx": 868,
+    "distinct_addresses": 161,
+    "addresses": [
+      {
+        "address": 0,
+        "reads": 2,
+        "writes": 0
+      },
+      {
+        "address": 1,
+        "reads": 1,
+        "writes": 0
+      },
+      {
+        "address": 11,
+        "reads": 1,
+        "writes": 1
+      },
+      {
+        "address": 32,
+        "reads": 0,
+        "writes": 1
+      },
+      {
+        "address": 33,
+        "reads": 0,
+        "writes": 1
+      },
+      {
+        "address": 34,
+        "reads": 0,
+        "writes": 1
+      },
+      {
+        "address": 44,
+        "reads": 1,
+        "writes": 0
+      },
+      {
+        "address": 45,
+        "reads": 1,
+        "writes": 0
+      },
+      {
+        "address": 46,
+        "reads": 1,
+        "writes": 0
+      },
+      {
+        "address": 47,
+        "reads": 1,
+        "writes": 0
+      },
+      {
+        "address": 49,
+        "reads": 1,
+        "writes": 1
+      },
+      {
+        "address": 50,
+        "reads": 3,
+        "writes": 1
+      },
+      {
+        "address": 67,
+        "reads": 3,
+        "writes": 1
+      },
+      {
+        "address": 68,
+        "reads": 2,
+        "writes": 0
+      },
+      {
+        "address": 94,
+        "reads": 2,
+        "writes": 1
+      },
+      {
+        "address": 100,
+        "reads": 5,
+        "writes": 1
+      },
+      {
+        "address": 120,
+        "reads": 1,
+        "writes": 0
+      },
+      {
+        "address": 121,
+        "reads": 3,
+        "writes": 0
+      },
+      {
+        "address": 123,
+        "reads": 1,
+        "writes": 1
+      },
+      {
+        "address": 124,
+        "reads": 1,
+        "writes": 1
+      },
+      {
+        "address": 125,
+        "reads": 1,
+        "writes": 1
+      },
+      {
+        "address": 126,
+        "reads": 1,
+        "writes": 1
+      },
+      {
+        "address": 127,
+        "reads": 3,
+        "writes": 1
+      },
+      {
+        "address": 128,
+        "reads": 1,
+        "writes": 0
+      },
+      {
+        "address": 139,
+        "reads": 2,
+        "writes": 0
+      },
+      {
+        "address": 140,
+        "reads": 0,
+        "writes": 1
+      },
+      {
+        "address": 155,
+        "reads": 0,
+        "writes": 2
+      },
+      {
+        "address": 164,
+        "reads": 3,
+        "writes": 0
+      },
+      {
+        "address": 165,
+        "reads": 1,
+        "writes": 0
+      },
+      {
+        "address": 166,
+        "reads": 1,
+        "writes": 0
+      },
+      {
+        "address": 177,
+        "reads": 0,
+        "writes": 1
+      },
+      {
+        "address": 178,
+        "reads": 0,
+        "writes": 1
+      },
+      {
+        "address": 179,
+        "reads": 0,
+        "writes": 1
+      },
+      {
+        "address": 180,
+        "reads": 0,
+        "writes": 1
+      },
+      {
+        "address": 183,
+        "reads": 0,
+        "writes": 1
+      },
+      {
+        "address": 184,
+        "reads": 0,
+        "writes": 1
+      },
+      {
+        "address": 194,
+        "reads": 1,
+        "writes": 0
+      },
+      {
+        "address": 198,
+        "reads": 1,
+        "writes": 0
+      },
+      {
+        "address": 200,
+        "reads": 1,
+        "writes": 0
+      },
+      {
+        "address": 202,
+        "reads": 3,
+        "writes": 0
+      },
+      {
+        "address": 203,
+        "reads": 2,
+        "writes": 0
+      },
+      {
+        "address": 212,
+        "reads": 2,
+        "writes": 0
+      },
+      {
+        "address": 236,
+        "reads": 5,
+        "writes": 0
+      },
+      {
+        "address": 242,
+        "reads": 0,
+        "writes": 1
+      },
+      {
+        "address": 243,
+        "reads": 0,
+        "writes": 1
+      },
+      {
+        "address": 254,
+        "reads": 5,
+        "writes": 2
+      },
+      {
+        "address": 272,
+        "reads": 7,
+        "writes": 2
+      },
+      {
+        "address": 273,
+        "reads": 0,
+        "writes": 1
+      },
+      {
+        "address": 274,
+        "reads": 0,
+        "writes": 1
+      },
+      {
+        "address": 275,
+        "reads": 0,
+        "writes": 1
+      },
+      {
+        "address": 276,
+        "reads": 0,
+        "writes": 1
+      },
+      {
+        "address": 277,
+        "reads": 0,
+        "writes": 1
+      },
+      {
+        "address": 278,
+        "reads": 0,
+        "writes": 1
+      },
+      {
+        "address": 279,
+        "reads": 0,
+        "writes": 1
+      },
+      {
+        "address": 280,
+        "reads": 0,
+        "writes": 1
+      },
+      {
+        "address": 283,
+        "reads": 0,
+        "writes": 1
+      },
+      {
+        "address": 284,
+        "reads": 0,
+        "writes": 1
+      },
+      {
+        "address": 285,
+        "reads": 0,
+        "writes": 1
+      },
+      {
+        "address": 320,
+        "reads": 3,
+        "writes": 0
+      },
+      {
+        "address": 328,
+        "reads": 1,
+        "writes": 0
+      },
+      {
+        "address": 329,
+        "reads": 1,
+        "writes": 1
+      },
+      {
+        "address": 330,
+        "reads": 1,
+        "writes": 2
+      },
+      {
+        "address": 331,
+        "reads": 1,
+        "writes": 1
+      },
+      {
+        "address": 332,
+        "reads": 1,
+        "writes": 0
+      },
+      {
+        "address": 333,
+        "reads": 1,
+        "writes": 0
+      },
+      {
+        "address": 336,
+        "reads": 1,
+        "writes": 2
+      },
+      {
+        "address": 337,
+        "reads": 1,
+        "writes": 0
+      },
+      {
+        "address": 341,
+        "reads": 0,
+        "writes": 1
+      },
+      {
+        "address": 343,
+        "reads": 1,
+        "writes": 0
+      },
+      {
+        "address": 344,
+        "reads": 1,
+        "writes": 1
+      },
+      {
+        "address": 345,
+        "reads": 0,
+        "writes": 2
+      },
+      {
+        "address": 346,
+        "reads": 2,
+        "writes": 0
+      },
+      {
+        "address": 347,
+        "reads": 8,
+        "writes": 1
+      },
+      {
+        "address": 348,
+        "reads": 0,
+        "writes": 1
+      },
+      {
+        "address": 349,
+        "reads": 0,
+        "writes": 1
+      },
+      {
+        "address": 350,
+        "reads": 0,
+        "writes": 1
+      },
+      {
+        "address": 351,
+        "reads": 0,
+        "writes": 1
+      },
+      {
+        "address": 352,
+        "reads": 0,
+        "writes": 1
+      },
+      {
+        "address": 353,
+        "reads": 1,
+        "writes": 1
+      },
+      {
+        "address": 354,
+        "reads": 4,
+        "writes": 2
+      },
+      {
+        "address": 355,
+        "reads": 1,
+        "writes": 0
+      },
+      {
+        "address": 361,
+        "reads": 0,
+        "writes": 1
+      },
+      {
+        "address": 364,
+        "reads": 2,
+        "writes": 2
+      },
+      {
+        "address": 514,
+        "reads": 2,
+        "writes": 3
+      },
+      {
+        "address": 515,
+        "reads": 2,
+        "writes": 3
+      },
+      {
+        "address": 517,
+        "reads": 3,
+        "writes": 3
+      },
+      {
+        "address": 518,
+        "reads": 5,
+        "writes": 12
+      },
+      {
+        "address": 519,
+        "reads": 1,
+        "writes": 1
+      },
+      {
+        "address": 520,
+        "reads": 0,
+        "writes": 1
+      },
+      {
+        "address": 521,
+        "reads": 0,
+        "writes": 1
+      },
+      {
+        "address": 523,
+        "reads": 0,
+        "writes": 3
+      },
+      {
+        "address": 524,
+        "reads": 5,
+        "writes": 3
+      },
+      {
+        "address": 541,
+        "reads": 1,
+        "writes": 2
+      },
+      {
+        "address": 545,
+        "reads": 1,
+        "writes": 0
+      },
+      {
+        "address": 546,
+        "reads": 0,
+        "writes": 1
+      },
+      {
+        "address": 548,
+        "reads": 4,
+        "writes": 0
+      },
+      {
+        "address": 556,
+        "reads": 0,
+        "writes": 1
+      },
+      {
+        "address": 560,
+        "reads": 1,
+        "writes": 1
+      },
+      {
+        "address": 561,
+        "reads": 1,
+        "writes": 1
+      },
+      {
+        "address": 562,
+        "reads": 0,
+        "writes": 1
+      },
+      {
+        "address": 563,
+        "reads": 1,
+        "writes": 1
+      },
+      {
+        "address": 564,
+        "reads": 1,
+        "writes": 1
+      },
+      {
+        "address": 565,
+        "reads": 1,
+        "writes": 1
+      },
+      {
+        "address": 566,
+        "reads": 1,
+        "writes": 2
+      },
+      {
+        "address": 567,
+        "reads": 1,
+        "writes": 1
+      },
+      {
+        "address": 573,
+        "reads": 0,
+        "writes": 1
+      },
+      {
+        "address": 574,
+        "reads": 1,
+        "writes": 1
+      },
+      {
+        "address": 575,
+        "reads": 1,
+        "writes": 1
+      },
+      {
+        "address": 576,
+        "reads": 0,
+        "writes": 1
+      },
+      {
+        "address": 577,
+        "reads": 1,
+        "writes": 1
+      },
+      {
+        "address": 578,
+        "reads": 0,
+        "writes": 2
+      },
+      {
+        "address": 579,
+        "reads": 0,
+        "writes": 1
+      },
+      {
+        "address": 580,
+        "reads": 0,
+        "writes": 3
+      },
+      {
+        "address": 581,
+        "reads": 1,
+        "writes": 3
+      },
+      {
+        "address": 582,
+        "reads": 2,
+        "writes": 3
+      },
+      {
+        "address": 583,
+        "reads": 1,
+        "writes": 0
+      },
+      {
+        "address": 589,
+        "reads": 0,
+        "writes": 1
+      },
+      {
+        "address": 590,
+        "reads": 0,
+        "writes": 1
+      },
+      {
+        "address": 591,
+        "reads": 0,
+        "writes": 2
+      },
+      {
+        "address": 592,
+        "reads": 0,
+        "writes": 1
+      },
+      {
+        "address": 593,
+        "reads": 0,
+        "writes": 1
+      },
+      {
+        "address": 1024,
+        "reads": 0,
+        "writes": 1
+      },
+      {
+        "address": 1025,
+        "reads": 0,
+        "writes": 1
+      },
+      {
+        "address": 1027,
+        "reads": 0,
+        "writes": 2
+      },
+      {
+        "address": 1028,
+        "reads": 0,
+        "writes": 2
+      },
+      {
+        "address": 1030,
+        "reads": 1,
+        "writes": 0
+      },
+      {
+        "address": 1031,
+        "reads": 4,
+        "writes": 4
+      },
+      {
+        "address": 1032,
+        "reads": 3,
+        "writes": 1
+      },
+      {
+        "address": 1033,
+        "reads": 1,
+        "writes": 1
+      },
+      {
+        "address": 1034,
+        "reads": 1,
+        "writes": 2
+      },
+      {
+        "address": 1035,
+        "reads": 1,
+        "writes": 2
+      },
+      {
+        "address": 1038,
+        "reads": 0,
+        "writes": 1
+      },
+      {
+        "address": 1039,
+        "reads": 0,
+        "writes": 1
+      },
+      {
+        "address": 1040,
+        "reads": 0,
+        "writes": 1
+      },
+      {
+        "address": 1041,
+        "reads": 1,
+        "writes": 0
+      },
+      {
+        "address": 1043,
+        "reads": 1,
+        "writes": 1
+      },
+      {
+        "address": 1044,
+        "reads": 1,
+        "writes": 1
+      },
+      {
+        "address": 1047,
+        "reads": 1,
+        "writes": 0
+      },
+      {
+        "address": 1055,
+        "reads": 1,
+        "writes": 1
+      },
+      {
+        "address": 1056,
+        "reads": 1,
+        "writes": 1
+      },
+      {
+        "address": 1063,
+        "reads": 0,
+        "writes": 1
+      },
+      {
+        "address": 1064,
+        "reads": 0,
+        "writes": 1
+      },
+      {
+        "address": 1065,
+        "reads": 0,
+        "writes": 1
+      },
+      {
+        "address": 1066,
+        "reads": 0,
+        "writes": 1
+      },
+      {
+        "address": 1067,
+        "reads": 0,
+        "writes": 1
+      },
+      {
+        "address": 1068,
+        "reads": 0,
+        "writes": 1
+      },
+      {
+        "address": 1069,
+        "reads": 0,
+        "writes": 1
+      },
+      {
+        "address": 40962,
+        "reads": 0,
+        "writes": 1
+      },
+      {
+        "address": 40963,
+        "reads": 0,
+        "writes": 1
+      },
+      {
+        "address": 40964,
+        "reads": 0,
+        "writes": 1
+      },
+      {
+        "address": 40965,
+        "reads": 0,
+        "writes": 4
+      },
+      {
+        "address": 40968,
+        "reads": 0,
+        "writes": 1
+      },
+      {
+        "address": 40969,
+        "reads": 0,
+        "writes": 1
+      },
+      {
+        "address": 40976,
+        "reads": 0,
+        "writes": 2
+      },
+      {
+        "address": 40977,
+        "reads": 0,
+        "writes": 3
+      },
+      {
+        "address": 40992,
+        "reads": 0,
+        "writes": 2
+      },
+      {
+        "address": 40993,
+        "reads": 0,
+        "writes": 5
+      },
+      {
+        "address": 41024,
+        "reads": 6,
+        "writes": 5
+      },
+      {
+        "address": 41025,
+        "reads": 2,
+        "writes": 7
+      },
+      {
+        "address": 41089,
+        "reads": 0,
+        "writes": 2
+      },
+      {
+        "address": 56832,
+        "reads": 0,
+        "writes": 1
+      }
+    ],
+    "virtual_f002_observed": false,
+    "physical_allocation_verified": false
+  },
+  "release_gates": {
+    "high_speed_pending_after_tested_scheduler_paths": false,
+    "asynchronous_interrupts_unmodeled": true,
+    "physical_ram_unverified": true,
+    "physical_rxd_unverified": true,
+    "extra_code_cave_ownership_unverified": true
+  }
+}
+

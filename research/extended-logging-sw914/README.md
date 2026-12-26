@@ -1,6 +1,6 @@
 # SW914 Extended Logging — development research
 
-**Milestone 1.0 RC3: one-byte virtual state and in-memory CODE relocation; physical RAM, speed-bypass cancellation and ECU transport remain locked.**
+**Milestone 1.0 RC4: pending wake cancellation verified in two modeled scheduler paths; expanded XDATA audit, physical RAM and ECU transport remain locked.**
 Target: Bosch 0 261 203 276 / BMW M43B16 / SW 1267357914 (SW914).
 The objective is fast, read-only logging without breaking stock diagnostics,
 eventually usable from a laptop or mobile logger using the existing K+DCAN
@@ -28,6 +28,7 @@ The verified 8 KiB internal ROM is an immutable reference. V0.6 introduces no ne
 | 1.0 RC1 | USB-only RX wait confirmed on owner adapter; physical ECU gates remain open | [Qualification and isolated RX tests](logger-v10rc/README.md), [offline results](logger-v10rc/logger-results-v10rc.json), [USB-only RX observations](V1.0_RC1_USB_RX_2026-12-26.md) |
 | 1.0 RC2 | Offline dual-input wake audit; no programming image | [RC2 evidence and release gates](V1.0_RC2_WAKE_AUDIT.md), [results](wake-audit-results-rc2.json) |
 | 1.0 RC3 | One-byte state, relocated in memory, cancellation gap identified; no programming image | [RC3 evidence and release gates](V1.0_RC3_WAKE_AUDIT.md), [results](wake-audit-results-rc3.json) |
+| 1.0 RC4 | Scheduler cancellation tested offline; expanded XDATA audit; no programming image | [RC4 evidence and release gates](V1.0_RC4_WAKE_AUDIT.md), [results](wake-audit-results-rc4.json) |
 | 1.0 stable | Pending physical validation | Hardware tests of unmodified and experimental ECU, then vehicle validation |
 
 ## Reproduce the offline results
@@ -48,6 +49,7 @@ node test_compact_v04.js
 node test_bench_v05.js
 node test_wake_rc2.js
 node test_wake_rc3.js
+node test_wake_rc4.js
 ```
 
 The tests and audit accept an optional directory containing known original firmware files. The v0.5 builder requires an explicit bench-only invocation and a matching owner injector input; see its milestone page.
