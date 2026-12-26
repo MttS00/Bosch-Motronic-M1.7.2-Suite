@@ -1,0 +1,23 @@
+SW914 EXTENDED LOGGING 0.7 - WINDOWS PORTATILE
+Bosch Motronic M1.7.2 - 0261203276 - SW914
+
+Estrai lo ZIP e avvia SW914-Logger-0.7.exe.
+Windows, .NET Framework 4.8; eseguibile non firmato.
+Driver FTDI/D2XX Windows gia installati per il test FTDI.
+
+TEST USB ISOLATO
+1. Collega il K+DCAN solo via USB, con connettore OBD scollegato dall'auto.
+2. Avvia il programma, scheda Test USB FTDI, Rileva FTDI.
+3. Seleziona la COM FT232R. Indica che il selettore e presente;
+   lascia la posizione non identificata se non e nota.
+4. Conferma lo scollegamento dal veicolo, quindi Test apertura USB.
+5. Esporta test USB. Il test tenta apertura/chiusura a 9600 e 10400
+   baud senza scrivere byte; non verifica i segnali elettrici K-Line.
+
+La comunicazione ECU non e implementata. Non collegare il cavo
+all'auto durante questo test. Non installare il BIN 0.5 bench-only;
+mantieni la EPROM D3761FA gia collaudata.
+Nessuna modifica permanente al driver. Demo e import ADS invariati.
+
+Sorgenti e documentazione:
+https://github.com/MttS00/Bosch-Motronic-M1.7.2-Suite/tree/main/research/extended-logging-sw914/logger-v07

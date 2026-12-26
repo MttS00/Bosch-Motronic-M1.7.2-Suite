@@ -1,6 +1,6 @@
 # SW914 Extended Logging — development research
 
-**Milestone 0.6: portable Windows logger and non-opening K+DCAN inventory. Hardware unvalidated.**
+**Milestone 0.7: portable Windows logger, FTDI enumeration and isolated USB opening probe. ECU transport unvalidated.**
 Target: Bosch 0 261 203 276 / BMW M43B16 / SW 1267357914 (SW914).
 The objective is fast, read-only logging without breaking stock diagnostics,
 eventually usable from a laptop or mobile logger using the existing K+DCAN
@@ -22,7 +22,7 @@ The verified 8 KiB internal ROM is an immutable reference. V0.6 introduces no ne
 | 0.4 | Four offline wake profiles tested; physical gates remain open | [Wake prototypes and compact design](V0.4_KLINE_WAKE.md), [wake tests](wake-results-v04.json), [compact tests](compact-results-v04.json) |
 | 0.5 | Physically sized, checksum-corrected candidate; bench only and hardware unvalidated | [Bench candidate](V0.5_BENCH.md), [results](bench-results-v05.json) |
 | 0.6 | Windows portable logger; offline only | [Logger and adapter inventory](logger-v06/README.md), [tests](logger-v06/logger-results-v06.json) |
-| 0.7 | Pending physical evidence | Adapter inventory, stock wake and UART capture, measured read-only transport and ADS coexistence |
+| 0.7 | USB preflight implemented; ECU hardware gates remain open | [Logger and USB preflight](logger-v07/README.md), [offline tests](logger-v07/logger-results-v07.json), [USB-only measurements](V0.7_USB_PREFLIGHT_2026-12-26.md) |
 | 1.0 | Pending | Hardware tests of unmodified and experimental ECU, then vehicle validation |
 
 ## Reproduce the offline results
