@@ -1,6 +1,6 @@
 # SW914 Extended Logging — development research
 
-**Milestone 0.8: offline ADS/IFH comparison, historical evidence and USB-only preflight. ECU transport unvalidated.**
+**Milestone 0.9: virtual post-wake K-Line transport and timing lab; physical ECU transport unvalidated.**
 Target: Bosch 0 261 203 276 / BMW M43B16 / SW 1267357914 (SW914).
 The objective is fast, read-only logging without breaking stock diagnostics,
 eventually usable from a laptop or mobile logger using the existing K+DCAN
@@ -24,6 +24,7 @@ The verified 8 KiB internal ROM is an immutable reference. V0.6 introduces no ne
 | 0.6 | Windows portable logger; offline only | [Logger and adapter inventory](logger-v06/README.md), [tests](logger-v06/logger-results-v06.json) |
 | 0.7 | USB preflight implemented; ECU hardware gates remain open | [Logger and USB preflight](logger-v07/README.md), [offline tests](logger-v07/logger-results-v07.json), [USB-only measurements](V0.7_USB_PREFLIGHT_2026-12-26.md) |
 | 0.8 | Offline trace comparison implemented; hardware gates remain open | [Logger and comparison](logger-v08/README.md), [historical baseline](V0.8_ADS_HISTORICAL_BASELINE.md), [offline tests](logger-v08/logger-results-v08.json) |
+| 0.9 | Virtual post-wake transport and timing/failure tests complete; hardware gates remain open | [Timing lab](logger-v09/README.md), [offline tests and model-only scenarios](logger-v09/logger-results-v09.json) |
 | 1.0 | Pending | Hardware tests of unmodified and experimental ECU, then vehicle validation |
 
 ## Reproduce the offline results

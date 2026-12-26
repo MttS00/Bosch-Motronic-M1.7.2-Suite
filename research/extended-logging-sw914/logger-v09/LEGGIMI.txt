@@ -1,0 +1,31 @@
+SW914 EXTENDED LOGGING 0.9 - WINDOWS PORTATILE
+Bosch Motronic M1.7.2 - 0261203276 - SW914
+
+Estrai lo ZIP e avvia SW914-Logger-0.9.exe.
+Windows, .NET Framework 4.8; eseguibile non firmato.
+
+NOVITA: TIMING K-LINE
+1. Apri la scheda Timing K-Line (non serve collegare il cavo).
+2. Confronta 5 scenari esegue cinque profili virtuali predefiniti.
+3. Per modificare i ritardi, scegli un profilo e regola baud,
+   TX/RX host, gap ECU, eco, jitter, timeout e limite risposta.
+   Premi Simula profilo per applicarli SOLO alla simulazione.
+4. Fault permette di simulare perdita RX, eco corrotta, errore
+   contatore o perdita RX nell'ultimo campione.
+5. Seleziona un risultato per i dettagli ed esporta il JSON.
+
+Il backend usa un orologio virtuale e la sequenza stock sintetica.
+Solo fase post-wake; 8N1 ipotetico. Il limite risposta non e un
+limite Motronic verificato. Il valore Hz e una stima virtuale, non
+una frequenza reale. Nessun parametro e inviato alla COM.
+
+Restano disponibili demo, replay, import ADS CSV, confronto
+ADS/IFH 0.8, inventario COM e test FTDI 0.7.
+Il test FTDI va eseguito SOLO con OBD scollegato dal veicolo:
+puo cambiare lo stato delle linee anche senza scrivere byte.
+
+Nessun comando ECU, wake fisico o nuovo BIN. Mantieni l'EPROM
+D3761FA gia collaudata; non installare il BIN 0.5 bench-only.
+
+Sorgenti e documentazione:
+https://github.com/MttS00/Bosch-Motronic-M1.7.2-Suite/tree/main/research/extended-logging-sw914/logger-v09
