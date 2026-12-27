@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-27 — SW914 MapSwitch 0.3 / 0.3b offline research
+
+- Replaced the temporary shared-pointer wrapper with an isolated dispatcher prefix and verified 12,288 equivalent comparisons, zero observed direct pointer writes and unchanged isolated stack peak.
+- Tested optional reuse of four byte-identical original calibration blocks, recovering 496 candidate CODE bytes; recorded mutation isolation, changed pointer relationships and dedicated XDF requirement.
+- Added vector-context, unresolved indirect jump, input/RAM and joint RC5/RC12 candidate-placement audit. No physical input, RAM allocation, combined build, or programmable image is released.
+
 ## 2026-12-26 — ROM reader and logger version audit
 
 - Confirmed that ROM Reader v1.3 English and ADS Logger v1.2 Raw are already published, including the raw CSV decoder and existing English adaptation.

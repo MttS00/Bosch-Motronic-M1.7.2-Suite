@@ -1,7 +1,7 @@
 # SW914 MapSwitch — development research
 
 Target: BMW E36 M43B16, Bosch 0 261 203 276, external software 1267357914
-(SW914; 32 KiB). **Current milestone: 0.2, offline development only.**
+(SW914; 32 KiB). **Current milestone: 0.3/0.3b, offline research only.**
 
 **DO NOT PROGRAM AN ECU WITH THIS RESEARCH.** No modified EPROM BIN is
 provided. The prototypes operate on analysis buffers, not on a vehicle.
@@ -14,6 +14,7 @@ original firmware. A physical implementation requires further validation.
 |---|---|---|
 | 0.1 | [Isolated dispatcher proof of concept](V0.1_POC.md) | [Results](results.json) |
 | 0.2 | [Guarded hooks, shared calibration groups and menu](V0.2_DEVELOPMENT.md) | [Dispatcher](results-v02.json), [menu](menu-results-v02.json), [layout and host bridge](integration-results-v02.json), [static audit](audit-v02.json) |
+| 0.3 / 0.3b | [Pointer-preserving dispatcher and experimental stock-block reuse](V0.3_DISPATCHER_AND_REUSE.md) | [Dispatcher](results-v03.json), [reuse](reuse-results-v03.json), [joint placement and static audit](audit-v03.json) |
 | Next | [Hardware boundaries and integration gates](FIRMWARE_BOUNDARIES.md) | Pending bench evidence |
 
 The original ECU ROM/EPROM files have not been modified. All experiments
@@ -24,7 +25,7 @@ The eventual programmable image is intended to be **only the external
 
 ## Project direction
 
-- Two selectable calibrations with independent main fuel/spark maps.
+- Two selectable calibrations with independent main fuel/spark maps. V0.3 tests a pointer-preserving alternate dispatcher; optional v0.3b reuses four byte-identical stock map blocks, requiring dedicated XDF and ownership verification.
 - Brake-pedal selection: hold to enter, short press to advance, hold to
   confirm. Initial prototype limited to ignition on with engine stopped
   and vehicle stationary; invalid or stale inputs must inhibit selection.
@@ -46,6 +47,9 @@ python sw914_audit.py
 python mapswitch_v02.py
 python menu_v02.py
 python integration_v02.py
+python mapswitch_v03.py
+python mapswitch_reuse_v03.py
+python audit_v03.py
 ```
 
 The loader uses the original BINs in `../../firmware/sw914/` when run

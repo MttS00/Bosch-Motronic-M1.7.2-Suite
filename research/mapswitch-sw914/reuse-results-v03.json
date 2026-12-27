@@ -1,0 +1,76 @@
+{
+  "scope": "optional alternative; isolated machine code, exact stock SW914 only",
+  "equivalence_comparisons": 12288,
+  "alternate_calls": 6144,
+  "mutation_witnesses": 1024,
+  "map1_isolation_mutation_checks": 1024,
+  "R2_6_passthrough": 1024,
+  "primary_headers": 16,
+  "alias_groups": [
+    {
+      "reuse": "57A9",
+      "stock_equivalent": "5872",
+      "bytes": 107,
+      "only_raw_big_endian_header_occurrence": "46B2",
+      "raw_absolute_call_jump_DPTR_references_to_block": []
+    },
+    {
+      "reuse": "5814",
+      "stock_equivalent": "58DD",
+      "bytes": 94,
+      "only_raw_big_endian_header_occurrence": "46B4",
+      "raw_absolute_call_jump_DPTR_references_to_block": []
+    },
+    {
+      "reuse": "5ACD",
+      "stock_equivalent": "5D1B",
+      "bytes": 173,
+      "only_raw_big_endian_header_occurrence": "46C2",
+      "raw_absolute_call_jump_DPTR_references_to_block": []
+    },
+    {
+      "reuse": "5CA1",
+      "stock_equivalent": "5DC8",
+      "bytes": 122,
+      "only_raw_big_endian_header_occurrence": "46C8",
+      "raw_absolute_call_jump_DPTR_references_to_block": []
+    }
+  ],
+  "reused_bytes": 496,
+  "new_stock_pointer_entries_rewritten": 4,
+  "candidate_cave_bytes_used": 321,
+  "candidate_cave_bytes_remaining": 524,
+  "regions": [
+    {
+      "name": "compact alternate pointer pairs",
+      "start": "9D1C",
+      "end": "9D3B",
+      "bytes": 32
+    },
+    {
+      "name": "dispatcher prefix 1",
+      "start": "3FE9",
+      "end": "3FFE",
+      "bytes": 22
+    },
+    {
+      "name": "dispatcher prefix 2",
+      "start": "9D3C",
+      "end": "9D47",
+      "bytes": 12
+    },
+    {
+      "name": "descriptor gate (virtual bit)",
+      "start": "7FBA",
+      "end": "7FF0",
+      "bytes": 55
+    },
+    {
+      "name": "synthetic menu (not connected)",
+      "start": "9D52",
+      "end": "9E19",
+      "bytes": 200
+    }
+  ],
+  "limitations": "No proof all stock consumers of these bytes use the examined pointer table. No physical RAM, timing, interrupts, brake signal or combined image. Existing stock XDF is not safe for a restructured table layout."
+}

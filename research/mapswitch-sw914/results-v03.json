@@ -1,0 +1,71 @@
+{
+  "scope": "isolated actual MCS-51 instructions; virtual selector, no flashable output",
+  "equivalence_comparisons": 12288,
+  "alternate_calls": 6144,
+  "mutation_witnesses": 1024,
+  "auxiliary_passthrough": 1024,
+  "malformed_descriptor_passthrough": 20,
+  "additional_stack_seed_cases": 16,
+  "primary_headers": 16,
+  "direct_pointer_write_events_v03": 0,
+  "v02_negative_control_pointer_write_events": 4,
+  "isolated_peak_stack_bytes": {
+    "stock": 8,
+    "slot1": 8,
+    "slot2": 8
+  },
+  "alternate_extra_emulated_instructions_min_max": [
+    22,
+    22
+  ],
+  "compact_pointer_bytes": 32,
+  "candidate_capacity": 845,
+  "used": 817,
+  "remaining": 28,
+  "regions": [
+    {
+      "name": "alternate calibration blocks",
+      "start": "9E1C",
+      "end": "9EE4",
+      "bytes": 201
+    },
+    {
+      "name": "alternate calibration blocks",
+      "start": "3EC2",
+      "end": "3FE8",
+      "bytes": 295
+    },
+    {
+      "name": "compact alternate pointer pairs",
+      "start": "9D1C",
+      "end": "9D3B",
+      "bytes": 32
+    },
+    {
+      "name": "dispatcher prefix 1",
+      "start": "3FE9",
+      "end": "3FFE",
+      "bytes": 22
+    },
+    {
+      "name": "dispatcher prefix 2",
+      "start": "9D3C",
+      "end": "9D47",
+      "bytes": 12
+    },
+    {
+      "name": "descriptor gate (virtual bit)",
+      "start": "7FBA",
+      "end": "7FF0",
+      "bytes": 55
+    },
+    {
+      "name": "synthetic menu (not connected)",
+      "start": "9D52",
+      "end": "9E19",
+      "bytes": 200
+    }
+  ],
+  "internal_ROM_unchanged": true,
+  "limitations": "No physical selector/RAM, validated input, scheduler, full interrupt safety, cycles, live ECU or combined Extended Logging image."
+}

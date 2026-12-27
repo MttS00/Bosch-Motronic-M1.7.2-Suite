@@ -1,0 +1,281 @@
+{
+  "scope": "static risk and placement audit; no merged image, no hardware",
+  "vector_context": [
+    {
+      "vector": "0003",
+      "decoded_reachable_before_barrier": 2614,
+      "reset_or_explicit_sp_barriers": [
+        "260B"
+      ],
+      "map_hooks_reached": [],
+      "pointer_direct_refs": [],
+      "unresolved": []
+    },
+    {
+      "vector": "000B",
+      "decoded_reachable_before_barrier": 4,
+      "reset_or_explicit_sp_barriers": [],
+      "map_hooks_reached": [],
+      "pointer_direct_refs": [],
+      "unresolved": []
+    },
+    {
+      "vector": "0013",
+      "decoded_reachable_before_barrier": 8,
+      "reset_or_explicit_sp_barriers": [],
+      "map_hooks_reached": [],
+      "pointer_direct_refs": [],
+      "unresolved": []
+    },
+    {
+      "vector": "001B",
+      "decoded_reachable_before_barrier": 56,
+      "reset_or_explicit_sp_barriers": [
+        "260B"
+      ],
+      "map_hooks_reached": [],
+      "pointer_direct_refs": [],
+      "unresolved": []
+    },
+    {
+      "vector": "0023",
+      "decoded_reachable_before_barrier": 7,
+      "reset_or_explicit_sp_barriers": [],
+      "map_hooks_reached": [],
+      "pointer_direct_refs": [],
+      "unresolved": []
+    },
+    {
+      "vector": "002B",
+      "decoded_reachable_before_barrier": 4,
+      "reset_or_explicit_sp_barriers": [],
+      "map_hooks_reached": [],
+      "pointer_direct_refs": [],
+      "unresolved": []
+    },
+    {
+      "vector": "0043",
+      "decoded_reachable_before_barrier": 2,
+      "reset_or_explicit_sp_barriers": [],
+      "map_hooks_reached": [],
+      "pointer_direct_refs": [],
+      "unresolved": []
+    },
+    {
+      "vector": "004B",
+      "decoded_reachable_before_barrier": 2,
+      "reset_or_explicit_sp_barriers": [],
+      "map_hooks_reached": [],
+      "pointer_direct_refs": [],
+      "unresolved": []
+    },
+    {
+      "vector": "0053",
+      "decoded_reachable_before_barrier": 501,
+      "reset_or_explicit_sp_barriers": [
+        "232B",
+        "260B"
+      ],
+      "map_hooks_reached": [],
+      "pointer_direct_refs": [],
+      "unresolved": []
+    },
+    {
+      "vector": "005B",
+      "decoded_reachable_before_barrier": 95,
+      "reset_or_explicit_sp_barriers": [],
+      "map_hooks_reached": [],
+      "pointer_direct_refs": [],
+      "unresolved": []
+    },
+    {
+      "vector": "0063",
+      "decoded_reachable_before_barrier": 2,
+      "reset_or_explicit_sp_barriers": [],
+      "map_hooks_reached": [],
+      "pointer_direct_refs": [],
+      "unresolved": []
+    },
+    {
+      "vector": "006B",
+      "decoded_reachable_before_barrier": 2,
+      "reset_or_explicit_sp_barriers": [],
+      "map_hooks_reached": [],
+      "pointer_direct_refs": [],
+      "unresolved": []
+    }
+  ],
+  "unresolved_indirect_candidates": [
+    {
+      "jump": "9032",
+      "nominal_entries": [
+        "9033",
+        "9035",
+        "9037",
+        "9039",
+        "903B"
+      ],
+      "known_direct_callers": [
+        "8CBA",
+        "90B4",
+        "90C4",
+        "90F5",
+        "9118"
+      ],
+      "limitation": "R0 dynamic upstream; domain not proven; still unresolved"
+    },
+    {
+      "jump": "907A",
+      "nominal_entries": [
+        "907B",
+        "907D",
+        "907F",
+        "9081",
+        "9083"
+      ],
+      "known_direct_callers": [
+        "8CCB",
+        "90B9",
+        "90BF",
+        "90F0",
+        "911D"
+      ],
+      "limitation": "R0 dynamic upstream; domain not proven; still unresolved"
+    },
+    {
+      "jump": "918A",
+      "nominal_entries": [
+        "918B",
+        "918D",
+        "918F",
+        "9191"
+      ],
+      "known_direct_callers": [
+        "8EA8",
+        "9206",
+        "9216",
+        "925A",
+        "927A"
+      ],
+      "limitation": "R0 dynamic upstream; domain not proven; still unresolved"
+    },
+    {
+      "jump": "91CF",
+      "nominal_entries": [
+        "91D0",
+        "91D2",
+        "91D4",
+        "91D6"
+      ],
+      "known_direct_callers": [
+        "8EB4",
+        "920B",
+        "9211",
+        "9255",
+        "927F"
+      ],
+      "limitation": "R0 dynamic upstream; domain not proven; still unresolved"
+    }
+  ],
+  "reused_block_decoded_coverage": [
+    {
+      "start": "57A9",
+      "bytes": 107,
+      "decoded_instruction_overlap": 0
+    },
+    {
+      "start": "5814",
+      "bytes": 94,
+      "decoded_instruction_overlap": 0
+    },
+    {
+      "start": "5ACD",
+      "bytes": 173,
+      "decoded_instruction_overlap": 0
+    },
+    {
+      "start": "5CA1",
+      "bytes": 122,
+      "decoded_instruction_overlap": 0
+    }
+  ],
+  "synthetic_state_direct_ref_counts": {
+    "60": 2,
+    "61": 4,
+    "62": 5,
+    "63": 13,
+    "64": 2,
+    "65": 2,
+    "66": 2,
+    "67": 2,
+    "68": 14
+  },
+  "virtual_bit_00_stock_reference_count": 1,
+  "memory_budgets": [
+    {
+      "map": "v0.3 dedicated copies",
+      "logging": "RC5 exclusive model",
+      "candidate_union": 1229,
+      "sum_bytes": 1272,
+      "arithmetic_remaining_if_disjoint": -43,
+      "overlaps": [
+        {
+          "map": "alternate calibration blocks",
+          "logging": "scheduler",
+          "start": "3EC2",
+          "end": "3F1A",
+          "bytes": 89
+        }
+      ]
+    },
+    {
+      "map": "v0.3 dedicated copies",
+      "logging": "RC12 sync-only probe",
+      "candidate_union": 1229,
+      "sum_bytes": 1261,
+      "arithmetic_remaining_if_disjoint": -32,
+      "overlaps": [
+        {
+          "map": "alternate calibration blocks",
+          "logging": "wake",
+          "start": "3EC2",
+          "end": "3FE7",
+          "bytes": 294
+        }
+      ]
+    },
+    {
+      "map": "v0.3b stock reuse",
+      "logging": "RC5 exclusive model",
+      "candidate_union": 1229,
+      "sum_bytes": 776,
+      "arithmetic_remaining_if_disjoint": 453,
+      "overlaps": []
+    },
+    {
+      "map": "v0.3b stock reuse",
+      "logging": "RC12 sync-only probe",
+      "candidate_union": 1229,
+      "sum_bytes": 765,
+      "arithmetic_remaining_if_disjoint": 464,
+      "overlaps": []
+    }
+  ],
+  "scheduler_8105_direct_incoming": [
+    "21C9 JMP",
+    "2223 JMP",
+    "661C LCALL"
+  ],
+  "rpm_like_raw_3B_writers": [
+    "62F9",
+    "64E8",
+    "85EF",
+    "860A"
+  ],
+  "warnings": [
+    "No positive identification of brake input or physical storage.",
+    "Reset/pivot barriers truncate control paths; no full IRQ timing proof.",
+    "RC12 is a sync-only probe, not full Extended Logging; later allocation can change.",
+    "No full ownership proof for reused stock calibration blocks."
+  ]
+}
