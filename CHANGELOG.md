@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-27 — SW914 MapSwitch 0.5 pre-start evidence
+
+- Traced the original pre-start ADC04 sampling and raw B0 threshold, separate from the normal IRAM39 cache. Verified 512 isolated original caller comparisons.
+- Verified bit2D latch, stock wait service, gated speed-counter and reset-clear behavior (1,024, 512, 65,536 and 1 cases respectively). Zero diagnostic values and one-bit latch timing remain insufficient to qualify stationary engine-off selection.
+- Added a host-only qualified-frame guard with two successful gestures and 29 last-confirmation fault/recovery traces through the existing v0.4 machine-code menu. No new resident code, validated physical scheduler, RAM assignment or programmable image.
+
 ## 2026-12-27 — SW914 MapSwitch 0.4 offline TPS development
 
 - Added a 391-byte isolated MCS-51 accelerator menu with distinct fresh engine/vehicle/crank inputs, consecutive observation check, release qualification, absolute timeout and no active-slot write on abort; 169,017 model comparisons, 2,048 final-confirmation matrix cases and 144 host-bridged dispatcher cases.

@@ -1,0 +1,133 @@
+{
+  "scope": "Isolated original CODE fragments; synthetic ADC only; no real peripheral or timer emulation.",
+  "prestart_adc": {
+    "path": [
+      "61B1",
+      "21C0",
+      "8656",
+      "007E",
+      "009D",
+      "21EA",
+      "9D06"
+    ],
+    "stock_threshold_hex": "B0",
+    "flag_bit": "44",
+    "adc_channel_index": 4,
+    "cases": 512,
+    "iram39_updated": false,
+    "note": "Internal-ROM pre-synchronization sampling is distinct from normal ADC cache. Neither polarity nor calibration is proven on hardware."
+  },
+  "cadence": {
+    "vector": "001B",
+    "handler": "2050 -> 2624",
+    "set_latch": [
+      "2645",
+      "2656"
+    ],
+    "cases": 1024,
+    "latch_not_elapsed_counter": true,
+    "prestart_reload_68_hex": "32",
+    "note": "Bit 2D is one bit. Observed set paths cannot establish elapsed ms or guarantee all events consumed; timer reloads and other ISR paths unqualified."
+  },
+  "wait_service_6330": {
+    "cases": 512,
+    "reads": [
+      "020C",
+      "020B (conditional)"
+    ],
+    "iram39_updated": false,
+    "note": "No TPS capture in isolated service; no hook approved."
+  },
+  "speed_counter": {
+    "cases": 65536,
+    "gate_16_equals_1_preserves_17": true,
+    "zero_after_300_gated_handler_calls": true,
+    "qualification": "Counterexample to using A4==0 alone; physical meaning of interrupts not assumed."
+  },
+  "reset_clear": {
+    "code": "6108-610D",
+    "iram": "00-D6 (bank 0, R0 naturally finishes at 00)",
+    "cases": 1,
+    "note": "Initialization only; not a free-memory proof."
+  },
+  "bit_2d_references": [
+    [
+      "0080",
+      "2D"
+    ],
+    [
+      "0083",
+      "2D"
+    ],
+    [
+      "2645",
+      "2D"
+    ],
+    [
+      "2656",
+      "2D"
+    ],
+    [
+      "3562",
+      "2D"
+    ],
+    [
+      "3565",
+      "2D"
+    ],
+    [
+      "61BA",
+      "2D"
+    ],
+    [
+      "61BD",
+      "2D"
+    ],
+    [
+      "61E0",
+      "2D"
+    ],
+    [
+      "61E3",
+      "2D"
+    ],
+    [
+      "620C",
+      "2D"
+    ],
+    [
+      "620F",
+      "2D"
+    ],
+    [
+      "6241",
+      "2D"
+    ],
+    [
+      "6244",
+      "2D"
+    ],
+    [
+      "631F",
+      "2D"
+    ],
+    [
+      "656A",
+      "2D"
+    ],
+    [
+      "8620",
+      "2D"
+    ],
+    [
+      "8623",
+      "2D"
+    ]
+  ],
+  "gates": [
+    "Confirm ADC04 raw values and sensor fault behavior physically.",
+    "Establish independent timebase and lost-event detection; do not time by 2D alone.",
+    "Establish engine-stop, crank edge, vehicle-stop validity independent of cached zero.",
+    "Prove state lifetime, interrupt safety and real usable memory before any hook."
+  ]
+}
