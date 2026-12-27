@@ -70,4 +70,4 @@ async function run(dir){
  return {scope:'offline-only 32 KiB EPROM image; not validated or approved for a vehicle',model:m.report,sha256:hash(external),checksum,corrupted_checksum_rejected:true,wake,filter,wire,sample,interrupts,complex,release_gates:{physical_rxd_verified:false,physical_timing_verified:false,physical_code_ownership_verified:false,physical_ram_decode_verified:false,interrupt_nesting_verified:false,unobserved_flag_transition_gap:true,vehicle_test_authorized:false}};
 }
 if(require.main===module)run(process.argv[2]||path.resolve(__dirname,'../../firmware/sw914')).then(x=>console.log(JSON.stringify(x,null,2)),e=>{console.error(e);process.exitCode=1;});
-module.exports={run};
+module.exports={run,sampling,decoderInterruptTasks};
