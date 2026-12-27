@@ -1,0 +1,334 @@
+{
+  "scope": "RC9 standalone K-only zero-new-state offline model; default RC5/RC8 alternatives retained; no physical I/O or image export",
+  "model": {
+    "scope": "K-only logical wake and global read-only gate; zero newly allocated persistent bytes, stock diagnostic RAM and stack still used; no physical allocation or export",
+    "state_bytes": 0,
+    "state_address": null,
+    "code_bytes": 317,
+    "capacity": 702,
+    "placement": [
+      {
+        "module": "wake",
+        "code_start": 16730,
+        "code_end": 16831,
+        "bytes": 102
+      },
+      {
+        "module": "filter",
+        "code_start": 17701,
+        "code_end": 17805,
+        "bytes": 105
+      },
+      {
+        "module": "filter-payload",
+        "code_start": 24529,
+        "code_end": 24570,
+        "bytes": 42
+      },
+      {
+        "module": "scheduler",
+        "code_start": 16066,
+        "code_end": 16133,
+        "bytes": 68
+      }
+    ],
+    "hook_addresses": [
+      32928,
+      33602,
+      33029
+    ],
+    "original_reset_hooks_unchanged": true,
+    "internal_rom_unchanged": true,
+    "injector_base_checksum": "C5B2",
+    "raw_operand_hits": [],
+    "physical_rxd_verified": false,
+    "physical_code_ownership_verified": false
+  },
+  "prior_rc8_regression": {
+    "firmware_model": {
+      "code_bytes": 455,
+      "capacity": 702,
+      "virtual_state_bytes": 1,
+      "physical_ram_verified": false,
+      "internal_rom_unchanged": true,
+      "injector_base_checksum": "C5B2",
+      "mapswitch_policy": "exclusive logging; overlaps previously reserved MapSwitch candidate region; no combined image"
+    },
+    "transfer_primitive_cases": 1541,
+    "startup": {
+      "scope": "bounded original code segments with synthetic RAM/peripheral conditions, not complete startup, RAM size or physical decode; no I/O",
+      "prefix_writes": [
+        [
+          41089,
+          1
+        ],
+        [
+          40976,
+          129
+        ],
+        [
+          40977,
+          17
+        ],
+        [
+          41024,
+          255
+        ],
+        [
+          41025,
+          255
+        ],
+        [
+          40962,
+          0
+        ],
+        [
+          40963,
+          0
+        ],
+        [
+          40964,
+          0
+        ],
+        [
+          40965,
+          0
+        ],
+        [
+          40968,
+          0
+        ],
+        [
+          40969,
+          0
+        ],
+        [
+          40993,
+          199
+        ],
+        [
+          40992,
+          255
+        ],
+        [
+          354,
+          199
+        ]
+      ],
+      "retention_cases": 1024,
+      "clear_branch_cases": 1,
+      "skip_clear_cases": 255,
+      "clear_ranges": [
+        [
+          128,
+          241
+        ],
+        [
+          768,
+          1023
+        ]
+      ],
+      "additional_writes": [
+        242,
+        243,
+        47
+      ],
+      "unique_clear_branch_writes": 373,
+      "stock_startup_hook_reset_cases": 256
+    },
+    "alternative_sessions": {
+      "scope": "synthetic sessions using stocked read windows, not full diagnostic/interrupt/physical qualification",
+      "sessions": 4,
+      "snapshots": 128,
+      "disabledE1": 4,
+      "checksum_test": true,
+      "corruption_rejected": true,
+      "changed_code_addresses": [
+        17714,
+        40705
+      ]
+    },
+    "rc7": {
+      "interrupt_0053": {
+        "injections": 591,
+        "max_stack_growth_from_seed": 12,
+        "per_variant": {
+          "counter_only": 197,
+          "counter_reload": 197,
+          "phase_return": 197
+        },
+        "scenarios": 24,
+        "scope": "forced single 0053 IRQ at reached patch boundaries; selected returning stock branches only; expected stock counter changes, selected register/flag preservation and full XDATA comparison; no timing, nesting, interrupt eligibility or whole-IRAM proof"
+      },
+      "stock_barriers": {
+        "counts": {
+          "0003_reset": 197,
+          "0053_stack_pivot": 197
+        },
+        "scope": "forced synthetic stock reset path 0003 to untouched startup 6000; 0053 stops BEFORE stock SP pivot 232B; never resumes patch; neither verifies full startup, context transition, physical timing nor remaining paths"
+      },
+      "emulator_primitive_cases": 395,
+      "rc6": {
+        "rc5": {
+          "stats": {
+            "legacy_words": 256,
+            "k_words": 256,
+            "legacy_equivalence": 256,
+            "speed_cases": 510,
+            "quarantine_recovery": 36,
+            "quarantine_wake_cases": 3,
+            "stock_reset_recovery": 6,
+            "filter_quarantine_titles": 256,
+            "scheduler_abi": 400,
+            "max_isolated_stack_growth": 10
+          },
+          "compact": {
+            "service_titles": 256,
+            "fixed_window_cases": 2560,
+            "invalid_parser_cases": 7,
+            "legacy_titles": 256,
+            "legacy_sessions": 2,
+            "compact_sessions": 2,
+            "snapshots": 256,
+            "wire_event_checks": 256,
+            "disabled_e1_nacks": 2
+          },
+          "short_interrupts": {
+            "scenarios": 8,
+            "boundary_vectors": 1576,
+            "max_stack_growth_from_entry": 10,
+            "per_vector": {
+              "13": 197,
+              "23": 197,
+              "43": 197,
+              "63": 197,
+              "b": 197,
+              "2b": 197,
+              "4b": 197,
+              "6b": 197
+            },
+            "scope": "forced single interrupt at patch instruction boundaries, eight short vectors only; no eligibility, nesting, cycles or hardware modeled",
+            "complex_vectors_not_executed": [
+              3,
+              27,
+              83,
+              91
+            ]
+          },
+          "checksum": {
+            "verified": "DA97",
+            "corrupt_negative_control": true
+          }
+        },
+        "complex_interrupt_005b": {
+          "scenarios": 32,
+          "variants": 4,
+          "injections": 788,
+          "max_stack_growth_from_seed": 17,
+          "per_variant": {
+            "timer_normal": 197,
+            "timer_table_and_timeout": 197,
+            "adc_one": 197,
+            "adc_two_wrap": 197
+          },
+          "adc_writes": 394,
+          "scope": "forced vector 005B at reached patch boundaries; synthetic ADC flags and conversion-complete state; compare only specified registers/flags/XDATA; not timing, priority, nesting or full hardware coverage"
+        },
+        "timer_interrupt_001b": {
+          "return_injections": 591,
+          "reset_path_injections": 197,
+          "max_stack_growth_from_seed": 10,
+          "per_variant": {
+            "timer_a": 197,
+            "timer_b": 197,
+            "timer_skip": 197
+          },
+          "scope": "selected returning 001B branches with forced conditions plus nonreturning stock reset branch; stop at CODE 6000, no startup continuation, no IRQ eligibility/timing/nesting claim"
+        },
+        "adc_dynamic_footprint": {
+          "cases": 256,
+          "unique": 256,
+          "min": 1024,
+          "max": 1279,
+          "scope": "synthetic cursor sweep, not evidence that all cursors occur naturally; entire logical page 04 is unsafe to call unused based on literal references alone"
+        }
+      },
+      "handler": {
+        "fallback": 1068,
+        "accepted": 837,
+        "parserAccepted": 256,
+        "parserRejected": 96,
+        "stockParserEquivalence": 96,
+        "stockTail": 1093,
+        "stockRam": 64,
+        "stockRom": 96,
+        "repeatedSession": 256,
+        "speedProducer": 3584,
+        "speedRatio": 910,
+        "maxGateStack": 4,
+        "maxHandlerStack": 4,
+        "minHandlerSteps": 394,
+        "maxHandlerSteps": 394,
+        "maxParserSteps": 430
+      }
+    }
+  },
+  "wake": {
+    "k_addresses": 256,
+    "legacy_addresses": 256,
+    "mixed_words": 16,
+    "bad_frames": 3,
+    "movement_routes": 510,
+    "movement_suffix": 30,
+    "flag_suffix": 30,
+    "diagnostic_reset_recovery": 5,
+    "unknown_decoder_guards": 254,
+    "unobserved_flag_transition_witness": 1,
+    "direct_context_guards": 11,
+    "scheduler_abi": 240
+  },
+  "filter": {
+    "titleCases": 1024,
+    "windowCases": 2560,
+    "cacheCases": 256,
+    "malformed": 6
+  },
+  "wire": {
+    "sessions": 2,
+    "snapshots": 256,
+    "disabledE1": 2
+  },
+  "interrupts": {
+    "scenarios": 63,
+    "injections": 1719,
+    "max_stack_growth_from_seed": 14,
+    "per_variant": {
+      "13": 191,
+      "23": 191,
+      "43": 191,
+      "63": 191,
+      "b": 191,
+      "2b": 191,
+      "4b": 191,
+      "6b": 191,
+      "5b_adc": 191
+    },
+    "scope": "forced single stock ISR at reached new-code boundaries, selected register/flag and whole XDATA comparison, one synthetic ADC phase only; no IRQ nesting, priority, eligibility, timing or complete register/IRAM proof"
+  },
+  "checksum": {
+    "value": "2014",
+    "corrupt_negative_control": true
+  },
+  "release_gates": {
+    "physical_rxd_unverified": true,
+    "physical_code_ownership_unverified": true,
+    "stock_ram_decode_unverified": true,
+    "stock_decoder_ownership_runtime_unverified": true,
+    "interrupt_nesting_and_timing_unknown": true,
+    "rc9_remaining_complex_interrupt_qualification_pending": true,
+    "unobserved_flag_transition_gap": true,
+    "physical_compatibility_unverified": true,
+    "full_original_diagnostics_intentionally_not_supported": true,
+    "physical_candidate_authorized": false
+  }
+}

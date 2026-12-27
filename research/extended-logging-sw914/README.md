@@ -1,6 +1,6 @@
 # SW914 Extended Logging — development research
 
-**Milestone 1.0 RC8: startup XDATA coverage, richer address analysis and optional logging-only diagnostic policy. The default exclusive logging model remains unchanged; physical RAM and ECU transport remain locked.**
+**Milestone 1.0 RC9: standalone K-only logical wake model with zero newly allocated persistent RAM and smaller CODE layout. Default and RC8 alternatives remain available; all physical release gates remain locked.**
 Target: Bosch 0 261 203 276 / BMW M43B16 / SW 1267357914 (SW914).
 The objective is fast, read-only logging without breaking stock diagnostics,
 eventually usable from a laptop or mobile logger using the existing K+DCAN
@@ -33,6 +33,7 @@ The verified 8 KiB internal ROM is an immutable reference. V0.6 introduces no ne
 | 1.0 RC6 | Additional ISR qualification and stack/RAM exclusion audit; no programming image | [RC6 qualification and release gates](V1.0_RC6_QUALIFICATION.md), [results](wake-audit-results-rc6.json) |
 | 1.0 RC7 | Stock interrupt and context barrier trials; conditional RAM alias audit; no programming image | [RC7 qualification and release gates](V1.0_RC7_QUALIFICATION.md), [results](wake-audit-results-rc7.json) |
 | 1.0 RC8 | Bounded startup and XDATA audits; optional global read-only diagnostic policy tested offline; no programming image | [RC8 qualification and release gates](V1.0_RC8_QUALIFICATION.md), [results](wake-audit-results-rc8.json) |
+| 1.0 RC9 | Standalone K-only logical wake and zero-new-state model; offline tests only; no programming image | [RC9 qualification and limitations](V1.0_RC9_QUALIFICATION.md), [results](wake-audit-results-rc9.json) |
 | 1.0 stable | Pending physical validation | Hardware tests of unmodified and experimental ECU, then vehicle validation |
 
 ## Reproduce the offline results
@@ -58,6 +59,7 @@ node test_wake_rc5.js
 node test_wake_rc6.js
 node test_wake_rc7.js
 node test_wake_rc8.js
+node test_wake_rc9.js
 ```
 
 The tests and audit accept an optional directory containing known original firmware files. The v0.5 builder requires an explicit bench-only invocation and a matching owner injector input; see its milestone page.

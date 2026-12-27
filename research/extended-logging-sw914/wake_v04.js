@@ -114,7 +114,7 @@ function buildMinimalFilterSplit(layout=VIRTUAL,mode=MODE,globalReadOnly=false){
   // Two independently located virtual fragments, retaining the pushed
   // original context across the jump. This quantifies a potential compact
   // layout without assigning either fragment physical CODE space.
-  const a=new Asm(layout.filter);a.save();a.read(mode);a.br(0x60,[],globalReadOnly?'restricted':'original');a.br(0xb4,[TAG],'reject');a.label('restricted');
+  const a=new Asm(layout.filter);a.save();if(mode===null){a.br(0x30,[0x4a],'reject');a.br(0x20,[0x53],'reject');a.read(0x81);a.br(0xb4,[1],'reject');}else{a.read(mode);a.br(0x60,[],globalReadOnly?'restricted':'original');a.br(0xb4,[TAG],'reject');}a.label('restricted');
   a.e(0xe5,0x34);a.br(0xb4,[6],'reject');a.e(0xe5,0xa0);a.br(0x70,[],'reject');a.read(0x110);a.br(0x70,[],'reject');
   a.read(0xa3);a.br(0xb4,[9],'ram');a.read(0xa1);a.br(0xb4,[3],'reject');a.e(0xe5,0x30);a.br(0xb4,[0xa4],'reject');a.jump('original');
   a.label('ram');a.br(0xb4,[1],'reject');a.e(0xe5,0x33);a.br(0xb4,[3],'reject');a.e(0xe5,0x30);a.br(0xb4,[0xa7],'reject');a.read(0xa1);a.br(0xb4,[6],'reject');
