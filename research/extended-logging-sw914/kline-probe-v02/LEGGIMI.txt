@@ -1,0 +1,22 @@
+SW914 K-Line Probe 0.2 - Windows
+================================
+
+SOLO USB: scollegare completamente OBD/20 pin dalla vettura.
+Non alimentare esternamente il cavo. Non usare sulla centralina.
+
+1. Avvia Avvia-Probe.cmd. I 20 autotest devono passare.
+2. Seleziona la COM del K+DCAN (nel report precedente COM5).
+3. Annota la posizione del selettore, senza cambiare cablaggio.
+4. Digita ISOLATO solo se il cavo e collegato esclusivamente via USB.
+5. Il programma prova 9600 e 10400 baud: un impulso di warmup
+   e tre profili temporizzati per ogni apertura.
+6. Invia il JSON generato nella cartella Reports.
+
+Nessun byte viene trasmesso. Le richieste BREAK sono temporizzate
+sul PC e non rappresentano una verifica elettrica della K-line.
+Il test non invia comandi alla ECU, non apre una sessione e non
+richiede di installare il BIN RC12. In caso di errore o RX inatteso,
+scollega USB e invia il report, senza ripetere automaticamente.
+
+Autotest.cmd esegue solamente i test con porta simulata.
+Il launcher usa il percorso assoluto di Windows PowerShell.
