@@ -1,0 +1,5 @@
+{
+  "scope": "offline report parser, synthetic fixtures only; no Windows/USB execution",
+  "accepted": 6,
+  "rejected": 27
+}

@@ -1,0 +1,31 @@
+SW914 K-Line Probe 0.1 - Windows
+================================
+
+PRIMA DI INIZIARE
+Scollega il K+DCAN dall'auto (anche dall'adattatore BMW 20 pin).
+Collega SOLO la USB al PC. Nessuna alimentazione esterna.
+
+1. Estrai tutti i file dello ZIP in una cartella scrivibile.
+2. Avvia Avvia-Probe.cmd. Il programma esegue prima gli autotest.
+3. Seleziona il numero della COM FTDI del tuo cavo.
+4. Indica la posizione del selettore: 1 = K, 2 = verso DCAN.
+   Questa scelta viene soltanto annotata, non modifica il cablaggio.
+5. Scegli 2 per il test BREAK (1 e' solo ascolto USB).
+6. Digita ISOLATO solo se il cavo e' collegato soltanto via USB.
+7. Attendi il risultato, poi inviami il JSON nella cartella Reports.
+
+Se compare un errore, inviami il JSON oppure una foto della console.
+Non ripetere il test dopo un errore di rilascio/chiusura; scollega USB.
+Non collegare mai il cavo all'auto mentre esegui il programma.
+
+Autotest.cmd esegue i test simulati senza aprire alcuna porta.
+Non occorre installare software o compilatori.
+L'avvio usa PowerShell integrato in Windows 10/11.
+Il test non invia byte, ma richiede segnali BREAK: per questo
+l'isolamento USB e' obbligatorio. Un risultato positivo prova solo
+che l'API lato PC ha accettato le richieste; non misura il livello
+o la temporizzazione sulla K-line. Il programma non comunica con
+la centralina e non scrive la EPROM. Il BIN RC12 resta invariato.
+
+Il sorgente e' incluso. Questa build non e' stata eseguita su Windows
+in fase di sviluppo: gli autotest vengono eseguiti all'avvio.

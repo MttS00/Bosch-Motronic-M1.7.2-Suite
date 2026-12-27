@@ -37,6 +37,7 @@ The verified 8 KiB internal ROM is an immutable reference. V0.6 introduces no ne
 | 1.0 RC10 | Complex IRQ trials, decoder ownership and sampling-domain negative witness; unchanged RC9 model, no programming image | [RC10 qualification and limitations](V1.0_RC10_QUALIFICATION.md), [results](wake-audit-results-rc10.json) |
 | 1.0 RC11 | Strict sampled-pattern decoder; private offline candidate verified, no public programming image | [RC11 qualification and limitations](V1.0_RC11_QUALIFICATION.md), [results](wake-audit-results-rc11.json), [file verifier](verify_rc11_offline.js) |
 | 1.0 RC12 | Sync-only probe candidate; private 32 KiB image checked offline; hardware gates open | [RC12 qualification](V1.0_RC12_QUALIFICATION.md), [results](wake-audit-results-rc12.json), [file verifier](verify_rc12_offline.js) |
+| K-Line Probe 0.1 | USB-only Windows host BREAK qualification; no ECU wake generator or live transport | [Probe README](kline-probe-v01/README.md), [offline analyzer results](kline-probe-v01/test-results.json) |
 | 1.0 stable | Pending physical validation | Hardware tests of unmodified and experimental ECU, then vehicle validation |
 
 ## Reproduce the offline results
