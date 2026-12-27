@@ -1,0 +1,343 @@
+{
+  "scope": "offline-only 32 KiB EPROM image; not validated or approved for a vehicle",
+  "model": {
+    "scope": "strict K-only sampled-pattern wake and global read-only gate; zero newly allocated persistent bytes, stock diagnostic RAM and stack still used; no physical ownership proof",
+    "state_bytes": 0,
+    "state_address": null,
+    "code_bytes": 509,
+    "capacity": 702,
+    "placement": [
+      {
+        "module": "wake",
+        "code_start": 16066,
+        "code_end": 16359,
+        "bytes": 294
+      },
+      {
+        "module": "filter",
+        "code_start": 17701,
+        "code_end": 17805,
+        "bytes": 105
+      },
+      {
+        "module": "filter-payload",
+        "code_start": 24529,
+        "code_end": 24570,
+        "bytes": 42
+      },
+      {
+        "module": "scheduler",
+        "code_start": 16730,
+        "code_end": 16797,
+        "bytes": 68
+      }
+    ],
+    "hook_addresses": [
+      32928,
+      33602,
+      33029
+    ],
+    "original_reset_hooks_unchanged": true,
+    "internal_rom_unchanged": true,
+    "injector_base_checksum": "C5B2",
+    "raw_operand_hits": [],
+    "physical_rxd_verified": false,
+    "physical_code_ownership_verified": false
+  },
+  "sha256": "e17565fe3ace37fd10488df9647a7203359c83b41d4952d0378fb2c92005554f",
+  "checksum": "A1A7",
+  "corrupted_checksum_rejected": true,
+  "wake": {
+    "k_addresses": 256,
+    "legacy_addresses": 256,
+    "mixed_words": 16,
+    "bad_frames": 3,
+    "movement_routes": 510,
+    "movement_suffix": 30,
+    "flag_suffix": 30,
+    "diagnostic_reset_recovery": 5,
+    "unknown_decoder_guards": 254,
+    "unobserved_flag_transition_witness": 1,
+    "direct_context_guards": 11,
+    "scheduler_abi": 240
+  },
+  "filter": {
+    "titleCases": 1024,
+    "windowCases": 2560,
+    "cacheCases": 256,
+    "malformed": 6
+  },
+  "wire": {
+    "sessions": 2,
+    "snapshots": 256,
+    "disabledE1": 2
+  },
+  "sample": {
+    "scope": "synthetic logical samples only; no physical waveform/time, real ISR cadence or arbitrary nonuniform schedules",
+    "cases": 2816,
+    "results": [
+      {
+        "name": "uniform_16",
+        "lengths": [
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16
+        ],
+        "expected": false,
+        "accepted": []
+      },
+      {
+        "name": "uniform_17",
+        "lengths": [
+          17,
+          17,
+          17,
+          17,
+          17,
+          17,
+          17,
+          17,
+          17,
+          17
+        ],
+        "expected": false,
+        "accepted": []
+      },
+      {
+        "name": "uniform_18",
+        "lengths": [
+          18,
+          18,
+          18,
+          18,
+          18,
+          18,
+          18,
+          18,
+          18,
+          18
+        ],
+        "expected": false,
+        "accepted": []
+      },
+      {
+        "name": "uniform_19",
+        "lengths": [
+          19,
+          19,
+          19,
+          19,
+          19,
+          19,
+          19,
+          19,
+          19,
+          19
+        ],
+        "expected": true,
+        "accepted": [
+          16
+        ]
+      },
+      {
+        "name": "uniform_20",
+        "lengths": [
+          20,
+          20,
+          20,
+          20,
+          20,
+          20,
+          20,
+          20,
+          20,
+          20
+        ],
+        "expected": true,
+        "accepted": [
+          16
+        ]
+      },
+      {
+        "name": "uniform_21",
+        "lengths": [
+          21,
+          21,
+          21,
+          21,
+          21,
+          21,
+          21,
+          21,
+          21,
+          21
+        ],
+        "expected": true,
+        "accepted": [
+          16
+        ]
+      },
+      {
+        "name": "uniform_22",
+        "lengths": [
+          22,
+          22,
+          22,
+          22,
+          22,
+          22,
+          22,
+          22,
+          22,
+          22
+        ],
+        "expected": false,
+        "accepted": []
+      },
+      {
+        "name": "uniform_23",
+        "lengths": [
+          23,
+          23,
+          23,
+          23,
+          23,
+          23,
+          23,
+          23,
+          23,
+          23
+        ],
+        "expected": false,
+        "accepted": []
+      },
+      {
+        "name": "uniform_24",
+        "lengths": [
+          24,
+          24,
+          24,
+          24,
+          24,
+          24,
+          24,
+          24,
+          24,
+          24
+        ],
+        "expected": false,
+        "accepted": []
+      },
+      {
+        "name": "alternate_0",
+        "lengths": [
+          19,
+          21,
+          19,
+          21,
+          19,
+          21,
+          19,
+          21,
+          19,
+          21
+        ],
+        "expected": true,
+        "accepted": [
+          16
+        ]
+      },
+      {
+        "name": "alternate_1",
+        "lengths": [
+          21,
+          19,
+          21,
+          19,
+          21,
+          19,
+          21,
+          19,
+          21,
+          19
+        ],
+        "expected": true,
+        "accepted": [
+          16
+        ]
+      }
+    ],
+    "perturbations": 100,
+    "runCases": 441,
+    "negative": {
+      "rc9_88_23": true,
+      "rc11_88_23": false
+    },
+    "timing": {
+      "rc9": {
+        "accepted": true,
+        "max": 209,
+        "total": 36174
+      },
+      "rc11": {
+        "accepted": true,
+        "max": 195,
+        "total": 33405
+      }
+    }
+  },
+  "interrupts": {
+    "scenarios": 171,
+    "injections": 5742,
+    "max_stack_growth_from_seed": 14,
+    "per_variant": {
+      "13": 638,
+      "23": 638,
+      "43": 638,
+      "63": 638,
+      "b": 638,
+      "2b": 638,
+      "4b": 638,
+      "6b": 638,
+      "5b_adc": 638
+    },
+    "scope": "forced single stock ISR at reached new-code boundaries, selected register/flag and whole XDATA comparison, one synthetic ADC phase only; no IRQ nesting, priority, eligibility, timing or complete register/IRAM proof"
+  },
+  "complex": {
+    "return_injections": 5742,
+    "barrier_injections": 1914,
+    "per_variant": {
+      "001B_timer_a": 638,
+      "001B_timer_b": 638,
+      "001B_timer_skip": 638,
+      "005B_timer_normal": 638,
+      "005B_timer_table_timeout": 638,
+      "005B_adc_wrap": 638,
+      "0053_counter_only": 638,
+      "0053_counter_reload": 638,
+      "0053_phase_return": 638,
+      "0003_reset": 638,
+      "001B_reset": 638,
+      "0053_stack_pivot": 638
+    },
+    "max_return_stack_growth_from_seed": 17,
+    "scenarios": 228,
+    "scope": "forced single ISR at reached RC9 patch boundaries; selected registers/flags and exact XDATA effects; reset/pivot never resume patch; no nesting, priority, eligibility, timing or complete branch proof"
+  },
+  "release_gates": {
+    "physical_rxd_verified": false,
+    "physical_timing_verified": false,
+    "physical_code_ownership_verified": false,
+    "physical_ram_decode_verified": false,
+    "interrupt_nesting_verified": false,
+    "unobserved_flag_transition_gap": true,
+    "vehicle_test_authorized": false
+  }
+}
