@@ -56,7 +56,7 @@ async function sessions(m){let sessions=0,snapshots=0,disabledE1=0;for(const ech
  for(let i=0;i<128;i++){for(let j=0;j<H.RAW.length;j++)model.cpu.iram[H.RAW[j]]=(i*17+j*31)&255;const v=await session.stockSnapshot();assert.deepEqual(v.sample,Object.fromEntries(H.RAW.map(a=>['ram'+a.toString(16).toUpperCase(),model.cpu.iram[a]])));snapshots++;}
  const n=(session.counter+1)&255;model.sendBlock(Buffer.from([6,n,H.REQUEST,1,0,0,3]));const nack=model.receiveBlock();assert.equal(nack[2],0x0a);disabledE1++;assert.equal(model.cpu.xdata[STATE],0x6d);noState(model.cpu);
  }return {sessions,snapshots,disabledE1};}
-function interruptSweep(m){
+function interruptTasks9(m){
  const seed=()=>{const c=new CPU(m.image);c.put(0x81,0xd5);c.dptr=0x4431;c.iram[0x7d]=0x44;c.iram[0x6d]=0x31;c.xdata[STATE]=0x6d;return c;};
  const gateSeed=flags=>{const c=seed();c.putBit(0x4a,flags);c.xdata[0x81]=1;c.xdata[0x110]=0;c.iram[0x33]=3;c.iram[0x34]=6;c.iram[0x30]=0xa7;Buffer.from([6,0x12,1,11,0,0x36,3]).copy(c.xdata,0xa1);return c;};
  const tasks=[
@@ -68,6 +68,10 @@ function interruptSweep(m){
   {name:'filter_window',setup:()=>gateSeed(1),run:c=>c.run(0x8342,[0x8345,0x853b])},
   {name:'filter_reject',setup:()=>gateSeed(0),run:c=>c.run(0x8342,[0x8345,0x853b])}
  ];
+ return tasks;
+}
+function interruptSweep(m){
+ const tasks=interruptTasks9(m);
  const variants=[...([0x0b,0x13,0x23,0x2b,0x43,0x4b,0x63,0x6b].map(vector=>({vector,name:vector.toString(16)}))),{vector:0x5b,name:'5b_adc',adc:true}];
  const configure=(c,v)=>{if(!v.adc)return;c.putBit(0x91,1);c.putBit(0xdc,0);c.putBit(0x60,0);c.putBit(0x6c,0);c.putBit(0x6d,0);c.putBit(0xff,0);c.iram[0x11]=1;c.iram[0x7a]=1;c.iram[0x8d]=2;c.put(0xd9,0x6b);};
  const inside=p=>m.modules.some(x=>p>=x.address&&p<x.address+x.bytes.length),snap=c=>[c.a,c.get(0xd0),c.dptr,c.get(0xa0),c.reg(0),c.reg(1),c.get(0xf0),c.bit(0x4a),c.bit(0x53),c.xdata[STATE]];
@@ -80,4 +84,4 @@ async function run(dir){const m=buildRC9(dir),old=await rc8(dir),wake=wakeTests(
  return {scope:'RC9 standalone K-only zero-new-state offline model; default RC5/RC8 alternatives retained; no physical I/O or image export',model:m.report,prior_rc8_regression:{firmware_model:old.firmware_model,transfer_primitive_cases:old.transfer_primitive_cases,startup:old.startup,alternative_sessions:old.alternative_sessions,rc7:old.rc7_regression},wake,filter,wire,interrupts:interruptSweep(m),checksum:{value:sum,corrupt_negative_control:true},release_gates:{physical_rxd_unverified:true,physical_code_ownership_unverified:true,stock_ram_decode_unverified:true,stock_decoder_ownership_runtime_unverified:true,interrupt_nesting_and_timing_unknown:true,rc9_remaining_complex_interrupt_qualification_pending:true,unobserved_flag_transition_gap:true,physical_compatibility_unverified:true,full_original_diagnostics_intentionally_not_supported:true,physical_candidate_authorized:false}};
 }
 if(require.main===module)run(process.argv[2]||require('node:path').resolve(__dirname,'../../firmware/sw914')).then(x=>console.log(JSON.stringify(x,null,2)),e=>{console.error(e);process.exitCode=1;});
-module.exports={run};
+module.exports={run,interruptTasks9};

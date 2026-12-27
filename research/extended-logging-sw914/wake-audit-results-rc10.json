@@ -1,0 +1,1119 @@
+{
+  "scope": "RC10 offline qualification of unchanged RC9 K-only model, no ECU I/O or image export",
+  "model": {
+    "scope": "K-only logical wake and global read-only gate; zero newly allocated persistent bytes, stock diagnostic RAM and stack still used; no physical allocation or export",
+    "state_bytes": 0,
+    "state_address": null,
+    "code_bytes": 317,
+    "capacity": 702,
+    "placement": [
+      {
+        "module": "wake",
+        "code_start": 16730,
+        "code_end": 16831,
+        "bytes": 102
+      },
+      {
+        "module": "filter",
+        "code_start": 17701,
+        "code_end": 17805,
+        "bytes": 105
+      },
+      {
+        "module": "filter-payload",
+        "code_start": 24529,
+        "code_end": 24570,
+        "bytes": 42
+      },
+      {
+        "module": "scheduler",
+        "code_start": 16066,
+        "code_end": 16133,
+        "bytes": 68
+      }
+    ],
+    "hook_addresses": [
+      32928,
+      33602,
+      33029
+    ],
+    "original_reset_hooks_unchanged": true,
+    "internal_rom_unchanged": true,
+    "injector_base_checksum": "C5B2",
+    "raw_operand_hits": [],
+    "physical_rxd_verified": false,
+    "physical_code_ownership_verified": false
+  },
+  "model_sha256": "3362ccba919558ebd266ac12fd5363fe68a2c62553db5b2b038cdc885e86d5f5",
+  "prior_rc9_regression": {
+    "wake": {
+      "k_addresses": 256,
+      "legacy_addresses": 256,
+      "mixed_words": 16,
+      "bad_frames": 3,
+      "movement_routes": 510,
+      "movement_suffix": 30,
+      "flag_suffix": 30,
+      "diagnostic_reset_recovery": 5,
+      "unknown_decoder_guards": 254,
+      "unobserved_flag_transition_witness": 1,
+      "direct_context_guards": 11,
+      "scheduler_abi": 240
+    },
+    "filter": {
+      "titleCases": 1024,
+      "windowCases": 2560,
+      "cacheCases": 256,
+      "malformed": 6
+    },
+    "wire": {
+      "sessions": 2,
+      "snapshots": 256,
+      "disabledE1": 2
+    },
+    "interrupts": {
+      "scenarios": 63,
+      "injections": 1719,
+      "max_stack_growth_from_seed": 14,
+      "per_variant": {
+        "13": 191,
+        "23": 191,
+        "43": 191,
+        "63": 191,
+        "b": 191,
+        "2b": 191,
+        "4b": 191,
+        "6b": 191,
+        "5b_adc": 191
+      },
+      "scope": "forced single stock ISR at reached new-code boundaries, selected register/flag and whole XDATA comparison, one synthetic ADC phase only; no IRQ nesting, priority, eligibility, timing or complete register/IRAM proof"
+    },
+    "checksum": {
+      "value": "2014",
+      "corrupt_negative_control": true
+    }
+  },
+  "complex_interrupts": {
+    "return_injections": 1719,
+    "barrier_injections": 573,
+    "per_variant": {
+      "001B_timer_a": 191,
+      "001B_timer_b": 191,
+      "001B_timer_skip": 191,
+      "005B_timer_normal": 191,
+      "005B_timer_table_timeout": 191,
+      "005B_adc_wrap": 191,
+      "0053_counter_only": 191,
+      "0053_counter_reload": 191,
+      "0053_phase_return": 191,
+      "0003_reset": 191,
+      "001B_reset": 191,
+      "0053_stack_pivot": 191
+    },
+    "max_return_stack_growth_from_seed": 17,
+    "scenarios": 84,
+    "scope": "forced single ISR at reached RC9 patch boundaries; selected registers/flags and exact XDATA effects; reset/pivot never resume patch; no nesting, priority, eligibility, timing or complete branch proof"
+  },
+  "ownership": {
+    "scope": "decoded stock CFG only, including synthetic overapproximation of call/continuation edges; indirect IRAM and stack writes may alias flag bytes, unresolved MOVX may alias cache; not proof of exclusivity or asynchronous reachability",
+    "flag_writers": [
+      {
+        "code": 227,
+        "instruction": "CLR bit 53",
+        "type": "bit",
+        "target": 83,
+        "operation": "clear"
+      },
+      {
+        "code": 2915,
+        "instruction": "CLR bit 4A",
+        "type": "bit",
+        "target": 74,
+        "operation": "clear"
+      },
+      {
+        "code": 7004,
+        "instruction": "SETB bit 53",
+        "type": "bit",
+        "target": 83,
+        "operation": "set"
+      },
+      {
+        "code": 7481,
+        "instruction": "SETB bit 4A",
+        "type": "bit",
+        "target": 74,
+        "operation": "set"
+      },
+      {
+        "code": 7483,
+        "instruction": "CLR bit 53",
+        "type": "bit",
+        "target": 83,
+        "operation": "clear"
+      },
+      {
+        "code": 7593,
+        "instruction": "CLR bit 53",
+        "type": "bit",
+        "target": 83,
+        "operation": "clear"
+      },
+      {
+        "code": 7627,
+        "instruction": "CLR bit 53",
+        "type": "bit",
+        "target": 83,
+        "operation": "clear"
+      },
+      {
+        "code": 31828,
+        "instruction": "MOV 2A,#80",
+        "type": "whole_byte_may_write",
+        "target": 42,
+        "operation": "may affect diagnostic flag"
+      },
+      {
+        "code": 32022,
+        "instruction": "INC 2A",
+        "type": "whole_byte_may_write",
+        "target": 42,
+        "operation": "may affect diagnostic flag"
+      },
+      {
+        "code": 33021,
+        "instruction": "CLR bit 53",
+        "type": "bit",
+        "target": 83,
+        "operation": "clear"
+      }
+    ],
+    "vector_pre_barrier": [
+      {
+        "vector": 3,
+        "known_flag_writers": [],
+        "possible_indirect_iram_writes": 51,
+        "stack_write_sites": 122,
+        "unresolved": [],
+        "barriers": [
+          9739
+        ]
+      },
+      {
+        "vector": 11,
+        "known_flag_writers": [],
+        "possible_indirect_iram_writes": 0,
+        "stack_write_sites": 0,
+        "unresolved": [],
+        "barriers": []
+      },
+      {
+        "vector": 19,
+        "known_flag_writers": [],
+        "possible_indirect_iram_writes": 0,
+        "stack_write_sites": 0,
+        "unresolved": [],
+        "barriers": []
+      },
+      {
+        "vector": 27,
+        "known_flag_writers": [],
+        "possible_indirect_iram_writes": 2,
+        "stack_write_sites": 3,
+        "unresolved": [],
+        "barriers": [
+          9739
+        ]
+      },
+      {
+        "vector": 35,
+        "known_flag_writers": [],
+        "possible_indirect_iram_writes": 0,
+        "stack_write_sites": 0,
+        "unresolved": [],
+        "barriers": []
+      },
+      {
+        "vector": 43,
+        "known_flag_writers": [],
+        "possible_indirect_iram_writes": 0,
+        "stack_write_sites": 0,
+        "unresolved": [],
+        "barriers": []
+      },
+      {
+        "vector": 67,
+        "known_flag_writers": [],
+        "possible_indirect_iram_writes": 0,
+        "stack_write_sites": 0,
+        "unresolved": [],
+        "barriers": []
+      },
+      {
+        "vector": 75,
+        "known_flag_writers": [],
+        "possible_indirect_iram_writes": 0,
+        "stack_write_sites": 0,
+        "unresolved": [],
+        "barriers": []
+      },
+      {
+        "vector": 83,
+        "known_flag_writers": [],
+        "possible_indirect_iram_writes": 16,
+        "stack_write_sites": 16,
+        "unresolved": [],
+        "barriers": [
+          9739,
+          9003
+        ]
+      },
+      {
+        "vector": 91,
+        "known_flag_writers": [],
+        "possible_indirect_iram_writes": 2,
+        "stack_write_sites": 10,
+        "unresolved": [],
+        "barriers": []
+      },
+      {
+        "vector": 99,
+        "known_flag_writers": [],
+        "possible_indirect_iram_writes": 0,
+        "stack_write_sites": 0,
+        "unresolved": [],
+        "barriers": []
+      },
+      {
+        "vector": 107,
+        "known_flag_writers": [],
+        "possible_indirect_iram_writes": 0,
+        "stack_write_sites": 0,
+        "unresolved": [],
+        "barriers": []
+      }
+    ],
+    "cache_static": {
+      "resolved_sites": [
+        {
+          "code": 6977,
+          "address": 128,
+          "access": "read"
+        },
+        {
+          "code": 7564,
+          "address": 128,
+          "access": "write"
+        }
+      ],
+      "partial_may_match": [
+        {
+          "code": 2900,
+          "high": null,
+          "low": 129,
+          "access": "read"
+        },
+        {
+          "code": 3050,
+          "high": 0,
+          "low": null,
+          "access": "write"
+        },
+        {
+          "code": 3078,
+          "high": 0,
+          "low": null,
+          "access": "write"
+        },
+        {
+          "code": 3086,
+          "high": 0,
+          "low": null,
+          "access": "write"
+        },
+        {
+          "code": 3740,
+          "high": 0,
+          "low": null,
+          "access": "read"
+        },
+        {
+          "code": 3761,
+          "high": 0,
+          "low": null,
+          "access": "read"
+        },
+        {
+          "code": 3770,
+          "high": 0,
+          "low": null,
+          "access": "read"
+        },
+        {
+          "code": 3815,
+          "high": 0,
+          "low": null,
+          "access": "write"
+        },
+        {
+          "code": 4149,
+          "high": 0,
+          "low": null,
+          "access": "write"
+        },
+        {
+          "code": 7277,
+          "high": null,
+          "low": 128,
+          "access": "write"
+        },
+        {
+          "code": 7531,
+          "high": null,
+          "low": 128,
+          "access": "write"
+        },
+        {
+          "code": 7570,
+          "high": null,
+          "low": 129,
+          "access": "write"
+        },
+        {
+          "code": 7574,
+          "high": null,
+          "low": 130,
+          "access": "write"
+        },
+        {
+          "code": 7577,
+          "high": null,
+          "low": 131,
+          "access": "write"
+        },
+        {
+          "code": 7579,
+          "high": null,
+          "low": 132,
+          "access": "write"
+        },
+        {
+          "code": 7584,
+          "high": null,
+          "low": 133,
+          "access": "write"
+        },
+        {
+          "code": 12365,
+          "high": 0,
+          "low": null,
+          "access": "read"
+        },
+        {
+          "code": 12390,
+          "high": 0,
+          "low": null,
+          "access": "write"
+        },
+        {
+          "code": 25864,
+          "high": 0,
+          "low": null,
+          "access": "read"
+        },
+        {
+          "code": 25867,
+          "high": 0,
+          "low": null,
+          "access": "write"
+        },
+        {
+          "code": 27547,
+          "high": 0,
+          "low": null,
+          "access": "write"
+        },
+        {
+          "code": 32504,
+          "high": 0,
+          "low": null,
+          "access": "write"
+        },
+        {
+          "code": 34160,
+          "high": 0,
+          "low": null,
+          "access": "write"
+        },
+        {
+          "code": 34560,
+          "high": 0,
+          "low": null,
+          "access": "read"
+        },
+        {
+          "code": 34583,
+          "high": 0,
+          "low": null,
+          "access": "read"
+        }
+      ],
+      "fully_unknown_sites": 196
+    },
+    "cache_dynamic": {
+      "scope": "concrete addresses for four supplied scenarios; observed reads/writes only, not ownership across all execution",
+      "scenarios": [
+        "accepted",
+        "rejected",
+        "partial_speed_cancel",
+        "partial_flag_cancel"
+      ],
+      "records": [
+        {
+          "code": 1664,
+          "address": 128,
+          "access": "write",
+          "origin": "stock",
+          "scenarios": [
+            "accepted",
+            "rejected",
+            "partial_speed_cancel",
+            "partial_flag_cancel"
+          ],
+          "count": 406
+        },
+        {
+          "code": 1664,
+          "address": 129,
+          "access": "write",
+          "origin": "stock",
+          "scenarios": [
+            "accepted",
+            "rejected",
+            "partial_speed_cancel",
+            "partial_flag_cancel"
+          ],
+          "count": 406
+        },
+        {
+          "code": 1664,
+          "address": 130,
+          "access": "write",
+          "origin": "stock",
+          "scenarios": [
+            "accepted",
+            "rejected",
+            "partial_speed_cancel",
+            "partial_flag_cancel"
+          ],
+          "count": 406
+        },
+        {
+          "code": 1664,
+          "address": 131,
+          "access": "write",
+          "origin": "stock",
+          "scenarios": [
+            "accepted",
+            "rejected",
+            "partial_speed_cancel",
+            "partial_flag_cancel"
+          ],
+          "count": 406
+        },
+        {
+          "code": 1664,
+          "address": 132,
+          "access": "write",
+          "origin": "stock",
+          "scenarios": [
+            "accepted",
+            "rejected",
+            "partial_speed_cancel",
+            "partial_flag_cancel"
+          ],
+          "count": 406
+        },
+        {
+          "code": 1664,
+          "address": 133,
+          "access": "write",
+          "origin": "stock",
+          "scenarios": [
+            "accepted",
+            "rejected",
+            "partial_speed_cancel",
+            "partial_flag_cancel"
+          ],
+          "count": 406
+        },
+        {
+          "code": 1673,
+          "address": 128,
+          "access": "read",
+          "origin": "stock",
+          "scenarios": [
+            "accepted",
+            "rejected",
+            "partial_speed_cancel",
+            "partial_flag_cancel"
+          ],
+          "count": 408
+        },
+        {
+          "code": 1673,
+          "address": 129,
+          "access": "read",
+          "origin": "stock",
+          "scenarios": [
+            "accepted",
+            "rejected",
+            "partial_speed_cancel",
+            "partial_flag_cancel"
+          ],
+          "count": 408
+        },
+        {
+          "code": 1673,
+          "address": 130,
+          "access": "read",
+          "origin": "stock",
+          "scenarios": [
+            "accepted",
+            "rejected",
+            "partial_speed_cancel",
+            "partial_flag_cancel"
+          ],
+          "count": 408
+        },
+        {
+          "code": 1673,
+          "address": 131,
+          "access": "read",
+          "origin": "stock",
+          "scenarios": [
+            "accepted",
+            "rejected",
+            "partial_speed_cancel",
+            "partial_flag_cancel"
+          ],
+          "count": 408
+        },
+        {
+          "code": 1673,
+          "address": 132,
+          "access": "read",
+          "origin": "stock",
+          "scenarios": [
+            "accepted",
+            "rejected",
+            "partial_speed_cancel",
+            "partial_flag_cancel"
+          ],
+          "count": 408
+        },
+        {
+          "code": 1673,
+          "address": 133,
+          "access": "read",
+          "origin": "stock",
+          "scenarios": [
+            "accepted",
+            "rejected",
+            "partial_speed_cancel",
+            "partial_flag_cancel"
+          ],
+          "count": 408
+        },
+        {
+          "code": 2900,
+          "address": 129,
+          "access": "read",
+          "origin": "stock",
+          "scenarios": [
+            "accepted",
+            "rejected"
+          ],
+          "count": 2
+        },
+        {
+          "code": 7531,
+          "address": 128,
+          "access": "write",
+          "origin": "stock",
+          "scenarios": [
+            "accepted",
+            "rejected"
+          ],
+          "count": 2
+        },
+        {
+          "code": 7570,
+          "address": 129,
+          "access": "write",
+          "origin": "stock",
+          "scenarios": [
+            "accepted",
+            "rejected",
+            "partial_speed_cancel",
+            "partial_flag_cancel"
+          ],
+          "count": 8
+        },
+        {
+          "code": 7574,
+          "address": 130,
+          "access": "write",
+          "origin": "stock",
+          "scenarios": [
+            "accepted",
+            "rejected",
+            "partial_speed_cancel",
+            "partial_flag_cancel"
+          ],
+          "count": 8
+        },
+        {
+          "code": 7577,
+          "address": 131,
+          "access": "write",
+          "origin": "stock",
+          "scenarios": [
+            "accepted",
+            "rejected",
+            "partial_speed_cancel",
+            "partial_flag_cancel"
+          ],
+          "count": 8
+        },
+        {
+          "code": 7579,
+          "address": 132,
+          "access": "write",
+          "origin": "stock",
+          "scenarios": [
+            "accepted",
+            "rejected",
+            "partial_speed_cancel",
+            "partial_flag_cancel"
+          ],
+          "count": 8
+        },
+        {
+          "code": 7584,
+          "address": 133,
+          "access": "write",
+          "origin": "stock",
+          "scenarios": [
+            "accepted",
+            "rejected",
+            "partial_speed_cancel",
+            "partial_flag_cancel"
+          ],
+          "count": 8
+        },
+        {
+          "code": 16083,
+          "address": 129,
+          "access": "read",
+          "origin": "RC9",
+          "scenarios": [
+            "partial_speed_cancel",
+            "partial_flag_cancel"
+          ],
+          "count": 2
+        },
+        {
+          "code": 16761,
+          "address": 129,
+          "access": "read",
+          "origin": "RC9",
+          "scenarios": [
+            "accepted",
+            "rejected",
+            "partial_speed_cancel",
+            "partial_flag_cancel"
+          ],
+          "count": 408
+        }
+      ]
+    }
+  },
+  "sampling": {
+    "scope": "logical uniform and perturbed samples per transmitted bit; tail held high for 40 additional samples; no actual time units, UART waveform, clock, bus, echo or K+DCAN latency modeled; wrong input words accepted under distorted schedules are limitation witnesses, not ECU observations",
+    "configurations": [
+      {
+        "name": "uniform_16",
+        "lengths": [
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16
+        ],
+        "accepted_address": false,
+        "other_input_addresses_accepted": []
+      },
+      {
+        "name": "uniform_17",
+        "lengths": [
+          17,
+          17,
+          17,
+          17,
+          17,
+          17,
+          17,
+          17,
+          17,
+          17
+        ],
+        "accepted_address": false,
+        "other_input_addresses_accepted": []
+      },
+      {
+        "name": "uniform_18",
+        "lengths": [
+          18,
+          18,
+          18,
+          18,
+          18,
+          18,
+          18,
+          18,
+          18,
+          18
+        ],
+        "accepted_address": false,
+        "other_input_addresses_accepted": []
+      },
+      {
+        "name": "uniform_19",
+        "lengths": [
+          19,
+          19,
+          19,
+          19,
+          19,
+          19,
+          19,
+          19,
+          19,
+          19
+        ],
+        "accepted_address": true,
+        "other_input_addresses_accepted": []
+      },
+      {
+        "name": "uniform_20",
+        "lengths": [
+          20,
+          20,
+          20,
+          20,
+          20,
+          20,
+          20,
+          20,
+          20,
+          20
+        ],
+        "accepted_address": true,
+        "other_input_addresses_accepted": []
+      },
+      {
+        "name": "uniform_21",
+        "lengths": [
+          21,
+          21,
+          21,
+          21,
+          21,
+          21,
+          21,
+          21,
+          21,
+          21
+        ],
+        "accepted_address": true,
+        "other_input_addresses_accepted": []
+      },
+      {
+        "name": "uniform_22",
+        "lengths": [
+          22,
+          22,
+          22,
+          22,
+          22,
+          22,
+          22,
+          22,
+          22,
+          22
+        ],
+        "accepted_address": false,
+        "other_input_addresses_accepted": []
+      },
+      {
+        "name": "uniform_23",
+        "lengths": [
+          23,
+          23,
+          23,
+          23,
+          23,
+          23,
+          23,
+          23,
+          23,
+          23
+        ],
+        "accepted_address": false,
+        "other_input_addresses_accepted": [
+          136
+        ]
+      },
+      {
+        "name": "uniform_24",
+        "lengths": [
+          24,
+          24,
+          24,
+          24,
+          24,
+          24,
+          24,
+          24,
+          24,
+          24
+        ],
+        "accepted_address": false,
+        "other_input_addresses_accepted": []
+      },
+      {
+        "name": "alternate_19_21",
+        "lengths": [
+          19,
+          21,
+          19,
+          21,
+          19,
+          21,
+          19,
+          21,
+          19,
+          21
+        ],
+        "accepted_address": true,
+        "other_input_addresses_accepted": []
+      },
+      {
+        "name": "alternate_21_19",
+        "lengths": [
+          21,
+          19,
+          21,
+          19,
+          21,
+          19,
+          21,
+          19,
+          21,
+          19
+        ],
+        "accepted_address": true,
+        "other_input_addresses_accepted": []
+      }
+    ],
+    "uniform_and_alternating_cases": 2816,
+    "single_sample_perturbation_cases": 100,
+    "single_sample_unexpected": [],
+    "differential": {
+      "cases": 16,
+      "scope": "differential stock legacy logical input vs RC9 logical K input; instruction counts for entire isolated sample call, not CPU cycles, elapsed time or scheduling margin",
+      "rows": [
+        {
+          "name": "stock_legacy",
+          "duration": 19,
+          "address": 16,
+          "accepted": true,
+          "sample_calls": 232,
+          "instruction_count": 30284,
+          "min_instructions_per_call": 119,
+          "max_instructions_per_call": 179
+        },
+        {
+          "name": "RC9_K",
+          "duration": 19,
+          "address": 16,
+          "accepted": true,
+          "sample_calls": 232,
+          "instruction_count": 35324,
+          "min_instructions_per_call": 85,
+          "max_instructions_per_call": 209
+        },
+        {
+          "name": "stock_legacy",
+          "duration": 19,
+          "address": 136,
+          "accepted": false,
+          "sample_calls": 232,
+          "instruction_count": 30226,
+          "min_instructions_per_call": 113,
+          "max_instructions_per_call": 179
+        },
+        {
+          "name": "RC9_K",
+          "duration": 19,
+          "address": 136,
+          "accepted": false,
+          "sample_calls": 232,
+          "instruction_count": 37186,
+          "min_instructions_per_call": 143,
+          "max_instructions_per_call": 209
+        },
+        {
+          "name": "stock_legacy",
+          "duration": 20,
+          "address": 16,
+          "accepted": true,
+          "sample_calls": 242,
+          "instruction_count": 31474,
+          "min_instructions_per_call": 119,
+          "max_instructions_per_call": 179
+        },
+        {
+          "name": "RC9_K",
+          "duration": 20,
+          "address": 16,
+          "accepted": true,
+          "sample_calls": 242,
+          "instruction_count": 36174,
+          "min_instructions_per_call": 85,
+          "max_instructions_per_call": 209
+        },
+        {
+          "name": "stock_legacy",
+          "duration": 20,
+          "address": 136,
+          "accepted": false,
+          "sample_calls": 242,
+          "instruction_count": 31416,
+          "min_instructions_per_call": 113,
+          "max_instructions_per_call": 179
+        },
+        {
+          "name": "RC9_K",
+          "duration": 20,
+          "address": 136,
+          "accepted": false,
+          "sample_calls": 242,
+          "instruction_count": 38676,
+          "min_instructions_per_call": 143,
+          "max_instructions_per_call": 209
+        },
+        {
+          "name": "stock_legacy",
+          "duration": 21,
+          "address": 16,
+          "accepted": true,
+          "sample_calls": 252,
+          "instruction_count": 32663,
+          "min_instructions_per_call": 119,
+          "max_instructions_per_call": 179
+        },
+        {
+          "name": "RC9_K",
+          "duration": 21,
+          "address": 16,
+          "accepted": true,
+          "sample_calls": 252,
+          "instruction_count": 37023,
+          "min_instructions_per_call": 85,
+          "max_instructions_per_call": 209
+        },
+        {
+          "name": "stock_legacy",
+          "duration": 21,
+          "address": 136,
+          "accepted": false,
+          "sample_calls": 252,
+          "instruction_count": 32606,
+          "min_instructions_per_call": 113,
+          "max_instructions_per_call": 179
+        },
+        {
+          "name": "RC9_K",
+          "duration": 21,
+          "address": 136,
+          "accepted": false,
+          "sample_calls": 252,
+          "instruction_count": 40166,
+          "min_instructions_per_call": 143,
+          "max_instructions_per_call": 209
+        },
+        {
+          "name": "stock_legacy",
+          "duration": 23,
+          "address": 16,
+          "accepted": false,
+          "sample_calls": 272,
+          "instruction_count": 35219,
+          "min_instructions_per_call": 110,
+          "max_instructions_per_call": 179
+        },
+        {
+          "name": "RC9_K",
+          "duration": 23,
+          "address": 16,
+          "accepted": false,
+          "sample_calls": 272,
+          "instruction_count": 43379,
+          "min_instructions_per_call": 140,
+          "max_instructions_per_call": 209
+        },
+        {
+          "name": "stock_legacy",
+          "duration": 23,
+          "address": 136,
+          "accepted": true,
+          "sample_calls": 272,
+          "instruction_count": 35044,
+          "min_instructions_per_call": 119,
+          "max_instructions_per_call": 179
+        },
+        {
+          "name": "RC9_K",
+          "duration": 23,
+          "address": 136,
+          "accepted": true,
+          "sample_calls": 272,
+          "instruction_count": 38724,
+          "min_instructions_per_call": 85,
+          "max_instructions_per_call": 209
+        }
+      ]
+    }
+  },
+  "release_gates": {
+    "physical_rxd_unverified": true,
+    "physical_code_ownership_unverified": true,
+    "stock_ram_decode_unverified": true,
+    "stock_decoder_ownership_runtime_unverified": true,
+    "interrupt_nesting_and_timing_unknown": true,
+    "rc9_remaining_complex_interrupt_qualification_pending": true,
+    "unobserved_flag_transition_gap": true,
+    "physical_compatibility_unverified": true,
+    "full_original_diagnostics_intentionally_not_supported": true,
+    "physical_candidate_authorized": false,
+    "complex_interrupt_remaining_paths": true,
+    "sampling_timing_physical_unverified": true
+  }
+}
