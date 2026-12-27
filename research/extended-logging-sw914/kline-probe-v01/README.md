@@ -22,3 +22,7 @@ Target: owner FT232RL-based K+DCAN for Bosch 0261203276 / SW914 / M43B16. RC12 f
 ## Validation boundary
 
 The current development environment has Node.js and Python but no Windows PowerShell runtime or real FTDI hardware. The offline analyzer tests and archive integrity checks were executed; the ten PowerShell fake-port checks are implemented and run automatically on the owner's Windows machine but have **not** been executed here. No live opening, BREAK, or wake result is claimed. No firmware changes or programming image supplied in this release. The RC12 physical test and ECU transport remain blocked until electric path, physical isolation and wake/return evidence are established.
+
+## 0.1.1 launcher hotfix (Windows)
+
+Both CMD launchers resolve Windows PowerShell from `%SystemRoot%` (with the Sysnative fallback) instead of relying on PATH. The PS1 core and JSON report version remain 0.1.0. On Windows 10, Windows PowerShell 5.1.19041.1682, all ten fake-port self-tests passed both by direct invocation and via the corrected Autotest.cmd; exit code 0. No COM port was opened. No changes were made to system PATH, drivers, ECU transport or firmware.

@@ -1,4 +1,4 @@
-SW914 K-Line Probe 0.1 - Windows
+SW914 K-Line Probe 0.1.1 - Windows (launcher corretto)
 ================================
 
 PRIMA DI INIZIARE
@@ -27,5 +27,7 @@ che l'API lato PC ha accettato le richieste; non misura il livello
 o la temporizzazione sulla K-line. Il programma non comunica con
 la centralina e non scrive la EPROM. Il BIN RC12 resta invariato.
 
-Il sorgente e' incluso. Questa build non e' stata eseguita su Windows
-in fase di sviluppo: gli autotest vengono eseguiti all'avvio.
+Il sorgente e' incluso. I 10 autotest sono stati eseguiti su Windows PowerShell 5.1; nessuna COM aperta.
+
+Correzione 0.1.1: il launcher usa il percorso assoluto di Windows PowerShell.
+Il motore del Probe e il formato JSON restano 0.1.0.
