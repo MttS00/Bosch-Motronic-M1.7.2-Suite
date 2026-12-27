@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-27 — SW914 MapSwitch 0.4 offline TPS development
+
+- Added a 391-byte isolated MCS-51 accelerator menu with distinct fresh engine/vehicle/crank inputs, consecutive observation check, release qualification, absolute timeout and no active-slot write on abort; 169,017 model comparisons, 2,048 final-confirmation matrix cases and 144 host-bridged dispatcher cases.
+- Traced ADC diagnostic index 04 and normal ADC acquisitions to candidate IRAM39; confirmed upper IRAM A4 diagnostic read and stock counter-derived producer in isolated caller tests. Physical signal identities, freshness and scale remain unverified.
+- Verified in-memory v0.3b candidate layout compatibility with the earlier RC12 sync-only probe intervals. No real RAM or scheduler allocation, combined build, XDF, or programmable image is released.
+
 ## 2026-12-27 — SW914 MapSwitch control decision
 
 - Owner approved accelerator/TPS instead of brake pedal, with selection strictly limited to ignition on, engine stopped and vehicle stationary. Documented a fail-closed input contract and next stock diagnostic capture; no firmware or test evidence was modified.

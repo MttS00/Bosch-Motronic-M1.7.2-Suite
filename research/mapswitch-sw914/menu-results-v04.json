@@ -1,0 +1,70 @@
+{
+  "scope": "actual MCS-51 isolated synthetic TPS/stop contract; no real signal integration",
+  "scenarios": 2258,
+  "model_tick_comparisons": 169017,
+  "explicit_commit_witnesses": 20,
+  "confirmation_boundary_matrix": {
+    "all_quality_masks": 256,
+    "rpm_byte_sweep": 512,
+    "vss_byte_sweep": 512,
+    "crank_byte_sweep": 256,
+    "normalized_tps_sweep": 256,
+    "tick_sequence_sweep": 256
+  },
+  "matrix_cases": 2048,
+  "host_bridged_dispatcher": [
+    {
+      "stage": "boot_map1",
+      "active_slot": 1,
+      "isolated_dispatcher_cases": 24
+    },
+    {
+      "stage": "pending_map2_only",
+      "active_slot": 1,
+      "isolated_dispatcher_cases": 24
+    },
+    {
+      "stage": "cranking_at_confirmation_aborts",
+      "active_slot": 1,
+      "isolated_dispatcher_cases": 24
+    },
+    {
+      "stage": "confirmed_map2",
+      "active_slot": 2,
+      "isolated_dispatcher_cases": 24
+    },
+    {
+      "stage": "running_keeps_map2",
+      "active_slot": 2,
+      "isolated_dispatcher_cases": 24
+    },
+    {
+      "stage": "new_power_on_map1",
+      "active_slot": 1,
+      "isolated_dispatcher_cases": 24
+    }
+  ],
+  "host_bridge_case_count": 144,
+  "module_bytes": 391,
+  "candidate_code_region": "9D52-9ED8",
+  "synthetic_state_and_input_bytes": 16,
+  "synthetic_state_addresses": "60-67",
+  "synthetic_input_addresses": "68-6F",
+  "nominal_tick_ms": 100,
+  "long_high_samples": 51,
+  "nominal_hold_ms": 5000,
+  "released_samples": 2,
+  "min_short_high_samples": 2,
+  "absolute_menu_timeout_ticks": 200,
+  "synthetic_tps_thresholds": [
+    10,
+    90
+  ],
+  "candidate_map_code_bytes": 512,
+  "candidate_map_remaining_of_845": 333,
+  "rc12_probe_code_bytes": 444,
+  "combined_arithmetic_remainder_of_1229": 273,
+  "rc12_interval_overlap": false,
+  "immutable_internal_rom": true,
+  "limitations": "No real TPS/RPM/VSS/crank addresses, adapter, physical RAM, scheduler or interrupt qualification. Code fits candidate addresses but is NOT installable; no flashable output."
+}

@@ -1,0 +1,120 @@
+{
+  "scope": "stock CODE caller execution with ADC peripheral return stub; addresses distinguished, no physical identity inferred",
+  "logger_profile_evidence": {
+    "throttle_voltage": "ADC index 04 (STATUS_DKP_VOLT)",
+    "throttle_angle": "RAM 0036 (STATUS_DKP, conflicts with STATUS_UBATT)",
+    "engine_speed": "RAM 003C (STATUS_MOTORDREHZAHL)",
+    "vehicle_speed": "RAM 00A4 (STATUS_GESCHWINDIGKEIT)"
+  },
+  "adc_diagnostic_dispatch": {
+    "stock_title_table_entry": "4438=08",
+    "state": "07",
+    "handler_code": "0970",
+    "diagnostic_index_xdata": "00A4",
+    "peripheral_read_for_index_04": "BE04",
+    "adc_callee_code": "9D06",
+    "response_payload_xdata": "00B4=00, 00B5=stub result",
+    "cases": 256
+  },
+  "stock_adc_loop": {
+    "code_range": "9CC7-9CD6",
+    "tagged_caller_cases": 256,
+    "logical_addresses_to_iram": {
+      "BE01": "36",
+      "BE02": "37",
+      "BE03": "38",
+      "BE04": "39"
+    },
+    "raw_tps_candidate": "IRAM 39 immediately after loop, before downstream processing",
+    "direct_literal_references_to_39": 0,
+    "warning": "Zero direct literal refs does not mean an unused byte; indirect store verified."
+  },
+  "read_service": {
+    "code_range": "083E-085F",
+    "addresses": [
+      "0036",
+      "0039",
+      "003C",
+      "00A4"
+    ],
+    "cases": 1024,
+    "upper_A4_is_indirect_iram_not_sfr": true,
+    "note": "Isolated original RAM-read branch with synthetic request buffer, not a new job or on-wire validation."
+  },
+  "vehicle_speed_candidate": {
+    "iram": "A4",
+    "writer_code": "1A13-1A1A",
+    "formula": "IRAM[A4] = (-old IRAM[17]) mod 256; IRAM[17] cleared",
+    "cases": 256,
+    "timer_counter_related_code": "2038-203D",
+    "note": "Timer-related producer and diagnostic label do not establish physical VSS scaling, freshness or stationary behavior."
+  },
+  "engine_scalar_direct_writers": {
+    "3B": [
+      [
+        "62F9",
+        "3B",
+        "write"
+      ],
+      [
+        "64E8",
+        "3B",
+        "write"
+      ],
+      [
+        "85EF",
+        "3B",
+        "write"
+      ],
+      [
+        "860A",
+        "3B",
+        "write"
+      ]
+    ],
+    "3C": [
+      [
+        "6304",
+        "3C",
+        "write"
+      ],
+      [
+        "64FC",
+        "3C",
+        "write"
+      ]
+    ]
+  },
+  "ram36_direct_writers": [
+    [
+      "76A9",
+      "36",
+      "write"
+    ]
+  ],
+  "synthetic_state_input_direct_ref_counts": {
+    "60": 2,
+    "61": 4,
+    "62": 5,
+    "63": 13,
+    "64": 2,
+    "65": 2,
+    "66": 2,
+    "67": 2,
+    "68": 14,
+    "69": 3,
+    "6A": 3,
+    "6B": 3,
+    "6C": 6,
+    "6D": 22,
+    "6E": 12,
+    "6F": 4
+  },
+  "possibility_of_real_adapter": "not yet qualified",
+  "gates": [
+    "Confirm ADC04 and raw normalized endpoint measurements with stock logger and no crank.",
+    "Trace freshness, faults, subsequent consumers and producer cadence of IRAM39.",
+    "Confirm separate engine stop and upper IRAM A4 vehicle speed validity and cranking exclusion.",
+    "Find actual scheduler and safe RAM; 60-6F are occupied. No new physical address allocated."
+  ]
+}

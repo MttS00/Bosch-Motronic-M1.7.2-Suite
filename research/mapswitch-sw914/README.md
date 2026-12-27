@@ -1,7 +1,7 @@
 # SW914 MapSwitch — development research
 
 Target: BMW E36 M43B16, Bosch 0 261 203 276, external software 1267357914
-(SW914; 32 KiB). **Current milestone: 0.3/0.3b, offline research only.**
+(SW914; 32 KiB). **Current milestone: 0.4, offline research only.**
 
 **DO NOT PROGRAM AN ECU WITH THIS RESEARCH.** No modified EPROM BIN is
 provided. The prototypes operate on analysis buffers, not on a vehicle.
@@ -16,6 +16,7 @@ original firmware. A physical implementation requires further validation.
 | 0.2 | [Guarded hooks, shared calibration groups and menu](V0.2_DEVELOPMENT.md) | [Dispatcher](results-v02.json), [menu](menu-results-v02.json), [layout and host bridge](integration-results-v02.json), [static audit](audit-v02.json) |
 | 0.3 / 0.3b | [Pointer-preserving dispatcher and experimental stock-block reuse](V0.3_DISPATCHER_AND_REUSE.md) | [Dispatcher](results-v03.json), [reuse](reuse-results-v03.json), [joint placement and static audit](audit-v03.json) |
 | Control decision | [Accelerator-only, engine-off selection contract](CONTROL_CONTRACT.md) | Owner-approved requirement; physical signal qualification pending |
+| 0.4 | [TPS and engine-off menu, stock signal paths](V0.4_TPS_CONTROL.md) | [Machine-code menu and bridge tests](menu-results-v04.json), [control signal audit](controls-audit-v04.json) |
 | Next | [Hardware boundaries and integration gates](FIRMWARE_BOUNDARIES.md) | Pending bench evidence |
 
 The original ECU ROM/EPROM files have not been modified. All experiments
@@ -53,6 +54,8 @@ python integration_v02.py
 python mapswitch_v03.py
 python mapswitch_reuse_v03.py
 python audit_v03.py
+python test_menu_v04.py
+python audit_controls_v04.py
 ```
 
 The loader uses the original BINs in `../../firmware/sw914/` when run
