@@ -15,6 +15,7 @@ original firmware. A physical implementation requires further validation.
 | 0.1 | [Isolated dispatcher proof of concept](V0.1_POC.md) | [Results](results.json) |
 | 0.2 | [Guarded hooks, shared calibration groups and menu](V0.2_DEVELOPMENT.md) | [Dispatcher](results-v02.json), [menu](menu-results-v02.json), [layout and host bridge](integration-results-v02.json), [static audit](audit-v02.json) |
 | 0.3 / 0.3b | [Pointer-preserving dispatcher and experimental stock-block reuse](V0.3_DISPATCHER_AND_REUSE.md) | [Dispatcher](results-v03.json), [reuse](reuse-results-v03.json), [joint placement and static audit](audit-v03.json) |
+| Control decision | [Accelerator-only, engine-off selection contract](CONTROL_CONTRACT.md) | Owner-approved requirement; physical signal qualification pending |
 | Next | [Hardware boundaries and integration gates](FIRMWARE_BOUNDARIES.md) | Pending bench evidence |
 
 The original ECU ROM/EPROM files have not been modified. All experiments
@@ -26,9 +27,11 @@ The eventual programmable image is intended to be **only the external
 ## Project direction
 
 - Two selectable calibrations with independent main fuel/spark maps. V0.3 tests a pointer-preserving alternate dispatcher; optional v0.3b reuses four byte-identical stock map blocks, requiring dedicated XDF and ownership verification.
-- Brake-pedal selection: hold to enter, short press to advance, hold to
-  confirm. Initial prototype limited to ignition on with engine stopped
-  and vehicle stationary; invalid or stale inputs must inhibit selection.
+- Accelerator/TPS selection: hold to enter, short press to advance, hold
+  to confirm. Owner-approved permanent restriction: ignition on, engine
+  stopped, vehicle stationary. No switching at idle, during cranking or
+  while driving. See the [control contract](CONTROL_CONTRACT.md); raw
+  TPS, RPM, vehicle speed, freshness and cadence still require validation.
 - Preserve the original diagnostic services, original corrections
   and normal engine operation.
 - Future XDF, diagnostics and the separate SW914X Extended Logging

@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-27 — SW914 MapSwitch control decision
+
+- Owner approved accelerator/TPS instead of brake pedal, with selection strictly limited to ignition on, engine stopped and vehicle stationary. Documented a fail-closed input contract and next stock diagnostic capture; no firmware or test evidence was modified.
+
 ## 2026-12-27 — SW914 MapSwitch 0.3 / 0.3b offline research
 
 - Replaced the temporary shared-pointer wrapper with an isolated dispatcher prefix and verified 12,288 equivalent comparisons, zero observed direct pointer writes and unchanged isolated stack peak.

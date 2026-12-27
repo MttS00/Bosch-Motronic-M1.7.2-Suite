@@ -17,8 +17,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "size_bytes": 8617,
-      "sha256": "c00f1c0bbb69c3324ea4d0d98ab8c8d77ff40708f920f7fa67f5c00ea1414b27"
+      "size_bytes": 8932,
+      "sha256": "f41944d11e81aa7b892c12c4672872edfee7828935ad06c4b65d692f76c52655"
     },
     {
       "path": "LICENSE",
@@ -811,14 +811,19 @@
       "sha256": "e597cc548ad23128015aa7b962c955920ee91daf97c53094e4a75ffd6a463a1f"
     },
     {
+      "path": "research/mapswitch-sw914/CONTROL_CONTRACT.md",
+      "size_bytes": 4707,
+      "sha256": "ad1382ddf175440b625dff284ac725829c24994c1c04e2cd70aaa5f8fc2b4096"
+    },
+    {
       "path": "research/mapswitch-sw914/FIRMWARE_BOUNDARIES.md",
       "size_bytes": 3351,
       "sha256": "7c0a758af2c39d98ffdd2903b30d8fcf9d4197c9a1f524e91e46277eb1d14fcd"
     },
     {
       "path": "research/mapswitch-sw914/README.md",
-      "size_bytes": 3525,
-      "sha256": "bf118be179c634ce30337980967c7ea4634a6edd04529dfe7cc4b3d9aa1b3d52"
+      "size_bytes": 3831,
+      "sha256": "bbb0ea6b1c42d41fc01bb8d6bb4e690a54f152166a5e1972ffcdb0374dc3d53f"
     },
     {
       "path": "research/mapswitch-sw914/V0.1_POC.md",
@@ -832,8 +837,8 @@
     },
     {
       "path": "research/mapswitch-sw914/V0.3_DISPATCHER_AND_REUSE.md",
-      "size_bytes": 11569,
-      "sha256": "ae18c5bc458417b79f06b1e524cfd37783a5f104124bfac808a0e135c1cc33f2"
+      "size_bytes": 11868,
+      "sha256": "acf0325d1f8cd838e5913cd9f2d3b0bdc88170883ba11cb11bef07e94ff882ea"
     },
     {
       "path": "research/mapswitch-sw914/audit-v02.json",
