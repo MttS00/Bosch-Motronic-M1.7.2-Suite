@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-28 — SW914 Extended Logging 1.0 RC31 offline qualification
+
+- Verified 16 possible starts for the 32-byte external routine within the nominated 47-byte interval; combined in-memory occupancy 675/702, with 27 arithmetic remainder. No bounded literal/conditional MOVC overlap, but computed references and physical ownership remain unresolved.
+- Re-ran 1,536 early-RX scenarios after relocation plus full RC21 timing, overflow, sync and cache lifecycle regressions. Internal ROM unchanged, stock checksum model deliberately rejects the experimental image.
+- A synthetic raw-zero clone of legacy-wake state can enter the selected sync path; independent session provenance is not established. RC15 file and injector correction unchanged.
+
 ## 2026-12-28 — SW914 Extended Logging 1.0 RC30 offline qualification
 
 - Evaluated the stock early RX cleanup reuse and a 32-byte virtual external-CODE equivalent preserving all internal ROM bytes. Each passed 3,072 alternate fault scenarios across two CPU models, including all-byte, repeated-event, instruction-edge and delayed-completion checks.
