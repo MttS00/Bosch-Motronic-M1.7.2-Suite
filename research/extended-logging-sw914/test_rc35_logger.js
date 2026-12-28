@@ -54,6 +54,8 @@ async function scenario({ samples, dropAfterBytes = 0, ranges = [] }) {
   }
   const code = await exit;
   assert.equal(code, 0, diagnostics);
+  const tracePath = output.replace(/\.csv$/, '.trace.txt');
+  const trace = fs.existsSync(tracePath) ? fs.readFileSync(tracePath, 'utf8') : null;
   const rows = fs.readFileSync(output, 'utf8').trim().split(/\r?\n/).map(r => r.split(','));
   fs.rmSync(path.dirname(output), { recursive: true, force: true });
   const header = rows.shift();
@@ -66,7 +68,7 @@ async function scenario({ samples, dropAfterBytes = 0, ranges = [] }) {
       if (address !== 0x3b) assert.equal(Number(row[i]), ramValue(address), name);
     });
   }
-  return { wakes, samples: rows.length, bytesWritten: written, columns: header.length, sessions: [...new Set(rows.map(r => r[1]))] };
+  return { wakes, samples: rows.length, bytesWritten: written, columns: header.length, trace, sessions: [...new Set(rows.map(r => r[1]))] };
 }
 
 (async () => {
@@ -77,5 +79,9 @@ async function scenario({ samples, dropAfterBytes = 0, ranges = [] }) {
   const recovered = await scenario({ samples: 20, dropAfterBytes: 400 });
   assert.equal(recovered.wakes, 2);
   assert.deepEqual(recovered.sessions, ['1', '2']);
+  // La traccia dei byte nasce solo dopo un'interruzione.
+  assert.equal(normal.trace, null);
+  assert.match(recovered.trace, /Collegamento interrotto[\s\S]*TX [0-9A-F]{2}[\s\S]*RX /);
+  for (const result of [normal, widest, recovered]) delete result.trace;
   console.log(JSON.stringify({ normal, widest, recovered, physicalTestPerformed: false }, null, 2));
 })();

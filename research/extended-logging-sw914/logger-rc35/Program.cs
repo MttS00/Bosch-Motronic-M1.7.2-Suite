@@ -176,6 +176,8 @@ internal static class Program
         TextWriter console = pipe ? Console.Error : Console.Out;
         string path = options.OutputPath ??
             ("sw914-log-" + DateTime.Now.ToString("yyyyMMdd-HHmmss", CultureInfo.InvariantCulture) + ".csv");
+        string tracePath = Path.ChangeExtension(path, ".trace.txt");
+        TraceLink trace = new TraceLink(link, tracePath);
         using (StreamWriter csv = new StreamWriter(path, false, new UTF8Encoding(false)))
         {
             csv.WriteLine(Header(options.Ranges));
@@ -187,7 +189,7 @@ internal static class Program
             {
                 try
                 {
-                    DiagnosticSession diagnostic = new DiagnosticSession(link, options.Echo);
+                    DiagnosticSession diagnostic = new DiagnosticSession(trace, options.Echo);
                     List<byte[]> identification = diagnostic.Connect();
                     session++;
                     console.WriteLine("Sessione " + session + " attiva (" + identification.Count + " blocchi di identificazione).");
@@ -218,13 +220,21 @@ internal static class Program
                 {
                     failures++;
                     console.WriteLine("Collegamento interrotto: " + e.Message);
+                    trace.Save("Collegamento interrotto dopo " + samples + " campioni: " + e.Message);
+                    console.WriteLine("Traccia salvata in " + tracePath);
                     if (failures > options.Retries)
                     {
                         console.WriteLine("Troppi tentativi falliti. Controlla quadro acceso, motore fermo e selettore in posizione 2.");
                         return 1;
                     }
                     if (!pipe) console.WriteLine(">>> Rimetti il selettore in posizione 2: nuovo tentativo tra pochi secondi.");
-                    link.WaitForBusIdle();
+                    trace.WaitForBusIdle();
+                }
+                catch (Exception e)
+                {
+                    // Errore della porta (ad esempio USB scollegata): si salva la traccia prima di uscire.
+                    trace.Save("Errore della porta dopo " + samples + " campioni: " + e.Message);
+                    throw;
                 }
             }
             console.WriteLine("Salvati " + samples + " campioni in " + path);

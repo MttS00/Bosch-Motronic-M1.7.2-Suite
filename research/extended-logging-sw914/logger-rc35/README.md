@@ -1,6 +1,6 @@
 # SW914 K-Line logger (RC35)
 
-Read-only logger for the **unmodified** SW914 diagnostic protocol. It has been tested only against the emulated firmware, never with a cable connected to an ECU. Console messages are in Italian. Background and evidence: [RC35 qualification](../V1.0_RC35_QUALIFICATION.md).
+Read-only logger for the **unmodified** SW914 diagnostic protocol. First car sessions worked with the engine stopped; no data has been captured with the engine running (see section 5 of the qualification). Console messages are in Italian. Background and evidence: [RC35 qualification](../V1.0_RC35_QUALIFICATION.md).
 
 ## Build
 
@@ -43,5 +43,7 @@ Set the FTDI latency timer to 1 ms (Device Manager, COM port, advanced settings)
 | `--read AA:NN` | RAM range (hex address, 1-16 bytes), repeatable; default `36:11` and `50:1` |
 | `--retries N` | Consecutive failed connections before giving up (default 5) |
 | `--no-echo`, `--dtr`, `--rts` | Adapter-specific line behaviour |
+
+After every dropped connection the last 300 bytes exchanged, the driver line errors and the error message are appended to a `.trace.txt` file next to the CSV. Nothing is written while the link is healthy.
 
 The CSV holds raw bytes (`ram_XX`) and columns ending in `_prg`, converted with the DME13_4 job file formulas. Those conversions are [not verified on the vehicle](../../../docs/ads-interface/PRG_DIAGNOSTIC_CONVERSIONS.md); `rpm_prg` covers only up to 2550 rpm. Ranges are read one after another, so a row is not an atomic snapshot.

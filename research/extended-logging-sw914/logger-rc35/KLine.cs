@@ -5,6 +5,7 @@ using System.Diagnostics;
 using System.Globalization;
 using System.IO;
 using System.IO.Ports;
+using System.Text;
 using System.Threading;
 
 internal sealed class DiagnosticException : Exception
@@ -34,7 +35,25 @@ internal sealed class SerialLink : IByteLink
         port.Handshake = Handshake.None;
         port.DtrEnable = dtr;
         port.RtsEnable = rts;
+        port.ErrorReceived += delegate(object sender, SerialErrorReceivedEventArgs e)
+        {
+            // Errori di linea segnalati dal driver (frame, overrun): utili a riconoscere i disturbi.
+            lock (lineErrors) lineErrors.Add(e.EventType.ToString());
+        };
         port.Open();
+    }
+
+    private readonly List<string> lineErrors = new List<string>();
+
+    /// <summary>Restituisce e azzera gli errori di linea raccolti.</summary>
+    public string TakeLineErrors()
+    {
+        lock (lineErrors)
+        {
+            string text = lineErrors.Count == 0 ? "nessuno" : string.Join(" ", lineErrors.ToArray());
+            lineErrors.Clear();
+            return text;
+        }
     }
 
     public void WriteByte(byte value)
@@ -104,6 +123,73 @@ internal sealed class SerialLink : IByteLink
     public void Dispose()
     {
         port.Dispose();
+    }
+}
+
+/// <summary>
+/// Conserva in memoria gli ultimi byte scambiati e li salva solo dopo un errore,
+/// per non scrivere su disco mentre la comunicazione è in corso.
+/// </summary>
+internal sealed class TraceLink : IByteLink
+{
+    private const int Capacity = 300;
+    private readonly IByteLink inner;
+    private readonly string path;
+    private readonly Queue<string> events = new Queue<string>();
+    private readonly Stopwatch clock = Stopwatch.StartNew();
+
+    public TraceLink(IByteLink inner, string path)
+    {
+        this.inner = inner;
+        this.path = path;
+    }
+
+    public void WriteByte(byte value)
+    {
+        inner.WriteByte(value);
+        Add("TX " + value.ToString("X2", CultureInfo.InvariantCulture));
+    }
+
+    public int ReadByte(int timeoutMilliseconds)
+    {
+        int value = inner.ReadByte(timeoutMilliseconds);
+        Add(value < 0 ? "RX scaduto" : "RX " + value.ToString("X2", CultureInfo.InvariantCulture));
+        return value;
+    }
+
+    public void SendSlowAddress(byte address)
+    {
+        Add("indirizzo a 5 baud " + address.ToString("X2", CultureInfo.InvariantCulture));
+        inner.SendSlowAddress(address);
+        Add("indirizzo inviato");
+    }
+
+    public void WaitForBusIdle()
+    {
+        inner.WaitForBusIdle();
+    }
+
+    public void Dispose()
+    {
+        inner.Dispose();
+    }
+
+    /// <summary>Aggiunge al file di traccia il motivo e gli eventi accumulati.</summary>
+    public void Save(string reason)
+    {
+        SerialLink serial = inner as SerialLink;
+        StringBuilder text = new StringBuilder();
+        text.AppendLine("=== " + DateTime.Now.ToString("HH:mm:ss", CultureInfo.InvariantCulture) + " " + reason);
+        if (serial != null) text.AppendLine("errori di linea: " + serial.TakeLineErrors());
+        foreach (string line in events) text.AppendLine(line);
+        events.Clear();
+        File.AppendAllText(path, text.ToString());
+    }
+
+    private void Add(string what)
+    {
+        if (events.Count >= Capacity) events.Dequeue();
+        events.Enqueue(clock.Elapsed.TotalMilliseconds.ToString("0.0", CultureInfo.InvariantCulture) + " " + what);
     }
 }
 
