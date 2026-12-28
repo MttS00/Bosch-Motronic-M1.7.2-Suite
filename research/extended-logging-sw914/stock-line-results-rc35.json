@@ -1,0 +1,166 @@
+{
+  "wakeGate": {
+    "acceptedRawSpeed": [
+      0,
+      50
+    ],
+    "acceptedOtherAddresses": 0
+  },
+  "sharedLine": {
+    "maximumReadCount": 16,
+    "idleControl": {
+      "initialized": true,
+      "completed": 400,
+      "samples": 14912,
+      "active": 1
+    },
+    "bridgedSparse": {
+      "initialized": true,
+      "completed": 16,
+      "samples": 1732,
+      "active": 0
+    },
+    "bridgedFrames": {
+      "initialized": false,
+      "completed": 0,
+      "samples": 1048,
+      "active": 0
+    },
+    "openedAfterInit": {
+      "initialized": true,
+      "completed": 600,
+      "samples": 22200,
+      "active": 1
+    },
+    "busyAboveGate": {
+      "initialized": true,
+      "completed": 600,
+      "samples": 22200,
+      "active": 1
+    }
+  },
+  "copyContexts": [
+    {
+      "site": "14fc",
+      "banks": [
+        {
+          "bank": 0,
+          "writes": 3,
+          "asIntended": true,
+          "writes29": false
+        },
+        {
+          "bank": 1,
+          "writes": 3,
+          "asIntended": false,
+          "writes29": false
+        },
+        {
+          "bank": 2,
+          "writes": 3,
+          "asIntended": true,
+          "writes29": false
+        },
+        {
+          "bank": 3,
+          "writes": 3,
+          "asIntended": true,
+          "writes29": false
+        }
+      ]
+    },
+    {
+      "site": "14e6",
+      "banks": [
+        {
+          "bank": 0,
+          "writes": 5,
+          "asIntended": true,
+          "writes29": false
+        },
+        {
+          "bank": 1,
+          "writes": 5,
+          "asIntended": false,
+          "writes29": false
+        },
+        {
+          "bank": 2,
+          "writes": 5,
+          "asIntended": true,
+          "writes29": false
+        },
+        {
+          "bank": 3,
+          "writes": 5,
+          "asIntended": true,
+          "writes29": false
+        }
+      ]
+    },
+    {
+      "site": "12fa",
+      "banks": [
+        {
+          "bank": 0,
+          "writes": 3,
+          "asIntended": true,
+          "writes29": false
+        },
+        {
+          "bank": 1,
+          "writes": 122,
+          "asIntended": false,
+          "writes29": true
+        },
+        {
+          "bank": 2,
+          "writes": 3,
+          "asIntended": true,
+          "writes29": false
+        },
+        {
+          "bank": 3,
+          "writes": 3,
+          "asIntended": true,
+          "writes29": false
+        }
+      ]
+    },
+    {
+      "site": "6a86",
+      "banks": [
+        {
+          "bank": 0,
+          "writes": 6,
+          "asIntended": true,
+          "writes29": false
+        },
+        {
+          "bank": 1,
+          "writes": 92,
+          "asIntended": false,
+          "writes29": true
+        },
+        {
+          "bank": 2,
+          "writes": 6,
+          "asIntended": true,
+          "writes29": false
+        },
+        {
+          "bank": 3,
+          "writes": 6,
+          "asIntended": true,
+          "writes29": false
+        }
+      ]
+    }
+  ],
+  "interruptPreservesPointer": {
+    "trials": 2000
+  },
+  "scope": "Instruction-level model. The wake line activity is synthetic; no probability or timing claim.",
+  "physicalTestPerformed": false,
+  "programmingImageGenerated": false
+}

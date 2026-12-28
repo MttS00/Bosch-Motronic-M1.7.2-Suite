@@ -1,0 +1,31 @@
+{
+  "normal": {
+    "wakes": 1,
+    "samples": 100,
+    "bytesWritten": 4672,
+    "columns": 20,
+    "sessions": [
+      "1"
+    ]
+  },
+  "widest": {
+    "wakes": 1,
+    "samples": 20,
+    "bytesWritten": 1392,
+    "columns": 40,
+    "sessions": [
+      "1"
+    ]
+  },
+  "recovered": {
+    "wakes": 2,
+    "samples": 20,
+    "bytesWritten": 1070,
+    "columns": 20,
+    "sessions": [
+      "1",
+      "2"
+    ]
+  },
+  "physicalTestPerformed": false
+}

@@ -1,0 +1,47 @@
+# SW914 K-Line logger (RC35)
+
+Read-only logger for the **unmodified** SW914 diagnostic protocol. It has been tested only against the emulated firmware, never with a cable connected to an ECU. Console messages are in Italian. Background and evidence: [RC35 qualification](../V1.0_RC35_QUALIFICATION.md).
+
+## Build
+
+```powershell
+.\Build-Logger.ps1
+```
+
+Uses the C# compiler shipped with Windows. Output: `build\SW914-KLine-Logger.exe`.
+
+## Step 1 - adapter continuity (multimeter, adapter unplugged)
+
+The wake route needs the 20-pin adapter with BMW 15 to OBD 8 and BMW 17/20 to OBD 7. An adapter wired BMW 15 to OBD 15 will not work.
+
+## Step 2 - cable check, away from the car
+
+Power the cable on its OBD side (pin 16 = +12 V through a small in-line fuse, pins 4/5 = ground) with nothing else connected, plug in USB, then:
+
+```powershell
+.\build\SW914-KLine-Logger.exe loopback COM3
+```
+
+Expected: 256/256 echoed bytes, and OBD pin 7 moving between supply voltage and about 0 V on the announced cycles. If either fails, stop here.
+
+## Step 3 - logging (only after steps 1 and 2 pass)
+
+Ignition on, engine stopped, selector in **position 2**:
+
+```powershell
+.\build\SW914-KLine-Logger.exe log COM3
+```
+
+When the program reports an active session, move the selector to **position 1**. Leaving the lines joined can reset the session. To reconnect, go back to position 2.
+
+Set the FTDI latency timer to 1 ms (Device Manager, COM port, advanced settings) before judging timeouts.
+
+| Option | Meaning |
+|---|---|
+| `--out file.csv` | Output file; default is a timestamped name |
+| `--samples N` | Stop after N samples; default runs until Ctrl+C |
+| `--read AA:NN` | RAM range (hex address, 1-16 bytes), repeatable; default `36:11` and `50:1` |
+| `--retries N` | Consecutive failed connections before giving up (default 5) |
+| `--no-echo`, `--dtr`, `--rts` | Adapter-specific line behaviour |
+
+The CSV holds raw bytes (`ram_XX`) and columns ending in `_prg`, converted with the DME13_4 job file formulas. Those conversions are [not verified on the vehicle](../../../docs/ads-interface/PRG_DIAGNOSTIC_CONVERSIONS.md); `rpm_prg` covers only up to 2550 rpm. Ranges are read one after another, so a row is not an atomic snapshot.

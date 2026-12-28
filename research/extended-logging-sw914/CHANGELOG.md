@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-28 — SW914 Extended Logging 1.0 RC35 offline qualification
+
+- Register-bank analysis: the four unresolved copy contexts and the store at 068A are reached with bank 0 only; indirect writers are now 131 excluded / 80 unresolved (conditional).
+- Emulation shows the unmodified firmware accepts the 5-baud wake and serves RAM reads over a joined K line, provided the join is opened after the session starts; leaving it joined lets the wake decoder reset the session.
+- New read-only K-Line logger for the stock protocol, tested against the emulated firmware only. No firmware image; no physical test.
+
 ## 2026-12-28 — SW914 Extended Logging 1.0 RC34 offline qualification
 
 - Finite-set IRAM analysis conditionally excludes 130 of 211 known decoded indirect writer sites from byte 0x29, versus 71 previously; 81 remain unresolved.

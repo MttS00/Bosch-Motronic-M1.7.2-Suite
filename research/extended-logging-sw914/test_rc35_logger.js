@@ -1,0 +1,81 @@
+'use strict';
+// RC35: il logger C# compilato dialoga con il firmware stock emulato tramite stdin/stdout.
+// Uso: node test_rc35_logger.js <SW914-KLine-Logger.exe> [cartella-firmware]
+const assert = require('node:assert/strict');
+const { spawn } = require('node:child_process');
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
+const readline = require('node:readline');
+const { load } = require('./audit_serial');
+const M = require('./stock_line_model');
+
+const executable = process.argv[2];
+assert(executable, 'indicare il percorso del logger compilato');
+const stock = load(process.argv[3] || path.join(__dirname, '../../firmware/sw914'));
+const hexByte = n => n.toString(16).toUpperCase().padStart(2, '0');
+const ramValue = address => (address * 3 + 7) & 255;
+
+// dropAfterBytes simula una perdita di sessione: chiusura diagnostica stock (0B5B) durante la lettura.
+async function scenario({ samples, dropAfterBytes = 0, ranges = [] }) {
+  const output = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'sw914-rc35-')), 'log.csv');
+  const args = ['pipe', '--samples', String(samples), '--out', output, ...ranges.flatMap(r => ['--read', r])];
+  const child = spawn(executable, args, { stdio: ['pipe', 'pipe', 'pipe'] });
+  let diagnostics = '';
+  child.stderr.on('data', d => { diagnostics += d; });
+  const exit = new Promise(resolve => child.on('close', resolve));
+
+  let bench;
+  let backend;
+  let wakes = 0;
+  let written = 0;
+  for await (const line of readline.createInterface({ input: child.stdout })) {
+    const [command, value] = line.split(' ');
+    if (command === 'S') {
+      assert.equal(parseInt(value, 16), 0x10);
+      bench = new M.WakeBench(stock);
+      assert.equal(M.sendSlowWake(bench), 1);
+      for (let a = 0x36; a <= 0x5f; a++) if (a !== 0x3b) bench.cpu.iram[a] = ramValue(a);
+      backend = M.createBackend(bench);
+      wakes++;
+      child.stdin.write('OK\n');
+    } else if (command === 'W') {
+      if (++written === dropAfterBytes) bench.cpu.invoke(0x0b5b);
+      await backend.writeByte(parseInt(value, 16));
+    } else if (command === 'R') {
+      let reply = 'T';
+      try {
+        reply = `B ${hexByte(await backend.readByte())}`;
+      } catch (error) {
+        if (!/non risponde/.test(error.message)) throw error;
+      }
+      child.stdin.write(`${reply}\n`);
+    } else assert.fail(`riga inattesa: ${line}`);
+  }
+  const code = await exit;
+  assert.equal(code, 0, diagnostics);
+  const rows = fs.readFileSync(output, 'utf8').trim().split(/\r?\n/).map(r => r.split(','));
+  fs.rmSync(path.dirname(output), { recursive: true, force: true });
+  const header = rows.shift();
+  assert.equal(rows.length, samples);
+  for (const row of rows) {
+    header.forEach((name, i) => {
+      const match = /^ram_([0-9A-F]{2})$/.exec(name);
+      if (!match) return;
+      const address = parseInt(match[1], 16);
+      if (address !== 0x3b) assert.equal(Number(row[i]), ramValue(address), name);
+    });
+  }
+  return { wakes, samples: rows.length, bytesWritten: written, columns: header.length, sessions: [...new Set(rows.map(r => r[1]))] };
+}
+
+(async () => {
+  const normal = await scenario({ samples: 100 });
+  assert.equal(normal.wakes, 1);
+  const widest = await scenario({ samples: 20, ranges: ['36:16', '50:16'] });
+  assert.equal(widest.wakes, 1);
+  const recovered = await scenario({ samples: 20, dropAfterBytes: 400 });
+  assert.equal(recovered.wakes, 2);
+  assert.deepEqual(recovered.sessions, ['1', '2']);
+  console.log(JSON.stringify({ normal, widest, recovered, physicalTestPerformed: false }, null, 2));
+})();

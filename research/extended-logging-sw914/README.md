@@ -1,6 +1,6 @@
 # SW914 Extended Logging — development research
 
-**Milestone 1.0 RC34: finite-set IRAM alias analysis and register-bank copy witness; RC15 remains the unchanged private sync-only candidate. Physical release gates remain locked; no integrated logging firmware available.**
+**Milestone 1.0 RC35: register-bank provenance resolved for the stock copy helper, and a [read-only logger for the unmodified firmware](logger-rc35/README.md), emulated only. It depends on adapter and cable checks not yet performed. RC15 remains the unchanged private sync-only candidate; no integrated logging firmware available.**
 Target: Bosch 0 261 203 276 / BMW M43B16 / SW 1267357914 (SW914).
 The objective is fast, read-only logging without breaking stock diagnostics,
 eventually usable from a laptop or mobile logger using the existing K+DCAN
@@ -59,6 +59,7 @@ The verified 8 KiB internal ROM is an immutable reference. V0.6 introduces no ne
 | 1.0 RC32 | Virtual active-session tag and lifecycle, stale-state/activation witnesses; offline documentation only | [RC32 qualification](V1.0_RC32_QUALIFICATION.md) |
 | 1.0 RC33 | Exclusive sync-only path and independent logical-input sweep; offline documentation only | [RC33 qualification](V1.0_RC33_QUALIFICATION.md) |
 | 1.0 RC34 | Offline finite-set IRAM analysis; 59 additional conditional exclusions and stock helper bank-alias witness | [RC34 qualification](V1.0_RC34_QUALIFICATION.md) |
+| 1.0 RC35 | Register-bank provenance; stock-firmware wake over a joined K line and read-only logger; emulated only | [RC35 qualification](V1.0_RC35_QUALIFICATION.md), [logger](logger-rc35/README.md) |
 | K-Line Probe 0.1 | USB-only Windows host BREAK qualification; no ECU wake generator or live transport | [Probe README](kline-probe-v01/README.md), [offline analyzer results](kline-probe-v01/test-results.json) |
 | K-Line Probe 0.2 | USB-only absolute-deadline host profile; Windows mock tests passed; physical transport locked | [Probe 0.2 README](kline-probe-v02/README.md) |
 | 1.0 stable | Pending physical validation | Hardware tests of unmodified and experimental ECU, then vehicle validation |
@@ -100,6 +101,8 @@ node test_rc15_deferred.js ../../firmware/sw914
 node test_rc15_bounds.js ../../firmware/sw914
 node test_rc15_gaps.js ../../firmware/sw914
 node audit_rc15_cadence.js ../../firmware/sw914
+node audit_rc35_bank.js
+node test_rc35_stock_line.js
 ```
 
 The tests and audit accept an optional directory containing known original firmware files. The v0.5 builder requires an explicit bench-only invocation and a matching owner injector input; see its milestone page.

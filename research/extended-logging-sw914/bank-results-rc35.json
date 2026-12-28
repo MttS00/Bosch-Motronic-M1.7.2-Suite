@@ -1,0 +1,62 @@
+{
+  "activations": 290,
+  "visitedStates": 25888,
+  "observedBanks": [
+    0,
+    1,
+    3
+  ],
+  "jumpTables": {
+    "9032": 4,
+    "907a": 4,
+    "918a": 3,
+    "91cf": 3
+  },
+  "banksBySite": {
+    "14fc": [
+      0
+    ],
+    "14e6": [
+      0
+    ],
+    "12fa": [
+      0
+    ],
+    "6a86": [
+      0
+    ],
+    "0686": [
+      0
+    ],
+    "0689": [
+      0
+    ],
+    "068a": [
+      0
+    ]
+  },
+  "interruptWritersOfBank0R1R5": {
+    "005b": [
+      "9ba0 MOV R1,#8D",
+      "9bb7 MOV R1,A"
+    ]
+  },
+  "reviewedAnomalies": {
+    "explicitStackPointerLoad": [
+      "7c51",
+      "60e8",
+      "640c",
+      "232b"
+    ],
+    "popUnderflow": [
+      "7e75"
+    ]
+  },
+  "assumptions": [
+    "the stack is not overwritten by indirect IRAM writes",
+    "computed jumps stay inside the contiguous SJMP table that follows them",
+    "no code is reached outside the decoded graph"
+  ],
+  "physicalOwnershipVerified": false,
+  "programmingImageGenerated": false
+}

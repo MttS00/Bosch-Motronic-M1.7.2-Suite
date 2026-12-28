@@ -38,6 +38,7 @@ The directly read ROM has SUM16 **`B51F`**, confirming the aggregate previously 
 - `research/rom-sw914-v1.3/` and `research/xdf-sw914-v12/`: captured-ROM research and the v12 candidate Test XDF, with a raw reference.
 - `research/mapswitch-sw914/`: MapSwitch development v0.1–0.4, executable offline tests, pointer-preserving dispatcher, optional stock table reuse, TPS/engine-off menu, signal provenance, shared candidate CODE allocation and firmware boundaries. No programmable modified BIN is released.
 - `research/extended-logging-sw914/`: Extended Logging 0.9 Windows logger with a virtual K-Line timing lab, USB-only preflight, offline ADS/IFH trace comparison, synthetic replay and reproducible tests. Start with the [0.9 logger instructions](research/extended-logging-sw914/logger-v09/README.md). The 0.5 owner bench BIN is not in the public tree; live ECU transport remains unvalidated.
+  Latest milestone: [1.0 RC35](research/extended-logging-sw914/V1.0_RC35_QUALIFICATION.md), with an emulation-tested [read-only K-Line logger](research/extended-logging-sw914/logger-rc35/README.md) for the unmodified firmware; not yet tried on hardware.
 - `research/xdf-sw914-v9/`: unchanged research snapshot: XDF with 183 tables / 47 scalar definitions, checksum plugin 1.1.0, plugin source, audits and research scripts.
 - `legacy/rom-reader-python-v0.5/`: earlier Python/Tkinter serial/BMR1 prototype and tests. It is not the successful extraction method.
 - `evidence/`: hashes, measured validation results and a sanitized extract of the initial failed handshake.
