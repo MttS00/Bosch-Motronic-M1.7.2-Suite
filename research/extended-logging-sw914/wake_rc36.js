@@ -4,7 +4,7 @@
 const assert = require('node:assert/strict');
 
 const HOOK = 0x80a0; // LJMP 1CC9 originale, nello spazio EPROM
-const STUB = 0x415a; // inizio di un tratto FF già nominato dalle versioni precedenti
+const STUB = 0x41c0; // al centro del tratto FF 415A-423F, lontano dalla tabella che termina a 4159
 const STUB_BYTES = [
   0x30, 0x4a, 0x03, // JNB 4A, decoder
   0x02, 0x1d, 0x6e, // LJMP 1D6E: stesso percorso del wake disabilitato da calibrazione

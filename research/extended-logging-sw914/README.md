@@ -1,6 +1,6 @@
 # SW914 Extended Logging — development research
 
-**Milestone 1.0 RC36: the [read-only logger](logger-rc35/README.md) logs from the car with the unmodified firmware. An emulated 12-byte change would remove the need to separate the wake line after connecting ([RC36](V1.0_RC36_QUALIFICATION.md)); no EPROM image exists for it. RC15 remains the unchanged private sync-only candidate.**
+**Milestone 1.0 RC36: the [read-only logger](logger-rc35/README.md) logs from the car with the unmodified firmware. An emulated 12-byte change would remove the need to separate the wake line after connecting ([RC36](V1.0_RC36_QUALIFICATION.md)); a private candidate image exists, not tested on the car. RC15 remains the unchanged private sync-only candidate.**
 Target: Bosch 0 261 203 276 / BMW M43B16 / SW 1267357914 (SW914).
 The objective is fast, read-only logging without breaking stock diagnostics,
 eventually usable from a laptop or mobile logger using the existing K+DCAN

@@ -8,7 +8,11 @@ const M = require('./stock_line_model');
 const { patch } = require('./wake_rc36');
 
 const stock = load(process.argv[2] || path.join(__dirname, '../../firmware/sw914'));
-const patched = patch(stock);
+// Con un secondo argomento si prova l'immagine EPROM indicata al posto del modello in memoria.
+const candidate = process.argv[3] && require('node:fs').readFileSync(process.argv[3]);
+const patched = candidate
+  ? Buffer.concat([stock.subarray(0, 0x2000), candidate.subarray(0x2000), candidate.subarray(0, 0x2000)])
+  : patch(stock);
 
 async function readRam(session, count, address) {
   await session.sendBlock(block(session.next(), 1, Buffer.from([count, 0, address])));

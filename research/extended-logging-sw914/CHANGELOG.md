@@ -2,7 +2,7 @@
 
 ## RC36 (2026-12-28)
 
-- In-memory model that holds off the wake decoder while a diagnostic session is open (12 bytes), so the cable selector would not need to move. Emulated only; no image built.
+- In-memory model that holds off the wake decoder while a diagnostic session is open (stub at `41C0`), so the cable selector would not need to move. A private candidate image was built from the injector-corrected base and checked in emulation only.
 
 ## 2026-12-28 — SW914 Extended Logging 1.0 RC35 offline qualification
 
