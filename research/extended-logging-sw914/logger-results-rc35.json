@@ -3,7 +3,8 @@
     "wakes": 1,
     "samples": 100,
     "bytesWritten": 4672,
-    "columns": 20,
+    "columns": 21,
+    "corrupted": 0,
     "sessions": [
       "1"
     ]
@@ -12,7 +13,8 @@
     "wakes": 1,
     "samples": 20,
     "bytesWritten": 1392,
-    "columns": 40,
+    "columns": 41,
+    "corrupted": 0,
     "sessions": [
       "1"
     ]
@@ -21,10 +23,21 @@
     "wakes": 2,
     "samples": 20,
     "bytesWritten": 1070,
-    "columns": 20,
+    "columns": 21,
+    "corrupted": 0,
     "sessions": [
       "1",
       "2"
+    ]
+  },
+  "noisy": {
+    "wakes": 1,
+    "samples": 40,
+    "bytesWritten": 1912,
+    "columns": 21,
+    "corrupted": 51,
+    "sessions": [
+      "1"
     ]
   },
   "physicalTestPerformed": false

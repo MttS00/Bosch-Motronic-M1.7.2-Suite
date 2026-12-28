@@ -12,7 +12,7 @@ internal sealed class ReadRange
     public int Count;
 }
 
-/// <summary>Canale noto dalla PRG DME13_4: conversione non ancora verificata sul veicolo.</summary>
+/// <summary>Canale convertito. Il suffisso _prg indica una formula della PRG DME13_4 non verificata sul veicolo.</summary>
 internal sealed class Channel
 {
     public string Name;
@@ -51,7 +51,10 @@ internal static class Program
         new Channel("ignition_deg_prg", 0x50, -0.75, 108.0),
         new Channel("coolant_c_prg", 0x38, 0.65, -32.5),
         new Channel("intake_c_prg", 0x37, 0.65, -33.5),
-        new Channel("battery_v_prg", 0x36, 0.0944, 0.0)
+        // Calibrata col multimetro sulla vettura: 14,10 V con byte 208 al minimo (un solo punto).
+        new Channel("battery_v", 0x36, 0.0678, 0.0),
+        // Byte 3B = giri/40, misurato pari a un quarto di 3C: copre anche i regimi oltre 2550 giri.
+        new Channel("rpm_wide", 0x3B, 40.0, 0.0)
     };
 
     private static volatile bool stopRequested;
