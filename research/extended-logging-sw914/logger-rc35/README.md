@@ -2,6 +2,13 @@
 
 Read-only logger for the **unmodified** SW914 diagnostic protocol. First car sessions worked with the engine stopped; no data has been captured with the engine running (see section 5 of the qualification). Console messages are in Italian. Background and evidence: [RC35 qualification](../V1.0_RC35_QUALIFICATION.md).
 
+## Window version
+
+`SW914-Logger.exe` starts with a double click. Choose the cable and the COM port, then press **Avvia**; **Ferma** ends the recording. Logs go to the `Log SW914` folder next to the program.
+
+- **K+DCAN**: reads the ECU itself, with the same engine as the command line (`Engine.cs`). Checked against the emulated firmware; not yet used on the car.
+- **ADS**: writes the chosen port to `ADS-Port.txt` and starts the existing [EDIABAS logger](../../../src/logger/README.md). The first time it asks for its `Start-Logger.cmd`. That logger still needs its own `Api32.dll` and `DME13_4.prg`. Direct reading over ADS is not implemented.
+
 ## Build
 
 ```powershell

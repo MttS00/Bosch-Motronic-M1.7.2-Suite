@@ -168,7 +168,8 @@ internal sealed class LogViewer : Form
         channels.BeginUpdate();
         channels.Items.Clear();
         int picked = 0, firstValid = -1;
-        string[] initial = { "STATUS_MOTORDREHZAHL_WERT", "STATUS_MOTORTEMPERATUR_WERT", "STATUS_DKP_WERT" };
+        string[] initial = { "STATUS_MOTORDREHZAHL_WERT", "STATUS_MOTORTEMPERATUR_WERT", "STATUS_DKP_WERT",
+            "rpm_wide", "rpm_prg", "coolant_c_prg", "battery_v" };
         foreach (Signal signal in log.Signals)
         {
             string label = signal.Label;

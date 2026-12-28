@@ -13,6 +13,12 @@ $compiler = @(
 if (-not $compiler) { throw 'Compilatore C# di .NET Framework non trovato.' }
 $executable = Join-Path $output 'SW914-KLine-Logger.exe'
 & $compiler /nologo /warnaserror /optimize+ /target:exe /platform:anycpu "/out:$executable" `
-    (Join-Path $PSScriptRoot 'KLine.cs') (Join-Path $PSScriptRoot 'Program.cs')
+    (Join-Path $PSScriptRoot 'KLine.cs') (Join-Path $PSScriptRoot 'Engine.cs') (Join-Path $PSScriptRoot 'Program.cs')
 if ($LASTEXITCODE -ne 0) { throw 'Compilazione non riuscita.' }
 Write-Host "Creato $executable"
+$window = Join-Path $output 'SW914-Logger.exe'
+& $compiler /nologo /warnaserror /optimize+ /target:winexe /platform:anycpu "/out:$window" `
+    /r:System.Windows.Forms.dll /r:System.Drawing.dll `
+    (Join-Path $PSScriptRoot 'KLine.cs') (Join-Path $PSScriptRoot 'Engine.cs') (Join-Path $PSScriptRoot 'Gui.cs')
+if ($LASTEXITCODE -ne 0) { throw 'Compilazione non riuscita.' }
+Write-Host "Creato $window"

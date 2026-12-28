@@ -1,5 +1,10 @@
 # Changelog
 
+## Logger window and viewer (2026-12-28)
+
+- `SW914-Logger.exe`: double-click version of the K-Line logger with a K+DCAN / ADS selector.
+- The Log Viewer opens K-Line logger CSV files.
+
 ## RC36 (2026-12-28)
 
 - In-memory model that holds off the wake decoder while a diagnostic session is open (stub at `41C0`), so the cable selector would not need to move. A private candidate image was built from the injector-corrected base and checked in emulation only.

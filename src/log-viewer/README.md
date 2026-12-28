@@ -6,6 +6,10 @@ An offline viewer for Mappa B16 Logger CSV files. It runs on 32-bit and 64-bit W
 
 Viewer v1.0 opens CSVs from [Logger v1.2 Raw](../logger/README.md) and plots the converted values in `value_ediabas`. The logger records the `raw_*` fields in the CSV. Open the file in a CSV editor or spreadsheet to inspect those fields.
 
+## K-Line logger CSV
+
+The viewer also opens the CSV files written by the [SW914 K-Line logger](../../research/extended-logging-sw914/logger-rc35/README.md). Converted channels come first, then the raw RAM bytes. A new diagnostic session is shown as a gap. Channels whose formula is not verified on the car are marked with an asterisk. A CSV can also be dropped onto the program file.
+
 ## Use
 
 1. Copy this folder to a writable location and run `Start-LogViewer.cmd`. The launcher compiles and opens the program.
