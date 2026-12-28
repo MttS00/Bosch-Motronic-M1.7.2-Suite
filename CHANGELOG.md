@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-28 — SW914 MapSwitch 0.8 ADS observation and RC36 coordination
+
+- Added a read-only host analyzer for exact Logger v1.2 raw CSV and optional explicit XSEND trace, with status/provenance checks, missing/duplicate/error rejection, host cadence and annotated endpoint statistics. Passed 50 synthetic cases; no real acquisition timing or physical stop gate established.
+- Reconciled v0.6 candidate intervals with the latest RC36 wake-hold research: no observed overlap, shared checksum unresolved and the stock zero-raw-speed abandoned-session restart remains. No combined image or physical RAM allocation.
+- Prepared the owner capture procedure using the existing working EPROM and ADS. Source BIN hashes unchanged.
+
 ## 2026-12-28 — SW914 Extended Logging 1.0 RC33 offline qualification
 
 - Re-evaluated the existing RC31 exclusive sync-only model without the RC32 persistent tag. Known direct CFG activation has only the K-wake success edge; 140 unresolved indirect IRAM writers, unknown computed flow and stack/IRQ constraints prevent a physical provenance claim.

@@ -1,0 +1,60 @@
+{
+  "scope": "cross-version published research intervals only; no merged image and no physical qualification",
+  "map_cave_bytes": 523,
+  "rc36_stub_bytes": 9,
+  "arithmetic_remainder_prior_1229_union": 697,
+  "map_candidate_code": [
+    {
+      "name": "compact alternate pointer pairs",
+      "start": "9D1C",
+      "end": "9D3B",
+      "bytes": 32
+    },
+    {
+      "name": "dispatcher prefix 1",
+      "start": "3FE9",
+      "end": "3FFE",
+      "bytes": 22
+    },
+    {
+      "name": "dispatcher prefix 2",
+      "start": "9D3C",
+      "end": "9D47",
+      "bytes": 12
+    },
+    {
+      "name": "descriptor gate (virtual bit)",
+      "start": "7FBA",
+      "end": "7FF0",
+      "bytes": 55
+    },
+    {
+      "name": "compact menu v0.6",
+      "start": "9D52",
+      "end": "9EE3",
+      "bytes": 402
+    }
+  ],
+  "rc36_code": [
+    {
+      "name": "RC36 wake hook",
+      "start": "80A0",
+      "end": "80A2",
+      "bytes": 3
+    },
+    {
+      "name": "RC36 wake stub",
+      "start": "41C0",
+      "end": "41C8",
+      "bytes": 9
+    }
+  ],
+  "observed_interval_overlaps": 0,
+  "stock_original_bytes_checked": true,
+  "stock_checksum_field_shared": "external offset 1F00-1F01 (logical CODE 9F00-9F01); not evaluated for a merge",
+  "rc36_zero_raw_speed_abandoned_session_cases": 3,
+  "rc36_both_stock_and_model_restart": true,
+  "physical_ram_qualified": false,
+  "merged_firmware_created": false,
+  "hardware_test_performed": false
+}

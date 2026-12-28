@@ -1,7 +1,7 @@
 # SW914 MapSwitch — development research
 
 Target: BMW E36 M43B16, Bosch 0 261 203 276, external software 1267357914
-(SW914; 32 KiB). **Current milestone: 0.7, offline research only.**
+(SW914; 32 KiB). **Current milestone: 0.8, offline research only.**
 
 **DO NOT PROGRAM AN ECU WITH THIS RESEARCH.** No modified EPROM BIN is
 provided. The prototypes operate on analysis buffers, not on a vehicle.
@@ -20,6 +20,7 @@ original firmware. A physical implementation requires further validation.
 | 0.5 | [Original pre-start TPS path and qualified-frame guard](V0.5_PRESTART_SIGNAL_GUARD.md) | [Stock fragment evidence](prestart-audit-v05.json), [frame guard tests](frame-guard-results-v05.json) |
 | 0.6 | [Compact menu and stock state lifetime](V0.6_COMPACT_MENU_AND_LIFETIME.md) | [Compact core tests](menu-results-v06.json), [startup/lifetime audit](lifetime-audit-v06.json) |
 | 0.7 | [Powered-session provenance and retention](V0.7_POWER_SESSION_RETENTION.md) | [XDATA/marker audit](retention-audit-v07.json), [host lifetime contract tests](session-contract-results-v07.json) |
+| 0.8 | [Stock ADS capture preparation and RC36 coordination](V0.8_ADS_CAPTURE_AND_RC36.md) | [Synthetic analyzer tests](ads-analysis-test-results-v08.json), [RC36 interval audit](rc36-compatibility-v08.json) |
 | Next | [Hardware boundaries and integration gates](FIRMWARE_BOUNDARIES.md) | Pending bench evidence |
 
 The original ECU ROM/EPROM files have not been modified. All experiments
@@ -66,6 +67,8 @@ python audit_lifetime_v06.py
 python audit_retention_v07.py
 python test_session_contract_v07.py
 ```
+
+The v0.8 Node.js 18+ capture utilities run separately: `node test_ads_v08.js`, `node audit_rc36_v08.js`, and `node analyze_ads_v08.js session.csv --trace session.csv.raw/ifh.trc`.
 
 The loader uses the original BINs in `../../firmware/sw914/` when run
 in the repository, or accepts the same two verified files beside the

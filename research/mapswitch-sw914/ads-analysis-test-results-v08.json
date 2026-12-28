@@ -1,0 +1,6 @@
+{
+  "scope": "synthetic CSV/XSEND fixtures, not a physical capture",
+  "test_cases": 50,
+  "all_passed": true,
+  "physical_validation": false
+}
