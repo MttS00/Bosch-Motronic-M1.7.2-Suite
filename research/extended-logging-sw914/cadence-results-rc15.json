@@ -1,0 +1,103 @@
+{
+  "scope": "stock static CFG and seeded logical Timer 1 ISR; not measured cadence",
+  "wakeIncoming": [
+    178,
+    32925
+  ],
+  "alternateCaller": [
+    26134
+  ],
+  "timerVector": [
+    "001B 02 20 50  JMP 2050",
+    "2050 D5 16 02  DJNZ 16, 2055",
+    "2053 05 16     INC 16",
+    "2055 02 26 24  JMP 2624"
+  ],
+  "gatedCaller": [
+    "007E C2 C2     CLR bit C2",
+    "0080 30 2D 4B  JNB bit 2D, 00CE",
+    "0083 C2 2D     CLR bit 2D",
+    "00AF 12 22 20  CALL 2220",
+    "00B2 12 1C 9E  CALL 1C9E",
+    "00B5 12 1B 32  CALL 1B32",
+    "00B8 12 22 23  CALL 2223"
+  ],
+  "alternateCallerListing": [
+    "6613 12 8A D7  CALL 8AD7",
+    "6616 12 80 9D  CALL 809D",
+    "6619 12 80 A3  CALL 80A3",
+    "661C 12 81 05  CALL 8105",
+    "661F 12 72 52  CALL 7252",
+    "6622 02 65 E8  JMP 65E8"
+  ],
+  "timerProducer": [
+    "2624 D2 AE     SETB bit AE",
+    "2626 D2 BE     SETB bit BE",
+    "2628 D5 68 03  DJNZ 68, 262E",
+    "262B 02 26 0B  JMP 260B",
+    "262E 10 2F 2A  JBC bit 2F, 265B",
+    "2631 20 18 02  JB bit 18, 2636",
+    "2634 D2 97     SETB bit 97",
+    "2636 20 30 11  JB bit 30, 264A",
+    "2639 85 66 8D  MOV 8D,66",
+    "263C 85 67 8B  MOV 8B,67",
+    "263F 85 64 69  MOV 69,64",
+    "2642 85 65 6A  MOV 6A,65",
+    "2645 D2 2D     SETB bit 2D",
+    "2647 D2 2F     SETB bit 2F",
+    "2649 32        RETI",
+    "264A 85 03 8D  MOV TH1,03h",
+    "264D 85 07 8B  MOV TL1,07h",
+    "2650 85 01 69  MOV 69h,01h",
+    "2653 85 00 6A  MOV 6Ah,00h",
+    "2656 D2 2D     SETB bit 2D",
+    "2658 D2 2F     SETB bit 2F",
+    "265A 32        RETI",
+    "265B 20 18 02  JB bit 18, 2660",
+    "265E C2 97     CLR bit 97",
+    "2660 85 69 8D  MOV 8D,69",
+    "2663 85 6A 8B  MOV 8B,6A",
+    "2666 10 3F 34  JBC bit 3F, 269D"
+  ],
+  "directReloadOperandNote": "opcode 85 is MOV direct,direct. On the update-in-progress branch, source RAM 03h/07h and 01h/00h are copied, not immediate constants.",
+  "reloadProducer": [
+    "6CC9 74 27     MOV A,#27",
+    "6CCB F9        MOV R1,A",
+    "6CCC FC        MOV R4,A",
+    "6CCD 74 10     MOV A,#10",
+    "6CCF FB        MOV R3,A",
+    "6CD0 12 05 62  CALL 0562",
+    "6CD3 EE        MOV A,R6",
+    "6CD4 F4        CPL A",
+    "6CD5 F8        MOV R0,A",
+    "6CD6 EF        MOV A,R7",
+    "6CD7 F4        CPL A",
+    "6CD8 F9        MOV R1,A",
+    "6CD9 D3        SETB C",
+    "6CDA EE        MOV A,R6",
+    "6CDB 9B        SUBB A,R3",
+    "6CDC CF        XCH A,R7",
+    "6CDD 9C        SUBB A,R4",
+    "6CDE FB        MOV R3,A",
+    "6CDF D2 30     SETB bit 30",
+    "6CE1 8F 67     MOV 67,R7",
+    "6CE3 8B 66     MOV 66,R3",
+    "6CE5 88 65     MOV 65,R0",
+    "6CE7 89 64     MOV 64,R1",
+    "6CE9 C2 30     CLR bit 30"
+  ],
+  "timerModeWrites": [
+    "60D9 75 89 11  MOV 89,#11",
+    "63CA 75 89 11  MOV 89,#11"
+  ],
+  "cases": 64,
+  "irqCalls": 448,
+  "coalesced": 64,
+  "limitations": [
+    "alternate call path has no adjacent 2D wait",
+    "one-bit producer latch can coalesce events without counting them",
+    "timer reload arithmetic depends on earlier state; oscillator, clock divider and execution latency are not established",
+    "seeded ISR forces monitor skip; no whole ECU timing or physical sample period claim"
+  ],
+  "physical_cadence_verified": false
+}
