@@ -46,4 +46,6 @@ Set the FTDI latency timer to 1 ms (Device Manager, COM port, advanced settings)
 
 After every dropped connection the last 300 bytes exchanged, the driver line errors and the error message are appended to a `.trace.txt` file next to the CSV. Nothing is written while the link is healthy.
 
+A local echo that differs from the byte sent does not close the session; the ECU complement and block counter decide. The number of tolerated echoes is printed at the end.
+
 The CSV holds raw bytes (`ram_XX`) and columns ending in `_prg`, converted with the DME13_4 job file formulas. Those conversions are [not verified on the vehicle](../../../docs/ads-interface/PRG_DIAGNOSTIC_CONVERSIONS.md); `rpm_prg` covers only up to 2550 rpm. Ranges are read one after another, so a row is not an atomic snapshot.

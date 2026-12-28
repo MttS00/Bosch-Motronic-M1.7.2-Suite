@@ -9,6 +9,7 @@
 - First car sessions: stock firmware answered the logger through the K+DCAN cable and the original ADS adapter. All samples were taken without evidence of a running engine.
 - A session opened with the engine stopped dropped at engine start. The logger now saves the last exchanged bytes to a `.trace.txt` file after every drop.
 - First data with the engine running through the stock protocol; sessions are still short and drop repeatedly. Battery scaling from the job file is wrong on this car.
+- Logger tolerates disturbed local echoes, which caused six of nine session drops in the second running-engine run; tested in emulation only.
 
 ## 2026-12-28 — SW914 Extended Logging 1.0 RC34 offline qualification
 

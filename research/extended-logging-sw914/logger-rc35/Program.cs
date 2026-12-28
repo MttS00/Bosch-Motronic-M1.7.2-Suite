@@ -185,11 +185,13 @@ internal static class Program
             int samples = 0;
             int failures = 0;
             int session = 0;
+            int echoMismatches = 0;
             while (!Finished(options, samples))
             {
+                DiagnosticSession diagnostic = null;
                 try
                 {
-                    DiagnosticSession diagnostic = new DiagnosticSession(trace, options.Echo);
+                    diagnostic = new DiagnosticSession(trace, options.Echo);
                     List<byte[]> identification = diagnostic.Connect();
                     session++;
                     console.WriteLine("Sessione " + session + " attiva (" + identification.Count + " blocchi di identificazione).");
@@ -236,8 +238,13 @@ internal static class Program
                     trace.Save("Errore della porta dopo " + samples + " campioni: " + e.Message);
                     throw;
                 }
+                finally
+                {
+                    if (diagnostic != null) echoMismatches += diagnostic.EchoMismatches;
+                }
             }
             console.WriteLine("Salvati " + samples + " campioni in " + path);
+            console.WriteLine("Echi disturbati tollerati: " + echoMismatches + ".");
             return 0;
         }
     }

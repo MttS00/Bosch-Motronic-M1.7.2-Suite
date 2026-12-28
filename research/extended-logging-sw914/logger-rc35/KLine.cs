@@ -338,10 +338,15 @@ internal sealed class DiagnosticSession
         return block;
     }
 
+    /// <summary>Numero di echi arrivati diversi dal byte inviato e tollerati.</summary>
+    public int EchoMismatches { get; private set; }
+
     private void Write(byte value)
     {
         link.WriteByte(value);
-        if (echo && Read("eco locale") != value) throw new DiagnosticException("Eco locale diverso dal byte inviato.");
+        // Un disturbo può alterare solo ciò che rilegge il cavo: decide la risposta della centralina,
+        // che conferma ogni byte con il complemento e ogni blocco con il contatore.
+        if (echo && Read("eco locale") != value) EchoMismatches++;
     }
 
     private int Read(string what)
