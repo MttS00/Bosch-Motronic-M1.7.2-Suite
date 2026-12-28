@@ -18,9 +18,9 @@ const ramValue = address => (address * 3 + 7) & 255;
 
 // dropAfterBytes simula una perdita di sessione: chiusura diagnostica stock (0B5B) durante la lettura.
 // corruptEchoEvery altera l'eco riletto dal cavo, senza toccare il byte ricevuto dalla centralina.
-async function scenario({ samples, dropAfterBytes = 0, corruptEchoEvery = 0, ranges = [] }) {
+async function scenario({ samples, dropAfterBytes = 0, corruptEchoEvery = 0, ranges = [], profile }) {
   const output = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'sw914-rc35-')), 'log.csv');
-  const args = ['pipe', '--samples', String(samples), '--out', output, ...ranges.flatMap(r => ['--read', r])];
+  const args = ['pipe', '--samples', String(samples), '--out', output, ...ranges.flatMap(r => ['--read', r]), ...(profile ? ['--profile', profile] : [])];
   const child = spawn(executable, args, { stdio: ['pipe', 'pipe', 'pipe'] });
   let diagnostics = '';
   child.stderr.on('data', d => { diagnostics += d; });
@@ -39,6 +39,9 @@ async function scenario({ samples, dropAfterBytes = 0, corruptEchoEvery = 0, ran
       bench = new M.WakeBench(stock);
       assert.equal(M.sendSlowWake(bench), 1);
       for (let a = 0x36; a <= 0x5f; a++) if (a !== 0x3b) bench.cpu.iram[a] = ramValue(a);
+      // Pagina 3 della RAM esterna: non usata dalla comunicazione, serve a verificare gli indirizzi 05xx.
+      for (let a = 0; a < 0x100; a++) bench.cpu.xdata[0x300 + a] = (a * 5 + 1) & 255;
+      for (const a of [0x01, 0x07, 0x11, 0x48, 0x62]) bench.cpu.xdata[a] = (a + 100) & 255;
       backend = M.createBackend(bench);
       wakes++;
       child.stdin.write('OK\n');
@@ -67,12 +70,19 @@ async function scenario({ samples, dropAfterBytes = 0, corruptEchoEvery = 0, ran
   fs.rmSync(path.dirname(output), { recursive: true, force: true });
   const header = rows.shift();
   assert.equal(rows.length, samples);
+  for (const row of rows) header.forEach((name, i) => {
+    const external = /^ram_(02|05)([0-9A-F]{2})$/.exec(name);
+    if (!external) return;
+    const offset = parseInt(external[2], 16);
+    if (external[1] === '05') assert.equal(Number(row[i]), (offset * 5 + 1) & 255, name);
+    else if ([0x01, 0x07, 0x11, 0x48, 0x62].includes(offset)) assert.equal(Number(row[i]), offset + 100, name);
+  });
   for (const row of rows) {
     header.forEach((name, i) => {
       const match = /^ram_([0-9A-F]{2})$/.exec(name);
       if (!match) return;
       const address = parseInt(match[1], 16);
-      if (address !== 0x3b) assert.equal(Number(row[i]), ramValue(address), name);
+      if (address >= 0x36 && address <= 0x5f && address !== 0x3b) assert.equal(Number(row[i]), ramValue(address), name);
     });
   }
   return { wakes, samples: rows.length, bytesWritten: written, columns: header.length, trace, corrupted, diagnostics, sessions: [...new Set(rows.map(r => r[1]))] };
@@ -93,6 +103,9 @@ async function scenario({ samples, dropAfterBytes = 0, corruptEchoEvery = 0, ran
   // La traccia dei byte nasce solo dopo un'interruzione.
   assert.equal(normal.trace, null);
   assert.match(recovered.trace, /Collegamento interrotto[\s\S]*TX [0-9A-F]{2}[\s\S]*RX /);
-  for (const result of [normal, widest, recovered, noisy]) { delete result.trace; delete result.diagnostics; }
-  console.log(JSON.stringify({ normal, widest, recovered, noisy, physicalTestPerformed: false }, null, 2));
+  const complete = await scenario({ samples: 10, profile: 'complete' });
+  const dump = await scenario({ samples: 2, profile: 'dump' });
+
+  for (const result of [normal, widest, recovered, noisy, complete, dump]) { delete result.trace; delete result.diagnostics; }
+  console.log(JSON.stringify({ normal, widest, recovered, noisy, complete, dump, physicalTestPerformed: false }, null, 2));
 })();

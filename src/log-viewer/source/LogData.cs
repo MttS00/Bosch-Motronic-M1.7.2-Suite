@@ -130,7 +130,16 @@ internal sealed class LogData
         {"throttle_v_prg", new[] { "Farfalla", "V" }},
         {"lambda_v_prg", new[] { "Sonda lambda", "V" }},
         {"injection_ms_est", new[] { "Iniezione (stima)", "ms" }},
-        {"fuel_trim_pct_est", new[] { "Correzione lambda (stima)", "%" }}
+        {"fuel_trim_pct_est", new[] { "Correzione lambda (stima)", "%" }},
+        {"lmm_v_prg", new[] { "Debimetro", "V" }},
+        {"airflow_kgh_prg", new[] { "Portata d'aria", "kg/h" }},
+        {"speed_kmh_prg", new[] { "Velocità", "km/h" }},
+        {"lambda_int_prg", new[] { "Correzione lambda", "" }},
+        {"adapt_add_prg", new[] { "Adattamento additivo", "" }},
+        {"adapt_mul_prg", new[] { "Adattamento moltiplicativo", "" }},
+        {"purge_adapt_prg", new[] { "Adattamento sfiato serbatoio", "" }},
+        {"idle_air_kgh_prg", new[] { "Aria richiesta al minimo", "kg/h" }},
+        {"mark", new[] { "Passo di prova", "" }}
     };
 
     private static bool IsKLine(string path)

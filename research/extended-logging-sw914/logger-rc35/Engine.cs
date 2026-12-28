@@ -8,7 +8,8 @@ using System.Text;
 
 internal sealed class ReadRange
 {
-    public byte Address;
+    /// <summary>Byte alto: 00 RAM interna, 02 RAM esterna pagina 0, 05 pagina 3.</summary>
+    public int Address;
     public int Count;
 }
 
@@ -16,7 +17,7 @@ internal sealed class ReadRange
 internal sealed class Channel
 {
     public string Name;
-    public byte Address;
+    public int Address;
     public double Factor;
     public double Offset;
     /// <summary>Byte basso all'indirizzo successivo (valore a 16 bit).</summary>
@@ -24,7 +25,7 @@ internal sealed class Channel
     /// <summary>Valore memorizzato complementato dal firmware.</summary>
     public bool Inverted;
 
-    public Channel(string name, byte address, double factor, double offset)
+    public Channel(string name, int address, double factor, double offset)
     {
         Name = name;
         Address = address;
@@ -59,16 +60,24 @@ internal sealed class LogEngine
         new Channel("battery_v", 0x36, 0.0678, 0.0),
         // Byte 3B = giri/40, misurato pari a un quarto di 3C: copre anche i regimi oltre 2550 giri.
         new Channel("rpm_wide", 0x3B, 40.0, 0.0),
-        // Indirizzi ricavati dall'analisi del firmware, scale da verificare sulla vettura.
+        // Indirizzi ricavati dal firmware e dalla tabella della PRG DME13_4, da verificare sulla vettura.
         new Channel("throttle_v_prg", 0x39, 0.0196, 0.0),
         new Channel("lambda_v_prg", 0x3A, 0.00488, 0.0),
+        new Channel("lmm_v_prg", 0x43, 0.0194, 0.0),
         // 5B:5C è il complemento del ritardo programmato sul comparatore, in passi da 2 us.
         new Channel("injection_ms_est", 0x5B, 0.002, 0.0) { Word = true, Inverted = true },
-        // Parola di correzione carburante 08:09, neutra a 128 nel byte alto.
-        new Channel("fuel_trim_pct_est", 0x08, 100.0 / 32768.0, -100.0) { Word = true }
+        new Channel("airflow_kgh_prg", 0x00B3, 0.2, 0.0),
+        new Channel("speed_kmh_prg", 0x00A4, 1.102, 0.0),
+        new Channel("lambda_int_prg", 0x0211, 1.0, 0.0),
+        new Channel("adapt_add_prg", 0x0207, 1.0, 0.0),
+        new Channel("adapt_mul_prg", 0x0201, 1.0, 0.0),
+        new Channel("purge_adapt_prg", 0x0262, 1.0, 0.0),
+        new Channel("idle_air_kgh_prg", 0x0248, 0.2, 0.0)
     };
 
     private volatile bool stopRequested;
+    /// <summary>Numero del passo di prova corrente, scritto in ogni riga.</summary>
+    public volatile int Marker = 0;
 
     public Action<string> Message = delegate { };
     public Action SessionStarted;
@@ -126,13 +135,13 @@ internal sealed class LogEngine
                 case "--samples": options.Samples = int.Parse(Value(args, ref i), CultureInfo.InvariantCulture); break;
                 case "--retries": options.Retries = int.Parse(Value(args, ref i), CultureInfo.InvariantCulture); break;
                 case "--read": options.Ranges.Add(ParseRange(Value(args, ref i))); break;
+                case "--profile": AddProfile(options.Ranges, Value(args, ref i)); break;
                 default: throw new ArgumentException("opzione sconosciuta " + args[i]);
             }
         }
         if (options.Ranges.Count == 0)
         {
-            options.Ranges.Add(new ReadRange { Address = 0x36, Count = 11 });
-            options.Ranges.Add(new ReadRange { Address = 0x50, Count = 1 });
+            AddProfile(options.Ranges, "fast");
         }
         return options;
     }
@@ -143,14 +152,33 @@ internal sealed class LogEngine
         return args[index];
     }
 
+    /// <summary>Aggiunge gli intervalli di un profilo: fast, complete oppure dump.</summary>
+    public static void AddProfile(List<ReadRange> ranges, string profile)
+    {
+        string[] items;
+        if (profile == "fast") items = new[] { "36:14" };
+        else if (profile == "complete")
+            items = new[] { "36:14", "50:1", "5B:2", "A4:1", "B3:1", "0201:7", "0211:1", "0248:1", "0262:1" };
+        else if (profile == "dump")
+        {
+            // Tutta la RAM interna più le pagine 0 e 3 di quella esterna, per riconoscere nuovi segnali.
+            foreach (int page in new[] { 0x0000, 0x0200, 0x0500 })
+                for (int start = 0; start < 0x100; start += DiagnosticSession.MaximumReadCount)
+                    ranges.Add(new ReadRange { Address = page + start, Count = DiagnosticSession.MaximumReadCount });
+            return;
+        }
+        else throw new ArgumentException("profilo sconosciuto " + profile);
+        foreach (string item in items) ranges.Add(ParseRange(item));
+    }
+
     private static ReadRange ParseRange(string text)
     {
         string[] parts = text.Split(':');
-        if (parts.Length != 2) throw new ArgumentException("formato atteso AA:NN, indirizzo esadecimale e numero di byte");
+        if (parts.Length != 2) throw new ArgumentException("formato atteso AAAA:NN, indirizzo esadecimale e numero di byte");
         ReadRange range = new ReadRange();
-        range.Address = byte.Parse(parts[0], NumberStyles.HexNumber, CultureInfo.InvariantCulture);
+        range.Address = int.Parse(parts[0], NumberStyles.HexNumber, CultureInfo.InvariantCulture);
         range.Count = int.Parse(parts[1], CultureInfo.InvariantCulture);
-        if (range.Count < 1 || range.Count > DiagnosticSession.MaximumReadCount || range.Address + range.Count > 0x100)
+        if (!DiagnosticSession.IsReadable(range.Address, range.Count))
             throw new ArgumentException("intervallo RAM non valido: " + text);
         return range;
     }
@@ -192,7 +220,7 @@ internal sealed class LogEngine
                                 raw.Append(',').Append(data[i].ToString(CultureInfo.InvariantCulture));
                             }
                         }
-                        csv.WriteLine(Row(clock.ElapsedMilliseconds, session, raw.ToString(), values));
+                        csv.WriteLine(Row(clock.ElapsedMilliseconds, session, raw.ToString(), values) + "," + Marker.ToString(CultureInfo.InvariantCulture));
                         csv.Flush();
                         samples++;
                         failures = 0;
@@ -244,10 +272,12 @@ internal sealed class LogEngine
             for (int i = 0; i < range.Count; i++)
             {
                 if (!addresses.Add(range.Address + i)) throw new ArgumentException("intervalli RAM sovrapposti");
-                header.Append(",ram_").Append((range.Address + i).ToString("X2", CultureInfo.InvariantCulture));
+                int address = range.Address + i;
+                header.Append(",ram_").Append(address.ToString(address < 0x100 ? "X2" : "X4", CultureInfo.InvariantCulture));
             }
         }
         foreach (Channel channel in Channels) header.Append(',').Append(channel.Name);
+        header.Append(",mark");
         return header.ToString();
     }
 

@@ -17,17 +17,20 @@ internal sealed class MainForm : Form
         new[] { "battery_v", "Batteria", "0.0", "V" },
         new[] { "coolant_c_prg", "Acqua *", "0", "°C" },
         new[] { "intake_c_prg", "Aria aspirata *", "0", "°C" },
-        new[] { "load_ms_prg", "Carico *", "0.00", "ms" },
-        new[] { "ignition_deg_prg", "Anticipo *", "0.0", "°" },
         new[] { "throttle_v_prg", "Farfalla *", "0.00", "V" },
+        new[] { "lmm_v_prg", "Debimetro *", "0.00", "V" },
+        new[] { "load_ms_prg", "Carico *", "0.00", "ms" },
+        new[] { "injection_ms_est", "Iniezione (stima) *", "0.00", "ms" },
+        new[] { "ignition_deg_prg", "Anticipo *", "0.0", "°" },
         new[] { "lambda_v_prg", "Sonda lambda *", "0.00", "V" },
-        new[] { "injection_ms_est", "Iniezione (stima) *", "0.00", "ms" }
+        new[] { "lambda_int_prg", "Correzione lambda *", "0", "" },
+        new[] { "speed_kmh_prg", "Velocità *", "0", "km/h" }
     };
 
     private readonly ComboBox cableList = new ComboBox();
     private readonly ComboBox portList = new ComboBox();
-    private readonly CheckBox ignitionBox = new CheckBox();
-    private readonly CheckBox fuelBox = new CheckBox();
+    private readonly ComboBox profileList = new ComboBox();
+    private readonly Button markButton = new Button();
     private readonly Button startButton = new Button();
     private readonly Button stopButton = new Button();
     private readonly Button folderButton = new Button();
@@ -58,10 +61,10 @@ internal sealed class MainForm : Form
         portList.DropDownStyle = ComboBoxStyle.DropDownList;
         AddControl(portList, 188, 13, 80, 24);
         portList.DropDown += delegate { RefreshPorts(); };
-        ignitionBox.Text = "Anticipo";
-        AddControl(ignitionBox, 280, 5, 116, 20);
-        fuelBox.Text = "Iniezione";
-        AddControl(fuelBox, 280, 25, 116, 20);
+        profileList.DropDownStyle = ComboBoxStyle.DropDownList;
+        profileList.Items.AddRange(new object[] { "Veloce", "Completo", "Tutta la RAM" });
+        profileList.SelectedIndex = 1;
+        AddControl(profileList, 278, 13, 110, 24);
         startButton.Text = "Avvia";
         AddControl(startButton, 400, 11, 100, 30);
         startButton.Click += delegate { StartLogging(); };
@@ -77,18 +80,27 @@ internal sealed class MainForm : Form
 
         for (int i = 0; i < Gauges.Length; i++)
         {
-            int x = 12 + (i % 3) * 200;
-            int y = 100 + (i / 3) * 84;
+            int x = 12 + (i % 4) * 150;
+            int y = 100 + (i / 4) * 84;
             Panel panel = new Panel { BorderStyle = BorderStyle.FixedSingle };
-            AddControl(panel, x, y, 196, 78);
-            panel.Controls.Add(new Label { Text = Gauges[i][1], Location = new Point(8, 6), AutoSize = true });
-            Label value = new Label { Text = "–", Location = new Point(4, 26), Size = new Size(186, 46),
-                Font = new Font("Segoe UI", 22f), TextAlign = ContentAlignment.MiddleCenter };
+            AddControl(panel, x, y, 146, 78);
+            panel.Controls.Add(new Label { Text = Gauges[i][1], Location = new Point(6, 6), AutoSize = true });
+            Label value = new Label { Text = "–", Location = new Point(2, 26), Size = new Size(140, 46),
+                Font = new Font("Segoe UI", 18f), TextAlign = ContentAlignment.MiddleCenter };
             panel.Controls.Add(value);
             gaugeValues[Gauges[i][0]] = value;
         }
 
-        AddControl(new Label { Text = "* formula non ancora verificata sulla vettura", AutoSize = true, ForeColor = Color.DimGray }, 12, 354, 0, 0);
+        AddControl(new Label { Text = "* non ancora verificato sulla vettura", AutoSize = true, ForeColor = Color.DimGray }, 12, 354, 0, 0);
+        markButton.Text = "Segna passo";
+        markButton.Enabled = false;
+        markButton.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+        AddControl(markButton, 448, 540, 160, 28);
+        markButton.Click += delegate
+        {
+            engine.Marker++;
+            AddMessage(DateTime.Now.ToString("HH:mm:ss", CultureInfo.InvariantCulture) + " passo " + engine.Marker);
+        };
         counters.Anchor = AnchorStyles.Top | AnchorStyles.Right;
         counters.TextAlign = ContentAlignment.TopRight;
         AddControl(counters, 308, 354, 300, 20);
@@ -146,7 +158,7 @@ internal sealed class MainForm : Form
 
     private void ShowCableHint()
     {
-        ignitionBox.Enabled = fuelBox.Enabled = !AdsSelected;
+        profileList.Enabled = !AdsSelected;
         SetStatus(AdsSelected
             ? "ADS: premendo Avvia si apre il logger EDIABAS. Scegli la porta seriale dell'interfaccia."
             : "Collega l'adattatore, accendi il quadro (motore spento) e premi Avvia.", Color.Black);
@@ -206,13 +218,8 @@ internal sealed class MainForm : Form
                 return;
             }
             options = new Options { Command = "log", PortName = port, Retries = 1000 };
-            options.Ranges.Add(new ReadRange { Address = 0x36, Count = 11 });
-            if (ignitionBox.Checked) options.Ranges.Add(new ReadRange { Address = 0x50, Count = 1 });
-            if (fuelBox.Checked)
-            {
-                options.Ranges.Add(new ReadRange { Address = 0x5B, Count = 2 });
-                options.Ranges.Add(new ReadRange { Address = 0x08, Count = 2 });
-            }
+            string[] profiles = { "fast", "complete", "dump" };
+            LogEngine.AddProfile(options.Ranges, profiles[profileList.SelectedIndex]);
             try
             {
                 Directory.CreateDirectory(LogDirectory());
@@ -249,7 +256,8 @@ internal sealed class MainForm : Form
         stopButton.Enabled = true;
         cableList.Enabled = false;
         portList.Enabled = false;
-        ignitionBox.Enabled = fuelBox.Enabled = false;
+        profileList.Enabled = false;
+        markButton.Enabled = true;
         SetStatus("Collegamento in corso: motore spento e selettore in posizione 2…", Color.Black);
         LogEngine current = engine;
         worker = new Thread(delegate() { Work(current, options); });
@@ -293,7 +301,8 @@ internal sealed class MainForm : Form
         stopButton.Enabled = false;
         cableList.Enabled = true;
         portList.Enabled = true;
-        ignitionBox.Enabled = fuelBox.Enabled = true;
+        profileList.Enabled = true;
+        markButton.Enabled = false;
         if (error != null) SetStatus("Errore sulla porta: " + error, Color.Firebrick);
         else if (result != 0) SetStatus("Collegamento non riuscito: controlla quadro, motore spento e selettore.", Color.Firebrick);
         else SetStatus("Registrazione terminata. I file sono nella cartella dei log.", Color.Black);

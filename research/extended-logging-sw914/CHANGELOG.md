@@ -1,5 +1,10 @@
 # Changelog
 
+## Signal table and logger profiles (2026-12-28)
+
+- The stock read service also reaches external RAM; the BMW test file's signal table gives idle air, lambda integrator, adaptations, air mass and speed addresses.
+- Logger profiles (fast, complete, full RAM), test step marker, and a [car test sheet](PROVE_IN_AUTO.md) (Italian). Emulated only.
+
 ## Live signals (2026-12-28)
 
 - Throttle, oxygen sensor, injection time and fuel trim addresses identified from the firmware and added to the logger and viewer; [evidence and car checks](SW914_LIVE_SIGNALS.md). Not yet verified on the car.

@@ -2,8 +2,8 @@
   "normal": {
     "wakes": 1,
     "samples": 100,
-    "bytesWritten": 4672,
-    "columns": 25,
+    "bytesWritten": 3172,
+    "columns": 35,
     "corrupted": 0,
     "sessions": [
       "1"
@@ -13,7 +13,7 @@
     "wakes": 1,
     "samples": 20,
     "bytesWritten": 1392,
-    "columns": 45,
+    "columns": 53,
     "corrupted": 0,
     "sessions": [
       "1"
@@ -22,8 +22,8 @@
   "recovered": {
     "wakes": 2,
     "samples": 20,
-    "bytesWritten": 1070,
-    "columns": 25,
+    "bytesWritten": 782,
+    "columns": 35,
     "corrupted": 0,
     "sessions": [
       "1",
@@ -33,9 +33,29 @@
   "noisy": {
     "wakes": 1,
     "samples": 40,
-    "bytesWritten": 1912,
-    "columns": 25,
-    "corrupted": 51,
+    "bytesWritten": 1312,
+    "columns": 35,
+    "corrupted": 35,
+    "sessions": [
+      "1"
+    ]
+  },
+  "complete": {
+    "wakes": 1,
+    "samples": 10,
+    "bytesWritten": 1892,
+    "columns": 50,
+    "corrupted": 0,
+    "sessions": [
+      "1"
+    ]
+  },
+  "dump": {
+    "wakes": 1,
+    "samples": 2,
+    "bytesWritten": 3240,
+    "columns": 789,
+    "corrupted": 0,
     "sessions": [
       "1"
     ]

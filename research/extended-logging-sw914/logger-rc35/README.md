@@ -9,9 +9,9 @@ Read-only logger for the **unmodified** SW914 diagnostic protocol. First car ses
 - **K+DCAN**: reads the ECU itself, with the same engine as the command line (`Engine.cs`). Checked against the emulated firmware; not yet used on the car.
 - **ADS**: writes the chosen port to `ADS-Port.txt` and starts the existing [EDIABAS logger](../../../src/logger/README.md). The first time it asks for its `Start-Logger.cmd`. That logger still needs its own `Api32.dll` and `DME13_4.prg`. Direct reading over ADS is not implemented.
 
-## Extra signals
+## Profiles
 
-`throttle_v_prg` and `lambda_v_prg` come with the default block. Tick **Iniezione** (or add `--read 5B:2 --read 08:2`) for injection time and fuel trim; the rate drops. See [live signals](../SW914_LIVE_SIGNALS.md).
+`--profile fast|complete|dump`, or the list in the window. See [live signals](../SW914_LIVE_SIGNALS.md) and the [car test sheet](../PROVE_IN_AUTO.md). **Segna passo** writes a step number in the `mark` column.
 
 ## Build
 

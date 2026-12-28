@@ -283,11 +283,22 @@ internal sealed class DiagnosticSession
         }
     }
 
-    public byte[] ReadRam(byte address, int count)
+    /// <summary>
+    /// Sola RAM: byte alto 00 (interna), 02 e 05 (esterna, pagine 0 e 3).
+    /// Gli altri valori raggiungono porte o periferiche e sono esclusi.
+    /// </summary>
+    public static bool IsReadable(int address, int count)
     {
-        if (count < 1 || count > MaximumReadCount || address + count > 0x100)
+        int page = address >> 8;
+        return (page == 0x00 || page == 0x02 || page == 0x05) &&
+            count >= 1 && count <= MaximumReadCount && (address & 0xFF) + count <= 0x100;
+    }
+
+    public byte[] ReadRam(int address, int count)
+    {
+        if (!IsReadable(address, count))
             throw new ArgumentOutOfRangeException("count", "Intervallo RAM non valido.");
-        SendBlock(ReadRamTitle, new byte[] { (byte)count, 0x00, address });
+        SendBlock(ReadRamTitle, new byte[] { (byte)count, (byte)(address >> 8), (byte)address });
         byte[] reply = ReceiveBlock();
         if (reply[2] != RamReplyTitle || reply.Length != count + 4)
             throw new DiagnosticException("Risposta di lettura RAM non valida.");
