@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-28 — SW914 Extended Logging 1.0 RC26 offline qualification
+
+- Added conditional call-aware DPTR summaries: 79 preserving targets, 65 balanced but clobbering and 93 unresolved. Bounded MOVC sites increased from 61 to 83 of 487, without observed candidate overlap. The 457-byte region remains unallocated.
+- Tested the original raw-state comparator on all 65,536 pairs and modeled 2,064 selected nonzero arithmetic interval seeds. Demonstrated raw-zero outputs and a related threshold flag that is not an independent engine-off witness.
+- No new firmware, hardware access or vehicle-use authorization. RC15 image and injector correction unchanged.
+
 ## 2026-12-28 — SW914 Extended Logging 1.0 RC16–RC25 offline qualification
 
 - Added documentation for all ten milestones, from stock timing and shared event-latch analysis through the virtual preflight, without publishing private EPROM images.
