@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-28 — SW914 Extended Logging 1.0 RC29 offline qualification
+
+- Verified the original countdown helper in 327,680 one-step cases and 64 full sequences. The natural sync-only model writes at scheduler calls 20, 22 and 23, without measured time or wire completion evidence.
+- 414 RX/TX flag scenarios across two models identified an additional SBUF write under early RI injection. Separate all-byte sweeps verified the conditional cache-value output in 2,048 cases; an offline cleanup-interception experiment suppressed it in the same 2,048 seeded cases.
+- The interception is not a proposed deployed patch; legitimate echo, actual UART behavior, runtime state and physical ownership remain unresolved. RC15 image and injector correction unchanged.
+
 ## 2026-12-28 — SW914 Extended Logging 1.0 RC28 offline qualification
 
 - Distinguished the three natural SBUF output paths: AC after the scheduler is 0, 0, 1 respectively; not physical TX-idle evidence.
