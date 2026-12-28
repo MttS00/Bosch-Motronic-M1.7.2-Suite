@@ -1,6 +1,6 @@
 # SW914 Extended Logging — development research
 
-**Milestone 1.0 RC13: isolated sync-only candidate with deferred diagnostic initialization; private offline qualification; physical release gates remain locked.**
+**Milestone 1.0 RC15: isolated sync-only candidate with bounded sampling, observed UART-gap cancellation and stock cadence evidence; private offline qualification; physical release gates remain locked.**
 Target: Bosch 0 261 203 276 / BMW M43B16 / SW 1267357914 (SW914).
 The objective is fast, read-only logging without breaking stock diagnostics,
 eventually usable from a laptop or mobile logger using the existing K+DCAN
@@ -38,6 +38,8 @@ The verified 8 KiB internal ROM is an immutable reference. V0.6 introduces no ne
 | 1.0 RC11 | Strict sampled-pattern decoder; private offline candidate verified, no public programming image | [RC11 qualification and limitations](V1.0_RC11_QUALIFICATION.md), [results](wake-audit-results-rc11.json), [file verifier](verify_rc11_offline.js) |
 | 1.0 RC12 | Sync-only probe candidate; private 32 KiB image checked offline; hardware gates open | [RC12 qualification](V1.0_RC12_QUALIFICATION.md), [results](wake-audit-results-rc12.json), [file verifier](verify_rc12_offline.js) |
 | 1.0 RC13 | Deferred diagnostic initialization; private 32 KiB candidate verified offline; hardware gates open | [RC13 qualification](V1.0_RC13_QUALIFICATION.md), [regression results](wake-audit-results-rc13.json), [deferred-init and synthetic timing results](deferred-results-rc13.json), [file verifier](verify_rc13_offline.js) |
+| 1.0 RC14 | Bounded synthetic sampling envelope and counter guards; hardware gates open | [RC14 qualification](V1.0_RC14_QUALIFICATION.md), [regression](wake-audit-results-rc14.json), [timing](deferred-results-rc14.json), [bounds](bounds-results-rc14.json), [verifier](verify_rc14_offline.js) |
+| 1.0 RC15 | Observed UART gap cancellation and original cadence evidence; hardware gates open | [RC15 qualification](V1.0_RC15_QUALIFICATION.md), [regression](wake-audit-results-rc15.json), [gap tests](gap-results-rc15.json), [cadence audit](cadence-results-rc15.json), [verifier](verify_rc15_offline.js) |
 | K-Line Probe 0.1 | USB-only Windows host BREAK qualification; no ECU wake generator or live transport | [Probe README](kline-probe-v01/README.md), [offline analyzer results](kline-probe-v01/test-results.json) |
 | K-Line Probe 0.2 | USB-only absolute-deadline host profile; Windows mock tests passed; physical transport locked | [Probe 0.2 README](kline-probe-v02/README.md) |
 | 1.0 stable | Pending physical validation | Hardware tests of unmodified and experimental ECU, then vehicle validation |
@@ -71,6 +73,14 @@ node test_wake_rc11.js
 node test_wake_rc12.js
 node test_wake_rc13.js
 node test_rc13_deferred.js ../../firmware/sw914
+node test_wake_rc14.js
+node test_rc14_deferred.js ../../firmware/sw914
+node test_rc14_bounds.js ../../firmware/sw914
+node test_wake_rc15.js
+node test_rc15_deferred.js ../../firmware/sw914
+node test_rc15_bounds.js ../../firmware/sw914
+node test_rc15_gaps.js ../../firmware/sw914
+node audit_rc15_cadence.js ../../firmware/sw914
 ```
 
 The tests and audit accept an optional directory containing known original firmware files. The v0.5 builder requires an explicit bench-only invocation and a matching owner injector input; see its milestone page.
