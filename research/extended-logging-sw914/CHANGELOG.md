@@ -1,5 +1,9 @@
 # Changelog
 
+## Fast stream prototype (2026-12-28)
+
+- [Emulated prototype](SW914_FAST_STREAM.md) of a continuous signal reply sent from the serial interrupt. No BIN; stack and interrupt timing still open.
+
 ## Priority reading (2026-12-28)
 
 - The complete profile reads the fast block every sample and one slow block in rotation (about 2.7 times fewer bytes per sample in the emulated run). Not timed on the car.

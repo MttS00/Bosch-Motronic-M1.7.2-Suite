@@ -1,0 +1,11 @@
+{
+  "addedBytes": 218,
+  "hookBytes": 8,
+  "signals": 19,
+  "streams": 100,
+  "frameBytes": 21,
+  "isrStackBytes": 8,
+  "stockRequestsUnchanged": true,
+  "stockAnswerToNewTitle": "0x0A",
+  "physicalTestPerformed": false
+}
