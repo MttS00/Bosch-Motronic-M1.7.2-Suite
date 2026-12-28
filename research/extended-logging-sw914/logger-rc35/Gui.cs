@@ -18,12 +18,16 @@ internal sealed class MainForm : Form
         new[] { "coolant_c_prg", "Acqua *", "0", "°C" },
         new[] { "intake_c_prg", "Aria aspirata *", "0", "°C" },
         new[] { "load_ms_prg", "Carico *", "0.00", "ms" },
-        new[] { "ignition_deg_prg", "Anticipo *", "0.0", "°" }
+        new[] { "ignition_deg_prg", "Anticipo *", "0.0", "°" },
+        new[] { "throttle_v_prg", "Farfalla *", "0.00", "V" },
+        new[] { "lambda_v_prg", "Sonda lambda *", "0.00", "V" },
+        new[] { "injection_ms_est", "Iniezione (stima) *", "0.00", "ms" }
     };
 
     private readonly ComboBox cableList = new ComboBox();
     private readonly ComboBox portList = new ComboBox();
     private readonly CheckBox ignitionBox = new CheckBox();
+    private readonly CheckBox fuelBox = new CheckBox();
     private readonly Button startButton = new Button();
     private readonly Button stopButton = new Button();
     private readonly Button folderButton = new Button();
@@ -41,7 +45,7 @@ internal sealed class MainForm : Form
         this.automaticOptions = automaticOptions;
         Text = "SW914 K-Line Logger (sola lettura)";
         Font = new Font("Segoe UI", 9f);
-        ClientSize = new Size(620, 470);
+        ClientSize = new Size(620, 578);
         MinimumSize = Size;
 
         AddControl(new Label { Text = "Cavo:", AutoSize = true }, 12, 17, 0, 0);
@@ -54,8 +58,10 @@ internal sealed class MainForm : Form
         portList.DropDownStyle = ComboBoxStyle.DropDownList;
         AddControl(portList, 188, 13, 80, 24);
         portList.DropDown += delegate { RefreshPorts(); };
-        ignitionBox.Text = "Con anticipo";
-        AddControl(ignitionBox, 280, 14, 116, 24);
+        ignitionBox.Text = "Anticipo";
+        AddControl(ignitionBox, 280, 5, 116, 20);
+        fuelBox.Text = "Iniezione";
+        AddControl(fuelBox, 280, 25, 116, 20);
         startButton.Text = "Avvia";
         AddControl(startButton, 400, 11, 100, 30);
         startButton.Click += delegate { StartLogging(); };
@@ -82,18 +88,18 @@ internal sealed class MainForm : Form
             gaugeValues[Gauges[i][0]] = value;
         }
 
-        AddControl(new Label { Text = "* formula non ancora verificata sulla vettura", AutoSize = true, ForeColor = Color.DimGray }, 12, 270, 0, 0);
+        AddControl(new Label { Text = "* formula non ancora verificata sulla vettura", AutoSize = true, ForeColor = Color.DimGray }, 12, 354, 0, 0);
         counters.Anchor = AnchorStyles.Top | AnchorStyles.Right;
         counters.TextAlign = ContentAlignment.TopRight;
-        AddControl(counters, 308, 270, 300, 20);
+        AddControl(counters, 308, 354, 300, 20);
         messages.Multiline = true;
         messages.ReadOnly = true;
         messages.ScrollBars = ScrollBars.Vertical;
         messages.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-        AddControl(messages, 12, 294, 596, 130);
+        AddControl(messages, 12, 378, 596, 154);
         folderButton.Text = "Apri cartella dei log";
         folderButton.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
-        AddControl(folderButton, 12, 432, 160, 28);
+        AddControl(folderButton, 12, 540, 160, 28);
         folderButton.Click += delegate
         {
             Directory.CreateDirectory(LogDirectory());
@@ -140,7 +146,7 @@ internal sealed class MainForm : Form
 
     private void ShowCableHint()
     {
-        ignitionBox.Enabled = !AdsSelected;
+        ignitionBox.Enabled = fuelBox.Enabled = !AdsSelected;
         SetStatus(AdsSelected
             ? "ADS: premendo Avvia si apre il logger EDIABAS. Scegli la porta seriale dell'interfaccia."
             : "Collega l'adattatore, accendi il quadro (motore spento) e premi Avvia.", Color.Black);
@@ -202,6 +208,11 @@ internal sealed class MainForm : Form
             options = new Options { Command = "log", PortName = port, Retries = 1000 };
             options.Ranges.Add(new ReadRange { Address = 0x36, Count = 11 });
             if (ignitionBox.Checked) options.Ranges.Add(new ReadRange { Address = 0x50, Count = 1 });
+            if (fuelBox.Checked)
+            {
+                options.Ranges.Add(new ReadRange { Address = 0x5B, Count = 2 });
+                options.Ranges.Add(new ReadRange { Address = 0x08, Count = 2 });
+            }
             try
             {
                 Directory.CreateDirectory(LogDirectory());
@@ -238,7 +249,7 @@ internal sealed class MainForm : Form
         stopButton.Enabled = true;
         cableList.Enabled = false;
         portList.Enabled = false;
-        ignitionBox.Enabled = false;
+        ignitionBox.Enabled = fuelBox.Enabled = false;
         SetStatus("Collegamento in corso: motore spento e selettore in posizione 2…", Color.Black);
         LogEngine current = engine;
         worker = new Thread(delegate() { Work(current, options); });
@@ -282,7 +293,7 @@ internal sealed class MainForm : Form
         stopButton.Enabled = false;
         cableList.Enabled = true;
         portList.Enabled = true;
-        ignitionBox.Enabled = true;
+        ignitionBox.Enabled = fuelBox.Enabled = true;
         if (error != null) SetStatus("Errore sulla porta: " + error, Color.Firebrick);
         else if (result != 0) SetStatus("Collegamento non riuscito: controlla quadro, motore spento e selettore.", Color.Firebrick);
         else SetStatus("Registrazione terminata. I file sono nella cartella dei log.", Color.Black);

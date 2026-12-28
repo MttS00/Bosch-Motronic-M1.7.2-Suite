@@ -1,5 +1,9 @@
 # Changelog
 
+## Live signals (2026-12-28)
+
+- Throttle, oxygen sensor, injection time and fuel trim addresses identified from the firmware and added to the logger and viewer; [evidence and car checks](SW914_LIVE_SIGNALS.md). Not yet verified on the car.
+
 ## Logger window and viewer (2026-12-28)
 
 - `SW914-Logger.exe`: double-click version of the K-Line logger with a K+DCAN / ADS selector.

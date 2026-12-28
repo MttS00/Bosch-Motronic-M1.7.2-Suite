@@ -19,6 +19,10 @@ internal sealed class Channel
     public byte Address;
     public double Factor;
     public double Offset;
+    /// <summary>Byte basso all'indirizzo successivo (valore a 16 bit).</summary>
+    public bool Word;
+    /// <summary>Valore memorizzato complementato dal firmware.</summary>
+    public bool Inverted;
 
     public Channel(string name, byte address, double factor, double offset)
     {
@@ -54,7 +58,14 @@ internal sealed class LogEngine
         // Calibrata col multimetro sulla vettura: 14,10 V con byte 208 al minimo (un solo punto).
         new Channel("battery_v", 0x36, 0.0678, 0.0),
         // Byte 3B = giri/40, misurato pari a un quarto di 3C: copre anche i regimi oltre 2550 giri.
-        new Channel("rpm_wide", 0x3B, 40.0, 0.0)
+        new Channel("rpm_wide", 0x3B, 40.0, 0.0),
+        // Indirizzi ricavati dall'analisi del firmware, scale da verificare sulla vettura.
+        new Channel("throttle_v_prg", 0x39, 0.0196, 0.0),
+        new Channel("lambda_v_prg", 0x3A, 0.00488, 0.0),
+        // 5B:5C è il complemento del ritardo programmato sul comparatore, in passi da 2 us.
+        new Channel("injection_ms_est", 0x5B, 0.002, 0.0) { Word = true, Inverted = true },
+        // Parola di correzione carburante 08:09, neutra a 128 nel byte alto.
+        new Channel("fuel_trim_pct_est", 0x08, 100.0 / 32768.0, -100.0) { Word = true }
     };
 
     private volatile bool stopRequested;
@@ -73,16 +84,21 @@ internal sealed class LogEngine
     public static bool TryConvert(Dictionary<int, byte> values, string name, out double result)
     {
         foreach (Channel channel in Channels)
-        {
-            byte value;
-            if (channel.Name == name && values.TryGetValue(channel.Address, out value))
-            {
-                result = value * channel.Factor + channel.Offset;
-                return true;
-            }
-        }
+            if (channel.Name == name) return TryConvert(values, channel, out result);
         result = 0;
         return false;
+    }
+
+    private static bool TryConvert(Dictionary<int, byte> values, Channel channel, out double result)
+    {
+        result = 0;
+        byte high, low = 0;
+        if (!values.TryGetValue(channel.Address, out high)) return false;
+        if (channel.Word && !values.TryGetValue(channel.Address + 1, out low)) return false;
+        int raw = channel.Word ? high * 256 + low : high;
+        if (channel.Inverted) raw = (channel.Word ? 0xFFFF : 0xFF) - raw;
+        result = raw * channel.Factor + channel.Offset;
+        return true;
     }
 
     public static Options Parse(string[] args)
@@ -243,9 +259,9 @@ internal sealed class LogEngine
         foreach (Channel channel in Channels)
         {
             row.Append(',');
-            byte value;
-            if (values.TryGetValue(channel.Address, out value))
-                row.Append((value * channel.Factor + channel.Offset).ToString("0.###", CultureInfo.InvariantCulture));
+            double value;
+            if (TryConvert(values, channel, out value))
+                row.Append(value.ToString("0.###", CultureInfo.InvariantCulture));
         }
         return row.ToString();
     }

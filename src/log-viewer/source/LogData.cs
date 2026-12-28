@@ -126,7 +126,11 @@ internal sealed class LogData
         {"coolant_c_prg", new[] { "Temperatura acqua", "°C" }},
         {"intake_c_prg", new[] { "Temperatura aria aspirata", "°C" }},
         {"load_ms_prg", new[] { "Carico", "ms" }},
-        {"ignition_deg_prg", new[] { "Anticipo", "°" }}
+        {"ignition_deg_prg", new[] { "Anticipo", "°" }},
+        {"throttle_v_prg", new[] { "Farfalla", "V" }},
+        {"lambda_v_prg", new[] { "Sonda lambda", "V" }},
+        {"injection_ms_est", new[] { "Iniezione (stima)", "ms" }},
+        {"fuel_trim_pct_est", new[] { "Correzione lambda (stima)", "%" }}
     };
 
     private static bool IsKLine(string path)
@@ -155,7 +159,8 @@ internal sealed class LogData
                 {
                     signal.Label = known[0];
                     signal.Unit = known[1];
-                    signal.Unverified = header[i].EndsWith("_prg", StringComparison.Ordinal);
+                    signal.Unverified = header[i].EndsWith("_prg", StringComparison.Ordinal) ||
+                        header[i].EndsWith("_est", StringComparison.Ordinal);
                 }
                 else if (header[i].StartsWith("ram_", StringComparison.Ordinal))
                     signal.Label = "RAM " + header[i].Substring(4) + " (grezzo)";
