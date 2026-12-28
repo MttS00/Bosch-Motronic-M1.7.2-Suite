@@ -4,7 +4,8 @@
 
 - Register-bank analysis: the four unresolved copy contexts and the store at 068A are reached with bank 0 only; indirect writers are now 131 excluded / 80 unresolved (conditional).
 - Emulation shows the unmodified firmware accepts the 5-baud wake and serves RAM reads over a joined K line, provided the join is opened after the session starts; leaving it joined lets the wake decoder reset the session.
-- New read-only K-Line logger for the stock protocol, tested against the emulated firmware only. No firmware image; no physical test.
+- New read-only K-Line logger for the stock protocol, tested against the emulated firmware only. No firmware image.
+- Cable bench checks by the owner, car disconnected: K pull-up present, static BREAK passes, 256/256 bytes echoed at 9600 baud. No ECU test.
 
 ## 2026-12-28 — SW914 Extended Logging 1.0 RC34 offline qualification
 
