@@ -1,6 +1,6 @@
 # SW914 Extended Logging — development research
 
-**Milestone 1.0 RC32: active-session tag lifecycle and stale-provenance negative witnesses; RC15 remains the unchanged private sync-only candidate. Physical release gates remain locked; no integrated logging firmware available.**
+**Milestone 1.0 RC33: exclusive sync-only route and active-bit ownership evidence without a persistent mode marker; RC15 remains the unchanged private sync-only candidate. Physical release gates remain locked; no integrated logging firmware available.**
 Target: Bosch 0 261 203 276 / BMW M43B16 / SW 1267357914 (SW914).
 The objective is fast, read-only logging without breaking stock diagnostics,
 eventually usable from a laptop or mobile logger using the existing K+DCAN
@@ -57,6 +57,7 @@ The verified 8 KiB internal ROM is an immutable reference. V0.6 introduces no ne
 | 1.0 RC30 | Early RX suppression, shared legacy behavior witness and 32-byte virtual external-CODE alternative; offline documentation only | [RC30 qualification](V1.0_RC30_QUALIFICATION.md) |
 | 1.0 RC31 | In-memory external CODE placement, combined regression and session provenance negative witness; offline documentation only | [RC31 qualification](V1.0_RC31_QUALIFICATION.md) |
 | 1.0 RC32 | Virtual active-session tag and lifecycle, stale-state/activation witnesses; offline documentation only | [RC32 qualification](V1.0_RC32_QUALIFICATION.md) |
+| 1.0 RC33 | Exclusive sync-only path and independent logical-input sweep; offline documentation only | [RC33 qualification](V1.0_RC33_QUALIFICATION.md) |
 | K-Line Probe 0.1 | USB-only Windows host BREAK qualification; no ECU wake generator or live transport | [Probe README](kline-probe-v01/README.md), [offline analyzer results](kline-probe-v01/test-results.json) |
 | K-Line Probe 0.2 | USB-only absolute-deadline host profile; Windows mock tests passed; physical transport locked | [Probe 0.2 README](kline-probe-v02/README.md) |
 | 1.0 stable | Pending physical validation | Hardware tests of unmodified and experimental ECU, then vehicle validation |
