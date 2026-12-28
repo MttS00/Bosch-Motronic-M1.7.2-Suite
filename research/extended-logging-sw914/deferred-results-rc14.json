@@ -1,0 +1,80 @@
+{
+  "scope": "synthetic logical samples only; no physical timing or ECU qualification",
+  "beforeLongLow": {
+    "accepted": false,
+    "hits": [
+      2891,
+      30117,
+      2907
+    ],
+    "diagWrites": [
+      272,
+      273,
+      274,
+      275,
+      276,
+      277,
+      278,
+      279
+    ],
+    "tx": [],
+    "pending": false
+  },
+  "afterLongLow": {
+    "accepted": false,
+    "hits": [],
+    "diagWrites": [],
+    "tx": [],
+    "pending": false
+  },
+  "malformed": 7,
+  "rejectedAddresses": 255,
+  "valid": {
+    "accepted": true,
+    "hits": [
+      30117,
+      2907,
+      7481
+    ],
+    "diagWrites": [
+      272,
+      273,
+      274,
+      275,
+      276,
+      277,
+      278,
+      279
+    ],
+    "tx": [],
+    "pending": false
+  },
+  "pending": {
+    "accepted": false,
+    "hits": [],
+    "diagWrites": [],
+    "tx": [],
+    "pending": true
+  },
+  "syntheticTiming": {
+    "scenarios": 4212,
+    "accepted": 4212,
+    "rejected": 0,
+    "uniqueRunLengths": 421,
+    "ideal": 10,
+    "idealAccepted": 10,
+    "assumedSampleIntervalUs": [
+      9500,
+      9750,
+      10000,
+      10250,
+      10500
+    ],
+    "independentEdgeOffsetUs": [
+      -10000,
+      0,
+      10000
+    ]
+  },
+  "vehicle_test_authorized": false
+}
