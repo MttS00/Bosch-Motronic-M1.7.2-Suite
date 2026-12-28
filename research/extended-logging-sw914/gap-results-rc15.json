@@ -1,0 +1,23 @@
+{
+  "scope": "synthetic observed AC transitions only; unobserved gaps remain open",
+  "before": {
+    "afterGap": {
+      "tag": 2,
+      "run": 50,
+      "phase": 1
+    },
+    "activated": true
+  },
+  "after": {
+    "afterGap": {
+      "tag": 1,
+      "run": 10,
+      "phase": 0
+    },
+    "activated": false
+  },
+  "wake": 2048,
+  "scheduler": 1024,
+  "recovery": 4,
+  "vehicle_test_authorized": false
+}
