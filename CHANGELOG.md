@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-28 — SW914 Extended Logging 1.0 RC32 offline qualification
+
+- Evaluated a virtual active-session label using the existing wake cache. Normal sync/close and restart, all 256 modeled key responses, all 256 active tag seeds and 128 isolated stamp ABI checks passed their expected outcomes.
+- Direct stock cleanup can leave a stale marker, blocking a fresh wake until cache reset; a seeded intermediate legacy activation with stale marker can pass the gate before stock resets it. The label is not proven independent session provenance.
+- Conservative wrappers cost 79 bytes before placement, 52 over the prior arithmetic remainder. No new persistent address or CODE placement; internal ROM, RC15 and injector correction unchanged.
+
 ## 2026-12-28 — SW914 Extended Logging 1.0 RC31 offline qualification
 
 - Verified 16 possible starts for the 32-byte external routine within the nominated 47-byte interval; combined in-memory occupancy 675/702, with 27 arithmetic remainder. No bounded literal/conditional MOVC overlap, but computed references and physical ownership remain unresolved.
