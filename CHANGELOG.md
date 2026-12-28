@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-28 — SW914 Extended Logging 1.0 RC28 offline qualification
+
+- Distinguished the three natural SBUF output paths: AC after the scheduler is 0, 0, 1 respectively; not physical TX-idle evidence.
+- Executed 156 delayed-completion and fault scenarios across two offline models. Transient invalidation can be forgotten when artificially pending early paths resume; persistent faults close after modeled completion. 102 fresh-wake checks passed.
+- Evaluated 6,912 abstract sticky-cancellation cases; no firmware implementation or persistent allocation. RC15 image, injector correction and physical release restrictions unchanged.
+
 ## 2026-12-28 — SW914 Extended Logging 1.0 RC27 offline qualification
 
 - Additional 24 MOVC sites conditionally bounded on the cached table pointer; 83/487 remain bounded without this new hypothesis. No allocation of the 457-byte region.
