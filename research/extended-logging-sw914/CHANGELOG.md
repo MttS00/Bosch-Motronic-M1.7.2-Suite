@@ -8,6 +8,7 @@
 - Cable bench checks by the owner, car disconnected: K pull-up present, static BREAK passes, 256/256 bytes echoed at 9600 baud. No ECU test at that point.
 - First car sessions: stock firmware answered the logger through the K+DCAN cable and the original ADS adapter. All samples were taken without evidence of a running engine.
 - A session opened with the engine stopped dropped at engine start. The logger now saves the last exchanged bytes to a `.trace.txt` file after every drop.
+- First data with the engine running through the stock protocol; sessions are still short and drop repeatedly. Battery scaling from the job file is wrong on this car.
 
 ## 2026-12-28 — SW914 Extended Logging 1.0 RC34 offline qualification
 
