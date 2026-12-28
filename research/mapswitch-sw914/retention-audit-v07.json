@@ -1,0 +1,18 @@
+{
+  "scope": "synthetic stock-code fragments, retrospective RC8 logical-address coverage; no hardware/RAM ownership proof",
+  "marker_pair_cases": 65536,
+  "accepted_pairs": 1,
+  "count_saturation_cases": 256,
+  "conditional_clear_cases": 256,
+  "distinct_clear_branch_writes": 373,
+  "identical_marker_history_counterexample": true,
+  "history_labels_not_physical_power_evidence": true,
+  "known_logical_addresses": 199,
+  "partial_site_coverage_addresses": 31036,
+  "known_startup_write_addresses": 390,
+  "logical_bytes_not_excluded_ignoring_wholly_unknown_accesses": 34357,
+  "logical_contiguous_two_byte_windows_not_excluded_ignoring_wholly_unknown_accesses": 25644,
+  "wholly_unknown_access_sites": 196,
+  "qualified_physical_storage_bytes": 0,
+  "warning": "No address in the full 16-bit logical space is proven safe. Count and marker matching do not independently establish a physical ignition cycle."
+}

@@ -63,6 +63,7 @@ class CPU:
             elif 0x78<=op<=0x7f:self.wr(op&7,v);advance(2)
             elif 0x88<=op<=0x8f:self.put(v,self.r(op&7));advance(2)
             elif 0xa8<=op<=0xaf:self.wr(op&7,self.get(v));advance(2)
+            elif op in (0x76,0x77):self.ram[self.r(op&1)]=v;advance(2)
             elif op in (0x86,0x87):self.put(v,self.ram[self.r(op&1)]);advance(2)
             elif op in (0xa6,0xa7):self.ram[self.r(op&1)]=self.get(v);advance(2)
             elif 0xe8<=op<=0xef:self.a=self.r(op&7)
@@ -83,6 +84,7 @@ class CPU:
             elif op==0x04:self.a=(self.a+1)&255
             elif op==0x14:self.a=(self.a-1)&255
             elif 0x08<=op<=0x0f:self.wr(op&7,self.r(op&7)+1)
+            elif 0x18<=op<=0x1f:self.wr(op&7,self.r(op&7)-1)
             elif op==0x15:self.put(v,self.get(v)-1);advance(2)
             elif op==0x05:self.put(v,self.get(v)+1);advance(2)
             elif op in (0xc2,0xd2):self.bitput(v,op==0xd2);advance(2)
@@ -102,6 +104,10 @@ class CPU:
                 value=v if immediate else self.get(v) if direct else self.r(op&7)
                 self.alu(value,op>=0x94,0x34<=op<=0x3f)
                 if immediate or direct:advance(2)
+            elif op==0x54:self.a &= v;advance(2)
+            elif op==0x53:self.put(v,self.get(v)&w);advance(3)
+            elif op==0x43:self.put(v,self.get(v)|w);advance(3)
+            elif op==0xc4:self.a=((self.a<<4)|(self.a>>4))&255
             elif op==0x63:self.put(v,self.get(v)^w);advance(3)
             elif op==0x72:self.c=self.c|self.bitget(v);advance(2)
             elif 0x68<=op<=0x6f:self.a^=self.r(op&7)
@@ -119,8 +125,8 @@ class CPU:
             elif op==0xd5:
                 self.put(v,self.get(v)-1);advance(3)
                 if self.get(v):rel(w,3)
-            elif op in (0xb4,0xb5) or 0xb8<=op<=0xbf:
-                lhs=self.a if op in (0xb4,0xb5) else self.r(op&7);rhs=self.get(v) if op==0xb5 else v
+            elif 0xb4<=op<=0xbf:
+                lhs=self.a if op in (0xb4,0xb5) else self.ram[self.r(op&1)] if op in (0xb6,0xb7) else self.r(op&7);rhs=self.get(v) if op==0xb5 else v
                 self.c=int(lhs<rhs);advance(3)
                 if lhs!=rhs:rel(w,3)
             else:raise NotImplementedError(f'Unsupported opcode {op:02X} at {p:04X}')

@@ -1,0 +1,230 @@
+{
+  "scope": "isolated stock control fragments with fixed synthetic bit states, no physical scheduler or timing",
+  "bounded_wait_restarts": [
+    {
+      "entry": "6200",
+      "destination": "6000",
+      "executed_instructions": 196867
+    },
+    {
+      "entry": "6235",
+      "destination": "6000",
+      "executed_instructions": 196867
+    }
+  ],
+  "stock_selftest_and_clear": [
+    {
+      "entry": "8659",
+      "stop": "8670",
+      "covered": "00-FF",
+      "fill_cases": 4,
+      "final_pattern_except_R0": "AA"
+    },
+    {
+      "entry": "7C09",
+      "stop": "7C1E",
+      "covered": "00-FF",
+      "fill_cases": 4,
+      "final_pattern_except_R0": "00"
+    },
+    {
+      "entry": "6108",
+      "stop": "610E",
+      "covered": "00-D6",
+      "fill_cases": 4,
+      "final_pattern_except_R0": "00"
+    }
+  ],
+  "diagnostic_68_reload_cases": 256,
+  "direct_software_jumps_to_reset_vector": [
+    "013F",
+    "0183",
+    "01B7",
+    "01C3"
+  ],
+  "direct_scheduler_contexts": [
+    {
+      "caller": "00B8",
+      "target": "2223",
+      "context": "initial ROM wait",
+      "internal_rom": true
+    },
+    {
+      "caller": "61BF",
+      "target": "21C9",
+      "context": "C2 wait",
+      "internal_rom": false
+    },
+    {
+      "caller": "61E5",
+      "target": "21C9",
+      "context": "timer-flag wait",
+      "internal_rom": false
+    },
+    {
+      "caller": "6215",
+      "target": "21C9",
+      "context": "bounded C2 wait 1",
+      "internal_rom": false
+    },
+    {
+      "caller": "624A",
+      "target": "21C9",
+      "context": "bounded C2 wait 2",
+      "internal_rom": false
+    },
+    {
+      "caller": "661C",
+      "target": "8105",
+      "context": "normal-cycle branch",
+      "internal_rom": false
+    }
+  ],
+  "shared_active_hook_RC12": "8105",
+  "rc12_reported_code_bytes": 444,
+  "synthetic_state_direct_stock_refs": {
+    "60": [
+      [
+        "31ED",
+        "60",
+        "read"
+      ],
+      [
+        "6F5E",
+        "60",
+        "write"
+      ]
+    ],
+    "61": [
+      [
+        "2F36",
+        "61",
+        "read"
+      ],
+      [
+        "2F39",
+        "61",
+        "write"
+      ],
+      [
+        "2F59",
+        "61",
+        "read"
+      ],
+      [
+        "2F5C",
+        "61",
+        "write"
+      ]
+    ],
+    "62": [
+      [
+        "2F31",
+        "62",
+        "read"
+      ],
+      [
+        "2F53",
+        "62",
+        "read"
+      ],
+      [
+        "6F77",
+        "62",
+        "write"
+      ],
+      [
+        "6F89",
+        "62",
+        "write"
+      ],
+      [
+        "6F92",
+        "62",
+        "write"
+      ]
+    ],
+    "63": [
+      [
+        "2E29",
+        "63",
+        "read"
+      ],
+      [
+        "2E2E",
+        "63",
+        "write"
+      ],
+      [
+        "2E33",
+        "63",
+        "write"
+      ],
+      [
+        "2E3A",
+        "63",
+        "write"
+      ],
+      [
+        "2EB1",
+        "63",
+        "read"
+      ],
+      [
+        "2ED7",
+        "63",
+        "read"
+      ],
+      [
+        "2EDB",
+        "63",
+        "read"
+      ],
+      [
+        "2EE3",
+        "63",
+        "write"
+      ],
+      [
+        "2EF7",
+        "63",
+        "read"
+      ],
+      [
+        "2EFF",
+        "63",
+        "write"
+      ],
+      [
+        "2F22",
+        "63",
+        "read"
+      ],
+      [
+        "30F4",
+        "63",
+        "read"
+      ],
+      [
+        "7594",
+        "63",
+        "read"
+      ]
+    ],
+    "64": [
+      [
+        "263F",
+        "64",
+        "read"
+      ],
+      [
+        "6CE7",
+        "64",
+        "write"
+      ]
+    ]
+  },
+  "selected_slot_lifetime": "not qualified: ordinary initialization paths overwrite all IRAM; actual hardware reset vs software restart and real key-on phase duration unknown",
+  "physical_state_allocated": false,
+  "approved_hook": null
+}

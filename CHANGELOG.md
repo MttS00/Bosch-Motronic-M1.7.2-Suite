@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-28 — SW914 MapSwitch 0.7 powered-session retention research
+
+- Executed 65,536 original marker-pair, 256 counter and 256 conditional-clear test cases; demonstrated identical logical observations from synthetic histories with identical marker bytes. No physical power-cycle provenance inferred.
+- Expanded RC8 partial XDATA constraints and startup writes. The 196 wholly unknown MOVX sites prohibit positive storage qualification; no new physical address claimed.
+- Added separate host-only active session/temporary menu contract: 2,304 initialization cases, 73,728 confirmation cases and 508 invalid codeword mutations; unknown origin cannot write a selector. No programming image or real ECU adapter.
+
+## 2026-12-27 — SW914 MapSwitch 0.6 compact state and lifetime (reproduced 2026-12-28)
+
+- Reduced synthetic persistent menu state from eight to five bytes; classified TPS zone moves to the host producer, with unchanged input width and isolated stack scratch. Actual 402-byte isolated machine-code core fits the candidate interval; +11 CODE bytes relative to v0.4.
+- Verified 221,834 model comparisons, 456 invalid packed encodings, 254 invalid active values, 261 confirmation faults, 144 host-bridged dispatch cases and five host-frame recovery cases.
+- Traced software reset-vector jumps, two bounded wait restart paths, whole-IRAM self-tests and stock diagnostic countdown reload. Powered-session active selector lifetime, real cadence, physical storage, combined RC12 integration and programmable image remain unqualified.
+
 ## 2026-12-27 — SW914 MapSwitch 0.5 pre-start evidence
 
 - Traced the original pre-start ADC04 sampling and raw B0 threshold, separate from the normal IRAM39 cache. Verified 512 isolated original caller comparisons.

@@ -1,0 +1,12 @@
+{
+  "scope": "host lifetime specification only; external provenance/stop signals assumed, not obtained from ECU",
+  "initialization_matrix": 2304,
+  "blocked_initialization_cases": 2042,
+  "confirmation_matrix": 73728,
+  "one_through_seven_bit_corruptions_detected": 508,
+  "full_complement_alias_detected": false,
+  "unknown_origin_never_writes": true,
+  "same_session_retains_valid_record": true,
+  "partial_gesture_always_discarded_on_reinit": true,
+  "physical_record_or_origin_qualified": false
+}

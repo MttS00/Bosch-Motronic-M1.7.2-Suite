@@ -17,8 +17,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "size_bytes": 10476,
-      "sha256": "3d44aed480f73e4413df27ee6b0f2d4c859b1db0773c0b4f3143d631cffda070"
+      "size_bytes": 12021,
+      "sha256": "5936e38d89692443d79d918442567eca80d113f47c2d724a9ea8376bb6ab826b"
     },
     {
       "path": "LICENSE",
@@ -57,8 +57,8 @@
     },
     {
       "path": "docs/RELEASES.md",
-      "size_bytes": 4869,
-      "sha256": "c8fda96af90417f3ec1ad3153290a4a9868eb86aadd01ea88cbbadd56ca64fa7"
+      "size_bytes": 4858,
+      "sha256": "506ce5d47f0daa233079eddceedc7767c8d9ab2eff2da51a9e7bd4a5869248ec"
     },
     {
       "path": "docs/ROM_READER_ENGLISH.md",
@@ -822,8 +822,8 @@
     },
     {
       "path": "research/mapswitch-sw914/README.md",
-      "size_bytes": 4328,
-      "sha256": "cc8204a88aa88e81a039b42b1b29c4d0b31f377598227248d1c13315e42a23d1"
+      "size_bytes": 4831,
+      "sha256": "43723cfc744bca613d4529216dcb0207585efa9e7b1d86295283d62759c2caef"
     },
     {
       "path": "research/mapswitch-sw914/V0.1_POC.md",
@@ -851,6 +851,16 @@
       "sha256": "72526914cf2dbdf8656a1b156dc08772ba3d41c646c2238b83da2899d8a30974"
     },
     {
+      "path": "research/mapswitch-sw914/V0.6_COMPACT_MENU_AND_LIFETIME.md",
+      "size_bytes": 3155,
+      "sha256": "58a98e0eafe0eb3d3d87c530f3b6c033eae9d3c4ffccb6a1247e51ce9c04e508"
+    },
+    {
+      "path": "research/mapswitch-sw914/V0.7_POWER_SESSION_RETENTION.md",
+      "size_bytes": 4503,
+      "sha256": "6c6d8b31a08c406b32bb33dc8ae2029d0319ba7420092d6abd536a4f6d2d1196"
+    },
+    {
       "path": "research/mapswitch-sw914/audit-v02.json",
       "size_bytes": 261654,
       "sha256": "120c7d204d98cc4d81f6a893ef29b0fcd73367c07fd39fb0aa720799bf7d8114"
@@ -866,9 +876,19 @@
       "sha256": "a2d311eba299a68bf8d9db91897fda6e438ce320d16426e1896e9031e145bba2"
     },
     {
+      "path": "research/mapswitch-sw914/audit_lifetime_v06.py",
+      "size_bytes": 3866,
+      "sha256": "e9b98a4cc86b7355d5b8bb014935bbb16737c55311115536fe0e59733b316b7b"
+    },
+    {
       "path": "research/mapswitch-sw914/audit_prestart_v05.py",
       "size_bytes": 6628,
       "sha256": "c59e600a86e33795ad3db900d10d17a331c9e50ad772be00162b4a7be6443291"
+    },
+    {
+      "path": "research/mapswitch-sw914/audit_retention_v07.py",
+      "size_bytes": 4643,
+      "sha256": "1f49cf83e251bb859773b39a5b362bdf8f677ba561087948b763d781f4b44022"
     },
     {
       "path": "research/mapswitch-sw914/audit_v03.py",
@@ -901,6 +921,11 @@
       "sha256": "c5a7ceacf1d1bfa2a2427191d337cb60d1fa26dd45b862df42d51bf24ee674de"
     },
     {
+      "path": "research/mapswitch-sw914/lifetime-audit-v06.json",
+      "size_bytes": 3816,
+      "sha256": "9daf1a013c76055a2cfa299a9c889a596b1784c51af2d62df9dad98eb0e5a6fc"
+    },
+    {
       "path": "research/mapswitch-sw914/mapswitch_poc.py",
       "size_bytes": 5549,
       "sha256": "f546349992e20f983684f1ad9e826ccd259007f3517d8edbaa6c14456cab297f"
@@ -922,8 +947,8 @@
     },
     {
       "path": "research/mapswitch-sw914/mcs51_subset.py",
-      "size_bytes": 7179,
-      "sha256": "d2c9c0136465b45eeb0fbb09a21278d22be28e2951dad6d51dd49cb9ba5d1b0e"
+      "size_bytes": 7577,
+      "sha256": "34a81eef1cc2394d8863434936cc0cbc65304869833bf9aa51317072be7cdb39"
     },
     {
       "path": "research/mapswitch-sw914/menu-results-v02.json",
@@ -936,6 +961,11 @@
       "sha256": "ba11c7ac1e9201bd385e26ab89ee19f7689bb0fb717ca79ab7c701753be4652b"
     },
     {
+      "path": "research/mapswitch-sw914/menu-results-v06.json",
+      "size_bytes": 1315,
+      "sha256": "489907b5b0f7dd66ac678e9de68724240dc858f53f72e280d31d84ca92c67f61"
+    },
+    {
       "path": "research/mapswitch-sw914/menu_v02.py",
       "size_bytes": 8207,
       "sha256": "726d03a13078c6dca88185594abb32cdf51e49a856aafdcdf3b9cdf6cf56372d"
@@ -944,6 +974,11 @@
       "path": "research/mapswitch-sw914/menu_v04.py",
       "size_bytes": 8895,
       "sha256": "c4252d5b190066da42d9d19cac3e0eb2cb6ced2fd0051667993a94a9b77e6636"
+    },
+    {
+      "path": "research/mapswitch-sw914/menu_v06.py",
+      "size_bytes": 5246,
+      "sha256": "bd7ecf632060f500f28201ff9ccfe1ca0a788169f368c3e0b11d959e443f5540"
     },
     {
       "path": "research/mapswitch-sw914/prestart-audit-v05.json",
@@ -966,9 +1001,24 @@
       "sha256": "e590c9455bf611e2e2dc332af5cbace951ad6e1e158d1bab1583878c8e28b8e3"
     },
     {
+      "path": "research/mapswitch-sw914/retention-audit-v07.json",
+      "size_bytes": 912,
+      "sha256": "5741af01577ff604c2ed123e348524b9edde4baa1de34725f135f5a28f215670"
+    },
+    {
       "path": "research/mapswitch-sw914/reuse-results-v03.json",
       "size_bytes": 2102,
       "sha256": "7b1cf0a337ec99ef87d950291411cc4119115fb42ba02d253ec6b26ae6caa521"
+    },
+    {
+      "path": "research/mapswitch-sw914/session-contract-results-v07.json",
+      "size_bytes": 502,
+      "sha256": "bc9654073bb23ec6e7a57848217ddbd1babe6fc7a3fd8312abb3fa5bff879afc"
+    },
+    {
+      "path": "research/mapswitch-sw914/session_contract_v07.py",
+      "size_bytes": 2519,
+      "sha256": "a09cf9300b28f0009589f5f7911a4c7280db4dccf30097024404cb92c8216660"
     },
     {
       "path": "research/mapswitch-sw914/sw914_audit.py",
@@ -984,6 +1034,16 @@
       "path": "research/mapswitch-sw914/test_menu_v04.py",
       "size_bytes": 10010,
       "sha256": "974618e63df4f4a8e12f35ec549d2848568cb6667e138ddb3b5df963edbbd0c6"
+    },
+    {
+      "path": "research/mapswitch-sw914/test_menu_v06.py",
+      "size_bytes": 7836,
+      "sha256": "84cd3c32fcf1c21f8002bd9611e1200e643584ea87551b14a40f7111d447c67d"
+    },
+    {
+      "path": "research/mapswitch-sw914/test_session_contract_v07.py",
+      "size_bytes": 2984,
+      "sha256": "76d28a9e7fb2ceba53658c48f8e83cde456ef275fcb41a292a3556de25c5f25e"
     },
     {
       "path": "research/rom-sw914-v1.3/.gitignore",

@@ -1,0 +1,57 @@
+{
+  "scope": "synthetic compact machine-code ABI compared to v0.4 independent oracle; producer classification is host only",
+  "persistent_bytes_v04": 8,
+  "persistent_bytes_v06": 5,
+  "input_bytes": 8,
+  "menu_bytes_v04": 391,
+  "menu_bytes_v06": 402,
+  "isolated_stack_scratch_bytes": 2,
+  "oracle_comparisons": 221834,
+  "boundary_matrix_cases": 172032,
+  "packed_corruption_cases": 456,
+  "invalid_active_preserved_cases": 254,
+  "last_confirmation_faults": 261,
+  "host_bridged_dispatcher": [
+    {
+      "stage": "boot",
+      "active_slot": 1,
+      "cases": 24
+    },
+    {
+      "stage": "pending",
+      "active_slot": 1,
+      "cases": 24
+    },
+    {
+      "stage": "crank_abort",
+      "active_slot": 1,
+      "cases": 24
+    },
+    {
+      "stage": "confirmed",
+      "active_slot": 2,
+      "cases": 24
+    },
+    {
+      "stage": "running",
+      "active_slot": 2,
+      "cases": 24
+    },
+    {
+      "stage": "new_power_session",
+      "active_slot": 1,
+      "cases": 24
+    }
+  ],
+  "host_bridge_cases": 144,
+  "host_frame_fault_recovery_cases": 5,
+  "physical_addresses_qualified": false,
+  "candidate_code_interval": [
+    "9D52",
+    "9EE3"
+  ],
+  "candidate_map_total": 523,
+  "arithmetic_remainder_of_1229_with_RC12": 262,
+  "interval_overlap_RC12": false,
+  "no_programming_image": true
+}
