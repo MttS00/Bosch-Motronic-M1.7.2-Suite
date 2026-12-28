@@ -11,6 +11,8 @@ internal sealed class ReadRange
     /// <summary>Byte alto: 00 RAM interna, 02 RAM esterna pagina 0, 05 pagina 3.</summary>
     public int Address;
     public int Count;
+    /// <summary>Intervallo che cambia lentamente: se ne legge uno per campione, a rotazione.</summary>
+    public bool Slow;
 }
 
 /// <summary>Canale convertito. Il suffisso _prg indica una formula della PRG DME13_4 non verificata sul veicolo.</summary>
@@ -168,7 +170,13 @@ internal sealed class LogEngine
             return;
         }
         else throw new ArgumentException("profilo sconosciuto " + profile);
-        foreach (string item in items) ranges.Add(ParseRange(item));
+        for (int i = 0; i < items.Length; i++)
+        {
+            ReadRange range = ParseRange(items[i]);
+            // Il primo blocco (giri, farfalla, lambda, carico, debimetro) si legge a ogni campione.
+            range.Slow = i > 0;
+            ranges.Add(range);
+        }
     }
 
     private static ReadRange ParseRange(string text)
@@ -207,19 +215,24 @@ internal sealed class LogEngine
                     session++;
                     Message("Sessione " + session + " attiva (" + identification.Count + " blocchi di identificazione).");
                     if (SessionStarted != null) SessionStarted();
+                    List<ReadRange> slow = options.Ranges.FindAll(delegate(ReadRange r) { return r.Slow; });
+                    // I valori lenti restano quelli dell'ultima lettura della stessa sessione.
+                    Dictionary<int, byte> values = new Dictionary<int, byte>();
+                    int cycle = 0;
                     while (!Finished(options, samples))
                     {
-                        Dictionary<int, byte> values = new Dictionary<int, byte>();
-                        StringBuilder raw = new StringBuilder();
                         foreach (ReadRange range in options.Ranges)
                         {
+                            // Il primo campione legge tutto, i successivi un solo intervallo lento.
+                            if (range.Slow && cycle > 0 && range != slow[(cycle - 1) % slow.Count]) continue;
                             byte[] data = diagnostic.ReadRam(range.Address, range.Count);
-                            for (int i = 0; i < data.Length; i++)
-                            {
-                                values[range.Address + i] = data[i];
-                                raw.Append(',').Append(data[i].ToString(CultureInfo.InvariantCulture));
-                            }
+                            for (int i = 0; i < data.Length; i++) values[range.Address + i] = data[i];
                         }
+                        cycle++;
+                        StringBuilder raw = new StringBuilder();
+                        foreach (ReadRange range in options.Ranges)
+                            for (int i = 0; i < range.Count; i++)
+                                raw.Append(',').Append(values[range.Address + i].ToString(CultureInfo.InvariantCulture));
                         csv.WriteLine(Row(clock.ElapsedMilliseconds, session, raw.ToString(), values) + "," + Marker.ToString(CultureInfo.InvariantCulture));
                         csv.Flush();
                         samples++;

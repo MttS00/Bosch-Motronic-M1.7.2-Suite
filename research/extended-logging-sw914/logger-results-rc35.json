@@ -43,7 +43,7 @@
   "complete": {
     "wakes": 1,
     "samples": 10,
-    "bytesWritten": 1892,
+    "bytesWritten": 702,
     "columns": 50,
     "corrupted": 0,
     "sessions": [

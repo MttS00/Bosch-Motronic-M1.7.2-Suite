@@ -1,5 +1,9 @@
 # Changelog
 
+## Priority reading (2026-12-28)
+
+- The complete profile reads the fast block every sample and one slow block in rotation (about 2.7 times fewer bytes per sample in the emulated run). Not timed on the car.
+
 ## Signal table and logger profiles (2026-12-28)
 
 - The stock read service also reaches external RAM; the BMW test file's signal table gives idle air, lambda integrator, adaptations, air mass and speed addresses.

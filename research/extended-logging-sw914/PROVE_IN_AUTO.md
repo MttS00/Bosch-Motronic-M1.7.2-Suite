@@ -21,6 +21,8 @@ Da fare con la **EPROM che è montata ora** (non con il candidato RC36). Il prog
 
 Premi **Ferma**.
 
+Nel profilo "Completo" giri, farfalla, lambda, carico e debimetro si aggiornano a ogni campione; gli altri valori ogni pochi secondi. Per questo ogni passo va tenuto per tutta la durata indicata.
+
 ## B. Quadro acceso, motore spento - profilo "Tutta la RAM"
 
 Un campione richiede diversi secondi: tieni ogni posizione a lungo.

@@ -41,7 +41,9 @@ Source: the `BETRIEBSWMATRIX` table of `DME13_4.prg` (SHA-256 `777bf366...d267b`
 | Profile | Content | Approximate rate |
 |---|---|---|
 | fast | `36`-`43` | about 3 samples/s |
-| complete | all signals above | about 1 sample/s (estimate) |
+| complete | all signals above; `36`-`43` every sample, one slower block per sample in rotation | about 2 samples/s (estimate) |
 | dump | internal RAM and external pages 0 and 3 | one sample every 10 s or so (estimate) |
+
+In the complete profile the first sample of a session reads everything; later rows repeat the last value of the blocks not read in that cycle, so a slow value can be a few seconds old.
 
 Every row carries `mark`, the test step number set with the **Segna passo** button.
