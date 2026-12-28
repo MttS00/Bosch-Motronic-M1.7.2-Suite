@@ -1,6 +1,6 @@
 # SW914 Extended Logging — development research
 
-**Milestone 1.0 RC29: original scheduler cadence and early RX event evidence; RC15 remains the unchanged private sync-only candidate. Physical release gates remain locked; no integrated logging firmware available.**
+**Milestone 1.0 RC30: early RX suppression and virtual external-CODE alternative with unchanged internal ROM; RC15 remains the unchanged private sync-only candidate. Physical release gates remain locked; no integrated logging firmware available.**
 Target: Bosch 0 261 203 276 / BMW M43B16 / SW 1267357914 (SW914).
 The objective is fast, read-only logging without breaking stock diagnostics,
 eventually usable from a laptop or mobile logger using the existing K+DCAN
@@ -54,6 +54,7 @@ The verified 8 KiB internal ROM is an immutable reference. V0.6 introduces no ne
 | 1.0 RC27 | Conditional split-pointer evidence, virtual response staging and release gates; offline documentation only | [RC27 qualification](V1.0_RC27_QUALIFICATION.md) |
 | 1.0 RC28 | Natural serial output path evidence and delayed-completion/transient-fault qualification; offline documentation only | [RC28 qualification](V1.0_RC28_QUALIFICATION.md) |
 | 1.0 RC29 | Original countdown arithmetic, early RX extra-output witness and conditional abort test; offline documentation only | [RC29 qualification](V1.0_RC29_QUALIFICATION.md) |
+| 1.0 RC30 | Early RX suppression, shared legacy behavior witness and 32-byte virtual external-CODE alternative; offline documentation only | [RC30 qualification](V1.0_RC30_QUALIFICATION.md) |
 | K-Line Probe 0.1 | USB-only Windows host BREAK qualification; no ECU wake generator or live transport | [Probe README](kline-probe-v01/README.md), [offline analyzer results](kline-probe-v01/test-results.json) |
 | K-Line Probe 0.2 | USB-only absolute-deadline host profile; Windows mock tests passed; physical transport locked | [Probe 0.2 README](kline-probe-v02/README.md) |
 | 1.0 stable | Pending physical validation | Hardware tests of unmodified and experimental ECU, then vehicle validation |
