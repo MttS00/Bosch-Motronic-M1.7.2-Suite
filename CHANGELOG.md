@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-28 — SW914 Extended Logging 1.0 RC15 offline sync-only candidate
+
+- Cancel observed pending UART TX interruptions during partial wake reception in the qualified logical context. Reproduced the RC14 discontinuity witness and verified fresh-wake recovery.
+- Identified two stock decoder callers and a one-bit timer latch; seeded ISR tests do not establish physical sampling cadence or whole-ECU timing.
+- Private 32 KiB model-checked image; no public binary or vehicle-use authorization.
+
+## 2026-12-28 — SW914 Extended Logging 1.0 RC14 offline sync-only candidate
+
+- Derived a bounded logical sampling envelope from hypothetical timing scenarios and added pre-increment counter bounds.
+- Reproduced scheduler, interrupt, malformed-pattern and synthetic sample tests; no physical probability or compatibility claim.
+- Private 32 KiB model-checked image; injector correction retained. No public binary or vehicle-use authorization.
+
 ## 2026-12-28 — SW914 Extended Logging 1.0 RC13 offline sync-only candidate
 
 - Deferred diagnostic initialization until complete logical wake recognition; pending serial TX guards wake entry. The scheduler and parser remain restricted to sync/key output; no service or logging session is enabled.
