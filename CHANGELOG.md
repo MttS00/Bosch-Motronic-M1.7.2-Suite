@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-28 — SW914 Extended Logging 1.0 RC27 offline qualification
+
+- Additional 24 MOVC sites conditionally bounded on the cached table pointer; 83/487 remain bounded without this new hypothesis. No allocation of the 457-byte region.
+- Composed the isolated virtual preflight, conservative raw serial-enable guard, diagnostic state transition and fixed seven-byte response builder: 163 bytes total before full integration; 5,896 test cases passed, with 1,967 expected stages and 3,929 expected rejects.
+- The model stops before the stock save/TX scheduler; stock nominal context remains rejected, and raw zero is not an engine-off proof. Physical transport, memory ownership, complete session lifecycle and execution safety remain release gates. RC15 image and injector correction unchanged.
+
 ## 2026-12-28 — SW914 Extended Logging 1.0 RC26 offline qualification
 
 - Added conditional call-aware DPTR summaries: 79 preserving targets, 65 balanced but clobbering and 93 unresolved. Bounded MOVC sites increased from 61 to 83 of 487, without observed candidate overlap. The 457-byte region remains unallocated.
