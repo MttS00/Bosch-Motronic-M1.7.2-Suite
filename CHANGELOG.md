@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-28 — SW914 Extended Logging 1.0 RC13 offline sync-only candidate
+
+- Deferred diagnostic initialization until complete logical wake recognition; pending serial TX guards wake entry. The scheduler and parser remain restricted to sync/key output; no service or logging session is enabled.
+- Reproduced inherited regression and focused malformed-pattern tests; synthetic timing sweep completed with both accepted and rejected scenarios, not a physical timing validation.
+- Private 32 KiB candidate verified against the calibrated base and stock checksum; injector correction unchanged. No public binary, private measurements, or vehicle-use authorization.
+
 ## 2026-12-28 — SW914 MapSwitch 0.7 powered-session retention research
 
 - Executed 65,536 original marker-pair, 256 counter and 256 conditional-clear test cases; demonstrated identical logical observations from synthetic histories with identical marker bytes. No physical power-cycle provenance inferred.
