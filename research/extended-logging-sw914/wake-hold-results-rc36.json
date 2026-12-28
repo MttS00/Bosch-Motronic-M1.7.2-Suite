@@ -1,0 +1,178 @@
+{
+  "gate": [
+    0,
+    50
+  ],
+  "sessions": [
+    {
+      "speed": 0,
+      "input": "idle",
+      "stock": 200,
+      "patched": 200
+    },
+    {
+      "speed": 0,
+      "input": "sparse",
+      "stock": 16,
+      "patched": 200
+    },
+    {
+      "speed": 0,
+      "input": "noise",
+      "stock": 0,
+      "patched": 200
+    },
+    {
+      "speed": 0,
+      "input": "joined",
+      "stock": 0,
+      "patched": 200
+    },
+    {
+      "speed": 25,
+      "input": "idle",
+      "stock": 200,
+      "patched": 200
+    },
+    {
+      "speed": 25,
+      "input": "sparse",
+      "stock": 16,
+      "patched": 200
+    },
+    {
+      "speed": 25,
+      "input": "noise",
+      "stock": 0,
+      "patched": 200
+    },
+    {
+      "speed": 25,
+      "input": "joined",
+      "stock": 0,
+      "patched": 200
+    },
+    {
+      "speed": 60,
+      "input": "idle",
+      "stock": 200,
+      "patched": 200
+    },
+    {
+      "speed": 60,
+      "input": "sparse",
+      "stock": 200,
+      "patched": 200
+    },
+    {
+      "speed": 60,
+      "input": "noise",
+      "stock": 200,
+      "patched": 200
+    },
+    {
+      "speed": 60,
+      "input": "joined",
+      "stock": 200,
+      "patched": 200
+    }
+  ],
+  "abandoned": [
+    {
+      "speed": 0,
+      "reads": -1,
+      "stock": {
+        "closed": false,
+        "ticks": 66,
+        "restart": true
+      },
+      "patched": {
+        "closed": false,
+        "ticks": 66,
+        "restart": true
+      }
+    },
+    {
+      "speed": 0,
+      "reads": 0,
+      "stock": {
+        "closed": false,
+        "ticks": 199,
+        "restart": true
+      },
+      "patched": {
+        "closed": false,
+        "ticks": 199,
+        "restart": true
+      }
+    },
+    {
+      "speed": 0,
+      "reads": 3,
+      "stock": {
+        "closed": false,
+        "ticks": 199,
+        "restart": true
+      },
+      "patched": {
+        "closed": false,
+        "ticks": 199,
+        "restart": true
+      }
+    },
+    {
+      "speed": 25,
+      "reads": -1,
+      "stock": {
+        "closed": true,
+        "ticks": 67,
+        "restart": false,
+        "newWake": 1
+      },
+      "patched": {
+        "closed": true,
+        "ticks": 67,
+        "restart": false,
+        "newWake": 1
+      }
+    },
+    {
+      "speed": 25,
+      "reads": 0,
+      "stock": {
+        "closed": true,
+        "ticks": 200,
+        "restart": false,
+        "newWake": 1
+      },
+      "patched": {
+        "closed": true,
+        "ticks": 200,
+        "restart": false,
+        "newWake": 1
+      }
+    },
+    {
+      "speed": 25,
+      "reads": 3,
+      "stock": {
+        "closed": true,
+        "ticks": 200,
+        "restart": false,
+        "newWake": 1
+      },
+      "patched": {
+        "closed": true,
+        "ticks": 200,
+        "restart": false,
+        "newWake": 1
+      }
+    }
+  ],
+  "idle": {
+    "samples": 200000,
+    "openings": 4,
+    "divergences": 0
+  },
+  "physicalTestPerformed": false
+}

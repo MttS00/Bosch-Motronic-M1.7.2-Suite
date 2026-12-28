@@ -1,5 +1,9 @@
 # Changelog
 
+## RC36 (2026-12-28)
+
+- In-memory model that holds off the wake decoder while a diagnostic session is open (12 bytes), so the cable selector would not need to move. Emulated only; no image built.
+
 ## 2026-12-28 — SW914 Extended Logging 1.0 RC35 offline qualification
 
 - Register-bank analysis: the four unresolved copy contexts and the store at 068A are reached with bank 0 only; indirect writers are now 131 excluded / 80 unresolved (conditional).
