@@ -1,6 +1,6 @@
 # SW914 Extended Logging — development research
 
-**Milestone 1.0 RC15: isolated sync-only candidate with bounded sampling, observed UART-gap cancellation and stock cadence evidence; private offline qualification; physical release gates remain locked.**
+**Milestone 1.0 RC25: compact isolated preflight and raw-state provenance; RC15 remains the unchanged private sync-only candidate. Physical release gates remain locked; no integrated logging firmware available.**
 Target: Bosch 0 261 203 276 / BMW M43B16 / SW 1267357914 (SW914).
 The objective is fast, read-only logging without breaking stock diagnostics,
 eventually usable from a laptop or mobile logger using the existing K+DCAN
@@ -40,6 +40,16 @@ The verified 8 KiB internal ROM is an immutable reference. V0.6 introduces no ne
 | 1.0 RC13 | Deferred diagnostic initialization; private 32 KiB candidate verified offline; hardware gates open | [RC13 qualification](V1.0_RC13_QUALIFICATION.md), [regression results](wake-audit-results-rc13.json), [deferred-init and synthetic timing results](deferred-results-rc13.json), [file verifier](verify_rc13_offline.js) |
 | 1.0 RC14 | Bounded synthetic sampling envelope and counter guards; hardware gates open | [RC14 qualification](V1.0_RC14_QUALIFICATION.md), [regression](wake-audit-results-rc14.json), [timing](deferred-results-rc14.json), [bounds](bounds-results-rc14.json), [verifier](verify_rc14_offline.js) |
 | 1.0 RC15 | Observed UART gap cancellation and original cadence evidence; hardware gates open | [RC15 qualification](V1.0_RC15_QUALIFICATION.md), [regression](wake-audit-results-rc15.json), [gap tests](gap-results-rc15.json), [cadence audit](cadence-results-rc15.json), [verifier](verify_rc15_offline.js) |
+| 1.0 RC16 | Stock timing arithmetic; RC15 unchanged; offline documentation only | [RC16 qualification](V1.0_RC16_QUALIFICATION.md) |
+| 1.0 RC17 | Shared event-latch loss and negative controls; offline documentation only | [RC17 qualification](V1.0_RC17_QUALIFICATION.md) |
+| 1.0 RC18 | Independent timer/epoch investigation; offline documentation only | [RC18 qualification](V1.0_RC18_QUALIFICATION.md) |
+| 1.0 RC19 | Virtual time-continuity guard; offline documentation only | [RC19 qualification](V1.0_RC19_QUALIFICATION.md) |
+| 1.0 RC20 | Split CODE relocation experiment; offline documentation only | [RC20 qualification](V1.0_RC20_QUALIFICATION.md) |
+| 1.0 RC21 | Shared trampolines, 643/702 arithmetic occupancy; offline documentation only | [RC21 qualification](V1.0_RC21_QUALIFICATION.md) |
+| 1.0 RC22 | Isolated seven-byte response and additional CODE inventory; offline documentation only | [RC22 qualification](V1.0_RC22_QUALIFICATION.md) |
+| 1.0 RC23 | Computed jump and fixed read-only admission model; offline documentation only | [RC23 qualification](V1.0_RC23_QUALIFICATION.md) |
+| 1.0 RC24 | Virtual parser preflight and counter-bypass evidence; offline documentation only | [RC24 qualification](V1.0_RC24_QUALIFICATION.md) |
+| 1.0 RC25 | Compact virtual predicate and raw-state provenance; offline documentation only | [RC25 qualification](V1.0_RC25_QUALIFICATION.md) |
 | K-Line Probe 0.1 | USB-only Windows host BREAK qualification; no ECU wake generator or live transport | [Probe README](kline-probe-v01/README.md), [offline analyzer results](kline-probe-v01/test-results.json) |
 | K-Line Probe 0.2 | USB-only absolute-deadline host profile; Windows mock tests passed; physical transport locked | [Probe 0.2 README](kline-probe-v02/README.md) |
 | 1.0 stable | Pending physical validation | Hardware tests of unmodified and experimental ECU, then vehicle validation |
