@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-28 — SW914 Extended Logging 1.0 RC30 offline qualification
+
+- Evaluated the stock early RX cleanup reuse and a 32-byte virtual external-CODE equivalent preserving all internal ROM bytes. Each passed 3,072 alternate fault scenarios across two CPU models, including all-byte, repeated-event, instruction-edge and delayed-completion checks.
+- The zero-size shared-tail alternative is inside internal ROM and not deployable by EPROM. The external alternative is unallocated and still uses a shared dispatcher branch; nominal legacy identification matched but early RI changed shared behavior.
+- Exact physical echo provenance, ownership, timing and release gates remain open. No programming image generated; RC15 and injector correction unchanged.
+
 ## 2026-12-28 — SW914 Extended Logging 1.0 RC29 offline qualification
 
 - Verified the original countdown helper in 327,680 one-step cases and 64 full sequences. The natural sync-only model writes at scheduler calls 20, 22 and 23, without measured time or wire completion evidence.
