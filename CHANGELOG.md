@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-28 — SW914 Extended Logging 1.0 RC33 offline qualification
+
+- Re-evaluated the existing RC31 exclusive sync-only model without the RC32 persistent tag. Known direct CFG activation has only the K-wake success edge; 140 unresolved indirect IRAM writers, unknown computed flow and stack/IRQ constraints prevent a physical provenance claim.
+- Executed 1,024 independent K/legacy logical-input combinations (258 complete modeled sync sessions, 766 inactive/silent outcomes), 255 nonzero raw-state seeds, eight direct-cleanup recovery cuts and 16 repeated wakes. Synthetic imported raw-zero active legacy state remains a negative control.
+- Exclusive policy avoids the 79-byte RC32 experimental addition, retaining 675/702 nominated arithmetic occupancy. No new firmware image, CODE allocation, or RAM; RC15 and injector correction unchanged.
+
 ## 2026-12-28 — SW914 Extended Logging 1.0 RC32 offline qualification
 
 - Evaluated a virtual active-session label using the existing wake cache. Normal sync/close and restart, all 256 modeled key responses, all 256 active tag seeds and 128 isolated stamp ABI checks passed their expected outcomes.
