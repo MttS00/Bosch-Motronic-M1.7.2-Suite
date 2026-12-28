@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-28 — SW914 Extended Logging 1.0 RC16–RC25 offline qualification
+
+- Added documentation for all ten milestones, from stock timing and shared event-latch analysis through the virtual preflight, without publishing private EPROM images.
+- RC21 shared trampoline layout uses 643/702 nominated bytes in the offline model; additional 457-byte candidate remains unallocated.
+- RC24 found a counter-bypass mode in the original parser; RC25 shrinks the isolated predicate from 114 to 107 bytes with unchanged checks. 8,332 comparisons (16,664 emulator executions) completed, including combined fault tests.
+- Identified direct raw 3B writers and constant overrides; zero is not a verified engine-off signal. Physical K+DCAN, memory ownership, integrated logging, and vehicle-use gates remain open. RC15 image and injector correction unchanged.
+
 ## 2026-12-28 — SW914 Extended Logging 1.0 RC15 offline sync-only candidate
 
 - Cancel observed pending UART TX interruptions during partial wake reception in the qualified logical context. Reproduced the RC14 discontinuity witness and verified fresh-wake recovery.
