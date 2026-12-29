@@ -47,6 +47,7 @@ internal sealed class Options
     public int Samples;
     public int Retries = 5;
     public bool MapSwitch;
+    public bool Stream;
     public List<ReadRange> Ranges = new List<ReadRange>();
 }
 
@@ -57,6 +58,11 @@ internal sealed class LogEngine
     // Durata dei bit del risveglio: la centralina li campiona una volta per giro (circa 10 ms) e accetta
     // solo 19-21 campioni per bit, quindi a ogni tentativo fallito si prova una durata diversa.
     private static readonly int[] WakeBitMilliseconds = { 200, 210, 190 };
+    private static readonly int[] StreamSignals =
+    {
+        0x3B, 0x3C, 0x40, 0x43, 0x39, 0x3A, 0x36, 0x37, 0x38, 0x50, 0x5B, 0x5C,
+        0x0211, 0x0201, 0x0207, 0x0248, 0x0262, 0xA4, 0xB3
+    };
     private static readonly Channel[] Channels =
     {
         new Channel("rpm_prg", 0x3C, 10.0, 0.0),
@@ -151,6 +157,7 @@ internal sealed class LogEngine
                 case "--retries": options.Retries = int.Parse(Value(args, ref i), CultureInfo.InvariantCulture); break;
                 case "--read":
                     if (options.MapSwitch) throw new ArgumentException("MapSwitch non combinabile con altre letture.");
+                    if (options.Stream) throw new ArgumentException("La lettura veloce non è combinabile con altre letture.");
                     options.Ranges.Add(ParseRange(Value(args, ref i))); break;
                 case "--profile": ConfigureProfile(options, Value(args, ref i)); break;
                 default: throw new ArgumentException("opzione sconosciuta " + args[i]);
@@ -173,7 +180,10 @@ internal sealed class LogEngine
     {
         if (options.MapSwitch || (profile == "mapswitch" && options.Ranges.Count != 0))
             throw new ArgumentException("MapSwitch non combinabile con altre letture.");
+        if (options.Stream || (profile == "stream" && options.Ranges.Count != 0))
+            throw new ArgumentException("La lettura veloce non è combinabile con altre letture.");
         options.MapSwitch = profile == "mapswitch";
+        options.Stream = profile == "stream";
         AddProfile(options.Ranges, profile);
     }
 
@@ -181,6 +191,12 @@ internal sealed class LogEngine
     public static void AddProfile(List<ReadRange> ranges, string profile)
     {
         string[] items;
+        if (profile == "stream")
+        {
+            // Stesso ordine della tabella nel firmware RC37.
+            foreach (int address in StreamSignals) ranges.Add(new ReadRange { Address = address, Count = 1 });
+            return;
+        }
         if (profile == "fast") items = new[] { "36:12", "42:2" };
         else if (profile == "complete")
             items = new[] { "36:12", "50:1", "5B:2", "A4:1", "B3:1", "0201:7", "0211:1", "0248:1", "0262:1", "42:2" };
@@ -257,7 +273,12 @@ internal sealed class LogEngine
                     {
                         int markStart = Marker;
                         long rpmTime = -1, speedTime = -1, adcTime = -1;
-                        foreach (ReadRange range in options.Ranges)
+                        if (options.Stream)
+                        {
+                            byte[] stream = diagnostic.ReadStream(options.Ranges.Count);
+                            for (int i = 0; i < stream.Length; i++) values[options.Ranges[i].Address] = stream[i];
+                        }
+                        else foreach (ReadRange range in options.Ranges)
                         {
                             // Il primo campione legge tutto, i successivi un solo intervallo lento.
                             if (range.Slow && cycle > 0 && range != slow[(cycle - 1) % slow.Count]) continue;
@@ -309,6 +330,7 @@ internal sealed class LogEngine
                         Message("MapSwitch: prova interrotta, nessuna riconnessione automatica.");
                         return 1;
                     }
+                    if (e is StreamUnsupportedException) return 1;
                     if (failures > options.Retries)
                     {
                         Message("Troppi tentativi falliti. Controlla quadro acceso, motore fermo e selettore in posizione 2.");

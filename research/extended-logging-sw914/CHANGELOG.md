@@ -5,6 +5,11 @@
 - Windows RC35 logger and Android 0.1.2: dedicated fixed ADC04 profile, exact reply validation, both raw RPM references and speed checked before the ADC query, separate direct raw/voltage and host timestamps, first-error stop without automatic retry. [Capture and model qualification](../mapswitch-sw914/V0.10_KDCAN_ADC04_LOGGER.md).
 - 15 new and six legacy pipe scenarios per platform pass; Windows GUI/console and signed APK built. ADC04 physical capture still open; existing firmware and wake behavior unchanged.
 
+## RC37 candidate (2026-12-29)
+
+- [RC37](V1.1_RC37_QUALIFICATION.md): RC36 plus a fast read of 19 signals from the main loop (title `0x42`), no interrupt, stack or external RAM changes. Private candidate, emulated only.
+- Loggers: **Rapido RC37** profile (Android 0.1.4). [Car test sheet](PROVA_RC37.md) (Italian).
+
 ## Wake timing on retries (2026-12-29)
 
 - Both loggers rotate the 5-baud bit duration (200, 210, 190 ms) after failed wakes (Android 0.1.3). Emulated only.

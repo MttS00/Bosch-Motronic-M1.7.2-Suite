@@ -26,3 +26,7 @@ Ignition on, engine off, selector in position 2, **Avvia**, then position 1 when
 ## Protocol test
 
 Compile `ByteLink.java`, `DiagnosticException.java`, `DiagnosticSession.java`, `Signals.java`, `LogEngine.java` and `tests/PipeMain.java` into a runnable jar, then `node test_rc35_logger.js <jar>` and `node test_mapswitch_logger.js <jar>` from the Extended Logging directory (set `JAVA` to the Java executable).
+
+## Rapido RC37
+
+Profilo per la sola centralina con il firmware candidato [RC37](../V1.1_RC37_QUALIFICATION.md): legge 19 segnali con una sola richiesta. Con la centralina originale il logger lo segnala e si ferma. Provato solo in emulazione.

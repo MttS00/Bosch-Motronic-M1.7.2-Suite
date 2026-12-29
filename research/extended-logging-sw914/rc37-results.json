@@ -1,0 +1,26 @@
+{
+  "image": "modello",
+  "addedBytes": 181,
+  "signals": 19,
+  "streams": 200,
+  "passesPerRecord": 25,
+  "maximumStackPointer": {
+    "stockReads": 221
+  },
+  "abandoned": [
+    {
+      "speed": 0,
+      "closedOrRestarted": true,
+      "restart": true,
+      "sent": 21
+    },
+    {
+      "speed": 25,
+      "closedOrRestarted": true,
+      "restart": false,
+      "sent": 22
+    }
+  ],
+  "stockAnswerToNewTitle": "0x0A",
+  "physicalTestPerformed": false
+}

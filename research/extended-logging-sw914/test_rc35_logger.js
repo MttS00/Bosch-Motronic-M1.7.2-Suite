@@ -18,7 +18,9 @@ const ramValue = address => (address * 3 + 7) & 255;
 
 // dropAfterBytes simula una perdita di sessione: chiusura diagnostica stock (0B5B) durante la lettura.
 // corruptEchoEvery altera l'eco riletto dal cavo, senza toccare il byte ricevuto dalla centralina.
-async function scenario({ samples, dropAfterBytes = 0, corruptEchoEvery = 0, ranges = [], profile, missedWakes = 0 }) {
+const rc37 = require('./rc37_image').patch(stock);
+
+async function scenario({ samples, dropAfterBytes = 0, corruptEchoEvery = 0, ranges = [], profile, missedWakes = 0, code = stock, unsupported = false }) {
   const output = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'sw914-rc35-')), 'log.csv');
   const args = ['pipe', '--samples', String(samples), '--out', output, ...ranges.flatMap(r => ['--read', r]), ...(profile ? ['--profile', profile] : [])];
   // Un .jar è la versione Java del protocollo (app Android).
@@ -39,7 +41,7 @@ async function scenario({ samples, dropAfterBytes = 0, corruptEchoEvery = 0, ran
     const [command, value, bitTime] = line.split(' ');
     if (command === 'S') {
       assert.equal(parseInt(value, 16), 0x10);
-      bench = new M.WakeBench(stock);
+      bench = new M.WakeBench(code);
       bitTimes.push(Number(bitTime));
       // Risveglio perso: la linea resta muta e il logger deve riprovare con un'altra durata.
       if (bitTimes.length <= missedWakes) {
@@ -72,8 +74,15 @@ async function scenario({ samples, dropAfterBytes = 0, corruptEchoEvery = 0, ran
       child.stdin.write(`${reply}\n`);
     } else assert.fail(`riga inattesa: ${line}`);
   }
-  const code = await exit;
-  assert.equal(code, 0, diagnostics);
+  const status = await exit;
+  if (unsupported) {
+    // Firmware originale: il logger lo dice e si ferma senza riprovare.
+    assert.notEqual(status, 0);
+    assert.match(diagnostics, /serve il firmware RC37/);
+    assert.equal(wakes, 1);
+    return { wakes, refused: true };
+  }
+  assert.equal(status, 0, diagnostics);
   const tracePath = output.replace(/\.csv$/, '.trace.txt');
   const trace = fs.existsSync(tracePath) ? fs.readFileSync(tracePath, 'utf8') : null;
   const rows = fs.readFileSync(output, 'utf8').trim().split(/\r?\n/).map(r => r.split(','));
@@ -119,6 +128,10 @@ async function scenario({ samples, dropAfterBytes = 0, corruptEchoEvery = 0, ran
   const complete = await scenario({ samples: 10, profile: 'complete' });
   const dump = await scenario({ samples: 2, profile: 'dump' });
 
-  for (const result of [normal, widest, recovered, noisy, missed, complete, dump]) { delete result.trace; delete result.diagnostics; }
-  console.log(JSON.stringify({ normal, widest, recovered, noisy, missed, complete, dump, physicalTestPerformed: false }, null, 2));
+  // Lettura veloce sul modello RC37, e rifiuto pulito sul firmware originale.
+  const fast = await scenario({ samples: 50, profile: 'stream', code: rc37 });
+  assert.equal(fast.wakes, 1);
+  const fastOnStock = await scenario({ samples: 1, profile: 'stream', unsupported: true });
+  for (const result of [normal, widest, recovered, noisy, missed, complete, dump, fast]) { delete result.trace; delete result.diagnostics; }
+  console.log(JSON.stringify({ normal, widest, recovered, noisy, missed, complete, dump, fast, fastOnStock, physicalTestPerformed: false }, null, 2));
 })();

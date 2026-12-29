@@ -62,3 +62,7 @@ After every dropped connection the last 300 bytes exchanged, the driver line err
 A local echo that differs from the byte sent does not close the session; the ECU complement and block counter decide. The number of tolerated echoes is printed at the end.
 
 The CSV holds raw bytes (`ram_XX`) and columns ending in `_prg`, converted with the DME13_4 job file formulas. Those conversions are [not verified on the vehicle](../../../docs/ads-interface/PRG_DIAGNOSTIC_CONVERSIONS.md); `rpm_prg` covers only up to 2550 rpm; `rpm_wide` (from `3B`, 40 rpm per step) goes higher. `battery_v` uses 0.0678 V per count, calibrated on the car at one point (14.10 V for raw 208). Ranges are read one after another, so a row is not an atomic snapshot.
+
+## Rapido RC37
+
+Profilo per la sola centralina con il firmware candidato [RC37](../V1.1_RC37_QUALIFICATION.md): legge 19 segnali con una sola richiesta. Con la centralina originale il logger lo segnala e si ferma. Provato solo in emulazione.

@@ -1,6 +1,6 @@
 # SW914 fast signal stream (prototype)
 
-2026-12-28. **Emulation only. No BIN has been built; nothing here may be programmed.**
+2026-12-28. **Emulation only. No BIN has been built from this prototype; nothing here may be programmed.** Superseded by the simpler main-loop variant in [RC37](V1.1_RC37_QUALIFICATION.md).
 
 ## Why the stock link is slow
 

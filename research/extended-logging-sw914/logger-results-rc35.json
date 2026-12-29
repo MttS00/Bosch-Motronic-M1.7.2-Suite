@@ -95,5 +95,22 @@
       "1"
     ]
   },
+  "fast": {
+    "wakes": 1,
+    "samples": 50,
+    "bytesWritten": 272,
+    "columns": 40,
+    "corrupted": 0,
+    "bitTimes": [
+      200
+    ],
+    "sessions": [
+      "1"
+    ]
+  },
+  "fastOnStock": {
+    "wakes": 1,
+    "refused": true
+  },
   "physicalTestPerformed": false
 }

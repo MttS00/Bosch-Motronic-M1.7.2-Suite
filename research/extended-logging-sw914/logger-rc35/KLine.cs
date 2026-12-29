@@ -8,7 +8,7 @@ using System.IO.Ports;
 using System.Text;
 using System.Threading;
 
-internal sealed class DiagnosticException : Exception
+internal class DiagnosticException : Exception
 {
     public DiagnosticException(string message) : base(message) { }
 }
@@ -231,6 +231,11 @@ internal sealed class PipeLink : IByteLink
     }
 }
 
+internal sealed class StreamUnsupportedException : DiagnosticException
+{
+    public StreamUnsupportedException() : base("Questa centralina non ha la lettura veloce: serve il firmware RC37. Scegli un altro profilo.") { }
+}
+
 internal sealed class DiagnosticSession
 {
     public const byte DmeAddress = 0x10;
@@ -238,6 +243,8 @@ internal sealed class DiagnosticSession
     // oltre 13 byte il terminatore del blocco viene sovrascritto (visto in auto il 29/12/2026).
     public const int MaximumReadCount = 12;
     private const byte AckTitle = 0x09;
+    // Lettura veloce, solo con firmware RC37: una richiesta, poi i valori di seguito senza conferme.
+    private const byte StreamTitle = 0x42;
     private const byte ReadRamTitle = 0x01;
     private const byte RamReplyTitle = 0xFE;
     private const byte ReadAdcTitle = 0x08;
@@ -324,6 +331,23 @@ internal sealed class DiagnosticSession
         return reply[4];
     }
 
+    /// <summary>Valori nell'ordine della tabella RC37: lunghezza, dati, complemento della somma.</summary>
+    public byte[] ReadStream(int count)
+    {
+        SendBlock(StreamTitle, new byte[0]);
+        // La centralina originale risponde con un blocco di rifiuto, riconoscibile dalla lunghezza.
+        if (Read("risposta veloce") != count) throw new StreamUnsupportedException();
+        byte[] data = new byte[count];
+        int sum = 0;
+        for (int i = 0; i < count; i++)
+        {
+            data[i] = (byte)Read("valore della lettura veloce");
+            sum += data[i];
+        }
+        if (Read("somma di controllo") != (~sum & 0xFF)) throw new DiagnosticException("Somma di controllo della lettura veloce errata.");
+        return data;
+    }
+
     private static byte[] Payload(byte[] block)
     {
         byte[] data = new byte[block.Length - 4];
@@ -336,6 +360,7 @@ internal sealed class DiagnosticSession
         // Vincolo di sola lettura: nessun altro servizio può uscire da questo programma.
         bool allowed = (title == AckTitle && data.Length == 0) ||
             (title == ReadRamTitle && data.Length == 3 && IsReadable((data[1] << 8) | data[2], data[0])) ||
+            (title == StreamTitle && data.Length == 0) ||
             (title == ReadAdcTitle && data.Length == 1 && data[0] == 0x04);
         if (!allowed) throw new InvalidOperationException("Servizio non consentito.");
         counter = (counter + 1) & 0xFF;

@@ -10,6 +10,8 @@ final class DiagnosticSession {
     static final int MAXIMUM_READ_COUNT = 12;
     private static final int DME_ADDRESS = 0x10;
     private static final int ACK_TITLE = 0x09;
+    // Lettura veloce, solo con firmware RC37: una richiesta, poi i valori di seguito senza conferme.
+    private static final int STREAM_TITLE = 0x42;
     private static final int READ_RAM_TITLE = 0x01;
     private static final int RAM_REPLY_TITLE = 0xFE;
     private static final int READ_ADC_TITLE = 0x08;
@@ -93,10 +95,30 @@ final class DiagnosticSession {
         return reply[4];
     }
 
+    /** Valori nell'ordine della tabella RC37: lunghezza, dati, complemento della somma. */
+    int[] readStream(int count) throws IOException, DiagnosticException {
+        sendBlock(STREAM_TITLE, new int[0]);
+        // La centralina originale risponde con un blocco di rifiuto, riconoscibile dalla lunghezza.
+        if (read("risposta veloce") != count) throw new DiagnosticException(STREAM_UNSUPPORTED);
+        int[] data = new int[count];
+        int sum = 0;
+        for (int i = 0; i < count; i++) {
+            data[i] = read("valore della lettura veloce");
+            sum += data[i];
+        }
+        if (read("somma di controllo") != (~sum & 0xFF))
+            throw new DiagnosticException("Somma di controllo della lettura veloce errata.");
+        return data;
+    }
+
+    static final String STREAM_UNSUPPORTED =
+        "Questa centralina non ha la lettura veloce: serve il firmware RC37. Scegli un altro profilo.";
+
     private void sendBlock(int title, int[] data) throws IOException, DiagnosticException {
         // Vincolo di sola lettura: nessun altro servizio può uscire da questo programma.
         boolean allowed = (title == ACK_TITLE && data.length == 0) ||
             (title == READ_RAM_TITLE && data.length == 3 && isReadable((data[1] << 8) | data[2], data[0])) ||
+            (title == STREAM_TITLE && data.length == 0) ||
             (title == READ_ADC_TITLE && data.length == 1 && data[0] == 0x04);
         if (!allowed) throw new IllegalStateException("Servizio non consentito.");
         counter = (counter + 1) & 0xFF;

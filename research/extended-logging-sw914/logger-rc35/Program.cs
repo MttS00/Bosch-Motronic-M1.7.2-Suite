@@ -23,7 +23,7 @@ internal static class Program
         {
             Console.Error.WriteLine("Argomenti non validi: " + e.Message);
             Console.Error.WriteLine("Uso: SW914-KLine-Logger loopback COMx [--dtr] [--rts]");
-            Console.Error.WriteLine("     SW914-KLine-Logger log COMx [--out file.csv] [--samples N] [--profile fast|complete|dump|mapswitch] [--read AA:NN] [--retries N] [--no-echo] [--dtr] [--rts]");
+            Console.Error.WriteLine("     SW914-KLine-Logger log COMx [--out file.csv] [--samples N] [--profile fast|complete|dump|mapswitch|stream] [--read AA:NN] [--retries N] [--no-echo] [--dtr] [--rts]");
             return 2;
         }
         catch (Exception e)

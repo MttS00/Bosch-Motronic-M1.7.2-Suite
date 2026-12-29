@@ -42,6 +42,9 @@ final class LogEngine {
     }
 
     /** Restituisce vero se la registrazione termina regolarmente. maximumSamples 0 = senza limite. */
+    /** Vero per il profilo che usa la lettura veloce del firmware RC37. */
+    boolean stream;
+
     boolean run(ByteLink link, List<Signals.ReadRange> ranges, boolean mapSwitch, int maximumSamples, int retries,
             Writer csv, Writer trace) throws IOException {
         if (mapSwitch && (ranges.size() != 2 || ranges.get(0).address != 0x39 || ranges.get(0).count != 4 ||
@@ -71,7 +74,10 @@ final class LogEngine {
                 while (!finished(maximumSamples, samples)) {
                     int markStart = marker;
                     long rpmTime = -1, speedTime = -1, adcTime = -1;
-                    for (Signals.ReadRange range : ranges) {
+                    if (stream) {
+                        int[] frame = diagnostic.readStream(ranges.size());
+                        for (int i = 0; i < frame.length; i++) values.put(ranges.get(i).address, frame[i]);
+                    } else for (Signals.ReadRange range : ranges) {
                         // Il primo campione legge tutto, i successivi un solo intervallo lento.
                         if (range.slow && cycle > 0 && range != slow.get((cycle - 1) % slow.size())) continue;
                         int[] data = diagnostic.readRam(range.address, range.count);
@@ -105,6 +111,7 @@ final class LogEngine {
                     listener.message("MapSwitch: prova interrotta, nessuna riconnessione automatica.");
                     return false;
                 }
+                if (DiagnosticSession.STREAM_UNSUPPORTED.equals(e.getMessage())) return false;
                 if (failures > retries) {
                     listener.message("Troppi tentativi falliti. Controlla quadro acceso, motore fermo e selettore in posizione 2.");
                     return false;
