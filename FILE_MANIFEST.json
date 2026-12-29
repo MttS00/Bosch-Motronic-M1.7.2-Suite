@@ -17,8 +17,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "size_bytes": 22763,
-      "sha256": "efd5f1267c1980a6696f6a32df2949d2e4de9ad3b701a591c82e8ec42b59b023"
+      "size_bytes": 23760,
+      "sha256": "a08c94ef24ccade16a4370624a4c0e56d484ed9800c1e22186d3fdb0b40a2ab1"
     },
     {
       "path": "LICENSE",
@@ -57,8 +57,8 @@
     },
     {
       "path": "docs/RELEASES.md",
-      "size_bytes": 5271,
-      "sha256": "758797e9fa656d478420fb56c9faf7de505dc452503e9977a68403726cfe3479"
+      "size_bytes": 5352,
+      "sha256": "8ee662ee90f3afe6afbf1c5079fc1d9dc36bff25c19d74f77eff3bf2f8e75be0"
     },
     {
       "path": "docs/ROM_READER_ENGLISH.md",
@@ -917,8 +917,8 @@
     },
     {
       "path": "research/mapswitch-sw914/README.md",
-      "size_bytes": 6512,
-      "sha256": "d2005ffb7bee5910b44e3bbf3a1150801752043489ddde465adba8ad4763f8f4"
+      "size_bytes": 6915,
+      "sha256": "86f3c704f84db45d3997f012996d86855d76b1c30cfd9aa29850f021cf92cb4d"
     },
     {
       "path": "research/mapswitch-sw914/V0.10_FIELD_ADC04_20261229.md",
@@ -934,6 +934,11 @@
       "path": "research/mapswitch-sw914/V0.10_KDCAN_ADC04_LOGGER.md",
       "size_bytes": 6380,
       "sha256": "0e2dcc293439f2bb0f0067926ea425895d23aa2df5d3243326a07df6c4fb3456"
+    },
+    {
+      "path": "research/mapswitch-sw914/V0.11_ADC_CONTEXT_AND_OBSERVER.md",
+      "size_bytes": 6268,
+      "sha256": "f54e10f876af84bbded83f8f61c19c4000d3356efb236a1e9cf4bed4dec760fc"
     },
     {
       "path": "research/mapswitch-sw914/V0.1_POC.md",
@@ -979,6 +984,11 @@
       "path": "research/mapswitch-sw914/V0.9_KDCAN_CAPTURE_AND_ADC04.md",
       "size_bytes": 6743,
       "sha256": "2e5404ea9d063789a92b49c13487bd7e64e4a6113c46b84e21b47b80b21bada6"
+    },
+    {
+      "path": "research/mapswitch-sw914/adc-observer-results-v11.json",
+      "size_bytes": 2128,
+      "sha256": "99d3cb80792b65a8b273d84e55e8248b767c864eb648ae67abb20e48b441e484"
     },
     {
       "path": "research/mapswitch-sw914/ads-analysis-test-results-v08.json",
@@ -1184,6 +1194,11 @@
       "path": "research/mapswitch-sw914/sw914_audit.py",
       "size_bytes": 7125,
       "sha256": "87046a04e7afebaae12a0d5b3bbe4b094f11773b8dc3f8cc684310cf5808bf89"
+    },
+    {
+      "path": "research/mapswitch-sw914/test_adc_observer_v11.js",
+      "size_bytes": 19297,
+      "sha256": "3ae162ab1f86f40a7674dafc4d9e06081a41db3773790367d28df2bc7ac784cb"
     },
     {
       "path": "research/mapswitch-sw914/test_ads_v08.js",

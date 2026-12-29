@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-29 — SW914 MapSwitch 0.11 ADC context and virtual observer
+
+- Two owner-approved aggregate direct ADC04 captures support reproducible throttle-state correlation on stock hardware; original ADC cache remains unsuitable in engine-off captures. Values are not production thresholds or physical crank/motion interlocks.
+- Stock CPU context audit: early 009D/00A0 ADC04 route, competing ADC ownership paths, shared checksum/wait service, and unbounded busy/retry counterexamples. A passive tagger matches 1,024 stock executions; a separate 49-byte virtual MCS-51 adapter matches 1,024 accepted and 120 excluded cases with original conversion counts unchanged. It has no physical placement or storage.
+- All 256 synthetic early latch schedules and 24 later waiting-fragment cases complete; no autonomous ADC04 observed in the later isolated fragments. Real producer cadence, motion/crank guards, stack, timing, storage and integration remain open; no firmware or calibration modification.
+
 ## 2026-12-29 — SW914 MapSwitch 0.10 experimental ADC04 host logger
 
 - Added a dedicated MapSwitch ADC04 profile to the existing Windows K+DCAN logger and Android 0.1.2. Fixed stock service 08/04 only, exact FB reply and ACK, raw ADC and provisional voltage alongside cache, separate host completion timestamps and markers. Stop before ADC on nonzero diagnostic RPM or speed and on first error; no automatic reconnect in this profile. No physical interlock claim.

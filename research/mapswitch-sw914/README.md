@@ -1,7 +1,7 @@
 # SW914 MapSwitch — development research
 
 Target: BMW E36 M43B16, Bosch 0 261 203 276, external software 1267357914
-(SW914; 32 KiB). **Current milestone: 0.10, experimental read-only ADC04 host logger; no MapSwitch firmware release.**
+(SW914; 32 KiB). **Current milestone: 0.11, offline ADC context and virtual return observer; no MapSwitch firmware release.**
 
 **DO NOT PROGRAM AN ECU WITH THIS RESEARCH.** No modified EPROM BIN is
 provided. The prototypes operate on analysis buffers, not on a vehicle.
@@ -25,6 +25,7 @@ original firmware. A physical implementation requires further validation.
 | 0.10 | [Experimental Windows/Android ADC04 host capture](V0.10_KDCAN_ADC04_LOGGER.md) | [Windows protocol tests](../extended-logging-sw914/mapswitch-logger-windows-results.json), [Android protocol tests](../extended-logging-sw914/mapswitch-logger-android-results.json) |
 | 0.10 field evidence | [First on-car ADC04 capture](V0.10_FIELD_ADC04_20261229.md) | 36 complete rows; repeatable direct ADC04 excursion; explicit pedal markers and firmware gates pending |
 | 0.10 marked field evidence | [Marked ADC04 capture](V0.10_FIELD_ADC04_MARKED.md) | 76 complete rows; pedal-state correlation supported; offline classifier candidates, firmware gates open |
+| 0.11 | [ADC context and virtual return observer](V0.11_ADC_CONTEXT_AND_OBSERVER.md) | [CPU model tests](adc-observer-results-v11.json); autonomous later-wait producer and clock still open |
 | Next | [Hardware boundaries and integration gates](FIRMWARE_BOUNDARIES.md) | Pending bench evidence |
 
 The original ECU ROM/EPROM files have not been modified. All experiments
@@ -71,6 +72,8 @@ python audit_lifetime_v06.py
 python audit_retention_v07.py
 python test_session_contract_v07.py
 ```
+
+The v0.11 Node.js 18+ experiment runs separately: `node test_adc_observer_v11.js`. It uses original CODE, synthetic peripheral and preemption effects, and a virtual observer with no physical allocation.
 
 The v0.9 Node.js 18+ utilities run separately: `node test_kdcan_v09.js`, `node analyze_kdcan_v09.js <private-log-directory>`, and `node test_stock_adc_v09.js`. The stock protocol CPU test uses the adjacent Extended Logging model; its ADC peripheral is synthetic.
 
