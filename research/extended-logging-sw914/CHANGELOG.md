@@ -1,5 +1,9 @@
 # Changelog
 
+## Wake failure study (2026-12-29)
+
+- [Study](SW914_WAKE_STUDY.md): an abandoned session does not block a new wake (emulated); the wake decoder accepts only 19-21 samples per bit.
+
 ## Car test and 12-byte read limit (2026-12-29)
 
 - First car test of the signals: [results](SW914_LIVE_SIGNALS.md). Reads longer than 13 bytes collide with engine RAM when running; limit is now 12 (PC logger and Android 0.1.1).

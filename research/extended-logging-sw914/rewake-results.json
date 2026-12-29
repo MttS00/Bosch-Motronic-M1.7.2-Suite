@@ -1,0 +1,36 @@
+{
+  "rawSpeed": 21,
+  "cases": 560,
+  "summary": {
+    "tentativo 1": {
+      "cases": 560,
+      "examples": [
+        {
+          "drop": 1,
+          "pause": 0,
+          "restarted": false
+        },
+        {
+          "drop": 2,
+          "pause": 0,
+          "restarted": false
+        },
+        {
+          "drop": 3,
+          "pause": 0,
+          "restarted": false
+        },
+        {
+          "drop": 4,
+          "pause": 0,
+          "restarted": false
+        }
+      ]
+    }
+  },
+  "samplesPerBitAccepted": {
+    "minimum": 19,
+    "maximum": 21
+  },
+  "physicalTestPerformed": false
+}
