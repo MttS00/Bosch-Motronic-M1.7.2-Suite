@@ -56,3 +56,9 @@ Question: can a dropped link be reopened above 2000 rpm? No BIN was built.
 **Not known.** Why Bosch set the limit (one plausible reason: the decoder is timed by the main loop); wake reliability with real ignition noise and loop jitter at speed; any effect of starting a session above 2000 rpm on a running engine. Sessions already open have run up to 4400 rpm on the car, but the session start has not.
 
 **Cost of the change.** One byte at `0x4457` plus the external checksum, on top of RC39: a new EPROM write.
+
+### RC40 candidate (2026-12-30)
+
+The owner chose to remove the limit entirely: `rc40_image.js` is RC39 with `0x4457` = `0xFF`. Private candidate, never committed: SHA-256 `7da71603a0ec99fab320060f60d8977c7c2288eb4c88ccd8e843c4a7f19700c7`, checksum `37D6`; it differs from the RC39 image on the car only in `0x4457` and the checksum byte `0x1F01`.
+
+Emulated on that file: wake accepted for all 256 speed values with only address `0x10`; the RC39 session, stack, joined-line and lost-interrupt checks pass (its final changed-byte check flags `0x4457`, as expected). **Not programmed, no physical test.** Keep the RC39 EPROM for recovery.
