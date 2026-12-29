@@ -25,7 +25,7 @@ Signals: `3B 3C 40 43 39 3A 36 37 38 50 5B 5C` (internal RAM), `0211 0201 0207 0
 |---|---|
 | `8381` | 5 bytes: jump to the new dispatcher |
 | `2060` | serial interrupt vector target: jump to the new routine, which falls back to `0B68` |
-| `3F00-3FF2` area | dispatcher, interrupt routine and address table (218 bytes) |
+| `3EC4-3FE8` area | address table, dispatcher and interrupt routine (218 bytes); ends before the MapSwitch candidate at `3FE9` |
 
 The interrupt routine keeps its state in external RAM `B1-B3`, inside the stock transmit buffer, which is idle during the stream.
 
@@ -41,7 +41,7 @@ About 27 ms for the request and 22 ms for the 21-byte reply at 9600 baud: in the
 
 1. **Stack:** the interrupt routine needs 8 bytes; the worst-case stock stack depth has not been measured.
 2. **Interrupt latency:** about 60 machine cycles (60 us) once per byte while streaming, against a few in stock. The priority registers are set at `60D0` (`IP0=3A`, `IP1=26`); which engine interrupts can be delayed must be established.
-3. **EPROM space:** `3F00-3FF2` is `FF` in the image, which does not prove it is unused.
+3. **EPROM space:** `3EC4-3FE8` is `FF` in the image, which does not prove it is unused.
 4. **External RAM `B1-B3`:** no other writer found in the emulated paths only.
 5. **Real line:** turnaround, baud rate in this transmit mode and adapter behaviour are not modelled.
 6. The logger does not yet request the stream.

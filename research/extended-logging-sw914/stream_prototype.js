@@ -5,7 +5,7 @@ const assert = require('node:assert/strict');
 const { Asm } = require('./wake_v04');
 
 const TITLE = 0x42;
-const DISPATCH = 0x3f00, ISR = 0x3f50, HIGH_TABLE = 0x3fc0, LOW_TABLE = 0x3fe0;
+const DISPATCH = 0x3f00, ISR = 0x3f50, HIGH_TABLE = 0x3ec4, LOW_TABLE = 0x3ee0;
 const DISPATCH_HOOK = 0x8381, VECTOR_HOOK = 0x2060;
 // XDATA B1-B3: inizio del buffer di trasmissione originale, inattivo durante la risposta continua.
 const MARKER = 0xa5;
@@ -70,9 +70,9 @@ function patchedImage(stock) {
   assert.equal(image.subarray(VECTOR_HOOK, VECTOR_HOOK + 3).toString('hex'), '020b68');
   const dispatch = buildDispatch(), isr = buildIsr();
   const bytes = x => Buffer.from(x.bytes || x);
-  const parts = [[DISPATCH, bytes(dispatch), ISR], [ISR, bytes(isr), HIGH_TABLE],
+  const parts = [[DISPATCH, bytes(dispatch), ISR], [ISR, bytes(isr), 0x3fe9],
     [HIGH_TABLE, Buffer.from(SIGNALS.map(s => s >> 8)), LOW_TABLE],
-    [LOW_TABLE, Buffer.from(SIGNALS.map(s => s & 255)), 0x4000]];
+    [LOW_TABLE, Buffer.from(SIGNALS.map(s => s & 255)), DISPATCH]];
   for (const [start, data, limit] of parts) {
     assert(start + data.length <= limit, 'sovrapposizione');
     assert(image.subarray(start, start + data.length).every(b => b === 0xff), 'area non vuota');
