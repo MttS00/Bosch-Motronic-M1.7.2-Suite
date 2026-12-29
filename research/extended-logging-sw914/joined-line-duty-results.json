@@ -1,0 +1,76 @@
+{
+  "limit": 200,
+  "results": [
+    {
+      "rawSpeed": 21,
+      "lowProbability": 0,
+      "medianReads": 200,
+      "completed": 20,
+      "runs": 20
+    },
+    {
+      "rawSpeed": 21,
+      "lowProbability": 0.02,
+      "medianReads": 200,
+      "completed": 20,
+      "runs": 20
+    },
+    {
+      "rawSpeed": 21,
+      "lowProbability": 0.05,
+      "medianReads": 134,
+      "completed": 6,
+      "runs": 20
+    },
+    {
+      "rawSpeed": 21,
+      "lowProbability": 0.1,
+      "medianReads": 15,
+      "completed": 0,
+      "runs": 20
+    },
+    {
+      "rawSpeed": 21,
+      "lowProbability": 0.2,
+      "medianReads": 0,
+      "completed": 0,
+      "runs": 20
+    },
+    {
+      "rawSpeed": 60,
+      "lowProbability": 0,
+      "medianReads": 200,
+      "completed": 20,
+      "runs": 20
+    },
+    {
+      "rawSpeed": 60,
+      "lowProbability": 0.02,
+      "medianReads": 200,
+      "completed": 20,
+      "runs": 20
+    },
+    {
+      "rawSpeed": 60,
+      "lowProbability": 0.05,
+      "medianReads": 200,
+      "completed": 20,
+      "runs": 20
+    },
+    {
+      "rawSpeed": 60,
+      "lowProbability": 0.1,
+      "medianReads": 200,
+      "completed": 20,
+      "runs": 20
+    },
+    {
+      "rawSpeed": 60,
+      "lowProbability": 0.2,
+      "medianReads": 200,
+      "completed": 20,
+      "runs": 20
+    }
+  ],
+  "physicalTestPerformed": false
+}
