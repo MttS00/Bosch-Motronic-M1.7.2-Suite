@@ -40,3 +40,5 @@ The owner kept the selector in position 2 (pins 7 and 8 joined) during the 2026-
 | 0.20 | 0 | no drop |
 
 The real p is not measured (order of 0.05-0.1 from the byte times). This is **compatible** with the repeated mid-session timeouts of that day, and with the earlier stable 121 s run made after moving the selector to position 1. Not proven: to test, move the selector to 1 after connecting and compare the drops at idle. RC36 ignores the wake input during a session.
+
+Car check (2026-12-29, stock firmware): with the selector moved to position 1 after connecting, the full RAM profile at warm idle ran 115 s in a single session with no drop, the profile that before had not held a link for more than about a second. One short run, consistent with the joined-line explanation.
