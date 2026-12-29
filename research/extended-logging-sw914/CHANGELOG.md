@@ -7,7 +7,7 @@
 
 ## RC37 first car test (2026-12-29)
 
-- Stationary engine: no drop with the selector joined, fast read 3.97 records/s. One dip to 400 rpm after revs still to be explained.
+- Stationary engine: no drop with the selector joined, fast read 3.97 records/s. One dip to 400 rpm after revs, attributed by the owner to a known engine fault.
 
 ## RC37 candidate (2026-12-29)
 
