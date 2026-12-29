@@ -44,7 +44,7 @@ Engine off, the internal ADC values stay at zero (the firmware does not refresh 
 |---|---|---|
 | Oxygen sensor `3A` | rises 0.45 to 0.8 V cold; switches 0.03-0.98 V warm | confirmed |
 | Lambda integrator `0211` | fixed at 128 cold, 107-148 warm | confirmed (closed loop) |
-| Throttle `39` | 0.71 V closed, up to 2.29 V while driving | follows the pedal; full travel not recorded |
+| Throttle `39` | 0.69-0.71 V closed (raw 35-36), 4.47 V floored (raw 228) | confirmed, full travel |
 | Vehicle speed `A4` | 0 stationary, up to 67 km/h on the road | follows; scale not compared with the speedometer |
 | Coolant `38` | 17 to 92 °C during warm-up | plausible |
 | Intake air `37` | 1-17 °C in winter | plausible |
@@ -53,14 +53,14 @@ Engine off, the internal ADC values stay at zero (the firmware does not refresh 
 | Air mass `B3` | 14 kg/h idle, clips at 51 kg/h | 8-bit, saturates early |
 | Idle air demand `0248` | 13-27 kg/h | plausible |
 | Ignition `50` | 17° at idle, -4.5° to 37° driving | plausible, not checked with a timing light |
-| Injection estimate `5B:5C` | 3.7 ms median warm idle, up to 14 ms | plausible, not measured |
+| Injection estimate `5B:5C` | 3.7 ms median warm idle, up to 14 ms; stuck near 2.17 ms in full-throttle blips with load 6-8 ms | **not reliable** |
 | Adaptations `0201`, `0207` | 125-133 and 0-1 | change while driving |
 | Purge adaptation `0262` | always 255 | no information |
 | `3C` | clips at 2550 rpm | use `3B` |
 
 ## Read length limit
 
-The reply is built from external RAM `B1`; with the engine running the firmware writes from `C2`. A read of 14 bytes puts the block terminator on `C2`, 16 bytes overwrites data too. All eight terminator errors in the traces were such reads. The loggers now ask for at most 12 bytes.
+The reply is built from external RAM `B1`; with the engine running the firmware writes from `C2`. A read of 14 bytes puts the block terminator on `C2`, 16 bytes overwrites data too. All eight terminator errors in the traces were such reads. The loggers now ask for at most 12 bytes. Second car run with the limit: no terminator errors, three full-RAM records at warm idle (about 23 s each), too few and too alike to identify new signals. In the same run the ECU stopped answering the wake for about 2.5 minutes and later connected again; cause unknown.
 
 ## Logger profiles
 

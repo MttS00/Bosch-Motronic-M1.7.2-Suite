@@ -1,4 +1,4 @@
-# SW914 logger for Android (0.1.0, built, not yet tried on a phone)
+# SW914 logger for Android (0.1.1)
 
 Read-only K-Line logger for the phone, same protocol, signals and CSV format as the [PC logger](../logger-rc35/README.md), so the log viewer opens its files.
 
@@ -7,8 +7,8 @@ Read-only K-Line logger for the phone, same protocol, signals and CSV format as 
 | Part | State |
 |---|---|
 | Protocol, signals, profiles (Java, no Android imports) | passes the PC logger tests against the emulated ECU ([results](protocol-results.json)) |
-| USB cable, background service, screen | compiles and the APK signature verifies; never run |
-| Phone and car | not tried |
+| USB cable, background service, screen | compiles and the APK signature verifies |
+| Phone and car | reported working by the owner on 2026-12-29 (phone model, version and log files not recorded) |
 
 ## Requirements
 
