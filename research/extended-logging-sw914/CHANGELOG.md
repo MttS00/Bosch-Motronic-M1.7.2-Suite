@@ -5,6 +5,10 @@
 - Windows RC35 logger and Android 0.1.2: dedicated fixed ADC04 profile, exact reply validation, both raw RPM references and speed checked before the ADC query, separate direct raw/voltage and host timestamps, first-error stop without automatic retry. [Capture and model qualification](../mapswitch-sw914/V0.10_KDCAN_ADC04_LOGGER.md).
 - 15 new and six legacy pipe scenarios per platform pass; Windows GUI/console and signed APK built. ADC04 physical capture still open; existing firmware and wake behavior unchanged.
 
+## Wake speed limit study (2026-12-30)
+
+- The 2000 rpm limit on the 5-baud wake is calibration byte `0x4457`. Raising it works in emulation; no candidate built, real behaviour at speed unverified ([study](SW914_WAKE_STUDY.md)).
+
 ## RC39 road test (2026-12-29, logged from the phone)
 
 - 1,359 records over 7.5 min at 3.0/s without gaps: up to 96 km/h and 4,400 rpm, load up to 8.4 ms, coolant 35-78 C. Knock retard stayed 0 (105 records at load >= 6 ms; throttle never above 3.0 V, so not full throttle).

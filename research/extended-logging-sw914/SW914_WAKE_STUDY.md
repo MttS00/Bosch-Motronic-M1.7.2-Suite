@@ -42,3 +42,17 @@ The owner kept the selector in position 2 (pins 7 and 8 joined) during the 2026-
 The real p is not measured (order of 0.05-0.1 from the byte times). This is **compatible** with the repeated mid-session timeouts of that day, and with the earlier stable 121 s run made after moving the selector to position 1. Not proven: to test, move the selector to 1 after connecting and compare the drops at idle. RC36 ignores the wake input during a session.
 
 Car check (2026-12-29, stock firmware): with the selector moved to position 1 after connecting, the full RAM profile at warm idle ran 115 s in a single session with no drop, the profile that before had not held a link for more than about a second. One short run, consistent with the joined-line explanation.
+
+## Engine speed limit on the wake (2026-12-30)
+
+Question: can a dropped link be reopened above 2000 rpm? No BIN was built.
+
+**Where it is (static).** The wake decoder at `1C9E` reads code byte table `4431 + 0x26` (`0x4457`, value `0x32` = 50, speed byte x 40 = 2000 rpm) and returns without decoding when `3B` is greater. The only other `MOVC` with index `0x26` (`9824`) is reached with `DPTR = 44FC`, so it reads a different byte. No other use of `0x4457` was found; static search cannot exclude computed accesses.
+
+**Raising it (emulated, RC39 image patched in memory, `node test_wake_speed_limit.js`).** With `0xFF` the wake is accepted at 2040-6400 rpm, wrong addresses are still rejected, and at 4400 rpm the ECU sends `55 00 81` and the first identification block. The decoder accepts 18.9-21.1 samples per bit, the same margin as before.
+
+**Loop timing (estimate from the 2026-12-29 road log).** Median record interval: 322 ms up to 2000 rpm, 344 ms at 2500, 356 ms at 4000 (only 6 samples). The main loop would go from about 9.9 to about 10.9 ms, inside the range covered by the loggers' 200/210/190 ms rotation only up to 11.1 ms. A 220 ms attempt would add margin.
+
+**Not known.** Why Bosch set the limit (one plausible reason: the decoder is timed by the main loop); wake reliability with real ignition noise and loop jitter at speed; any effect of starting a session above 2000 rpm on a running engine. Sessions already open have run up to 4400 rpm on the car, but the session start has not.
+
+**Cost of the change.** One byte at `0x4457` plus the external checksum, on top of RC39: a new EPROM write.
