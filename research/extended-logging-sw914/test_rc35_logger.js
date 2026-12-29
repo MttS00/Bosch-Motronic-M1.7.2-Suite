@@ -93,7 +93,7 @@ async function scenario({ samples, dropAfterBytes = 0, corruptEchoEvery = 0, ran
 (async () => {
   const normal = await scenario({ samples: 100 });
   assert.equal(normal.wakes, 1);
-  const widest = await scenario({ samples: 20, ranges: ['36:16', '50:16'] });
+  const widest = await scenario({ samples: 20, ranges: ['36:12', '50:12'] });
   assert.equal(widest.wakes, 1);
   const recovered = await scenario({ samples: 20, dropAfterBytes: 400 });
   assert.equal(recovered.wakes, 2);

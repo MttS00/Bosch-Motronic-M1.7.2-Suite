@@ -1,5 +1,9 @@
 # Changelog
 
+## Car test and 12-byte read limit (2026-12-29)
+
+- First car test of the signals: [results](SW914_LIVE_SIGNALS.md). Reads longer than 13 bytes collide with engine RAM when running; limit is now 12 (PC logger and Android 0.1.1).
+
 ## Android logger 0.1.0 (2026-12-29)
 
 - [Android logger](logger-android/README.md): Java port of the protocol, tested against the emulated ECU; APK builds; not yet run on a phone or in the car.

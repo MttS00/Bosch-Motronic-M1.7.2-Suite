@@ -36,13 +36,39 @@ Source: the `BETRIEBSWMATRIX` table of `DME13_4.prg` (SHA-256 `777bf366...d267b`
 | Idle air demand | `0248` | 0.2 kg/h | as above |
 | Injection time (estimate, not in the table) | `5B:5C` | (65535 - word) x 0.002 ms | complement written at `323B`-`3249`; assumes the 2 us timer branch |
 
+## Car results (2026-12-29)
+
+Engine off, the internal ADC values stay at zero (the firmware does not refresh them), so only engine-running data is meaningful.
+
+| Signal | Observed | Verdict |
+|---|---|---|
+| Oxygen sensor `3A` | rises 0.45 to 0.8 V cold; switches 0.03-0.98 V warm | confirmed |
+| Lambda integrator `0211` | fixed at 128 cold, 107-148 warm | confirmed (closed loop) |
+| Throttle `39` | 0.71 V closed, up to 2.29 V while driving | follows the pedal; full travel not recorded |
+| Vehicle speed `A4` | 0 stationary, up to 67 km/h on the road | follows; scale not compared with the speedometer |
+| Coolant `38` | 17 to 92 °C during warm-up | plausible |
+| Intake air `37` | 1-17 °C in winter | plausible |
+| Airflow voltage `43` | 1.36 V idle, up to 4.2 V; follows load x rpm | confirmed as airflow signal; scale not checked |
+| Battery `36` | 13.3-14.2 V | consistent |
+| Air mass `B3` | 14 kg/h idle, clips at 51 kg/h | 8-bit, saturates early |
+| Idle air demand `0248` | 13-27 kg/h | plausible |
+| Ignition `50` | 17° at idle, -4.5° to 37° driving | plausible, not checked with a timing light |
+| Injection estimate `5B:5C` | 3.7 ms median warm idle, up to 14 ms | plausible, not measured |
+| Adaptations `0201`, `0207` | 125-133 and 0-1 | change while driving |
+| Purge adaptation `0262` | always 255 | no information |
+| `3C` | clips at 2550 rpm | use `3B` |
+
+## Read length limit
+
+The reply is built from external RAM `B1`; with the engine running the firmware writes from `C2`. A read of 14 bytes puts the block terminator on `C2`, 16 bytes overwrites data too. All eight terminator errors in the traces were such reads. The loggers now ask for at most 12 bytes.
+
 ## Logger profiles
 
 | Profile | Content | Approximate rate |
 |---|---|---|
 | fast | `36`-`43` | about 3 samples/s |
-| complete | all signals above; `36`-`43` every sample, one slower block per sample in rotation | about 2 samples/s (estimate) |
-| dump | internal RAM and external pages 0 and 3 | one sample every 10 s or so (estimate) |
+| complete | all signals above; `36`-`41` every sample, one slower block (airflow voltage included) per sample in rotation | about 1.6 samples/s measured before the 12-byte limit |
+| dump | internal RAM and external pages 0 and 3 | one sample every 20 s or so |
 
 In the complete profile the first sample of a session reads everything; later rows repeat the last value of the blocks not read in that cycle, so a slow value can be a few seconds old.
 

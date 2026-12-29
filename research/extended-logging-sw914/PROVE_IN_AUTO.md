@@ -10,6 +10,8 @@ Da fare con la **EPROM che è montata ora** (non con il candidato RC36). Il prog
 - Per collegarti: selettore in posizione 2; quando lo chiede il programma, spostalo in posizione 1.
 - Prima di ogni passo premi **Segna passo**: il numero finisce nel file. Non serve annotare altro.
 
+**Aggiornamento del 29/12:** a motore spento la centralina non aggiorna i sensori (tutto resta a zero). Le prove A e B non servono più.
+
 ## A. Quadro acceso, motore spento - profilo "Completo"
 
 | Passo | Cosa fare | Durata |

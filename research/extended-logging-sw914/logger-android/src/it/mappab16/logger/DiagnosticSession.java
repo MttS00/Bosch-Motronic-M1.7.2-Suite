@@ -5,7 +5,9 @@ import java.util.Arrays;
 
 /** Protocollo diagnostico originale SW914. Invia solo conferme (09) e letture RAM (01). */
 final class DiagnosticSession {
-    static final int MAXIMUM_READ_COUNT = 16;
+    // La risposta parte da XDATA B1 e il firmware a motore acceso scrive da C2 in poi:
+    // oltre 13 byte il terminatore del blocco viene sovrascritto (visto in auto il 29/12/2026).
+    static final int MAXIMUM_READ_COUNT = 12;
     private static final int DME_ADDRESS = 0x10;
     private static final int ACK_TITLE = 0x09;
     private static final int READ_RAM_TITLE = 0x01;

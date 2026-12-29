@@ -158,23 +158,23 @@ internal sealed class LogEngine
     public static void AddProfile(List<ReadRange> ranges, string profile)
     {
         string[] items;
-        if (profile == "fast") items = new[] { "36:14" };
+        if (profile == "fast") items = new[] { "36:12", "42:2" };
         else if (profile == "complete")
-            items = new[] { "36:14", "50:1", "5B:2", "A4:1", "B3:1", "0201:7", "0211:1", "0248:1", "0262:1" };
+            items = new[] { "36:12", "50:1", "5B:2", "A4:1", "B3:1", "0201:7", "0211:1", "0248:1", "0262:1", "42:2" };
         else if (profile == "dump")
         {
             // Tutta la RAM interna più le pagine 0 e 3 di quella esterna, per riconoscere nuovi segnali.
             foreach (int page in new[] { 0x0000, 0x0200, 0x0500 })
                 for (int start = 0; start < 0x100; start += DiagnosticSession.MaximumReadCount)
-                    ranges.Add(new ReadRange { Address = page + start, Count = DiagnosticSession.MaximumReadCount });
+                    ranges.Add(new ReadRange { Address = page + start, Count = Math.Min(DiagnosticSession.MaximumReadCount, 0x100 - start) });
             return;
         }
         else throw new ArgumentException("profilo sconosciuto " + profile);
         for (int i = 0; i < items.Length; i++)
         {
             ReadRange range = ParseRange(items[i]);
-            // Il primo blocco (giri, farfalla, lambda, carico, debimetro) si legge a ogni campione.
-            range.Slow = i > 0;
+            // Il primo blocco (giri, farfalla, lambda, carico) si legge a ogni campione.
+            range.Slow = profile == "complete" && i > 0;
             ranges.Add(range);
         }
     }

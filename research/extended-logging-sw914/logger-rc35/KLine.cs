@@ -235,7 +235,9 @@ internal sealed class PipeLink : IByteLink
 internal sealed class DiagnosticSession
 {
     public const byte DmeAddress = 0x10;
-    public const int MaximumReadCount = 16;
+    // La risposta parte da XDATA B1 e il firmware a motore acceso scrive da C2 in poi:
+    // oltre 13 byte il terminatore del blocco viene sovrascritto (visto in auto il 29/12/2026).
+    public const int MaximumReadCount = 12;
     private const byte AckTitle = 0x09;
     private const byte ReadRamTitle = 0x01;
     private const byte RamReplyTitle = 0xFE;

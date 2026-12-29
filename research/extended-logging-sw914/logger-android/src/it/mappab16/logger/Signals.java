@@ -82,16 +82,17 @@ final class Signals {
     static List<ReadRange> profile(String name) {
         List<ReadRange> ranges = new ArrayList<>();
         if (name.equals("fast")) {
-            ranges.add(new ReadRange(0x36, 14, false));
+            ranges.add(new ReadRange(0x36, 12, false));
+            ranges.add(new ReadRange(0x42, 2, false));
         } else if (name.equals("complete")) {
-            int[][] items = { { 0x36, 14 }, { 0x50, 1 }, { 0x5B, 2 }, { 0xA4, 1 }, { 0xB3, 1 },
-                { 0x0201, 7 }, { 0x0211, 1 }, { 0x0248, 1 }, { 0x0262, 1 } };
-            // Il primo blocco (giri, farfalla, lambda, carico, debimetro) si legge a ogni campione.
+            int[][] items = { { 0x36, 12 }, { 0x50, 1 }, { 0x5B, 2 }, { 0xA4, 1 }, { 0xB3, 1 },
+                { 0x0201, 7 }, { 0x0211, 1 }, { 0x0248, 1 }, { 0x0262, 1 }, { 0x42, 2 } };
+            // Il primo blocco (giri, farfalla, lambda, carico) si legge a ogni campione.
             for (int i = 0; i < items.length; i++) ranges.add(new ReadRange(items[i][0], items[i][1], i > 0));
         } else if (name.equals("dump")) {
             for (int page : new int[] { 0x0000, 0x0200, 0x0500 })
                 for (int start = 0; start < 0x100; start += DiagnosticSession.MAXIMUM_READ_COUNT)
-                    ranges.add(new ReadRange(page + start, DiagnosticSession.MAXIMUM_READ_COUNT, false));
+                    ranges.add(new ReadRange(page + start, Math.min(DiagnosticSession.MAXIMUM_READ_COUNT, 0x100 - start), false));
         } else {
             throw new IllegalArgumentException("Profilo sconosciuto: " + name);
         }

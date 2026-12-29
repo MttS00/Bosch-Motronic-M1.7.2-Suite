@@ -51,7 +51,7 @@ Set the FTDI latency timer to 1 ms (Device Manager, COM port, advanced settings)
 |---|---|
 | `--out file.csv` | Output file; default is a timestamped name |
 | `--samples N` | Stop after N samples; default runs until Ctrl+C |
-| `--read AA:NN` | RAM range (hex address, 1-16 bytes), repeatable; default `36:11` and `50:1` |
+| `--read AA:NN` | RAM range (hex address, 1-12 bytes), repeatable; default is the fast profile |
 | `--retries N` | Consecutive failed connections before giving up (default 5) |
 | `--no-echo`, `--dtr`, `--rts` | Adapter-specific line behaviour |
 
