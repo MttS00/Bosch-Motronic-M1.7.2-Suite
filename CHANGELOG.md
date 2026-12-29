@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-29 — SW914 MapSwitch 0.9 K+DCAN vehicle observations and stock ADC04 model
+
+- Audited 11 owner CSVs (2,663 completed rows) and 9 failure-only traces without publishing private raw data. All 995 raw-zero-RPM rows have TPS39 and five other ADC caches zero; 1,668 nonzero-RPM rows have TPS39=36–117. No physical gesture thresholds or stop/crank gate qualified.
+- Added aggregate-only host analyzer (24 synthetic tests), and stock protocol CPU tests for direct ADC04 (256 exact mocked values, 16 interleaved RAM39 reads, four counter wraps). ADC readiness and result are synthetic; no production logger change, EPROM image, hardware validation, or new storage assignment.
+- Coordinate a narrowly scoped direct ADC04 option with the rolling Windows/Android logger work; preserve the verified original firmware and existing injector calibration.
+
 ## 2026-12-28 — SW914 MapSwitch 0.8 ADS observation and RC36 coordination
 
 - Added a read-only host analyzer for exact Logger v1.2 raw CSV and optional explicit XSEND trace, with status/provenance checks, missing/duplicate/error rejection, host cadence and annotated endpoint statistics. Passed 50 synthetic cases; no real acquisition timing or physical stop gate established.

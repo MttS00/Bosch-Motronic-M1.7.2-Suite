@@ -1,0 +1,5 @@
+{
+  "scope": "synthetic input validation and aggregation; no diagnostic transport",
+  "test_cases": 24,
+  "all_passed": true
+}

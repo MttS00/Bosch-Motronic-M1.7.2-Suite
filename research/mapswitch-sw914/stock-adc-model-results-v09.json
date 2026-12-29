@@ -1,0 +1,13 @@
+{
+  "scope": "stock protocol CPU model, synthetic ADC result and readiness only",
+  "adc04_values_tested": 256,
+  "adc04_responses_exact": 256,
+  "legacy_ram39_cross_checks": 16,
+  "adc_routine_calls": 256,
+  "opcode_55_shim_calls": 256,
+  "synthetic_poll_decisions": 640,
+  "counter_wraps": 4,
+  "all_passed": true,
+  "physical_validation": false,
+  "firmware_changed": false
+}

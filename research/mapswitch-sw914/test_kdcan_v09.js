@@ -1,0 +1,35 @@
+"use strict";
+const assert=require("node:assert/strict");
+const {parse,analyze,traceErrors}=require("./analyze_kdcan_v09");
+const head="time_ms,session,mark,ram_36,ram_37,ram_38,ram_39,ram_3A,ram_43,ram_3B,ram_3C,ram_A4,throttle_v_prg,rpm_wide,rpm_prg,speed_kmh_prg";
+const row=(time,session=1,mark=0,tps=0,b=0,c=0,v=0)=>[
+    time,session,mark,0,0,0,tps,0,0,b,c,v,Number((tps*.0196).toFixed(3)),b*40,c*10,Number((v*1.102).toFixed(3))
+].join(",");
+const csv=(...r)=>head+"\n"+r.join("\n")+"\n";
+let count=0;
+const test=fn=>{fn();count++;};
+test(()=>assert.equal(parse(csv(row(0))).rows.length,1));
+test(()=>assert.equal(parse("\uFEFF"+csv(row(0)).replace(/\n/g,"\r\n")).rows.length,1));
+test(()=>assert.equal(parse(csv()).rows.length,0));
+test(()=>assert.throws(()=>parse(csv(row(0)).replace("ram_39","ram_38"))));
+test(()=>assert.throws(()=>parse(csv(row(0)).replace("ram_A4","foo"))));
+test(()=>assert.throws(()=>parse(csv(row(0)+",0"))));
+test(()=>assert.throws(()=>parse(csv(row(0).replace(/^0,1,0,0,/,"0,1,0,256,")))));
+test(()=>assert.throws(()=>parse(csv(row(0).replace(/^0,1,0,0,/,"0,1,0,,")))));
+test(()=>assert.throws(()=>parse(csv(row(0).replace(/^0,1,0,0,/,"0,1,0,-1,")))));
+test(()=>assert.throws(()=>parse(csv(row(0).replace(/^0,1,0,0,/,"0,1,0,1.5,")))));
+test(()=>assert.throws(()=>parse(csv(row(0).replace(/^0,1,/,"0,0,")))));
+test(()=>assert.throws(()=>parse(csv(row(100),row(100)))));
+test(()=>assert.throws(()=>parse(csv(row(100),row(99,2)))));
+test(()=>assert.throws(()=>parse(csv(row(100,2),row(200,1)))));
+test(()=>assert.throws(()=>parse(csv(row(100,1,2),row(200,1,1)))));
+test(()=>assert.throws(()=>parse(csv(row(0,1,0,36,25,100,1).replace(",0.706,",",0.807,")))));
+test(()=>assert.equal(parse(csv(row(0,1,0,36,25,100,1))).rows[0].ram_39,36));
+test(()=>{const a=analyze([{csv:csv(row(100),row(700),row(9000,2,1,40,25,100,2))}]);assert.equal(a.raw_rpm_zero,2);assert.equal(a.raw_rpm_nonzero,1);assert.equal(a.runs[0].within_session_ms.max,600);assert.equal(a.runs[0].between_session_ms.max,8300);assert.equal(a.nonzero_A4,1);});
+test(()=>{const a=analyze([{csv:csv(row(0,1,0,55))}]);assert.equal(a.zero_rpm_tps.min,55);assert.equal(a.zero_rpm_zero_all_six_adc_caches,0);assert.equal(a.thresholds_qualified,false);});
+test(()=>{const a=analyze([{csv:csv(row(0,1,0,36,0,1))}]);assert.equal(a.raw_rpm_nonzero,1);assert.equal(a.adc04_direct_observed,false);});
+test(()=>{const a=analyze([{csv:csv()},{csv:csv(row(0))}]);assert.equal(a.header_only,1);assert.equal(a.files_with_rows,1);assert.equal(a.physical_safety_gates_qualified,false);});
+test(()=>{const t=traceErrors("=== xxx Nessuna sincronizzazione dalla centralina (atteso 55).\n=== Terminatore del blocco mancante.\n=== unknown\nTX 08");assert.equal(t.wake_sync,1);assert.equal(t.block_terminator,1);assert.equal(t.other,1);});
+test(()=>{const a=analyze([{csv:csv(row(0)),trace:"=== Tempo scaduto in attesa di: complemento."},{csv:csv(row(0))}]);assert.equal(a.trace_files,1);assert.equal(a.trace_error_headers.complement_timeout,1);assert.equal(a.runs[1].trace_error_headers,null);});
+test(()=>{const a=analyze([{csv:csv(row(0,1,0,36,25,101),row(10,1,1,117,101,255))}]);assert.equal(a.runs[0].raw_3C_minus_min255_4x3B.max,1);assert.equal(a.runs[0].marks.length,2);assert.equal(a.nonzero_rpm_tps.max,117);});
+console.log(JSON.stringify({scope:"synthetic input validation and aggregation; no diagnostic transport",test_cases:count,all_passed:true},null,2));

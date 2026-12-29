@@ -1,0 +1,1125 @@
+{
+  "scope": "user-provided RC35 RAM CSV observations; host row completion only",
+  "files": 11,
+  "files_with_rows": 9,
+  "header_only": 2,
+  "rows": 2663,
+  "sessions": 27,
+  "raw_rpm_zero": 995,
+  "raw_rpm_nonzero": 1668,
+  "zero_rpm_tps": {
+    "n": 995,
+    "min": 0,
+    "max": 0,
+    "median": 0,
+    "p95": 0,
+    "distinct": 1,
+    "mean": 0
+  },
+  "nonzero_rpm_tps": {
+    "n": 1668,
+    "min": 36,
+    "max": 117,
+    "median": 36,
+    "p95": 62,
+    "distinct": 56,
+    "mean": 40.97
+  },
+  "zero_rpm_zero_all_six_adc_caches": 995,
+  "nonzero_A4": 674,
+  "complete_within_session_ms": {
+    "n": 2632,
+    "min": 604,
+    "max": 781,
+    "median": 614,
+    "p95": 675,
+    "distinct": 124,
+    "mean": 628.2
+  },
+  "dump_within_session_ms": {
+    "n": 4,
+    "min": 18813,
+    "max": 18815,
+    "median": 18813,
+    "p95": 18814,
+    "distinct": 3,
+    "mean": 18813.75
+  },
+  "other_within_session_ms": null,
+  "trace_files": 9,
+  "trace_error_headers": {
+    "wake_sync": 63,
+    "block_terminator": 14,
+    "block_byte_timeout": 13,
+    "block_length_timeout": 5,
+    "complement_timeout": 3,
+    "other": 0
+  },
+  "thresholds_qualified": false,
+  "adc04_direct_observed": false,
+  "physical_safety_gates_qualified": false,
+  "limitations": [
+    "raw zero RPM is not proof of no crank or fresh physical stop",
+    "slow values can be cached across rows",
+    "marker numbers are not physical position annotations",
+    "trace files are failure-only, not complete wire evidence",
+    "CSV conversion checks verify arithmetic, not sensor calibration"
+  ],
+  "runs": [
+    {
+      "run": 1,
+      "profile": "complete_like_29_raw",
+      "raw_columns": 29,
+      "rows": 852,
+      "sessions": 2,
+      "within_session_ms": {
+        "n": 850,
+        "min": 611,
+        "max": 765,
+        "median": 613,
+        "p95": 673,
+        "distinct": 14,
+        "mean": 622.04
+      },
+      "between_session_ms": {
+        "n": 1,
+        "min": 38516,
+        "max": 38516,
+        "median": 38516,
+        "p95": 38516,
+        "distinct": 1,
+        "mean": 38516
+      },
+      "raw_rpm_zero": 852,
+      "raw_rpm_nonzero": 0,
+      "zero_rpm_tps": {
+        "n": 852,
+        "min": 0,
+        "max": 0,
+        "median": 0,
+        "p95": 0,
+        "distinct": 1,
+        "mean": 0
+      },
+      "nonzero_rpm_tps": null,
+      "zero_rpm_zero_all_six_adc_caches": 852,
+      "raw_3B": {
+        "n": 852,
+        "min": 0,
+        "max": 0,
+        "median": 0,
+        "p95": 0,
+        "distinct": 1,
+        "mean": 0
+      },
+      "raw_3C": {
+        "n": 852,
+        "min": 0,
+        "max": 0,
+        "median": 0,
+        "p95": 0,
+        "distinct": 1,
+        "mean": 0
+      },
+      "raw_A4": {
+        "n": 852,
+        "min": 0,
+        "max": 0,
+        "median": 0,
+        "p95": 0,
+        "distinct": 1,
+        "mean": 0
+      },
+      "nonzero_A4": 0,
+      "raw_3C_minus_min255_4x3B": null,
+      "marks": [
+        {
+          "mark": 0,
+          "rows": 223,
+          "raw_rpm_zero": 223,
+          "tps": {
+            "n": 223,
+            "min": 0,
+            "max": 0,
+            "median": 0,
+            "p95": 0,
+            "distinct": 1,
+            "mean": 0
+          }
+        },
+        {
+          "mark": 1,
+          "rows": 52,
+          "raw_rpm_zero": 52,
+          "tps": {
+            "n": 52,
+            "min": 0,
+            "max": 0,
+            "median": 0,
+            "p95": 0,
+            "distinct": 1,
+            "mean": 0
+          }
+        },
+        {
+          "mark": 2,
+          "rows": 577,
+          "raw_rpm_zero": 577,
+          "tps": {
+            "n": 577,
+            "min": 0,
+            "max": 0,
+            "median": 0,
+            "p95": 0,
+            "distinct": 1,
+            "mean": 0
+          }
+        }
+      ],
+      "trace_error_headers": {
+        "wake_sync": 7,
+        "block_terminator": 1,
+        "block_byte_timeout": 0,
+        "block_length_timeout": 0,
+        "complement_timeout": 0,
+        "other": 0
+      }
+    },
+    {
+      "run": 2,
+      "profile": "complete_like_29_raw",
+      "raw_columns": 29,
+      "rows": 131,
+      "sessions": 1,
+      "within_session_ms": {
+        "n": 130,
+        "min": 611,
+        "max": 675,
+        "median": 613,
+        "p95": 673,
+        "distinct": 12,
+        "mean": 621.88
+      },
+      "between_session_ms": null,
+      "raw_rpm_zero": 131,
+      "raw_rpm_nonzero": 0,
+      "zero_rpm_tps": {
+        "n": 131,
+        "min": 0,
+        "max": 0,
+        "median": 0,
+        "p95": 0,
+        "distinct": 1,
+        "mean": 0
+      },
+      "nonzero_rpm_tps": null,
+      "zero_rpm_zero_all_six_adc_caches": 131,
+      "raw_3B": {
+        "n": 131,
+        "min": 0,
+        "max": 0,
+        "median": 0,
+        "p95": 0,
+        "distinct": 1,
+        "mean": 0
+      },
+      "raw_3C": {
+        "n": 131,
+        "min": 0,
+        "max": 0,
+        "median": 0,
+        "p95": 0,
+        "distinct": 1,
+        "mean": 0
+      },
+      "raw_A4": {
+        "n": 131,
+        "min": 0,
+        "max": 0,
+        "median": 0,
+        "p95": 0,
+        "distinct": 1,
+        "mean": 0
+      },
+      "nonzero_A4": 0,
+      "raw_3C_minus_min255_4x3B": null,
+      "marks": [
+        {
+          "mark": 0,
+          "rows": 37,
+          "raw_rpm_zero": 37,
+          "tps": {
+            "n": 37,
+            "min": 0,
+            "max": 0,
+            "median": 0,
+            "p95": 0,
+            "distinct": 1,
+            "mean": 0
+          }
+        },
+        {
+          "mark": 1,
+          "rows": 44,
+          "raw_rpm_zero": 44,
+          "tps": {
+            "n": 44,
+            "min": 0,
+            "max": 0,
+            "median": 0,
+            "p95": 0,
+            "distinct": 1,
+            "mean": 0
+          }
+        },
+        {
+          "mark": 2,
+          "rows": 42,
+          "raw_rpm_zero": 42,
+          "tps": {
+            "n": 42,
+            "min": 0,
+            "max": 0,
+            "median": 0,
+            "p95": 0,
+            "distinct": 1,
+            "mean": 0
+          }
+        },
+        {
+          "mark": 3,
+          "rows": 8,
+          "raw_rpm_zero": 8,
+          "tps": {
+            "n": 8,
+            "min": 0,
+            "max": 0,
+            "median": 0,
+            "p95": 0,
+            "distinct": 1,
+            "mean": 0
+          }
+        }
+      ],
+      "trace_error_headers": null
+    },
+    {
+      "run": 3,
+      "profile": "dump_like_768_raw",
+      "raw_columns": 768,
+      "rows": 5,
+      "sessions": 1,
+      "within_session_ms": {
+        "n": 4,
+        "min": 18813,
+        "max": 18815,
+        "median": 18813,
+        "p95": 18814,
+        "distinct": 3,
+        "mean": 18813.75
+      },
+      "between_session_ms": null,
+      "raw_rpm_zero": 5,
+      "raw_rpm_nonzero": 0,
+      "zero_rpm_tps": {
+        "n": 5,
+        "min": 0,
+        "max": 0,
+        "median": 0,
+        "p95": 0,
+        "distinct": 1,
+        "mean": 0
+      },
+      "nonzero_rpm_tps": null,
+      "zero_rpm_zero_all_six_adc_caches": 5,
+      "raw_3B": {
+        "n": 5,
+        "min": 0,
+        "max": 0,
+        "median": 0,
+        "p95": 0,
+        "distinct": 1,
+        "mean": 0
+      },
+      "raw_3C": {
+        "n": 5,
+        "min": 0,
+        "max": 0,
+        "median": 0,
+        "p95": 0,
+        "distinct": 1,
+        "mean": 0
+      },
+      "raw_A4": {
+        "n": 5,
+        "min": 0,
+        "max": 0,
+        "median": 0,
+        "p95": 0,
+        "distinct": 1,
+        "mean": 0
+      },
+      "nonzero_A4": 0,
+      "raw_3C_minus_min255_4x3B": null,
+      "marks": [
+        {
+          "mark": 0,
+          "rows": 2,
+          "raw_rpm_zero": 2,
+          "tps": {
+            "n": 2,
+            "min": 0,
+            "max": 0,
+            "median": 0,
+            "p95": 0,
+            "distinct": 1,
+            "mean": 0
+          }
+        },
+        {
+          "mark": 1,
+          "rows": 2,
+          "raw_rpm_zero": 2,
+          "tps": {
+            "n": 2,
+            "min": 0,
+            "max": 0,
+            "median": 0,
+            "p95": 0,
+            "distinct": 1,
+            "mean": 0
+          }
+        },
+        {
+          "mark": 2,
+          "rows": 1,
+          "raw_rpm_zero": 1,
+          "tps": {
+            "n": 1,
+            "min": 0,
+            "max": 0,
+            "median": 0,
+            "p95": 0,
+            "distinct": 1,
+            "mean": 0
+          }
+        }
+      ],
+      "trace_error_headers": null
+    },
+    {
+      "run": 4,
+      "profile": "complete_like_29_raw",
+      "raw_columns": 29,
+      "rows": 134,
+      "sessions": 8,
+      "within_session_ms": {
+        "n": 126,
+        "min": 604,
+        "max": 682,
+        "median": 614,
+        "p95": 674,
+        "distinct": 33,
+        "mean": 621.84
+      },
+      "between_session_ms": {
+        "n": 7,
+        "min": 8473,
+        "max": 15308,
+        "median": 9035,
+        "p95": 9195,
+        "distinct": 7,
+        "mean": 9844.14
+      },
+      "raw_rpm_zero": 7,
+      "raw_rpm_nonzero": 127,
+      "zero_rpm_tps": {
+        "n": 7,
+        "min": 0,
+        "max": 0,
+        "median": 0,
+        "p95": 0,
+        "distinct": 1,
+        "mean": 0
+      },
+      "nonzero_rpm_tps": {
+        "n": 127,
+        "min": 36,
+        "max": 37,
+        "median": 36,
+        "p95": 36,
+        "distinct": 2,
+        "mean": 36.02
+      },
+      "zero_rpm_zero_all_six_adc_caches": 7,
+      "raw_3B": {
+        "n": 134,
+        "min": 0,
+        "max": 37,
+        "median": 25,
+        "p95": 26,
+        "distinct": 13,
+        "mean": 23.32
+      },
+      "raw_3C": {
+        "n": 134,
+        "min": 0,
+        "max": 149,
+        "median": 100,
+        "p95": 107,
+        "distinct": 27,
+        "mean": 94.63
+      },
+      "raw_A4": {
+        "n": 134,
+        "min": 0,
+        "max": 0,
+        "median": 0,
+        "p95": 0,
+        "distinct": 1,
+        "mean": 0
+      },
+      "nonzero_A4": 0,
+      "raw_3C_minus_min255_4x3B": {
+        "n": 127,
+        "min": 0,
+        "max": 3,
+        "median": 1,
+        "p95": 3,
+        "distinct": 4,
+        "mean": 1.43
+      },
+      "marks": [
+        {
+          "mark": 0,
+          "rows": 134,
+          "raw_rpm_zero": 7,
+          "tps": {
+            "n": 134,
+            "min": 0,
+            "max": 37,
+            "median": 36,
+            "p95": 36,
+            "distinct": 3,
+            "mean": 34.14
+          }
+        }
+      ],
+      "trace_error_headers": {
+        "wake_sync": 0,
+        "block_terminator": 1,
+        "block_byte_timeout": 6,
+        "block_length_timeout": 1,
+        "complement_timeout": 0,
+        "other": 0
+      }
+    },
+    {
+      "run": 5,
+      "profile": "complete_like_29_raw",
+      "raw_columns": 29,
+      "rows": 170,
+      "sessions": 2,
+      "within_session_ms": {
+        "n": 168,
+        "min": 607,
+        "max": 704,
+        "median": 615,
+        "p95": 675,
+        "distinct": 42,
+        "mean": 624.13
+      },
+      "between_session_ms": {
+        "n": 1,
+        "min": 149041,
+        "max": 149041,
+        "median": 149041,
+        "p95": 149041,
+        "distinct": 1,
+        "mean": 149041
+      },
+      "raw_rpm_zero": 0,
+      "raw_rpm_nonzero": 170,
+      "zero_rpm_tps": null,
+      "nonzero_rpm_tps": {
+        "n": 170,
+        "min": 36,
+        "max": 63,
+        "median": 36,
+        "p95": 52,
+        "distinct": 20,
+        "mean": 39.76
+      },
+      "zero_rpm_zero_all_six_adc_caches": 0,
+      "raw_3B": {
+        "n": 170,
+        "min": 16,
+        "max": 60,
+        "median": 25,
+        "p95": 47,
+        "distinct": 35,
+        "mean": 29.42
+      },
+      "raw_3C": {
+        "n": 170,
+        "min": 65,
+        "max": 240,
+        "median": 102,
+        "p95": 190,
+        "distinct": 72,
+        "mean": 119.02
+      },
+      "raw_A4": {
+        "n": 170,
+        "min": 0,
+        "max": 59,
+        "median": 1,
+        "p95": 24,
+        "distinct": 13,
+        "mean": 7.37
+      },
+      "nonzero_A4": 95,
+      "raw_3C_minus_min255_4x3B": {
+        "n": 170,
+        "min": 0,
+        "max": 3,
+        "median": 1,
+        "p95": 3,
+        "distinct": 4,
+        "mean": 1.35
+      },
+      "marks": [
+        {
+          "mark": 0,
+          "rows": 170,
+          "raw_rpm_zero": 0,
+          "tps": {
+            "n": 170,
+            "min": 36,
+            "max": 63,
+            "median": 36,
+            "p95": 52,
+            "distinct": 20,
+            "mean": 39.76
+          }
+        }
+      ],
+      "trace_error_headers": {
+        "wake_sync": 19,
+        "block_terminator": 0,
+        "block_byte_timeout": 3,
+        "block_length_timeout": 0,
+        "complement_timeout": 0,
+        "other": 0
+      }
+    },
+    {
+      "run": 6,
+      "profile": "complete_like_29_raw",
+      "raw_columns": 29,
+      "rows": 89,
+      "sessions": 2,
+      "within_session_ms": {
+        "n": 87,
+        "min": 609,
+        "max": 725,
+        "median": 655,
+        "p95": 713,
+        "distinct": 55,
+        "mean": 656.22
+      },
+      "between_session_ms": {
+        "n": 1,
+        "min": 9252,
+        "max": 9252,
+        "median": 9252,
+        "p95": 9252,
+        "distinct": 1,
+        "mean": 9252
+      },
+      "raw_rpm_zero": 0,
+      "raw_rpm_nonzero": 89,
+      "zero_rpm_tps": null,
+      "nonzero_rpm_tps": {
+        "n": 89,
+        "min": 36,
+        "max": 65,
+        "median": 54,
+        "p95": 63,
+        "distinct": 25,
+        "mean": 52.29
+      },
+      "zero_rpm_zero_all_six_adc_caches": 0,
+      "raw_3B": {
+        "n": 89,
+        "min": 19,
+        "max": 70,
+        "median": 54,
+        "p95": 61,
+        "distinct": 27,
+        "mean": 50.92
+      },
+      "raw_3C": {
+        "n": 89,
+        "min": 79,
+        "max": 255,
+        "median": 218,
+        "p95": 245,
+        "distinct": 47,
+        "mean": 204.53
+      },
+      "raw_A4": {
+        "n": 89,
+        "min": 0,
+        "max": 61,
+        "median": 53,
+        "p95": 61,
+        "distinct": 10,
+        "mean": 42.74
+      },
+      "nonzero_A4": 78,
+      "raw_3C_minus_min255_4x3B": {
+        "n": 89,
+        "min": 0,
+        "max": 3,
+        "median": 1,
+        "p95": 3,
+        "distinct": 4,
+        "mean": 1.37
+      },
+      "marks": [
+        {
+          "mark": 0,
+          "rows": 89,
+          "raw_rpm_zero": 0,
+          "tps": {
+            "n": 89,
+            "min": 36,
+            "max": 65,
+            "median": 54,
+            "p95": 63,
+            "distinct": 25,
+            "mean": 52.29
+          }
+        }
+      ],
+      "trace_error_headers": {
+        "wake_sync": 3,
+        "block_terminator": 0,
+        "block_byte_timeout": 1,
+        "block_length_timeout": 0,
+        "complement_timeout": 1,
+        "other": 0
+      }
+    },
+    {
+      "run": 7,
+      "profile": "complete_like_29_raw",
+      "raw_columns": 29,
+      "rows": 338,
+      "sessions": 2,
+      "within_session_ms": {
+        "n": 336,
+        "min": 608,
+        "max": 781,
+        "median": 642,
+        "p95": 717,
+        "distinct": 108,
+        "mean": 648.15
+      },
+      "between_session_ms": {
+        "n": 1,
+        "min": 53903,
+        "max": 53903,
+        "median": 53903,
+        "p95": 53903,
+        "distinct": 1,
+        "mean": 53903
+      },
+      "raw_rpm_zero": 0,
+      "raw_rpm_nonzero": 338,
+      "zero_rpm_tps": null,
+      "nonzero_rpm_tps": {
+        "n": 338,
+        "min": 36,
+        "max": 116,
+        "median": 45,
+        "p95": 76,
+        "distinct": 53,
+        "mean": 48.9
+      },
+      "zero_rpm_zero_all_six_adc_caches": 0,
+      "raw_3B": {
+        "n": 338,
+        "min": 20,
+        "max": 101,
+        "median": 53,
+        "p95": 71,
+        "distinct": 59,
+        "mean": 54.65
+      },
+      "raw_3C": {
+        "n": 338,
+        "min": 81,
+        "max": 255,
+        "median": 213,
+        "p95": 255,
+        "distinct": 85,
+        "mean": 213.91
+      },
+      "raw_A4": {
+        "n": 338,
+        "min": 21,
+        "max": 58,
+        "median": 45,
+        "p95": 56,
+        "distinct": 26,
+        "mean": 42.62
+      },
+      "nonzero_A4": 338,
+      "raw_3C_minus_min255_4x3B": {
+        "n": 338,
+        "min": 0,
+        "max": 3,
+        "median": 1,
+        "p95": 3,
+        "distinct": 4,
+        "mean": 1.22
+      },
+      "marks": [
+        {
+          "mark": 0,
+          "rows": 338,
+          "raw_rpm_zero": 0,
+          "tps": {
+            "n": 338,
+            "min": 36,
+            "max": 116,
+            "median": 45,
+            "p95": 76,
+            "distinct": 53,
+            "mean": 48.9
+          }
+        }
+      ],
+      "trace_error_headers": {
+        "wake_sync": 12,
+        "block_terminator": 0,
+        "block_byte_timeout": 0,
+        "block_length_timeout": 2,
+        "complement_timeout": 1,
+        "other": 0
+      }
+    },
+    {
+      "run": 8,
+      "profile": "complete_like_29_raw",
+      "raw_columns": 29,
+      "rows": 426,
+      "sessions": 6,
+      "within_session_ms": {
+        "n": 420,
+        "min": 605,
+        "max": 719,
+        "median": 615,
+        "p95": 675,
+        "distinct": 65,
+        "mean": 625.46
+      },
+      "between_session_ms": {
+        "n": 5,
+        "min": 9144,
+        "max": 44496,
+        "median": 17932,
+        "p95": 31039,
+        "distinct": 5,
+        "mean": 23749.6
+      },
+      "raw_rpm_zero": 0,
+      "raw_rpm_nonzero": 426,
+      "zero_rpm_tps": null,
+      "nonzero_rpm_tps": {
+        "n": 426,
+        "min": 36,
+        "max": 81,
+        "median": 36,
+        "p95": 48,
+        "distinct": 24,
+        "mean": 38.07
+      },
+      "zero_rpm_zero_all_six_adc_caches": 0,
+      "raw_3B": {
+        "n": 426,
+        "min": 18,
+        "max": 65,
+        "median": 22,
+        "p95": 56,
+        "distinct": 41,
+        "mean": 27.09
+      },
+      "raw_3C": {
+        "n": 426,
+        "min": 72,
+        "max": 255,
+        "median": 88,
+        "p95": 225,
+        "distinct": 88,
+        "mean": 109.89
+      },
+      "raw_A4": {
+        "n": 426,
+        "min": 0,
+        "max": 53,
+        "median": 0,
+        "p95": 48,
+        "distinct": 20,
+        "mean": 8.24
+      },
+      "nonzero_A4": 163,
+      "raw_3C_minus_min255_4x3B": {
+        "n": 426,
+        "min": 0,
+        "max": 3,
+        "median": 2,
+        "p95": 3,
+        "distinct": 4,
+        "mean": 1.56
+      },
+      "marks": [
+        {
+          "mark": 0,
+          "rows": 426,
+          "raw_rpm_zero": 0,
+          "tps": {
+            "n": 426,
+            "min": 36,
+            "max": 81,
+            "median": 36,
+            "p95": 48,
+            "distinct": 24,
+            "mean": 38.07
+          }
+        }
+      ],
+      "trace_error_headers": {
+        "wake_sync": 21,
+        "block_terminator": 0,
+        "block_byte_timeout": 3,
+        "block_length_timeout": 2,
+        "complement_timeout": 1,
+        "other": 0
+      }
+    },
+    {
+      "run": 9,
+      "profile": "complete_like_29_raw",
+      "raw_columns": 29,
+      "rows": 518,
+      "sessions": 3,
+      "within_session_ms": {
+        "n": 515,
+        "min": 605,
+        "max": 729,
+        "median": 615,
+        "p95": 675,
+        "distinct": 62,
+        "mean": 627.36
+      },
+      "between_session_ms": {
+        "n": 2,
+        "min": 8423,
+        "max": 15885,
+        "median": 8423,
+        "p95": 8423,
+        "distinct": 2,
+        "mean": 12154
+      },
+      "raw_rpm_zero": 0,
+      "raw_rpm_nonzero": 518,
+      "zero_rpm_tps": null,
+      "nonzero_rpm_tps": {
+        "n": 518,
+        "min": 36,
+        "max": 117,
+        "median": 36,
+        "p95": 45,
+        "distinct": 13,
+        "mean": 37.86
+      },
+      "zero_rpm_zero_all_six_adc_caches": 0,
+      "raw_3B": {
+        "n": 518,
+        "min": 17,
+        "max": 71,
+        "median": 21,
+        "p95": 61,
+        "distinct": 35,
+        "mean": 27.3
+      },
+      "raw_3C": {
+        "n": 518,
+        "min": 71,
+        "max": 255,
+        "median": 86,
+        "p95": 246,
+        "distinct": 62,
+        "mean": 110.5
+      },
+      "raw_A4": {
+        "n": 518,
+        "min": 0,
+        "max": 0,
+        "median": 0,
+        "p95": 0,
+        "distinct": 1,
+        "mean": 0
+      },
+      "nonzero_A4": 0,
+      "raw_3C_minus_min255_4x3B": {
+        "n": 518,
+        "min": 0,
+        "max": 3,
+        "median": 1,
+        "p95": 3,
+        "distinct": 4,
+        "mean": 1.4
+      },
+      "marks": [
+        {
+          "mark": 0,
+          "rows": 217,
+          "raw_rpm_zero": 0,
+          "tps": {
+            "n": 217,
+            "min": 36,
+            "max": 117,
+            "median": 36,
+            "p95": 37,
+            "distinct": 8,
+            "mean": 37.47
+          }
+        },
+        {
+          "mark": 1,
+          "rows": 126,
+          "raw_rpm_zero": 0,
+          "tps": {
+            "n": 126,
+            "min": 36,
+            "max": 47,
+            "median": 44,
+            "p95": 45,
+            "distinct": 7,
+            "mean": 41.13
+          }
+        },
+        {
+          "mark": 2,
+          "rows": 82,
+          "raw_rpm_zero": 0,
+          "tps": {
+            "n": 82,
+            "min": 36,
+            "max": 36,
+            "median": 36,
+            "p95": 36,
+            "distinct": 1,
+            "mean": 36
+          }
+        },
+        {
+          "mark": 3,
+          "rows": 51,
+          "raw_rpm_zero": 0,
+          "tps": {
+            "n": 51,
+            "min": 36,
+            "max": 36,
+            "median": 36,
+            "p95": 36,
+            "distinct": 1,
+            "mean": 36
+          }
+        },
+        {
+          "mark": 4,
+          "rows": 42,
+          "raw_rpm_zero": 0,
+          "tps": {
+            "n": 42,
+            "min": 36,
+            "max": 36,
+            "median": 36,
+            "p95": 36,
+            "distinct": 1,
+            "mean": 36
+          }
+        }
+      ],
+      "trace_error_headers": {
+        "wake_sync": 1,
+        "block_terminator": 2,
+        "block_byte_timeout": 0,
+        "block_length_timeout": 0,
+        "complement_timeout": 0,
+        "other": 0
+      }
+    },
+    {
+      "run": 10,
+      "profile": "dump_like_768_raw",
+      "raw_columns": 768,
+      "rows": 0,
+      "sessions": 0,
+      "within_session_ms": null,
+      "between_session_ms": null,
+      "raw_rpm_zero": 0,
+      "raw_rpm_nonzero": 0,
+      "zero_rpm_tps": null,
+      "nonzero_rpm_tps": null,
+      "zero_rpm_zero_all_six_adc_caches": 0,
+      "raw_3B": null,
+      "raw_3C": null,
+      "raw_A4": null,
+      "nonzero_A4": 0,
+      "raw_3C_minus_min255_4x3B": null,
+      "marks": [],
+      "trace_error_headers": {
+        "wake_sync": 0,
+        "block_terminator": 4,
+        "block_byte_timeout": 0,
+        "block_length_timeout": 0,
+        "complement_timeout": 0,
+        "other": 0
+      }
+    },
+    {
+      "run": 11,
+      "profile": "dump_like_768_raw",
+      "raw_columns": 768,
+      "rows": 0,
+      "sessions": 0,
+      "within_session_ms": null,
+      "between_session_ms": null,
+      "raw_rpm_zero": 0,
+      "raw_rpm_nonzero": 0,
+      "zero_rpm_tps": null,
+      "nonzero_rpm_tps": null,
+      "zero_rpm_zero_all_six_adc_caches": 0,
+      "raw_3B": null,
+      "raw_3C": null,
+      "raw_A4": null,
+      "nonzero_A4": 0,
+      "raw_3C_minus_min255_4x3B": null,
+      "marks": [],
+      "trace_error_headers": {
+        "wake_sync": 0,
+        "block_terminator": 6,
+        "block_byte_timeout": 0,
+        "block_length_timeout": 0,
+        "complement_timeout": 0,
+        "other": 0
+      }
+    }
+  ]
+}

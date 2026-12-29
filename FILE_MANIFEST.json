@@ -17,8 +17,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "size_bytes": 21162,
-      "sha256": "2b020dfcdec820d8f50e5147970400f1a87e929fb2446f14426cda0ec4209520"
+      "size_bytes": 22018,
+      "sha256": "6f515f812e32e0afb101f68bf3455b571c2e724850ac01dffff85048dddd0d9a"
     },
     {
       "path": "LICENSE",
@@ -57,8 +57,8 @@
     },
     {
       "path": "docs/RELEASES.md",
-      "size_bytes": 4860,
-      "sha256": "c359dcdc68318328b9cc2ddafe46d1721a3f7063ab5bca7ec3ba9ee7cd80fa0f"
+      "size_bytes": 4883,
+      "sha256": "659307e793374f04a4e8e91dfaa128d39b877bdd17ff5a74871b00c4f3287089"
     },
     {
       "path": "docs/ROM_READER_ENGLISH.md",
@@ -822,8 +822,8 @@
     },
     {
       "path": "research/mapswitch-sw914/README.md",
-      "size_bytes": 5223,
-      "sha256": "ad89b9a34baaf3094d74ca48db514a5bcd1c80ba310e83e0be21cab2210ce88d"
+      "size_bytes": 5791,
+      "sha256": "ea767868a8d864588cd32609075519afef9ca05f904cb08c74f8aa2f521e5abb"
     },
     {
       "path": "research/mapswitch-sw914/V0.1_POC.md",
@@ -866,6 +866,11 @@
       "sha256": "26dec56679eab2098eb4b96a6945ba419627c0d093859cda2ea6e86e2e1ee63f"
     },
     {
+      "path": "research/mapswitch-sw914/V0.9_KDCAN_CAPTURE_AND_ADC04.md",
+      "size_bytes": 6743,
+      "sha256": "2e5404ea9d063789a92b49c13487bd7e64e4a6113c46b84e21b47b80b21bada6"
+    },
+    {
       "path": "research/mapswitch-sw914/ads-analysis-test-results-v08.json",
       "size_bytes": 144,
       "sha256": "da6e0edfe5ce327e42c39d390d18cdf978e05eacfcc84111bd776cd0678a2fd1"
@@ -874,6 +879,11 @@
       "path": "research/mapswitch-sw914/analyze_ads_v08.js",
       "size_bytes": 11686,
       "sha256": "cfc472eb599cbc0109de7dd51f01132fa10627f349e1b4dd5fb723ca750b581f"
+    },
+    {
+      "path": "research/mapswitch-sw914/analyze_kdcan_v09.js",
+      "size_bytes": 7701,
+      "sha256": "8217ddaf454152e1c302969a2c88a029ddac9826bbe675b036cba6c170e355bb"
     },
     {
       "path": "research/mapswitch-sw914/audit-v02.json",
@@ -939,6 +949,16 @@
       "path": "research/mapswitch-sw914/integration_v02.py",
       "size_bytes": 3631,
       "sha256": "c5a7ceacf1d1bfa2a2427191d337cb60d1fa26dd45b862df42d51bf24ee674de"
+    },
+    {
+      "path": "research/mapswitch-sw914/kdcan-analysis-test-results-v09.json",
+      "size_bytes": 127,
+      "sha256": "320632bf3ef5d07927b5c00ac50be967ac343bb4df6e3efdb3350dd8a443da70"
+    },
+    {
+      "path": "research/mapswitch-sw914/kdcan-observations-v09.json",
+      "size_bytes": 23688,
+      "sha256": "3b29235bab7879649898600f93ad664654307cf8860547519e660cf20c5e82a3"
     },
     {
       "path": "research/mapswitch-sw914/lifetime-audit-v06.json",
@@ -1046,6 +1066,11 @@
       "sha256": "a09cf9300b28f0009589f5f7911a4c7280db4dccf30097024404cb92c8216660"
     },
     {
+      "path": "research/mapswitch-sw914/stock-adc-model-results-v09.json",
+      "size_bytes": 379,
+      "sha256": "4e1d119cd934df27ea6932fc9ad2aaecb1db6b0813659ba48fbb35e1e999c67f"
+    },
+    {
       "path": "research/mapswitch-sw914/sw914_audit.py",
       "size_bytes": 7125,
       "sha256": "87046a04e7afebaae12a0d5b3bbe4b094f11773b8dc3f8cc684310cf5808bf89"
@@ -1061,6 +1086,11 @@
       "sha256": "0c0acf0a38b3ce8247b93b3a3e4dd3e08cbfe6b185e2b799d80bdb5cee05c769"
     },
     {
+      "path": "research/mapswitch-sw914/test_kdcan_v09.js",
+      "size_bytes": 3435,
+      "sha256": "77c94bdbf98793e017ff87c426472f6e35e81ed7e68bc2849b4db4f6ccb6cf2a"
+    },
+    {
       "path": "research/mapswitch-sw914/test_menu_v04.py",
       "size_bytes": 10010,
       "sha256": "974618e63df4f4a8e12f35ec549d2848568cb6667e138ddb3b5df963edbbd0c6"
@@ -1074,6 +1104,11 @@
       "path": "research/mapswitch-sw914/test_session_contract_v07.py",
       "size_bytes": 2984,
       "sha256": "76d28a9e7fb2ceba53658c48f8e83cde456ef275fcb41a292a3556de25c5f25e"
+    },
+    {
+      "path": "research/mapswitch-sw914/test_stock_adc_v09.js",
+      "size_bytes": 3144,
+      "sha256": "0a7f9d5ac9807db01f6eaa7f578b825d45d683197861441a699d300632e62acb"
     },
     {
       "path": "research/rom-sw914-v1.3/.gitignore",
