@@ -69,8 +69,8 @@ internal static class Program
         engine.Message = console.WriteLine;
         if (!pipe)
         {
-            engine.SessionStarted = delegate { console.WriteLine(">>> Porta ORA il selettore del cavo in posizione 1 (verso K). Ctrl+C per terminare."); };
-            engine.ConnectionLost = delegate { console.WriteLine(">>> Rimetti il selettore in posizione 2: nuovo tentativo tra pochi secondi."); };
+            engine.SessionStarted = delegate { console.WriteLine(">>> Collegato. Ctrl+C per terminare."); };
+            engine.ConnectionLost = delegate { console.WriteLine(">>> Collegamento perso: nuovo tentativo tra pochi secondi."); };
             engine.SampleRead = delegate(Dictionary<int, byte> values, int samples, long milliseconds)
             {
                 if (samples % 25 == 0)

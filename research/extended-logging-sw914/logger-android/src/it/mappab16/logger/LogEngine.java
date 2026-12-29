@@ -129,7 +129,7 @@ final class LogEngine {
                 }
                 if (DiagnosticSession.STREAM_UNSUPPORTED.equals(e.getMessage())) return false;
                 if (failures > retries) {
-                    listener.message("Troppi tentativi falliti. Controlla quadro acceso, motore fermo e selettore in posizione 2.");
+                    listener.message("Troppi tentativi falliti. Controlla quadro acceso, motore fermo e cavo.");
                     return false;
                 }
                 listener.connectionLost();

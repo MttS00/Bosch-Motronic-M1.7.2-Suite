@@ -246,12 +246,12 @@ internal sealed class MainForm : Form
         {
             Post(delegate
             {
-                SetStatus("Collegato. Firmware originale: porta ORA il selettore in posizione 1. Firmware RC36: lascialo dov'è.", Color.DarkGreen);
+                SetStatus("Collegato.", Color.DarkGreen);
             });
         };
         engine.ConnectionLost = delegate
         {
-            Post(delegate { SetStatus("Collegamento perso: rimetti il selettore in posizione 2, riprovo da solo.", Color.DarkOrange); });
+            Post(delegate { SetStatus("Collegamento perso: riprovo da solo.", Color.DarkOrange); });
         };
         engine.SampleRead = delegate(Dictionary<int, byte> values, int samples, long milliseconds)
         {
@@ -265,7 +265,7 @@ internal sealed class MainForm : Form
         portList.Enabled = false;
         profileList.Enabled = false;
         markButton.Enabled = true;
-        SetStatus("Collegamento in corso: motore spento e selettore in posizione 2…", Color.Black);
+        SetStatus("Collegamento in corso: motore spento…", Color.Black);
         LogEngine current = engine;
         worker = new Thread(delegate() { Work(current, options); });
         worker.IsBackground = true;
@@ -311,7 +311,7 @@ internal sealed class MainForm : Form
         profileList.Enabled = true;
         markButton.Enabled = false;
         if (error != null) SetStatus("Errore sulla porta: " + error, Color.Firebrick);
-        else if (result != 0) SetStatus("Collegamento non riuscito: controlla quadro, motore spento e selettore.", Color.Firebrick);
+        else if (result != 0) SetStatus("Collegamento non riuscito: controlla quadro, motore spento e cavo.", Color.Firebrick);
         else SetStatus("Registrazione terminata. I file sono nella cartella dei log.", Color.Black);
         if (closeWhenDone || automaticOptions != null) Close();
     }

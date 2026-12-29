@@ -371,7 +371,7 @@ internal sealed class LogEngine
                     if (e is StreamUnsupportedException) return 1;
                     if (failures > options.Retries)
                     {
-                        Message("Troppi tentativi falliti. Controlla quadro acceso, motore fermo e selettore in posizione 2.");
+                        Message("Troppi tentativi falliti. Controlla quadro acceso, motore fermo e cavo.");
                         return 1;
                     }
                     if (ConnectionLost != null) ConnectionLost();

@@ -83,11 +83,11 @@ public final class LoggerService extends Service {
             }
 
             @Override public void sessionStarted() {
-                status = "Collegato. Porta ORA il selettore in posizione 1.";
+                status = "Collegato.";
             }
 
             @Override public void connectionLost() {
-                status = "Rimetti il selettore in posizione 2: nuovo tentativo tra poco.";
+                status = "Collegamento perso: nuovo tentativo tra poco.";
             }
 
             @Override public void sample(Map<Integer, Integer> read, int count, long millis) {
@@ -108,7 +108,7 @@ public final class LoggerService extends Service {
         lock.acquire(4 * 60 * 60 * 1000L);
         String stamp = new SimpleDateFormat("yyyyMMdd-HHmmss", Locale.US).format(new Date());
         List<Signals.ReadRange> ranges = Signals.profile(profile);
-        status = "Collegamento in corso: selettore in posizione 2.";
+        status = "Collegamento in corso…";
         try (FtdiLink link = new FtdiLink(getSystemService(UsbManager.class), device);
              Writer csv = open("sw914-log-" + stamp + ".csv", "text/csv");
              Writer trace = new LazyWriter("sw914-log-" + stamp + ".trace.txt")) {
