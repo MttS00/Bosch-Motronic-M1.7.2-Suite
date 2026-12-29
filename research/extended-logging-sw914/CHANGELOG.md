@@ -5,6 +5,10 @@
 - Windows RC35 logger and Android 0.1.2: dedicated fixed ADC04 profile, exact reply validation, both raw RPM references and speed checked before the ADC query, separate direct raw/voltage and host timestamps, first-error stop without automatic retry. [Capture and model qualification](../mapswitch-sw914/V0.10_KDCAN_ADC04_LOGGER.md).
 - 15 new and six legacy pipe scenarios per platform pass; Windows GUI/console and signed APK built. ADC04 physical capture still open; existing firmware and wake behavior unchanged.
 
+## INPA over K+DCAN prototype (2026-12-29)
+
+- [EdiabasLib echo patch](inpa-kdcan/README.md) for concept 2; 21 read jobs pass on the emulated ECU. Not tried on the car.
+
 ## Unified logger profile (2026-12-29)
 
 - **Unico RC39** replaces Battito: fast read with knock signals plus direct throttle reading while stopped (Android 0.1.6). No firmware change; emulated only.
