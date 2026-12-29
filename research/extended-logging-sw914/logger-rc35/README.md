@@ -65,4 +65,4 @@ The CSV holds raw bytes (`ram_XX`) and columns ending in `_prg`, converted with 
 
 ## Rapido RC37
 
-Profilo per la sola centralina con il firmware candidato [RC37](../V1.1_RC37_QUALIFICATION.md): legge 19 segnali con una sola richiesta. Con la centralina originale il logger lo segnala e si ferma. Provato solo in emulazione.
+Profilo per la sola centralina con il firmware candidato [RC37](../V1.1_RC37_QUALIFICATION.md): legge 19 segnali con una sola richiesta. Con la centralina originale il logger lo segnala e si ferma. Provato in emulazione e in auto da ferma, non ancora in marcia.
