@@ -5,6 +5,11 @@
 - Windows RC35 logger and Android 0.1.2: dedicated fixed ADC04 profile, exact reply validation, both raw RPM references and speed checked before the ADC query, separate direct raw/voltage and host timestamps, first-error stop without automatic retry. [Capture and model qualification](../mapswitch-sw914/V0.10_KDCAN_ADC04_LOGGER.md).
 - 15 new and six legacy pipe scenarios per platform pass; Windows GUI/console and signed APK built. ADC04 physical capture still open; existing firmware and wake behavior unchanged.
 
+## RC39 road test (2026-12-29, logged from the phone)
+
+- 1,359 records over 7.5 min at 3.0/s without gaps: up to 96 km/h and 4,400 rpm, load up to 8.4 ms, coolant 35-78 C. Knock retard stayed 0 (105 records at load >= 6 ms; throttle never above 3.0 V, so not full throttle).
+- The session ended while driving with a read timeout followed by a USB control failure on the phone. A second, stationary session (360 records) ended with a mid-frame stop and one unanswered wake before it was stopped by hand. Causes not established.
+
 ## INPA over K+DCAN prototype (2026-12-29)
 
 - [EdiabasLib echo patch](inpa-kdcan/README.md) for concept 2; 21 read jobs pass on the emulated ECU. Not tried on the car.
