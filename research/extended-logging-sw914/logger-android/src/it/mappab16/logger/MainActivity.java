@@ -25,7 +25,7 @@ import java.util.Locale;
 
 /** Schermata unica: profilo, avvio, valori principali, segna passo e messaggi. */
 public final class MainActivity extends Activity {
-    private static final String[] PROFILES = { "fast", "complete", "dump", "mapswitch", "stream" };
+    private static final String[] PROFILES = { "fast", "complete", "dump", "mapswitch", "stream", "knock" };
     private static final String[][] GAUGES = {
         { "rpm_wide", "Giri motore", "%.0f" }, { "battery_v", "Batteria V", "%.1f" },
         { "coolant_c_prg", "Acqua °C *", "%.0f" }, { "intake_c_prg", "Aria °C *", "%.0f" },
@@ -33,6 +33,7 @@ public final class MainActivity extends Activity {
         { "load_ms_prg", "Carico ms *", "%.2f" }, { "injection_ms_est", "Iniezione ms *", "%.2f" },
         { "ignition_deg_prg", "Anticipo ° *", "%.1f" }, { "lambda_v_prg", "Sonda lambda V *", "%.2f" },
         { "lambda_int_prg", "Correzione lambda *", "%.0f" }, { "speed_kmh_prg", "Velocità km/h *", "%.0f" },
+        { "knock_retard_raw", "Ritiro battito *", "%.0f" }, { "knock_sensor_raw", "Sensore battito *", "%.0f" },
         { "adc04_raw", "ADC04 diretto", "%.0f" }, { "adc04_v_prg", "ADC04 V *", "%.2f" }
     };
 
@@ -57,7 +58,7 @@ public final class MainActivity extends Activity {
 
         profile = new Spinner(this);
         profile.setAdapter(new ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item,
-                new String[] { "Veloce", "Completo", "Tutta la RAM", "MapSwitch ADC04", "Rapido RC37" }));
+                new String[] { "Veloce", "Completo", "Tutta la RAM", "MapSwitch ADC04", "Rapido RC37/38", "Battito RC39" }));
         profile.setSelection(1);
         root.addView(profile);
         start = new Button(this);

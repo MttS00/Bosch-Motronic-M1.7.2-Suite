@@ -30,7 +30,7 @@ public final class PipeMain {
                     if (mapSwitch || (value.equals("mapswitch") && !ranges.isEmpty()))
                         throw new IllegalArgumentException("MapSwitch non combinabile con altre letture.");
                     mapSwitch = value.equals("mapswitch");
-                    stream = value.equals("stream");
+                    stream = value.equals("stream") || value.equals("knock");
                     ranges.addAll(Signals.profile(value)); break;
                 case "--read":
                     if (mapSwitch) throw new IllegalArgumentException("MapSwitch non combinabile con altre letture.");

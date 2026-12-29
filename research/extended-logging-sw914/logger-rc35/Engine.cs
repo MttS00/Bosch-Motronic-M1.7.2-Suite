@@ -63,9 +63,19 @@ internal sealed class LogEngine
         0x3B, 0x3C, 0x40, 0x43, 0x39, 0x3A, 0x36, 0x37, 0x38, 0x50, 0x5B, 0x5C,
         0x0211, 0x0201, 0x0207, 0x0248, 0x0262, 0xA4, 0xB3
     };
+    // Controllo del battito, presenti solo nella lettura veloce del firmware RC39.
+    private static readonly int[] KnockSignals = { 0x10, 0x11, 0x77, 0x87, 0x88, 0x89, 0x8A };
     private static readonly Channel[] Channels =
     {
         new Channel("rpm_prg", 0x3C, 10.0, 0.0),
+        // Battito: valori grezzi ricavati dal firmware, scala e significato da verificare sulla vettura.
+        new Channel("knock_retard_raw", 0x10, 1.0, 0.0),
+        new Channel("knock_cylinder_raw", 0x11, 1.0, 0.0),
+        new Channel("knock_sensor_raw", 0x77, 1.0, 0.0),
+        new Channel("knock_noise_a", 0x87, 1.0, 0.0),
+        new Channel("knock_noise_b", 0x88, 1.0, 0.0),
+        new Channel("knock_noise_c", 0x89, 1.0, 0.0),
+        new Channel("knock_noise_d", 0x8A, 1.0, 0.0),
         new Channel("load_ms_prg", 0x40, 0.05, 0.0),
         new Channel("ignition_deg_prg", 0x50, -0.75, 108.0),
         new Channel("coolant_c_prg", 0x38, 0.65, -32.5),
@@ -180,10 +190,10 @@ internal sealed class LogEngine
     {
         if (options.MapSwitch || (profile == "mapswitch" && options.Ranges.Count != 0))
             throw new ArgumentException("MapSwitch non combinabile con altre letture.");
-        if (options.Stream || (profile == "stream" && options.Ranges.Count != 0))
+        if (options.Stream || ((profile == "stream" || profile == "knock") && options.Ranges.Count != 0))
             throw new ArgumentException("La lettura veloce non è combinabile con altre letture.");
         options.MapSwitch = profile == "mapswitch";
-        options.Stream = profile == "stream";
+        options.Stream = profile == "stream" || profile == "knock";
         AddProfile(options.Ranges, profile);
     }
 
@@ -191,10 +201,12 @@ internal sealed class LogEngine
     public static void AddProfile(List<ReadRange> ranges, string profile)
     {
         string[] items;
-        if (profile == "stream")
+        if (profile == "stream" || profile == "knock")
         {
             // Stesso ordine della tabella nel firmware RC37.
             foreach (int address in StreamSignals) ranges.Add(new ReadRange { Address = address, Count = 1 });
+            if (profile == "knock")
+                foreach (int address in KnockSignals) ranges.Add(new ReadRange { Address = address, Count = 1 });
             return;
         }
         if (profile == "fast") items = new[] { "36:12", "42:2" };

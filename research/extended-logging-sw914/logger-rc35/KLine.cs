@@ -233,7 +233,7 @@ internal sealed class PipeLink : IByteLink
 
 internal sealed class StreamUnsupportedException : DiagnosticException
 {
-    public StreamUnsupportedException() : base("Questa centralina non ha la lettura veloce: serve il firmware RC37. Scegli un altro profilo.") { }
+    public StreamUnsupportedException() : base("La centralina non risponde a questo profilo veloce: Rapido richiede RC37 o RC38, Battito richiede RC39.") { }
 }
 
 internal sealed class DiagnosticSession

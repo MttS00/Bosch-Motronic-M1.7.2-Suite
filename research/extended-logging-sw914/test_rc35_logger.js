@@ -19,6 +19,8 @@ const ramValue = address => (address * 3 + 7) & 255;
 // dropAfterBytes simula una perdita di sessione: chiusura diagnostica stock (0B5B) durante la lettura.
 // corruptEchoEvery altera l'eco riletto dal cavo, senza toccare il byte ricevuto dalla centralina.
 const rc37 = require('./rc37_image').patch(stock);
+const rc39 = require('./rc39_image').patch(stock);
+const KNOCK = [0x10, 0x11, 0x77, 0x87, 0x88, 0x89, 0x8a];
 
 async function scenario({ samples, dropAfterBytes = 0, corruptEchoEvery = 0, ranges = [], profile, missedWakes = 0, code = stock, unsupported = false }) {
   const output = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'sw914-rc35-')), 'log.csv');
@@ -51,6 +53,7 @@ async function scenario({ samples, dropAfterBytes = 0, corruptEchoEvery = 0, ran
       }
       assert.equal(M.sendSlowWake(bench), 1);
       for (let a = 0x36; a <= 0x5f; a++) if (a !== 0x3b) bench.cpu.iram[a] = ramValue(a);
+      for (const a of KNOCK) bench.cpu.iram[a] = ramValue(a);
       // Pagina 3 della RAM esterna: non usata dalla comunicazione, serve a verificare gli indirizzi 05xx.
       for (let a = 0; a < 0x100; a++) bench.cpu.xdata[0x300 + a] = (a * 5 + 1) & 255;
       for (const a of [0x01, 0x07, 0x11, 0x48, 0x62]) bench.cpu.xdata[a] = (a + 100) & 255;
@@ -78,7 +81,7 @@ async function scenario({ samples, dropAfterBytes = 0, corruptEchoEvery = 0, ran
   if (unsupported) {
     // Firmware originale: il logger lo dice e si ferma senza riprovare.
     assert.notEqual(status, 0);
-    assert.match(diagnostics, /serve il firmware RC37/);
+    assert.match(diagnostics, /Battito richiede RC39/);
     assert.equal(wakes, 1);
     return { wakes, refused: true };
   }
@@ -101,7 +104,7 @@ async function scenario({ samples, dropAfterBytes = 0, corruptEchoEvery = 0, ran
       const match = /^ram_([0-9A-F]{2})$/.exec(name);
       if (!match) return;
       const address = parseInt(match[1], 16);
-      if (address >= 0x36 && address <= 0x5f && address !== 0x3b) assert.equal(Number(row[i]), ramValue(address), name);
+      if ((address >= 0x36 && address <= 0x5f && address !== 0x3b) || KNOCK.includes(address)) assert.equal(Number(row[i]), ramValue(address), name);
     });
   }
   return { wakes, samples: rows.length, bytesWritten: written, columns: header.length, trace, corrupted, diagnostics, bitTimes, sessions: [...new Set(rows.map(r => r[1]))] };
@@ -132,6 +135,10 @@ async function scenario({ samples, dropAfterBytes = 0, corruptEchoEvery = 0, ran
   const fast = await scenario({ samples: 50, profile: 'stream', code: rc37 });
   assert.equal(fast.wakes, 1);
   const fastOnStock = await scenario({ samples: 1, profile: 'stream', unsupported: true });
-  for (const result of [normal, widest, recovered, noisy, missed, complete, dump, fast]) { delete result.trace; delete result.diagnostics; }
-  console.log(JSON.stringify({ normal, widest, recovered, noisy, missed, complete, dump, fast, fastOnStock, physicalTestPerformed: false }, null, 2));
+  const knock = await scenario({ samples: 30, profile: 'knock', code: rc39 });
+  assert.equal(knock.wakes, 1);
+  // Il profilo Battito su un firmware con la tabella corta si ferma con il messaggio.
+  await scenario({ samples: 1, profile: 'knock', code: rc37, unsupported: true });
+  for (const result of [normal, widest, recovered, noisy, missed, complete, dump, fast, knock]) { delete result.trace; delete result.diagnostics; }
+  console.log(JSON.stringify({ normal, widest, recovered, noisy, missed, complete, dump, fast, knock, fastOnStock, physicalTestPerformed: false }, null, 2));
 })();

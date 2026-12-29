@@ -59,6 +59,14 @@ final class Signals {
 
     // Il suffisso _prg indica una formula della PRG DME13_4 non verificata sul veicolo.
     static final Channel[] CHANNELS = {
+        // Battito: valori grezzi ricavati dal firmware, scala e significato da verificare sulla vettura.
+        new Channel("knock_retard_raw", 0x10, 1.0, 0.0),
+        new Channel("knock_cylinder_raw", 0x11, 1.0, 0.0),
+        new Channel("knock_sensor_raw", 0x77, 1.0, 0.0),
+        new Channel("knock_noise_a", 0x87, 1.0, 0.0),
+        new Channel("knock_noise_b", 0x88, 1.0, 0.0),
+        new Channel("knock_noise_c", 0x89, 1.0, 0.0),
+        new Channel("knock_noise_d", 0x8A, 1.0, 0.0),
         new Channel("rpm_prg", 0x3C, 10.0, 0.0),
         new Channel("load_ms_prg", 0x40, 0.05, 0.0),
         new Channel("ignition_deg_prg", 0x50, -0.75, 108.0),
@@ -100,11 +108,15 @@ final class Signals {
                 { 0x0201, 7 }, { 0x0211, 1 }, { 0x0248, 1 }, { 0x0262, 1 }, { 0x42, 2 } };
             // Il primo blocco (giri, farfalla, lambda, carico) si legge a ogni campione.
             for (int i = 0; i < items.length; i++) ranges.add(new ReadRange(items[i][0], items[i][1], i > 0));
-        } else if (name.equals("stream")) {
+        } else if (name.equals("stream") || name.equals("knock")) {
             // Stesso ordine della tabella nel firmware RC37.
             for (int address : new int[] { 0x3B, 0x3C, 0x40, 0x43, 0x39, 0x3A, 0x36, 0x37, 0x38, 0x50, 0x5B, 0x5C,
                     0x0211, 0x0201, 0x0207, 0x0248, 0x0262, 0xA4, 0xB3 })
                 ranges.add(new ReadRange(address, 1, false));
+            // Controllo del battito, presenti solo nella lettura veloce del firmware RC39.
+            if (name.equals("knock"))
+                for (int address : new int[] { 0x10, 0x11, 0x77, 0x87, 0x88, 0x89, 0x8A })
+                    ranges.add(new ReadRange(address, 1, false));
         } else if (name.equals("mapswitch")) {
             ranges.add(new ReadRange(0x39, 4, false));
             ranges.add(new ReadRange(0xA4, 1, false));

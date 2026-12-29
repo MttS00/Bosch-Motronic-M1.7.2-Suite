@@ -112,7 +112,7 @@ final class DiagnosticSession {
     }
 
     static final String STREAM_UNSUPPORTED =
-        "Questa centralina non ha la lettura veloce: serve il firmware RC37. Scegli un altro profilo.";
+        "La centralina non risponde a questo profilo veloce: Rapido richiede RC37 o RC38, Battito richiede RC39.";
 
     private void sendBlock(int title, int[] data) throws IOException, DiagnosticException {
         // Vincolo di sola lettura: nessun altro servizio può uscire da questo programma.

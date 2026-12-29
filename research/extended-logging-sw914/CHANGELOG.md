@@ -5,6 +5,10 @@
 - Windows RC35 logger and Android 0.1.2: dedicated fixed ADC04 profile, exact reply validation, both raw RPM references and speed checked before the ADC query, separate direct raw/voltage and host timestamps, first-error stop without automatic retry. [Capture and model qualification](../mapswitch-sw914/V0.10_KDCAN_ADC04_LOGGER.md).
 - 15 new and six legacy pipe scenarios per platform pass; Windows GUI/console and signed APK built. ADC04 physical capture still open; existing firmware and wake behavior unchanged.
 
+## RC39 candidate and knock signals (2026-12-29)
+
+- [Knock control signals](SW914_KNOCK.md) identified; RC39 adds them to the fast read; loggers gain the **Battito RC39** profile. Emulated only.
+
 ## RC38 candidate (2026-12-29)
 
 - [RC38](V1.2_RC38_QUALIFICATION.md): RC37 had no timeout in the fast read state and could stay deaf after a fault; fixed and emulated. Road drive with RC37: one disconnection, cause not established.

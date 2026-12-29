@@ -25,6 +25,8 @@ internal sealed class MainForm : Form
         new[] { "lambda_v_prg", "Sonda lambda *", "0.00", "V" },
         new[] { "lambda_int_prg", "Correzione lambda *", "0", "" },
         new[] { "speed_kmh_prg", "Velocità *", "0", "km/h" },
+        new[] { "knock_retard_raw", "Ritiro battito *", "0", "" },
+        new[] { "knock_sensor_raw", "Sensore battito *", "0", "" },
         new[] { "adc04_raw", "ADC04 diretto", "0", "" },
         new[] { "adc04_v_prg", "ADC04 V *", "0.00", "V" }
     };
@@ -64,7 +66,7 @@ internal sealed class MainForm : Form
         AddControl(portList, 188, 13, 80, 24);
         portList.DropDown += delegate { RefreshPorts(); };
         profileList.DropDownStyle = ComboBoxStyle.DropDownList;
-        profileList.Items.AddRange(new object[] { "Veloce", "Completo", "Tutta la RAM", "MapSwitch ADC04", "Rapido RC37" });
+        profileList.Items.AddRange(new object[] { "Veloce", "Completo", "Tutta la RAM", "MapSwitch ADC04", "Rapido RC37/38", "Battito RC39" });
         profileList.SelectedIndex = 1;
         AddControl(profileList, 278, 13, 110, 24);
         startButton.Text = "Avvia";
@@ -220,7 +222,7 @@ internal sealed class MainForm : Form
                 return;
             }
             options = new Options { Command = "log", PortName = port, Retries = 1000 };
-            string[] profiles = { "fast", "complete", "dump", "mapswitch", "stream" };
+            string[] profiles = { "fast", "complete", "dump", "mapswitch", "stream", "knock" };
             LogEngine.ConfigureProfile(options, profiles[profileList.SelectedIndex]);
             if (options.MapSwitch && MessageBox.Show(this,
                 "Prova ADC04 sperimentale: veicolo immobilizzato, quadro acceso, motore spento. Non avviare il motore. Continuare?",
