@@ -1,0 +1,58 @@
+{
+  "image": "modello",
+  "addedBytes": 194,
+  "signals": 19,
+  "streams": 200,
+  "passesPerRecord": 25,
+  "maximumStackPointer": {
+    "stockReads": 221
+  },
+  "abandoned": [
+    {
+      "speed": 0,
+      "closedOrRestarted": true,
+      "restart": true,
+      "sent": 21
+    },
+    {
+      "speed": 25,
+      "closedOrRestarted": true,
+      "restart": false,
+      "sent": 22
+    }
+  ],
+  "lostInterrupt": [
+    {
+      "after": 0,
+      "closed": true,
+      "ticks": 221,
+      "newWake": 1
+    },
+    {
+      "after": 1,
+      "closed": true,
+      "ticks": 200,
+      "newWake": 1
+    },
+    {
+      "after": 7,
+      "closed": true,
+      "ticks": 200,
+      "newWake": 1
+    },
+    {
+      "after": 13,
+      "closed": true,
+      "ticks": 200,
+      "newWake": 1
+    },
+    {
+      "after": 18,
+      "closed": true,
+      "ticks": 200,
+      "newWake": 1
+    }
+  ],
+  "stockAnswerToNewTitle": "0x0A",
+  "physicalTestPerformed": false
+}
