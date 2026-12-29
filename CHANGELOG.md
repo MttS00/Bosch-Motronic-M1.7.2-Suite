@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-29 — SW914 MapSwitch 0.12 RC39 alignment and bounded ADC contract
+
+- Aligned with RC39 (26 signals, Unico Android 0.1.6), including read-only comparison of the local injector-corrected candidate against the repository model and checksum. No observed overlap with previously nominated MapSwitch intervals; 498 bytes remain in the prior arithmetic union before the unplaced 49-byte observer. No merge or physical-space guarantee.
+- 90 dedicated MapSwitch and 24 other-profile pipe scenarios pass across current Windows/Android code, stock and RC39 models and the local RC39 candidate. Replayed v0.11 isolated observer suite on RC39. Optional model/candidate argument extends the offline test only; no runtime source or BIN edits.
+- Added a pure bounded autonomous ADC handoff contract: 8,960 eligibility and 3,072 valid completion combinations, 3,072 duplicate rejections, 27 faults and 10 recovery checks. Quarantine on uncertain ownership/timeout instead of automatic hardware intervention. Real handoff, independent clock/stop/crank/motion, RAM/stack and recovery remain unqualified; no resident implementation or new firmware release.
+
 ## 2026-12-29 — SW914 MapSwitch 0.11 ADC context and virtual observer
 
 - Two owner-approved aggregate direct ADC04 captures support reproducible throttle-state correlation on stock hardware; original ADC cache remains unsuitable in engine-off captures. Values are not production thresholds or physical crank/motion interlocks.

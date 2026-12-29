@@ -1,0 +1,90 @@
+{
+  "scope": "Original stock CPU fragments; test-process passive observer; synthetic peripheral and preemption effects; no modified firmware",
+  "callers": {
+    "external_adc_trampoline": [
+      "009D",
+      "0991",
+      "0C62",
+      "1391"
+    ],
+    "adc_entry": [
+      "21EA",
+      "87C2",
+      "87D9",
+      "9CCE",
+      "9CDC",
+      "9CEB",
+      "9D18"
+    ],
+    "shared_wait_service": [
+      "2226",
+      "61C6",
+      "61EC",
+      "6220",
+      "6255",
+      "8629"
+    ]
+  },
+  "early_context": {
+    "call": "009D",
+    "return": "00A0",
+    "channel": "BE04",
+    "candidate_samples": 1024,
+    "identical_stock_machine_state": 1024,
+    "modeled_single_preemption_recoveries": 512,
+    "successful_stock_conversions": 1024,
+    "simulated_poll_decisions": 3840,
+    "simulated_preemptions": 512,
+    "observer_added_instructions": 0,
+    "observer_added_stack_bytes": 0
+  },
+  "excluded_other_adc_call_cases": 40,
+  "explicit_negative_context_checks": 12,
+  "classification_raw_values_tested": 256,
+  "virtual_code_adapter": {
+    "bytes": 49,
+    "accepted": 1024,
+    "excluded": 120,
+    "max_extra_model_instructions": 27,
+    "max_extra_stack_bytes": 3,
+    "original_conversion_count_unchanged": true,
+    "budget_faults_without_sample": 2,
+    "physical_address_assigned": false,
+    "persistent_storage": false
+  },
+  "early_wait_latch_schedules": {
+    "patterns": 256,
+    "iterations": 2048,
+    "observed_adc04_samples": 1024,
+    "iterations_without_sample": 1024
+  },
+  "later_wait_fragments": {
+    "entry_points": [
+      "61BA",
+      "61E0",
+      "620C",
+      "6241"
+    ],
+    "cases": 24,
+    "autonomous_adc04_calls": 0,
+    "diagnostic_service_stubbed": true
+  },
+  "shared_service_cases": 512,
+  "budget_counterexamples": {
+    "permanently_busy": {
+      "completed": false,
+      "attempts": 1,
+      "polls": 1990
+    },
+    "permanent_preemption": {
+      "completed": false,
+      "attempts": 250
+    }
+  },
+  "firmware_changed": false,
+  "physical_validation": false,
+  "continuous_cadence_proven": false,
+  "resident_observer_implemented": false,
+  "all_passed": true,
+  "test_input": "RC39 in-memory model; no merged image"
+}

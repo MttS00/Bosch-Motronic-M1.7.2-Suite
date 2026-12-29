@@ -17,8 +17,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "size_bytes": 23760,
-      "sha256": "a08c94ef24ccade16a4370624a4c0e56d484ed9800c1e22186d3fdb0b40a2ab1"
+      "size_bytes": 24911,
+      "sha256": "61d2bdccc3f9ba440be67f397dc67eb20ce8c98c4253a408afc3ed64e1588319"
     },
     {
       "path": "LICENSE",
@@ -57,8 +57,8 @@
     },
     {
       "path": "docs/RELEASES.md",
-      "size_bytes": 5352,
-      "sha256": "8ee662ee90f3afe6afbf1c5079fc1d9dc36bff25c19d74f77eff3bf2f8e75be0"
+      "size_bytes": 5389,
+      "sha256": "396a62fb1bdf116264610a74b668f474216e729e34c6b301110fc21bd52cc4ae"
     },
     {
       "path": "docs/ROM_READER_ENGLISH.md",
@@ -471,69 +471,104 @@
       "sha256": "617398596dc4999d454cf6a1e1af49ee8da6c34b1727a6eb02b12094f3436e10"
     },
     {
+      "path": "research/extended-logging-sw914/logger-android/.gitignore",
+      "size_bytes": 7,
+      "sha256": "181314065df2f2fdaf920b1a8b5311daa216a2d6489a06ada5b49cc514d89417"
+    },
+    {
       "path": "research/extended-logging-sw914/logger-android/AndroidManifest.xml",
       "size_bytes": 1321,
-      "sha256": "2d179ae75f21decd21e1fcc50ca697295f919bf29d50332da0189333c5dd9694"
+      "sha256": "d37b6c5c06cfe8e7065cca740d50e2b193c48b9414ca0ea075f1a6f862fd22b4"
+    },
+    {
+      "path": "research/extended-logging-sw914/logger-android/Build-Apk.ps1",
+      "size_bytes": 2730,
+      "sha256": "d74c7e8f03a6930ad1871f4b55e7a742db475afc4eae3e3a413627866e647d2e"
     },
     {
       "path": "research/extended-logging-sw914/logger-android/README.md",
-      "size_bytes": 2077,
-      "sha256": "98071ff4e4bc0fbc08ff757658a467db14205b8f4552e76403016b4697b6db30"
+      "size_bytes": 2605,
+      "sha256": "7c56d191659b4454edd85461db83b326590d64a7b9fb5dbbf0486a50cd2e48c7"
+    },
+    {
+      "path": "research/extended-logging-sw914/logger-android/protocol-results.json",
+      "size_bytes": 2220,
+      "sha256": "720b3b29be2b6e93b71feec958104aae1aae77ab602ca96362076ff01236ed70"
+    },
+    {
+      "path": "research/extended-logging-sw914/logger-android/src/it/mappab16/logger/ByteLink.java",
+      "size_bytes": 568,
+      "sha256": "e92770f5b8929a6f11fd6bbe0e9cd861233c3e0c75d9f08297e7b871fde918ef"
+    },
+    {
+      "path": "research/extended-logging-sw914/logger-android/src/it/mappab16/logger/DiagnosticException.java",
+      "size_bytes": 209,
+      "sha256": "1e5024bcae100aa43cfec9b73f2de176229a2cb13e460afc32f13aede548a0c8"
     },
     {
       "path": "research/extended-logging-sw914/logger-android/src/it/mappab16/logger/DiagnosticSession.java",
-      "size_bytes": 6558,
-      "sha256": "e68f241a958a305e0c5bff1ef429c427bce32c1f2497000eb97c9d26f7024a13"
+      "size_bytes": 7737,
+      "sha256": "010101fea54e320814046e19e418d0aa536d3e14f22f2be2bef83ba47432dd3e"
+    },
+    {
+      "path": "research/extended-logging-sw914/logger-android/src/it/mappab16/logger/FtdiLink.java",
+      "size_bytes": 5442,
+      "sha256": "03a855d9da4aa876d5b54b76ceebbd2ed4368f3b4188ea98a32867023e0fcc71"
     },
     {
       "path": "research/extended-logging-sw914/logger-android/src/it/mappab16/logger/LogEngine.java",
-      "size_bytes": 9633,
-      "sha256": "b4ca828ceedb1474db854f2b507d751fa3bc6ae27acce6d335d31e752b8af291"
+      "size_bytes": 12017,
+      "sha256": "e18a5d6eb62e46844469d8533c52919a92edf4d229e6999167ae6240fc7e876d"
     },
     {
       "path": "research/extended-logging-sw914/logger-android/src/it/mappab16/logger/LoggerService.java",
-      "size_bytes": 6839,
-      "sha256": "8e76a853882307c7ccf0e23cffb779484c0bc90a9fab19b8263df2375ea22bfa"
+      "size_bytes": 6982,
+      "sha256": "5191ccd29389b193f405d277f6b668594c6fe71270e945dc4bb5be57c5ccc4ae"
     },
     {
       "path": "research/extended-logging-sw914/logger-android/src/it/mappab16/logger/MainActivity.java",
-      "size_bytes": 8097,
-      "sha256": "f0f41a568697b12c8f2f3db3e007731cb020de5f5daca9a55fc0fdadf606fe2a"
+      "size_bytes": 8260,
+      "sha256": "90bd066518de6b7dbd46bc457497bfe1320a41c13a8c5d452c2934970e68d12b"
     },
     {
       "path": "research/extended-logging-sw914/logger-android/src/it/mappab16/logger/Signals.java",
-      "size_bytes": 5230,
-      "sha256": "9e23ea4db839b571f625882cd574711276d901e4dc846fc30058a27161a7416a"
+      "size_bytes": 6391,
+      "sha256": "1ae5eb8c52830acee08e5e821e2d7a987b69a8181c098fb379a90bd3066b13be"
     },
     {
       "path": "research/extended-logging-sw914/logger-android/tests/PipeMain.java",
-      "size_bytes": 3828,
-      "sha256": "4a306ed3b7b1c816a78125217728c2f9ac4e9f75ff5c7e846e0e98635b7c31ab"
+      "size_bytes": 4157,
+      "sha256": "0d99b10c6eb44ebd0ea6002285c2dc90894c165f05877228c8676656dfba953c"
+    },
+    {
+      "path": "research/extended-logging-sw914/logger-rc35/Build-Logger.ps1",
+      "size_bytes": 1403,
+      "sha256": "d3030efff1281cba862795630ef6cbf82cda67c528be8fee1abfd084bcaa8f08"
     },
     {
       "path": "research/extended-logging-sw914/logger-rc35/Engine.cs",
-      "size_bytes": 17468,
-      "sha256": "ff1277689a0b7495d099f5ceb35bac02f8f60b5d93c24e7edf171fe52ac2c7f5"
+      "size_bytes": 21835,
+      "sha256": "c508e7c7bf890431b5e3ada5d97d98d8c65964a0a92d0d3dbbc570b2c913fb6b"
     },
     {
       "path": "research/extended-logging-sw914/logger-rc35/Gui.cs",
-      "size_bytes": 14961,
-      "sha256": "5bbb64abc9340ff715a2771dc84f36ec27f50acbe915f421d51c43dabf9d7efa"
+      "size_bytes": 15146,
+      "sha256": "a15321c3863f5346396fb217aa6622cbae9f303e58360b10b1c549caac95318b"
     },
     {
       "path": "research/extended-logging-sw914/logger-rc35/KLine.cs",
-      "size_bytes": 13779,
-      "sha256": "376687270ce7a7201ad16401f7f643007975f1de69c8300916a2bd12ccae4bd3"
+      "size_bytes": 15117,
+      "sha256": "e4ca1fd8cbb41348156d6f533d0c7b44b0498b98f56b4cf0e6d17229003b3fe3"
     },
     {
       "path": "research/extended-logging-sw914/logger-rc35/Program.cs",
-      "size_bytes": 3817,
-      "sha256": "871b0313b2224faf32868d36a6b3fb95c22da7fea714019a1194edbf307ac1ad"
+      "size_bytes": 3829,
+      "sha256": "b37a3e34f731b7c1e416dc7c1a0dac97d510c5c065e8395ba3a4f550f3e55ea7"
     },
     {
       "path": "research/extended-logging-sw914/logger-rc35/README.md",
-      "size_bytes": 4555,
-      "sha256": "92ddaf85cc463166f4ad4ba72abb9bdcc4ed9443705a3d07283a5b9b8369a62f"
+      "size_bytes": 5083,
+      "sha256": "2c6d6ff3e295e153577c6badf3e22b530aabdd5c5e42518f0b84ca5317a25d79"
     },
     {
       "path": "research/extended-logging-sw914/logger-v06/Build-Logger.ps1",
@@ -821,6 +856,16 @@
       "sha256": "11156db04c54d30cad3e93b5e6523056bb665cddf7aff3f5053eab34e9c63d70"
     },
     {
+      "path": "research/extended-logging-sw914/rc37_image.js",
+      "size_bytes": 4716,
+      "sha256": "6d3b58ab6b5b28f2ad95c0cab8a6dfaf5e8de1489725e99a90820a74300043ed"
+    },
+    {
+      "path": "research/extended-logging-sw914/rc39_image.js",
+      "size_bytes": 5392,
+      "sha256": "50073a437d9e706984107cee7820aef780ade7d17dd149980e10638ed4f0b2aa"
+    },
+    {
       "path": "research/extended-logging-sw914/serial-audit.json",
       "size_bytes": 15545,
       "sha256": "44e876eea9110f2d9bd876e1ff9acdb74306b731347b803c90f0b0cfd8a95988"
@@ -834,6 +879,11 @@
       "path": "research/extended-logging-sw914/snapshot.js",
       "size_bytes": 2392,
       "sha256": "c5fac899185f7143957677a00464f306029d23f949714f5b9e3c8794806ba9f3"
+    },
+    {
+      "path": "research/extended-logging-sw914/stock_line_model.js",
+      "size_bytes": 2491,
+      "sha256": "ada016e46ac434302969422794399d1f6f90e54a22c252261f806dfd42901501"
     },
     {
       "path": "research/extended-logging-sw914/test-results.json",
@@ -852,8 +902,8 @@
     },
     {
       "path": "research/extended-logging-sw914/test_handler_v02.js",
-      "size_bytes": 21017,
-      "sha256": "13615db03afc0ad87ab5655b7e8b151ed6cea29c056d6b09a015d92db36b8caf"
+      "size_bytes": 21933,
+      "sha256": "b9e58d4eacd59d3de731fbe421014eb463fbbd411cb7038b2ac0d1ef1eaea104"
     },
     {
       "path": "research/extended-logging-sw914/test_host_block_v02.js",
@@ -872,8 +922,33 @@
     },
     {
       "path": "research/extended-logging-sw914/test_mapswitch_logger.js",
-      "size_bytes": 7272,
-      "sha256": "34f054dddd304985c9feb924de4ba6eb5e1455a5a388dd1bbfa6abed29fcfb1d"
+      "size_bytes": 8228,
+      "sha256": "fd7eba55ab0f1d94f83ecee4392b148ad75f5ffba723a42d8abd851f0fc9260b"
+    },
+    {
+      "path": "research/extended-logging-sw914/test_rc35_logger.js",
+      "size_bytes": 8618,
+      "sha256": "56c6510ec49abd3aca62fdbd5f27218f678d237dd2e2f3d73ead5b18b5cefc6c"
+    },
+    {
+      "path": "research/extended-logging-sw914/test_rc35_stock_line.js",
+      "size_bytes": 6492,
+      "sha256": "980c45c71b4e7806c8e7a7a0ff351f2c9adb4c53d8506aba4a3a0325ca98cc19"
+    },
+    {
+      "path": "research/extended-logging-sw914/test_rc36_wake_hold.js",
+      "size_bytes": 6120,
+      "sha256": "cbc8befaa2825f3279d95f714c8b44da61ea32ad4a6954c5eb51b957affa4a4f"
+    },
+    {
+      "path": "research/extended-logging-sw914/test_rc39.js",
+      "size_bytes": 7479,
+      "sha256": "f5cd822c014f40c7126d549209512b0072ef92348bc067b252de6d9be01b52ca"
+    },
+    {
+      "path": "research/extended-logging-sw914/test_rewake_after_drop.js",
+      "size_bytes": 4863,
+      "sha256": "6d8439451f9b30e163355ceecfa40e58ec0e4a68632e5154846faeaf9bc6a6b5"
     },
     {
       "path": "research/extended-logging-sw914/test_snapshot.js",
@@ -901,9 +976,14 @@
       "sha256": "b0279fc12ec3e73efb4c1be50bfa126ed2cfaa77752365998c1948c8391d1fa0"
     },
     {
+      "path": "research/extended-logging-sw914/wake_rc36.js",
+      "size_bytes": 1047,
+      "sha256": "fc3873aefa563a3632f43f987d360836d406f34259aa333cb0067a3b86e2551f"
+    },
+    {
       "path": "research/extended-logging-sw914/wake_v04.js",
-      "size_bytes": 12932,
-      "sha256": "e597cc548ad23128015aa7b962c955920ee91daf97c53094e4a75ffd6a463a1f"
+      "size_bytes": 13166,
+      "sha256": "f47baff5d7654c329788228b3dbe4219b42006979a0dbed827dfe5523c70d5af"
     },
     {
       "path": "research/mapswitch-sw914/CONTROL_CONTRACT.md",
@@ -917,8 +997,8 @@
     },
     {
       "path": "research/mapswitch-sw914/README.md",
-      "size_bytes": 6915,
-      "sha256": "86f3c704f84db45d3997f012996d86855d76b1c30cfd9aa29850f021cf92cb4d"
+      "size_bytes": 7443,
+      "sha256": "53774bdb1697ad56b96689ce8afbdef94d0a9e94172b4c539a0de1059e2c2fb2"
     },
     {
       "path": "research/mapswitch-sw914/V0.10_FIELD_ADC04_20261229.md",
@@ -939,6 +1019,11 @@
       "path": "research/mapswitch-sw914/V0.11_ADC_CONTEXT_AND_OBSERVER.md",
       "size_bytes": 6268,
       "sha256": "f54e10f876af84bbded83f8f61c19c4000d3356efb236a1e9cf4bed4dec760fc"
+    },
+    {
+      "path": "research/mapswitch-sw914/V0.12_RC39_ALIGNMENT_AND_ADC_CONTRACT.md",
+      "size_bytes": 8001,
+      "sha256": "67122adcbee42f384e997c6ffe6c10e9866dc770bef868abc8798c5ba6260a40"
     },
     {
       "path": "research/mapswitch-sw914/V0.1_POC.md",
@@ -991,6 +1076,16 @@
       "sha256": "99d3cb80792b65a8b273d84e55e8248b767c864eb648ae67abb20e48b441e484"
     },
     {
+      "path": "research/mapswitch-sw914/adc-producer-results-v12.json",
+      "size_bytes": 558,
+      "sha256": "71d0daccdfc06a03c8f05a295024aa54e710b0ed75d538d4e4a94fc9162421aa"
+    },
+    {
+      "path": "research/mapswitch-sw914/adc_producer_contract_v12.js",
+      "size_bytes": 4667,
+      "sha256": "c8e55dd4f77c97d0338992ac4d045ddac0aff6a987dd08ee7ff34488b6460bba"
+    },
+    {
       "path": "research/mapswitch-sw914/ads-analysis-test-results-v08.json",
       "size_bytes": 144,
       "sha256": "da6e0edfe5ce327e42c39d390d18cdf978e05eacfcc84111bd776cd0678a2fd1"
@@ -1034,6 +1129,11 @@
       "path": "research/mapswitch-sw914/audit_rc36_v08.js",
       "size_bytes": 3535,
       "sha256": "16ef823be2eb8327ba521d8fad2fbd497c31f610617abf73e44cba7913001484"
+    },
+    {
+      "path": "research/mapswitch-sw914/audit_rc39_v12.js",
+      "size_bytes": 5854,
+      "sha256": "e106c9b0d55d801772a2fba678a2779ccd9d59f6717ecc816bc129c2127e5659"
     },
     {
       "path": "research/mapswitch-sw914/audit_retention_v07.py",
@@ -1084,6 +1184,11 @@
       "path": "research/mapswitch-sw914/lifetime-audit-v06.json",
       "size_bytes": 3816,
       "sha256": "9daf1a013c76055a2cfa299a9c889a596b1784c51af2d62df9dad98eb0e5a6fc"
+    },
+    {
+      "path": "research/mapswitch-sw914/logger-alignment-results-v12.json",
+      "size_bytes": 14475,
+      "sha256": "32823c27cfcbdfc1475a6db76970604062731912059e2f4b998c42386e327604"
     },
     {
       "path": "research/mapswitch-sw914/mapswitch_poc.py",
@@ -1141,6 +1246,11 @@
       "sha256": "bd7ecf632060f500f28201ff9ccfe1ca0a788169f368c3e0b11d959e443f5540"
     },
     {
+      "path": "research/mapswitch-sw914/observer-rc39-results-v12.json",
+      "size_bytes": 2185,
+      "sha256": "3f46d4b36a2c98b57cb2e7ee27e774412c609e881b1092b98f8a36d9414199c8"
+    },
+    {
       "path": "research/mapswitch-sw914/prestart-audit-v05.json",
       "size_bytes": 2611,
       "sha256": "714798174ffe99fc4a786dda2fe19bc6011af0eba048e9bb3c29d0d283dbee5f"
@@ -1149,6 +1259,11 @@
       "path": "research/mapswitch-sw914/rc36-compatibility-v08.json",
       "size_bytes": 1446,
       "sha256": "b854caade8c53ceea2bc2e7c1a93e44d340fad23de29bd9e54f0c043bc4e14f3"
+    },
+    {
+      "path": "research/mapswitch-sw914/rc39-compatibility-v12.json",
+      "size_bytes": 3587,
+      "sha256": "1ab78b359ea983d90020d067403ed7adcd0298f601a0c8cb9ecdbd9be560f876"
     },
     {
       "path": "research/mapswitch-sw914/results-v02.json",
@@ -1201,6 +1316,11 @@
       "sha256": "3ae162ab1f86f40a7674dafc4d9e06081a41db3773790367d28df2bc7ac784cb"
     },
     {
+      "path": "research/mapswitch-sw914/test_adc_producer_v12.js",
+      "size_bytes": 6611,
+      "sha256": "6a15a7794a76ab4100fc95d50641373106cb20f052ad32c9a6a43b22f763f0d8"
+    },
+    {
       "path": "research/mapswitch-sw914/test_ads_v08.js",
       "size_bytes": 9835,
       "sha256": "974dbb908dc09617b00bbbfd4654c4d99f019e9fc3681eeacd5ecbe45051df93"
@@ -1224,6 +1344,11 @@
       "path": "research/mapswitch-sw914/test_menu_v06.py",
       "size_bytes": 7836,
       "sha256": "84cd3c32fcf1c21f8002bd9611e1200e643584ea87551b14a40f7111d447c67d"
+    },
+    {
+      "path": "research/mapswitch-sw914/test_observer_rc39_v12.js",
+      "size_bytes": 920,
+      "sha256": "1531046df6604bf65cef390a02764b0f4e7a7a1a15bfd85ad0c34f83d8f7981b"
     },
     {
       "path": "research/mapswitch-sw914/test_session_contract_v07.py",

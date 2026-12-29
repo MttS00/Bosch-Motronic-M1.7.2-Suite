@@ -1,0 +1,177 @@
+{
+  "scope": "read-only RC39/MapSwitch interval and optional local candidate verification; no merge or hardware",
+  "rc39_code": [
+    {
+      "name": "RC39 code and signal table",
+      "start": "4170",
+      "end": "423F",
+      "bytes": 208
+    },
+    {
+      "name": "wake hook",
+      "start": "80A0",
+      "end": "80A2",
+      "bytes": 3
+    },
+    {
+      "name": "dispatch hook",
+      "start": "8381",
+      "end": "8385",
+      "bytes": 5
+    },
+    {
+      "name": "state hook",
+      "start": "818E",
+      "end": "8192",
+      "bytes": 5
+    }
+  ],
+  "rc39_signals": 26,
+  "rc39_title": "0042",
+  "rc39_signal_addresses": [
+    "003B",
+    "003C",
+    "0040",
+    "0043",
+    "0039",
+    "003A",
+    "0036",
+    "0037",
+    "0038",
+    "0050",
+    "005B",
+    "005C",
+    "0211",
+    "0201",
+    "0207",
+    "0248",
+    "0262",
+    "00A4",
+    "00B3",
+    "0010",
+    "0011",
+    "0077",
+    "0087",
+    "0088",
+    "0089",
+    "008A"
+  ],
+  "rc39_changed_code_bytes": 220,
+  "map_candidate_intervals": [
+    {
+      "name": "compact alternate pointer pairs",
+      "start": "9D1C",
+      "end": "9D3B",
+      "bytes": 32
+    },
+    {
+      "name": "dispatcher prefix 1",
+      "start": "3FE9",
+      "end": "3FFE",
+      "bytes": 22
+    },
+    {
+      "name": "dispatcher prefix 2",
+      "start": "9D3C",
+      "end": "9D47",
+      "bytes": 12
+    },
+    {
+      "name": "descriptor gate (virtual bit)",
+      "start": "7FBA",
+      "end": "7FF0",
+      "bytes": 55
+    },
+    {
+      "name": "compact menu v0.6",
+      "start": "9D52",
+      "end": "9EE3",
+      "bytes": 402
+    }
+  ],
+  "map_cave_bytes": 523,
+  "map_rc39_observed_interval_overlaps": 0,
+  "unchanged_ADC_and_wait_fragments": [
+    {
+      "name": "early stock ADC caller",
+      "start": "0096",
+      "end": "00AE",
+      "bytes": 25
+    },
+    {
+      "name": "ADC trampoline",
+      "start": "21EA",
+      "end": "21EC",
+      "bytes": 3
+    },
+    {
+      "name": "stock ADC routine",
+      "start": "9D06",
+      "end": "9D1B",
+      "bytes": 22
+    },
+    {
+      "name": "ADC mux competitor",
+      "start": "2743",
+      "end": "274F",
+      "bytes": 13
+    },
+    {
+      "name": "ADC interrupt mux paths",
+      "start": "9BC3",
+      "end": "9BE4",
+      "bytes": 34
+    },
+    {
+      "name": "shared wait service",
+      "start": "6330",
+      "end": "634E",
+      "bytes": 31
+    },
+    {
+      "name": "checksum service caller",
+      "start": "8620",
+      "end": "862F",
+      "bytes": 16
+    },
+    {
+      "name": "later wait 1",
+      "start": "61BA",
+      "end": "61D2",
+      "bytes": 25
+    },
+    {
+      "name": "later wait 2",
+      "start": "61E0",
+      "end": "61F5",
+      "bytes": 22
+    },
+    {
+      "name": "later wait 3",
+      "start": "620C",
+      "end": "6229",
+      "bytes": 30
+    },
+    {
+      "name": "later wait 4",
+      "start": "6241",
+      "end": "625E",
+      "bytes": 30
+    }
+  ],
+  "remaining_arithmetic_1229_union_before_unplaced_adapter": 498,
+  "remaining_arithmetic_after_49_byte_virtual_adapter": 449,
+  "common_checksum_word": "EPROM 1F00-1F01; CODE 9F00-9F01",
+  "optional_local_validation": {
+    "both_external_images_32_KiB": true,
+    "both_checksums_valid": true,
+    "matching_reconstructed_bytes_excluding_checksum": 40958,
+    "calibration_bytes_differing_from_stock": 8,
+    "candidate_injector_calibration_matches_existing_base": true,
+    "private_bytes_or_hashes_exported": false
+  },
+  "original_code_unchanged": true,
+  "physical_RAM_qualified": false,
+  "merged_image_created": false,
+  "hardware_test_performed": false
+}

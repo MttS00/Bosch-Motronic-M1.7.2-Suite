@@ -1,0 +1,681 @@
+{
+  "scope": "Repository-matched source build and CPU/pipe regressions only, no physical ECU or phone tests",
+  "source_head": "100531ccd801f62862e5ba93e871101c00e7718e",
+  "source_files_hash_verified": 38,
+  "android_version": "0.1.6 (7)",
+  "windows_console_and_gui_compiled": true,
+  "android_protocol_jar_compiled": true,
+  "android_all_java_sources_compiled_against_api34": true,
+  "android_apk_released": false,
+  "mapswitch_scenarios_total": 90,
+  "mapswitch": [
+    {
+      "variant": "stock",
+      "platform": "windows",
+      "tests": 15,
+      "all_passed": true,
+      "results": [
+        {
+          "mode": "normal",
+          "rows": 40,
+          "calls": 40,
+          "ramReads": 80,
+          "wakes": 1,
+          "exit_code": 0
+        },
+        {
+          "mode": "bad_title",
+          "rows": 0,
+          "calls": 1,
+          "ramReads": 2,
+          "wakes": 1,
+          "exit_code": 1
+        },
+        {
+          "mode": "bad_high",
+          "rows": 0,
+          "calls": 1,
+          "ramReads": 2,
+          "wakes": 1,
+          "exit_code": 1
+        },
+        {
+          "mode": "bad_length",
+          "rows": 0,
+          "calls": 1,
+          "ramReads": 2,
+          "wakes": 1,
+          "exit_code": 1
+        },
+        {
+          "mode": "bad_counter",
+          "rows": 0,
+          "calls": 1,
+          "ramReads": 2,
+          "wakes": 1,
+          "exit_code": 1
+        },
+        {
+          "mode": "bad_terminator",
+          "rows": 0,
+          "calls": 1,
+          "ramReads": 2,
+          "wakes": 1,
+          "exit_code": 1
+        },
+        {
+          "mode": "bad_ack",
+          "rows": 0,
+          "calls": 1,
+          "ramReads": 2,
+          "wakes": 1,
+          "exit_code": 1
+        },
+        {
+          "mode": "timeout",
+          "rows": 0,
+          "calls": 1,
+          "ramReads": 2,
+          "wakes": 1,
+          "exit_code": 1
+        },
+        {
+          "mode": "bad_after_sample",
+          "rows": 1,
+          "calls": 2,
+          "ramReads": 4,
+          "wakes": 1,
+          "exit_code": 1
+        },
+        {
+          "mode": "rpm3b",
+          "rows": 0,
+          "calls": 0,
+          "ramReads": 2,
+          "wakes": 1,
+          "exit_code": 1
+        },
+        {
+          "mode": "rpm3c",
+          "rows": 0,
+          "calls": 0,
+          "ramReads": 2,
+          "wakes": 1,
+          "exit_code": 1
+        },
+        {
+          "mode": "speed",
+          "rows": 0,
+          "calls": 0,
+          "ramReads": 2,
+          "wakes": 1,
+          "exit_code": 1
+        }
+      ]
+    },
+    {
+      "variant": "stock",
+      "platform": "android",
+      "tests": 15,
+      "all_passed": true,
+      "results": [
+        {
+          "mode": "normal",
+          "rows": 40,
+          "calls": 40,
+          "ramReads": 80,
+          "wakes": 1,
+          "exit_code": 0
+        },
+        {
+          "mode": "bad_title",
+          "rows": 0,
+          "calls": 1,
+          "ramReads": 2,
+          "wakes": 1,
+          "exit_code": 1
+        },
+        {
+          "mode": "bad_high",
+          "rows": 0,
+          "calls": 1,
+          "ramReads": 2,
+          "wakes": 1,
+          "exit_code": 1
+        },
+        {
+          "mode": "bad_length",
+          "rows": 0,
+          "calls": 1,
+          "ramReads": 2,
+          "wakes": 1,
+          "exit_code": 1
+        },
+        {
+          "mode": "bad_counter",
+          "rows": 0,
+          "calls": 1,
+          "ramReads": 2,
+          "wakes": 1,
+          "exit_code": 1
+        },
+        {
+          "mode": "bad_terminator",
+          "rows": 0,
+          "calls": 1,
+          "ramReads": 2,
+          "wakes": 1,
+          "exit_code": 1
+        },
+        {
+          "mode": "bad_ack",
+          "rows": 0,
+          "calls": 1,
+          "ramReads": 2,
+          "wakes": 1,
+          "exit_code": 1
+        },
+        {
+          "mode": "timeout",
+          "rows": 0,
+          "calls": 1,
+          "ramReads": 2,
+          "wakes": 1,
+          "exit_code": 1
+        },
+        {
+          "mode": "bad_after_sample",
+          "rows": 1,
+          "calls": 2,
+          "ramReads": 4,
+          "wakes": 1,
+          "exit_code": 1
+        },
+        {
+          "mode": "rpm3b",
+          "rows": 0,
+          "calls": 0,
+          "ramReads": 2,
+          "wakes": 1,
+          "exit_code": 1
+        },
+        {
+          "mode": "rpm3c",
+          "rows": 0,
+          "calls": 0,
+          "ramReads": 2,
+          "wakes": 1,
+          "exit_code": 1
+        },
+        {
+          "mode": "speed",
+          "rows": 0,
+          "calls": 0,
+          "ramReads": 2,
+          "wakes": 1,
+          "exit_code": 1
+        }
+      ]
+    },
+    {
+      "variant": "rc39-model",
+      "platform": "windows",
+      "tests": 15,
+      "all_passed": true,
+      "results": [
+        {
+          "mode": "normal",
+          "rows": 40,
+          "calls": 40,
+          "ramReads": 80,
+          "wakes": 1,
+          "exit_code": 0
+        },
+        {
+          "mode": "bad_title",
+          "rows": 0,
+          "calls": 1,
+          "ramReads": 2,
+          "wakes": 1,
+          "exit_code": 1
+        },
+        {
+          "mode": "bad_high",
+          "rows": 0,
+          "calls": 1,
+          "ramReads": 2,
+          "wakes": 1,
+          "exit_code": 1
+        },
+        {
+          "mode": "bad_length",
+          "rows": 0,
+          "calls": 1,
+          "ramReads": 2,
+          "wakes": 1,
+          "exit_code": 1
+        },
+        {
+          "mode": "bad_counter",
+          "rows": 0,
+          "calls": 1,
+          "ramReads": 2,
+          "wakes": 1,
+          "exit_code": 1
+        },
+        {
+          "mode": "bad_terminator",
+          "rows": 0,
+          "calls": 1,
+          "ramReads": 2,
+          "wakes": 1,
+          "exit_code": 1
+        },
+        {
+          "mode": "bad_ack",
+          "rows": 0,
+          "calls": 1,
+          "ramReads": 2,
+          "wakes": 1,
+          "exit_code": 1
+        },
+        {
+          "mode": "timeout",
+          "rows": 0,
+          "calls": 1,
+          "ramReads": 2,
+          "wakes": 1,
+          "exit_code": 1
+        },
+        {
+          "mode": "bad_after_sample",
+          "rows": 1,
+          "calls": 2,
+          "ramReads": 4,
+          "wakes": 1,
+          "exit_code": 1
+        },
+        {
+          "mode": "rpm3b",
+          "rows": 0,
+          "calls": 0,
+          "ramReads": 2,
+          "wakes": 1,
+          "exit_code": 1
+        },
+        {
+          "mode": "rpm3c",
+          "rows": 0,
+          "calls": 0,
+          "ramReads": 2,
+          "wakes": 1,
+          "exit_code": 1
+        },
+        {
+          "mode": "speed",
+          "rows": 0,
+          "calls": 0,
+          "ramReads": 2,
+          "wakes": 1,
+          "exit_code": 1
+        }
+      ]
+    },
+    {
+      "variant": "rc39-model",
+      "platform": "android",
+      "tests": 15,
+      "all_passed": true,
+      "results": [
+        {
+          "mode": "normal",
+          "rows": 40,
+          "calls": 40,
+          "ramReads": 80,
+          "wakes": 1,
+          "exit_code": 0
+        },
+        {
+          "mode": "bad_title",
+          "rows": 0,
+          "calls": 1,
+          "ramReads": 2,
+          "wakes": 1,
+          "exit_code": 1
+        },
+        {
+          "mode": "bad_high",
+          "rows": 0,
+          "calls": 1,
+          "ramReads": 2,
+          "wakes": 1,
+          "exit_code": 1
+        },
+        {
+          "mode": "bad_length",
+          "rows": 0,
+          "calls": 1,
+          "ramReads": 2,
+          "wakes": 1,
+          "exit_code": 1
+        },
+        {
+          "mode": "bad_counter",
+          "rows": 0,
+          "calls": 1,
+          "ramReads": 2,
+          "wakes": 1,
+          "exit_code": 1
+        },
+        {
+          "mode": "bad_terminator",
+          "rows": 0,
+          "calls": 1,
+          "ramReads": 2,
+          "wakes": 1,
+          "exit_code": 1
+        },
+        {
+          "mode": "bad_ack",
+          "rows": 0,
+          "calls": 1,
+          "ramReads": 2,
+          "wakes": 1,
+          "exit_code": 1
+        },
+        {
+          "mode": "timeout",
+          "rows": 0,
+          "calls": 1,
+          "ramReads": 2,
+          "wakes": 1,
+          "exit_code": 1
+        },
+        {
+          "mode": "bad_after_sample",
+          "rows": 1,
+          "calls": 2,
+          "ramReads": 4,
+          "wakes": 1,
+          "exit_code": 1
+        },
+        {
+          "mode": "rpm3b",
+          "rows": 0,
+          "calls": 0,
+          "ramReads": 2,
+          "wakes": 1,
+          "exit_code": 1
+        },
+        {
+          "mode": "rpm3c",
+          "rows": 0,
+          "calls": 0,
+          "ramReads": 2,
+          "wakes": 1,
+          "exit_code": 1
+        },
+        {
+          "mode": "speed",
+          "rows": 0,
+          "calls": 0,
+          "ramReads": 2,
+          "wakes": 1,
+          "exit_code": 1
+        }
+      ]
+    },
+    {
+      "variant": "rc39-private-candidate",
+      "platform": "windows",
+      "tests": 15,
+      "all_passed": true,
+      "results": [
+        {
+          "mode": "normal",
+          "rows": 40,
+          "calls": 40,
+          "ramReads": 80,
+          "wakes": 1,
+          "exit_code": 0
+        },
+        {
+          "mode": "bad_title",
+          "rows": 0,
+          "calls": 1,
+          "ramReads": 2,
+          "wakes": 1,
+          "exit_code": 1
+        },
+        {
+          "mode": "bad_high",
+          "rows": 0,
+          "calls": 1,
+          "ramReads": 2,
+          "wakes": 1,
+          "exit_code": 1
+        },
+        {
+          "mode": "bad_length",
+          "rows": 0,
+          "calls": 1,
+          "ramReads": 2,
+          "wakes": 1,
+          "exit_code": 1
+        },
+        {
+          "mode": "bad_counter",
+          "rows": 0,
+          "calls": 1,
+          "ramReads": 2,
+          "wakes": 1,
+          "exit_code": 1
+        },
+        {
+          "mode": "bad_terminator",
+          "rows": 0,
+          "calls": 1,
+          "ramReads": 2,
+          "wakes": 1,
+          "exit_code": 1
+        },
+        {
+          "mode": "bad_ack",
+          "rows": 0,
+          "calls": 1,
+          "ramReads": 2,
+          "wakes": 1,
+          "exit_code": 1
+        },
+        {
+          "mode": "timeout",
+          "rows": 0,
+          "calls": 1,
+          "ramReads": 2,
+          "wakes": 1,
+          "exit_code": 1
+        },
+        {
+          "mode": "bad_after_sample",
+          "rows": 1,
+          "calls": 2,
+          "ramReads": 4,
+          "wakes": 1,
+          "exit_code": 1
+        },
+        {
+          "mode": "rpm3b",
+          "rows": 0,
+          "calls": 0,
+          "ramReads": 2,
+          "wakes": 1,
+          "exit_code": 1
+        },
+        {
+          "mode": "rpm3c",
+          "rows": 0,
+          "calls": 0,
+          "ramReads": 2,
+          "wakes": 1,
+          "exit_code": 1
+        },
+        {
+          "mode": "speed",
+          "rows": 0,
+          "calls": 0,
+          "ramReads": 2,
+          "wakes": 1,
+          "exit_code": 1
+        }
+      ]
+    },
+    {
+      "variant": "rc39-private-candidate",
+      "platform": "android",
+      "tests": 15,
+      "all_passed": true,
+      "results": [
+        {
+          "mode": "normal",
+          "rows": 40,
+          "calls": 40,
+          "ramReads": 80,
+          "wakes": 1,
+          "exit_code": 0
+        },
+        {
+          "mode": "bad_title",
+          "rows": 0,
+          "calls": 1,
+          "ramReads": 2,
+          "wakes": 1,
+          "exit_code": 1
+        },
+        {
+          "mode": "bad_high",
+          "rows": 0,
+          "calls": 1,
+          "ramReads": 2,
+          "wakes": 1,
+          "exit_code": 1
+        },
+        {
+          "mode": "bad_length",
+          "rows": 0,
+          "calls": 1,
+          "ramReads": 2,
+          "wakes": 1,
+          "exit_code": 1
+        },
+        {
+          "mode": "bad_counter",
+          "rows": 0,
+          "calls": 1,
+          "ramReads": 2,
+          "wakes": 1,
+          "exit_code": 1
+        },
+        {
+          "mode": "bad_terminator",
+          "rows": 0,
+          "calls": 1,
+          "ramReads": 2,
+          "wakes": 1,
+          "exit_code": 1
+        },
+        {
+          "mode": "bad_ack",
+          "rows": 0,
+          "calls": 1,
+          "ramReads": 2,
+          "wakes": 1,
+          "exit_code": 1
+        },
+        {
+          "mode": "timeout",
+          "rows": 0,
+          "calls": 1,
+          "ramReads": 2,
+          "wakes": 1,
+          "exit_code": 1
+        },
+        {
+          "mode": "bad_after_sample",
+          "rows": 1,
+          "calls": 2,
+          "ramReads": 4,
+          "wakes": 1,
+          "exit_code": 1
+        },
+        {
+          "mode": "rpm3b",
+          "rows": 0,
+          "calls": 0,
+          "ramReads": 2,
+          "wakes": 1,
+          "exit_code": 1
+        },
+        {
+          "mode": "rpm3c",
+          "rows": 0,
+          "calls": 0,
+          "ramReads": 2,
+          "wakes": 1,
+          "exit_code": 1
+        },
+        {
+          "mode": "speed",
+          "rows": 0,
+          "calls": 0,
+          "ramReads": 2,
+          "wakes": 1,
+          "exit_code": 1
+        }
+      ]
+    }
+  ],
+  "other_profile_regression_total": 24,
+  "other_profile_regression": [
+    {
+      "platform": "windows",
+      "scenario_count": 12,
+      "all_passed": true,
+      "normal_rows": 100,
+      "complete_rows": 10,
+      "dump_rows": 2,
+      "stream_rows": 50,
+      "unico_running_rows": 30,
+      "unico_running_adc_reads": 0,
+      "unico_stopped_rows": 30,
+      "unico_stopped_adc_reads": 30,
+      "stock_fast_refused": true,
+      "echo_tolerated": 53,
+      "recovered_sessions": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "platform": "android",
+      "scenario_count": 12,
+      "all_passed": true,
+      "normal_rows": 100,
+      "complete_rows": 10,
+      "dump_rows": 2,
+      "stream_rows": 50,
+      "unico_running_rows": 30,
+      "unico_running_adc_reads": 0,
+      "unico_stopped_rows": 30,
+      "unico_stopped_adc_reads": 30,
+      "stock_fast_refused": true,
+      "echo_tolerated": 53,
+      "recovered_sessions": [
+        "1",
+        "2"
+      ]
+    }
+  ],
+  "other_test_local_cleanup_only": true,
+  "private_candidate_not_published": true,
+  "physicalTestPerformed": false
+}

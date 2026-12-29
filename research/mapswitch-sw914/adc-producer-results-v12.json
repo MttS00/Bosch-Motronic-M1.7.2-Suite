@@ -1,0 +1,16 @@
+{
+  "scope": "pure synthetic autonomous ADC handoff contract, no real ADC access, clock or firmware",
+  "eligibility_cases": 8960,
+  "accepted_eligible_contexts": 4,
+  "raw_completion_cases": 3072,
+  "duplicate_results_rejected": 3072,
+  "inflight_fault_cases": 27,
+  "recovery_cases": 10,
+  "synthetic_timeout_ticks": 3,
+  "automatic_hardware_reset_or_retry": false,
+  "actual_ownership_or_recovery_proven": false,
+  "independent_stop_crank_motion_proven": false,
+  "resident_code_created": false,
+  "hardware_test_performed": false,
+  "all_passed": true
+}

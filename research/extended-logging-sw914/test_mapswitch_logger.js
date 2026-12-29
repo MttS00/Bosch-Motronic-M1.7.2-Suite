@@ -8,6 +8,24 @@ const M=require("./stock_line_model");
 const executable=process.argv[2];
 assert(executable,"compiled console logger or Android protocol jar required");
 const stock=load(process.argv[3]||path.join(__dirname,"../../firmware/sw914"));
+// Optional read-only RC39 emulation. The default remains stock and never
+// writes an image. An explicitly supplied local 32 KiB candidate is loaded
+// into the analysis reconstruction; this is not physical validation.
+const variant=process.argv[4];
+let image=stock, firmwareVariant="stock";
+if(variant==="--rc39"){
+    image=require("./rc39_image").patch(stock);
+    firmwareVariant="RC39 in-memory model";
+}else if(variant){
+    const eprom=fs.readFileSync(variant);
+    assert.equal(eprom.length,0x8000,"expected 32 KiB external EPROM");
+    const rom=stock.subarray(0,0x2000);
+    const sum=b=>b.reduce((a,x)=>(a+x)&0xffff,0);
+    assert.equal((sum(rom)+sum(eprom.subarray(0,0x1f00))+sum(eprom.subarray(0x2000)))&0xffff,
+        eprom.readUInt16BE(0x1f00),"candidate checksum mismatch");
+    image=Buffer.concat([rom,eprom.subarray(0x2000),eprom.subarray(0,0x2000)]);
+    firmwareVariant="local checksum-valid candidate";
+}
 const jar=executable.endsWith(".jar");
 const spawnLogger=args=>spawn(jar?process.env.JAVA||"java":executable,jar?["-jar",executable,...args]:args,
     {stdio:["pipe","pipe","pipe"]});
@@ -25,7 +43,7 @@ async function scenario(mode,samples=3){
             const [command,value]=line.split(" ");
             if(command==="S"){
                 assert.equal(parseInt(value,16),0x10);
-                bench=new M.WakeBench(stock);
+                bench=new M.WakeBench(image);
                 assert.equal(M.sendSlowWake(bench),1);
                 const cpu=bench.cpu;
                 cpu.iram[0x39]=0;cpu.iram[0x3B]=mode==="rpm3b"?1:0;
@@ -118,7 +136,7 @@ async function invalid(args){
     await invalid(["pipe","--profile","mapswitch","--read","36:1"]);
     await invalid(["pipe","--read","36:1","--profile","mapswitch"]);
     await invalid(["pipe","--profile","mapswitch","--profile","complete"]);
-    console.log(JSON.stringify({scope:"compiled logger over pipe, stock CPU, mocked ADC readiness/value and injected faults",
+    console.log(JSON.stringify({scope:"compiled logger over pipe, stock/RC39 CPU model, mocked ADC readiness/value and injected faults",
         platform:jar?"Android Java protocol":"Windows C# console",test_cases:results.length+3,all_passed:true,
-        physicalTestPerformed:false,results},null,2));
+        firmwareVariant,physicalTestPerformed:false,results},null,2));
 })().catch(error=>{console.error(error);process.exitCode=1;});
