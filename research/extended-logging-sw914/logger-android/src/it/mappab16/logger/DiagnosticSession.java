@@ -35,9 +35,9 @@ final class DiagnosticSession {
     }
 
     /** Wake a 5 baud, sincronizzazione e blocchi di identificazione; restituisce il loro numero. */
-    int connect() throws IOException, DiagnosticException {
+    int connect(int bitMillis) throws IOException, DiagnosticException {
         counter = 0;
-        link.sendSlowAddress(DME_ADDRESS);
+        link.sendSlowAddress(DME_ADDRESS, bitMillis);
         int value = 0;
         // Gli zeri residui del BREAK precedono il byte di sincronizzazione.
         for (int i = 0; i < 4; i++) {

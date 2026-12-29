@@ -22,7 +22,6 @@ final class FtdiLink implements ByteLink, Closeable {
     private static final int DIVISOR_9600 = 0x4138;
     private static final int FORMAT_8N1 = 0x0008;
     private static final int BREAK_ON = 0x4000;
-    private static final int SLOW_BIT_MILLIS = 200;
     private static final int BUS_IDLE_MILLIS = 2600;
 
     private final UsbDeviceConnection connection;
@@ -96,7 +95,7 @@ final class FtdiLink implements ByteLink, Closeable {
         return pending[head++] & 0xFF;
     }
 
-    @Override public void sendSlowAddress(int address) throws IOException {
+    @Override public void sendSlowAddress(int address, int bitMillis) throws IOException {
         // Bit di start basso, otto bit dal meno significativo, stop alto; BREAK = linea bassa.
         int[] bits = new int[10];
         for (int i = 0; i < 8; i++) bits[i + 1] = (address >> i) & 1;
@@ -109,7 +108,7 @@ final class FtdiLink implements ByteLink, Closeable {
                 control(DATA, bits[i] == 0 ? FORMAT_8N1 | BREAK_ON : FORMAT_8N1);
                 // Il bit di stop non viene atteso: la risposta della centralina non va scartata.
                 if (i == bits.length - 1) break;
-                long next = start + (i + 1) * SLOW_BIT_MILLIS;
+                long next = start + (i + 1) * bitMillis;
                 while (SystemClock.elapsedRealtime() < next - 2) SystemClock.sleep(1);
                 while (SystemClock.elapsedRealtime() < next) { /* attesa attiva sugli ultimi millisecondi */ }
             }

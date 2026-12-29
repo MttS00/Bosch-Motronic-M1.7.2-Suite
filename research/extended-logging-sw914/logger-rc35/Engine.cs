@@ -54,6 +54,9 @@ internal sealed class LogEngine
 {
     // Chiave esclusivamente host per mostrare il dato ADC, NON un indirizzo RAM.
     private const int DirectAdc04Key = 0x10000;
+    // Durata dei bit del risveglio: la centralina li campiona una volta per giro (circa 10 ms) e accetta
+    // solo 19-21 campioni per bit, quindi a ogni tentativo fallito si prova una durata diversa.
+    private static readonly int[] WakeBitMilliseconds = { 200, 210, 190 };
     private static readonly Channel[] Channels =
     {
         new Channel("rpm_prg", 0x3C, 10.0, 0.0),
@@ -230,6 +233,7 @@ internal sealed class LogEngine
             Stopwatch clock = Stopwatch.StartNew();
             int samples = 0;
             int failures = 0;
+            int missedWakes = 0;
             int session = 0;
             int echoMismatches = 0;
             while (!Finished(options, samples))
@@ -238,9 +242,12 @@ internal sealed class LogEngine
                 try
                 {
                     diagnostic = new DiagnosticSession(trace, options.Echo);
-                    List<byte[]> identification = diagnostic.Connect();
+                    int bitMilliseconds = WakeBitMilliseconds[missedWakes % WakeBitMilliseconds.Length];
+                    missedWakes++;
+                    List<byte[]> identification = diagnostic.Connect(bitMilliseconds);
+                    missedWakes = 0;
                     session++;
-                    Message("Sessione " + session + " attiva (" + identification.Count + " blocchi di identificazione).");
+                    Message("Sessione " + session + " attiva (" + identification.Count + " blocchi di identificazione, bit di risveglio " + bitMilliseconds + " ms).");
                     if (SessionStarted != null) SessionStarted();
                     List<ReadRange> slow = options.Ranges.FindAll(delegate(ReadRange r) { return r.Slow; });
                     // I valori lenti restano quelli dell'ultima lettura della stessa sessione.

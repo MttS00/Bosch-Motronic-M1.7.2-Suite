@@ -22,6 +22,9 @@ final class LogEngine {
     }
 
     private static final int TRACE_CAPACITY = 300;
+    // Durata dei bit del risveglio: la centralina li campiona una volta per giro (circa 10 ms) e accetta
+    // solo 19-21 campioni per bit, quindi a ogni tentativo fallito si prova una durata diversa.
+    private static final int[] WAKE_BIT_MILLIS = { 200, 210, 190 };
 
     private final DecimalFormat format = new DecimalFormat("0.###", DecimalFormatSymbols.getInstance(Locale.US));
     private final Listener listener;
@@ -48,16 +51,19 @@ final class LogEngine {
         csv.write(header(ranges, mapSwitch) + "\n");
         csv.flush();
         long start = System.nanoTime();
-        int samples = 0, failures = 0, session = 0, echoMismatches = 0;
+        int samples = 0, failures = 0, session = 0, echoMismatches = 0, missedWakes = 0;
         List<Signals.ReadRange> slow = new ArrayList<>();
         for (Signals.ReadRange range : ranges) if (range.slow) slow.add(range);
 
         while (!finished(maximumSamples, samples)) {
             DiagnosticSession diagnostic = new DiagnosticSession(traced, true);
             try {
-                int blocks = diagnostic.connect();
+                int bitMillis = WAKE_BIT_MILLIS[missedWakes % WAKE_BIT_MILLIS.length];
+                missedWakes++;
+                int blocks = diagnostic.connect(bitMillis);
+                missedWakes = 0;
                 session++;
-                listener.message("Sessione " + session + " attiva (" + blocks + " blocchi di identificazione).");
+                listener.message("Sessione " + session + " attiva (" + blocks + " blocchi di identificazione, bit di risveglio " + bitMillis + " ms).");
                 listener.sessionStarted();
                 // I valori lenti restano quelli dell'ultima lettura della stessa sessione.
                 Map<Integer, Integer> values = new HashMap<>();
@@ -174,9 +180,9 @@ final class LogEngine {
             return value;
         }
 
-        @Override public void sendSlowAddress(int address) throws IOException {
-            add("indirizzo a 5 baud " + String.format(Locale.US, "%02X", address));
-            inner.sendSlowAddress(address);
+        @Override public void sendSlowAddress(int address, int bitMillis) throws IOException {
+            add("indirizzo a 5 baud " + String.format(Locale.US, "%02X", address) + " bit " + bitMillis + " ms");
+            inner.sendSlowAddress(address, bitMillis);
             add("indirizzo inviato");
         }
 

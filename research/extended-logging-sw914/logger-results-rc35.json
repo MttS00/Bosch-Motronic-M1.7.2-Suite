@@ -5,6 +5,9 @@
     "bytesWritten": 4872,
     "columns": 35,
     "corrupted": 0,
+    "bitTimes": [
+      200
+    ],
     "sessions": [
       "1"
     ]
@@ -15,6 +18,9 @@
     "bytesWritten": 1232,
     "columns": 45,
     "corrupted": 0,
+    "bitTimes": [
+      200
+    ],
     "sessions": [
       "1"
     ]
@@ -25,6 +31,10 @@
     "bytesWritten": 1144,
     "columns": 35,
     "corrupted": 0,
+    "bitTimes": [
+      200,
+      200
+    ],
     "sessions": [
       "1",
       "2"
@@ -36,6 +46,25 @@
     "bytesWritten": 1992,
     "columns": 35,
     "corrupted": 53,
+    "bitTimes": [
+      200
+    ],
+    "sessions": [
+      "1"
+    ]
+  },
+  "missed": {
+    "wakes": 1,
+    "samples": 10,
+    "bytesWritten": 552,
+    "columns": 35,
+    "corrupted": 0,
+    "bitTimes": [
+      200,
+      210,
+      190,
+      200
+    ],
     "sessions": [
       "1"
     ]
@@ -46,6 +75,9 @@
     "bytesWritten": 702,
     "columns": 50,
     "corrupted": 0,
+    "bitTimes": [
+      200
+    ],
     "sessions": [
       "1"
     ]
@@ -56,6 +88,9 @@
     "bytesWritten": 3852,
     "columns": 789,
     "corrupted": 0,
+    "bitTimes": [
+      200
+    ],
     "sessions": [
       "1"
     ]

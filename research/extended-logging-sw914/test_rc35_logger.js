@@ -18,7 +18,7 @@ const ramValue = address => (address * 3 + 7) & 255;
 
 // dropAfterBytes simula una perdita di sessione: chiusura diagnostica stock (0B5B) durante la lettura.
 // corruptEchoEvery altera l'eco riletto dal cavo, senza toccare il byte ricevuto dalla centralina.
-async function scenario({ samples, dropAfterBytes = 0, corruptEchoEvery = 0, ranges = [], profile }) {
+async function scenario({ samples, dropAfterBytes = 0, corruptEchoEvery = 0, ranges = [], profile, missedWakes = 0 }) {
   const output = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'sw914-rc35-')), 'log.csv');
   const args = ['pipe', '--samples', String(samples), '--out', output, ...ranges.flatMap(r => ['--read', r]), ...(profile ? ['--profile', profile] : [])];
   // Un .jar è la versione Java del protocollo (app Android).
@@ -34,11 +34,19 @@ async function scenario({ samples, dropAfterBytes = 0, corruptEchoEvery = 0, ran
   let written = 0;
   let corrupt = false;
   let corrupted = 0;
+  const bitTimes = [];
   for await (const line of readline.createInterface({ input: child.stdout })) {
-    const [command, value] = line.split(' ');
+    const [command, value, bitTime] = line.split(' ');
     if (command === 'S') {
       assert.equal(parseInt(value, 16), 0x10);
       bench = new M.WakeBench(stock);
+      bitTimes.push(Number(bitTime));
+      // Risveglio perso: la linea resta muta e il logger deve riprovare con un'altra durata.
+      if (bitTimes.length <= missedWakes) {
+        backend = { writeByte: async () => {}, readByte: async () => { throw Error('la centralina non risponde'); } };
+        child.stdin.write('OK\n');
+        continue;
+      }
       assert.equal(M.sendSlowWake(bench), 1);
       for (let a = 0x36; a <= 0x5f; a++) if (a !== 0x3b) bench.cpu.iram[a] = ramValue(a);
       // Pagina 3 della RAM esterna: non usata dalla comunicazione, serve a verificare gli indirizzi 05xx.
@@ -87,7 +95,7 @@ async function scenario({ samples, dropAfterBytes = 0, corruptEchoEvery = 0, ran
       if (address >= 0x36 && address <= 0x5f && address !== 0x3b) assert.equal(Number(row[i]), ramValue(address), name);
     });
   }
-  return { wakes, samples: rows.length, bytesWritten: written, columns: header.length, trace, corrupted, diagnostics, sessions: [...new Set(rows.map(r => r[1]))] };
+  return { wakes, samples: rows.length, bytesWritten: written, columns: header.length, trace, corrupted, diagnostics, bitTimes, sessions: [...new Set(rows.map(r => r[1]))] };
 }
 
 (async () => {
@@ -105,9 +113,12 @@ async function scenario({ samples, dropAfterBytes = 0, corruptEchoEvery = 0, ran
   // La traccia dei byte nasce solo dopo un'interruzione.
   assert.equal(normal.trace, null);
   assert.match(recovered.trace, /Collegamento interrotto[\s\S]*TX [0-9A-F]{2}[\s\S]*RX /);
+  const missed = await scenario({ samples: 10, missedWakes: 3 });
+  assert.deepEqual(missed.bitTimes, [200, 210, 190, 200]);
+  assert.deepEqual(recovered.bitTimes, [200, 200]);
   const complete = await scenario({ samples: 10, profile: 'complete' });
   const dump = await scenario({ samples: 2, profile: 'dump' });
 
-  for (const result of [normal, widest, recovered, noisy, complete, dump]) { delete result.trace; delete result.diagnostics; }
-  console.log(JSON.stringify({ normal, widest, recovered, noisy, complete, dump, physicalTestPerformed: false }, null, 2));
+  for (const result of [normal, widest, recovered, noisy, missed, complete, dump]) { delete result.trace; delete result.diagnostics; }
+  console.log(JSON.stringify({ normal, widest, recovered, noisy, missed, complete, dump, physicalTestPerformed: false }, null, 2));
 })();

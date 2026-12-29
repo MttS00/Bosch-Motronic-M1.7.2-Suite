@@ -56,7 +56,7 @@ public final class PipeMain {
                 String reply = exchange("R");
                 return reply.equals("T") ? -1 : Integer.parseInt(reply.substring(2), 16);
             }
-            @Override public void sendSlowAddress(int address) throws IOException { exchange(String.format("S %02X", address)); }
+            @Override public void sendSlowAddress(int address, int bitMillis) throws IOException { exchange(String.format("S %02X %d", address, bitMillis)); }
             @Override public void waitForBusIdle() { }
         };
 

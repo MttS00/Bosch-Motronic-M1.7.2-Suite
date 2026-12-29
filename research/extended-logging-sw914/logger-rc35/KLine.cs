@@ -19,13 +19,12 @@ internal interface IByteLink : IDisposable
     /// <summary>Restituisce il byte ricevuto oppure -1 allo scadere del tempo.</summary>
     int ReadByte(int timeoutMilliseconds);
     /// <summary>Invia l'indirizzo a 5 baud e scarta i disturbi ricevuti durante l'invio.</summary>
-    void SendSlowAddress(byte address);
+    void SendSlowAddress(byte address, int bitMilliseconds);
     void WaitForBusIdle();
 }
 
 internal sealed class SerialLink : IByteLink
 {
-    private const int SlowBitMilliseconds = 200;
     private const int BusIdleMilliseconds = 2600;
     private readonly SerialPort port;
 
@@ -68,7 +67,7 @@ internal sealed class SerialLink : IByteLink
         catch (TimeoutException) { return -1; }
     }
 
-    public void SendSlowAddress(byte address)
+    public void SendSlowAddress(byte address, int bitMilliseconds)
     {
         // Bit di start basso, otto bit dal meno significativo, stop alto; BreakState = linea bassa.
         int[] bits = new int[10];
@@ -84,7 +83,7 @@ internal sealed class SerialLink : IByteLink
                 port.BreakState = bits[i] == 0;
                 // Il bit di stop non viene atteso: la risposta della centralina non va scartata.
                 if (i == bits.Length - 1) break;
-                WaitUntil(clock, (i + 1) * SlowBitMilliseconds);
+                WaitUntil(clock, (i + 1) * bitMilliseconds);
             }
             port.DiscardInBuffer();
         }
@@ -157,10 +156,10 @@ internal sealed class TraceLink : IByteLink
         return value;
     }
 
-    public void SendSlowAddress(byte address)
+    public void SendSlowAddress(byte address, int bitMilliseconds)
     {
-        Add("indirizzo a 5 baud " + address.ToString("X2", CultureInfo.InvariantCulture));
-        inner.SendSlowAddress(address);
+        Add("indirizzo a 5 baud " + address.ToString("X2", CultureInfo.InvariantCulture) + " bit " + bitMilliseconds + " ms");
+        inner.SendSlowAddress(address, bitMilliseconds);
         Add("indirizzo inviato");
     }
 
@@ -208,9 +207,9 @@ internal sealed class PipeLink : IByteLink
         return reply == "T" ? -1 : int.Parse(reply.Substring(2), NumberStyles.HexNumber, CultureInfo.InvariantCulture);
     }
 
-    public void SendSlowAddress(byte address)
+    public void SendSlowAddress(byte address, int bitMilliseconds)
     {
-        Send("S " + address.ToString("X2", CultureInfo.InvariantCulture));
+        Send("S " + address.ToString("X2", CultureInfo.InvariantCulture) + " " + bitMilliseconds);
         Receive();
     }
 
@@ -259,10 +258,10 @@ internal sealed class DiagnosticSession
     }
 
     /// <summary>Wake a 5 baud, sincronizzazione e blocchi di identificazione.</summary>
-    public List<byte[]> Connect()
+    public List<byte[]> Connect(int bitMilliseconds)
     {
         counter = 0;
-        link.SendSlowAddress(DmeAddress);
+        link.SendSlowAddress(DmeAddress, bitMilliseconds);
         int value = 0;
         // Gli zeri residui del BREAK precedono il byte di sincronizzazione.
         for (int i = 0; i < 4; i++)

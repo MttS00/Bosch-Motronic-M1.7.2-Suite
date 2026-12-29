@@ -10,7 +10,7 @@ interface ByteLink {
     int readByte(int timeoutMillis) throws IOException;
 
     /** Invia l'indirizzo a 5 baud e scarta i disturbi ricevuti durante l'invio. */
-    void sendSlowAddress(int address) throws IOException;
+    void sendSlowAddress(int address, int bitMillis) throws IOException;
 
     void waitForBusIdle() throws IOException;
 }

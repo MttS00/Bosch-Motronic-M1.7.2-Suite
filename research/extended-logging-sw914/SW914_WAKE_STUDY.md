@@ -24,4 +24,4 @@ So at idle the nominal wake fits; at higher speed it is on the edge (and above 2
 
 The idle silence is **not explained**. Not excluded: the selector contact (the wake travels through it), electrical noise on the wake line, or loop timing that the logs do not show. In the engine-off traces there are also wake failures right after a drop, which a selector left in position 1 would produce.
 
-Possible logger-only improvement (not implemented, not tried): change the bit duration on retries, for example 200, 210, 190 ms. It costs nothing on the ECU side and widens the accepted loop period. RC36 uses the same decoder, so the same margin applies to it.
+Logger-only mitigation, implemented in both loggers (Android 0.1.3), tested against the emulated ECU, not tried in the car: failed wakes rotate the bit duration 200, 210, 190 ms, covering loop periods of about 9.1-11.1 ms; a successful connection restarts from 200 ms. The duration used is written in the message and in the trace. RC36 uses the same decoder, so the same margin applies to it.

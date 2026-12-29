@@ -5,6 +5,10 @@
 - Windows RC35 logger and Android 0.1.2: dedicated fixed ADC04 profile, exact reply validation, both raw RPM references and speed checked before the ADC query, separate direct raw/voltage and host timestamps, first-error stop without automatic retry. [Capture and model qualification](../mapswitch-sw914/V0.10_KDCAN_ADC04_LOGGER.md).
 - 15 new and six legacy pipe scenarios per platform pass; Windows GUI/console and signed APK built. ADC04 physical capture still open; existing firmware and wake behavior unchanged.
 
+## Wake timing on retries (2026-12-29)
+
+- Both loggers rotate the 5-baud bit duration (200, 210, 190 ms) after failed wakes (Android 0.1.3). Emulated only.
+
 ## Wake failure study (2026-12-29)
 
 - [Study](SW914_WAKE_STUDY.md): an abandoned session does not block a new wake (emulated); the wake decoder accepts only 19-21 samples per bit.
