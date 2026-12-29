@@ -1,5 +1,9 @@
 # Changelog
 
+## Android logger 0.1.0 (2026-12-29)
+
+- [Android logger](logger-android/README.md): Java port of the protocol, tested against the emulated ECU; app code written but not yet compiled.
+
 ## Fast stream prototype (2026-12-28)
 
 - [Emulated prototype](SW914_FAST_STREAM.md) of a continuous signal reply sent from the serial interrupt. No BIN; stack and interrupt timing still open.

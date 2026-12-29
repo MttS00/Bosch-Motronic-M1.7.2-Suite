@@ -21,7 +21,9 @@ const ramValue = address => (address * 3 + 7) & 255;
 async function scenario({ samples, dropAfterBytes = 0, corruptEchoEvery = 0, ranges = [], profile }) {
   const output = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'sw914-rc35-')), 'log.csv');
   const args = ['pipe', '--samples', String(samples), '--out', output, ...ranges.flatMap(r => ['--read', r]), ...(profile ? ['--profile', profile] : [])];
-  const child = spawn(executable, args, { stdio: ['pipe', 'pipe', 'pipe'] });
+  // Un .jar è la versione Java del protocollo (app Android).
+  const jar = executable.endsWith('.jar');
+  const child = spawn(jar ? process.env.JAVA || 'java' : executable, jar ? ['-jar', executable, ...args] : args, { stdio: ['pipe', 'pipe', 'pipe'] });
   let diagnostics = '';
   child.stderr.on('data', d => { diagnostics += d; });
   const exit = new Promise(resolve => child.on('close', resolve));
