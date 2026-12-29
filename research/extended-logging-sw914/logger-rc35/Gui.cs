@@ -66,8 +66,8 @@ internal sealed class MainForm : Form
         AddControl(portList, 188, 13, 80, 24);
         portList.DropDown += delegate { RefreshPorts(); };
         profileList.DropDownStyle = ComboBoxStyle.DropDownList;
-        profileList.Items.AddRange(new object[] { "Veloce", "Completo", "Tutta la RAM", "MapSwitch ADC04", "Rapido RC37/38", "Battito RC39" });
-        profileList.SelectedIndex = 1;
+        profileList.Items.AddRange(new object[] { "Veloce", "Completo", "Tutta la RAM", "MapSwitch ADC04", "Rapido RC37/38", "Unico RC39" });
+        profileList.SelectedIndex = 5;
         AddControl(profileList, 278, 13, 110, 24);
         startButton.Text = "Avvia";
         AddControl(startButton, 400, 11, 100, 30);
@@ -222,7 +222,7 @@ internal sealed class MainForm : Form
                 return;
             }
             options = new Options { Command = "log", PortName = port, Retries = 1000 };
-            string[] profiles = { "fast", "complete", "dump", "mapswitch", "stream", "knock" };
+            string[] profiles = { "fast", "complete", "dump", "mapswitch", "stream", "full" };
             LogEngine.ConfigureProfile(options, profiles[profileList.SelectedIndex]);
             if (options.MapSwitch && MessageBox.Show(this,
                 "Prova ADC04 sperimentale: veicolo immobilizzato, quadro acceso, motore spento. Non avviare il motore. Continuare?",

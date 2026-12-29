@@ -30,3 +30,7 @@ Compile `ByteLink.java`, `DiagnosticException.java`, `DiagnosticSession.java`, `
 ## Rapido RC37
 
 Profilo per la sola centralina con il firmware candidato [RC37](../V1.1_RC37_QUALIFICATION.md): legge 19 segnali con una sola richiesta. Con la centralina originale il logger lo segnala e si ferma. Provato in emulazione e in auto da ferma, non ancora in marcia.
+
+## Unico RC39
+
+Profilo predefinito, per la centralina con RC39: lettura veloce con i segnali del battito; a motore e vettura fermi aggiunge la farfalla letta direttamente (colonne `adc04_raw` e `adc04_v_prg`, vuote in moto). Provato in emulazione.

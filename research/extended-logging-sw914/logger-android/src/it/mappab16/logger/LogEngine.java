@@ -44,6 +44,8 @@ final class LogEngine {
     /** Restituisce vero se la registrazione termina regolarmente. maximumSamples 0 = senza limite. */
     /** Vero per il profilo che usa la lettura veloce del firmware RC37. */
     boolean stream;
+    /** Profilo unico: aggiunge la farfalla letta direttamente quando motore e vettura sono fermi. */
+    boolean stoppedThrottle;
 
     boolean run(ByteLink link, List<Signals.ReadRange> ranges, boolean mapSwitch, int maximumSamples, int retries,
             Writer csv, Writer trace) throws IOException {
@@ -51,11 +53,12 @@ final class LogEngine {
                 ranges.get(0).slow || ranges.get(1).address != 0xA4 || ranges.get(1).count != 1 || ranges.get(1).slow))
             throw new IllegalArgumentException("Profilo MapSwitch non valido.");
         TracingLink traced = new TracingLink(link);
-        csv.write(header(ranges, mapSwitch) + "\n");
+        csv.write(header(ranges, mapSwitch, stoppedThrottle) + "\n");
         csv.flush();
         long start = System.nanoTime();
         int samples = 0, failures = 0, session = 0, echoMismatches = 0, missedWakes = 0;
         List<Signals.ReadRange> slow = new ArrayList<>();
+        boolean readThrottle = stoppedThrottle;
         for (Signals.ReadRange range : ranges) if (range.slow) slow.add(range);
 
         while (!finished(maximumSamples, samples)) {
@@ -94,6 +97,19 @@ final class LogEngine {
                             throw new DiagnosticException("MapSwitch: giri o velocità non a zero. Prova interrotta prima della lettura ADC04.");
                         values.put(Signals.DIRECT_ADC04_KEY, diagnostic.readThrottleAdc04());
                         adcTime = (System.nanoTime() - start) / 1000000L;
+                    }
+                    if (stoppedThrottle) {
+                        // La centralina non aggiorna la farfalla a motore spento: lettura diretta solo da fermi.
+                        values.remove(Signals.DIRECT_ADC04_KEY);
+                        if (readThrottle && !stopRequested && values.get(0x3B) == 0 && values.get(0x3C) == 0 && values.get(0xA4) == 0) {
+                            try {
+                                values.put(Signals.DIRECT_ADC04_KEY, diagnostic.readThrottleAdc04());
+                            } catch (DiagnosticException e) {
+                                readThrottle = false;
+                                listener.message("Lettura diretta della farfalla non riuscita: disattivata fino al prossimo avvio.");
+                                throw e;
+                            }
+                        }
                     }
                     cycle++;
                     long millis = (System.nanoTime() - start) / 1000000L;
@@ -134,7 +150,7 @@ final class LogEngine {
         return stopRequested || (maximumSamples > 0 && samples >= maximumSamples);
     }
 
-    private static String header(List<Signals.ReadRange> ranges, boolean mapSwitch) {
+    private static String header(List<Signals.ReadRange> ranges, boolean mapSwitch, boolean stoppedThrottle) {
         StringBuilder header = new StringBuilder("time_ms,session");
         for (Signals.ReadRange range : ranges)
             for (int i = 0; i < range.count; i++) {
@@ -143,6 +159,7 @@ final class LogEngine {
             }
         for (Signals.Channel channel : Signals.CHANNELS) header.append(',').append(channel.name);
         if (mapSwitch) header.append(",adc04_raw,adc04_v_prg,rpm_time_ms,speed_time_ms,adc04_time_ms,mark_end");
+        if (stoppedThrottle) header.append(",adc04_raw,adc04_v_prg");
         return header.append(",mark").toString();
     }
 
@@ -158,6 +175,11 @@ final class LogEngine {
             if (value != null) row.append(format.format(value.doubleValue()));
         }
         int markEnd = marker;
+        if (stoppedThrottle) {
+            Integer direct = values.get(Signals.DIRECT_ADC04_KEY);
+            if (direct == null) row.append(",,");
+            else row.append(',').append(direct.intValue()).append(',').append(format.format(direct * 0.0196));
+        }
         if (mapSwitch) {
             int raw = values.get(Signals.DIRECT_ADC04_KEY);
             row.append(',').append(raw).append(',').append(format.format(raw * 0.0196))

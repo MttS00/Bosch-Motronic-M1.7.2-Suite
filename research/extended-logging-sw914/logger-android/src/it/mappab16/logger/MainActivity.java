@@ -25,7 +25,7 @@ import java.util.Locale;
 
 /** Schermata unica: profilo, avvio, valori principali, segna passo e messaggi. */
 public final class MainActivity extends Activity {
-    private static final String[] PROFILES = { "fast", "complete", "dump", "mapswitch", "stream", "knock" };
+    private static final String[] PROFILES = { "fast", "complete", "dump", "mapswitch", "stream", "full" };
     private static final String[][] GAUGES = {
         { "rpm_wide", "Giri motore", "%.0f" }, { "battery_v", "Batteria V", "%.1f" },
         { "coolant_c_prg", "Acqua °C *", "%.0f" }, { "intake_c_prg", "Aria °C *", "%.0f" },
@@ -58,8 +58,8 @@ public final class MainActivity extends Activity {
 
         profile = new Spinner(this);
         profile.setAdapter(new ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item,
-                new String[] { "Veloce", "Completo", "Tutta la RAM", "MapSwitch ADC04", "Rapido RC37/38", "Battito RC39" }));
-        profile.setSelection(1);
+                new String[] { "Veloce", "Completo", "Tutta la RAM", "MapSwitch ADC04", "Rapido RC37/38", "Unico RC39" }));
+        profile.setSelection(5);
         root.addView(profile);
         start = new Button(this);
         start.setOnClickListener(view -> toggle());

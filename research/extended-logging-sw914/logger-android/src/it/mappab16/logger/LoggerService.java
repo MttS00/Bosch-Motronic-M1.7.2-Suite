@@ -112,7 +112,8 @@ public final class LoggerService extends Service {
         try (FtdiLink link = new FtdiLink(getSystemService(UsbManager.class), device);
              Writer csv = open("sw914-log-" + stamp + ".csv", "text/csv");
              Writer trace = new LazyWriter("sw914-log-" + stamp + ".trace.txt")) {
-            current.stream = "stream".equals(profile) || "knock".equals(profile);
+            current.stream = "stream".equals(profile) || "full".equals(profile);
+            current.stoppedThrottle = "full".equals(profile);
             boolean completed = current.run(link, ranges, "mapswitch".equals(profile), 0, 1000, csv, trace);
             status = completed ? "Registrazione salvata in Download/Log SW914." : "Collegamento non riuscito.";
         } catch (Exception e) {

@@ -21,6 +21,7 @@ public final class PipeMain {
         int samples = 0;
         boolean mapSwitch = false;
         boolean stream = false;
+        boolean stoppedThrottle = false;
         for (int i = 1; i < args.length; i++) {
             String value = args[i + 1];
             switch (args[i]) {
@@ -30,7 +31,8 @@ public final class PipeMain {
                     if (mapSwitch || (value.equals("mapswitch") && !ranges.isEmpty()))
                         throw new IllegalArgumentException("MapSwitch non combinabile con altre letture.");
                     mapSwitch = value.equals("mapswitch");
-                    stream = value.equals("stream") || value.equals("knock");
+                    stream = value.equals("stream") || value.equals("full");
+                    stoppedThrottle = value.equals("full");
                     ranges.addAll(Signals.profile(value)); break;
                 case "--read":
                     if (mapSwitch) throw new IllegalArgumentException("MapSwitch non combinabile con altre letture.");
@@ -72,6 +74,7 @@ public final class PipeMain {
         boolean completed;
         try (Writer csv = new OutputStreamWriter(Files.newOutputStream(Paths.get(output)), StandardCharsets.UTF_8)) {
             engine.stream = stream;
+            engine.stoppedThrottle = stoppedThrottle;
             completed = engine.run(link, ranges, mapSwitch, samples, 5, csv, trace);
         }
         if (trace.getBuffer().length() > 0)

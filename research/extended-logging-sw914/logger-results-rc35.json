@@ -1,5 +1,6 @@
 {
   "normal": {
+    "adcReads": 0,
     "wakes": 1,
     "samples": 100,
     "bytesWritten": 4872,
@@ -13,6 +14,7 @@
     ]
   },
   "widest": {
+    "adcReads": 0,
     "wakes": 1,
     "samples": 20,
     "bytesWritten": 1232,
@@ -26,6 +28,7 @@
     ]
   },
   "recovered": {
+    "adcReads": 0,
     "wakes": 2,
     "samples": 20,
     "bytesWritten": 1144,
@@ -41,6 +44,7 @@
     ]
   },
   "noisy": {
+    "adcReads": 0,
     "wakes": 1,
     "samples": 40,
     "bytesWritten": 1992,
@@ -54,6 +58,7 @@
     ]
   },
   "missed": {
+    "adcReads": 0,
     "wakes": 1,
     "samples": 10,
     "bytesWritten": 552,
@@ -70,6 +75,7 @@
     ]
   },
   "complete": {
+    "adcReads": 0,
     "wakes": 1,
     "samples": 10,
     "bytesWritten": 702,
@@ -83,6 +89,7 @@
     ]
   },
   "dump": {
+    "adcReads": 0,
     "wakes": 1,
     "samples": 2,
     "bytesWritten": 3852,
@@ -96,6 +103,7 @@
     ]
   },
   "fast": {
+    "adcReads": 0,
     "wakes": 1,
     "samples": 50,
     "bytesWritten": 272,
@@ -108,11 +116,26 @@
       "1"
     ]
   },
-  "knock": {
+  "running": {
+    "adcReads": 0,
     "wakes": 1,
     "samples": 30,
     "bytesWritten": 192,
-    "columns": 54,
+    "columns": 56,
+    "corrupted": 0,
+    "bitTimes": [
+      200
+    ],
+    "sessions": [
+      "1"
+    ]
+  },
+  "still": {
+    "adcReads": 30,
+    "wakes": 1,
+    "samples": 30,
+    "bytesWritten": 702,
+    "columns": 56,
     "corrupted": 0,
     "bitTimes": [
       200

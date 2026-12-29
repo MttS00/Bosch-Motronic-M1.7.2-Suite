@@ -48,6 +48,8 @@ internal sealed class Options
     public int Retries = 5;
     public bool MapSwitch;
     public bool Stream;
+    /// <summary>Profilo unico: aggiunge la farfalla letta direttamente quando motore e vettura sono fermi.</summary>
+    public bool StoppedThrottle;
     public List<ReadRange> Ranges = new List<ReadRange>();
 }
 
@@ -190,10 +192,11 @@ internal sealed class LogEngine
     {
         if (options.MapSwitch || (profile == "mapswitch" && options.Ranges.Count != 0))
             throw new ArgumentException("MapSwitch non combinabile con altre letture.");
-        if (options.Stream || ((profile == "stream" || profile == "knock") && options.Ranges.Count != 0))
+        if (options.Stream || ((profile == "stream" || profile == "full") && options.Ranges.Count != 0))
             throw new ArgumentException("La lettura veloce non è combinabile con altre letture.");
         options.MapSwitch = profile == "mapswitch";
-        options.Stream = profile == "stream" || profile == "knock";
+        options.Stream = profile == "stream" || profile == "full";
+        options.StoppedThrottle = profile == "full";
         AddProfile(options.Ranges, profile);
     }
 
@@ -201,11 +204,11 @@ internal sealed class LogEngine
     public static void AddProfile(List<ReadRange> ranges, string profile)
     {
         string[] items;
-        if (profile == "stream" || profile == "knock")
+        if (profile == "stream" || profile == "full")
         {
             // Stesso ordine della tabella nel firmware RC37.
             foreach (int address in StreamSignals) ranges.Add(new ReadRange { Address = address, Count = 1 });
-            if (profile == "knock")
+            if (profile == "full")
                 foreach (int address in KnockSignals) ranges.Add(new ReadRange { Address = address, Count = 1 });
             return;
         }
@@ -256,7 +259,7 @@ internal sealed class LogEngine
         TraceLink trace = new TraceLink(link, tracePath);
         using (StreamWriter csv = new StreamWriter(path, false, new UTF8Encoding(false)))
         {
-            csv.WriteLine(Header(options.Ranges, options.MapSwitch));
+            csv.WriteLine(Header(options.Ranges, options.MapSwitch, options.StoppedThrottle));
             csv.Flush();
             Stopwatch clock = Stopwatch.StartNew();
             int samples = 0;
@@ -264,6 +267,7 @@ internal sealed class LogEngine
             int missedWakes = 0;
             int session = 0;
             int echoMismatches = 0;
+            bool readThrottle = options.StoppedThrottle;
             while (!Finished(options, samples))
             {
                 DiagnosticSession diagnostic = null;
@@ -312,6 +316,21 @@ internal sealed class LogEngine
                             values[DirectAdc04Key] = diagnostic.ReadThrottleAdc04();
                             adcTime = clock.ElapsedMilliseconds;
                         }
+                        if (options.StoppedThrottle)
+                        {
+                            // La centralina non aggiorna la farfalla a motore spento: lettura diretta solo da fermi.
+                            values.Remove(DirectAdc04Key);
+                            if (readThrottle && !stopRequested && values[0x3B] == 0 && values[0x3C] == 0 && values[0xA4] == 0)
+                            {
+                                try { values[DirectAdc04Key] = diagnostic.ReadThrottleAdc04(); }
+                                catch (DiagnosticException)
+                                {
+                                    readThrottle = false;
+                                    Message("Lettura diretta della farfalla non riuscita: disattivata fino al prossimo avvio.");
+                                    throw;
+                                }
+                            }
+                        }
                         cycle++;
                         StringBuilder raw = new StringBuilder();
                         foreach (ReadRange range in options.Ranges)
@@ -319,6 +338,13 @@ internal sealed class LogEngine
                                 raw.Append(',').Append(values[range.Address + i].ToString(CultureInfo.InvariantCulture));
                         string line = Row(clock.ElapsedMilliseconds, session, raw.ToString(), values);
                         int markEnd = Marker;
+                        if (options.StoppedThrottle)
+                        {
+                            byte direct;
+                            line += values.TryGetValue(DirectAdc04Key, out direct)
+                                ? "," + direct.ToString(CultureInfo.InvariantCulture) + "," + (direct * 0.0196).ToString("0.###", CultureInfo.InvariantCulture)
+                                : ",,";
+                        }
                         if (options.MapSwitch)
                             line += "," + values[DirectAdc04Key].ToString(CultureInfo.InvariantCulture) + "," +
                                 (values[DirectAdc04Key] * 0.0196).ToString("0.###", CultureInfo.InvariantCulture) + "," +
@@ -373,7 +399,7 @@ internal sealed class LogEngine
         return stopRequested || (options.Samples > 0 && samples >= options.Samples);
     }
 
-    private static string Header(List<ReadRange> ranges, bool mapSwitch)
+    private static string Header(List<ReadRange> ranges, bool mapSwitch, bool stoppedThrottle)
     {
         StringBuilder header = new StringBuilder("time_ms,session");
         HashSet<int> addresses = new HashSet<int>();
@@ -388,6 +414,7 @@ internal sealed class LogEngine
         }
         foreach (Channel channel in Channels) header.Append(',').Append(channel.Name);
         if (mapSwitch) header.Append(",adc04_raw,adc04_v_prg,rpm_time_ms,speed_time_ms,adc04_time_ms,mark_end");
+        if (stoppedThrottle) header.Append(",adc04_raw,adc04_v_prg");
         header.Append(",mark");
         return header.ToString();
     }
