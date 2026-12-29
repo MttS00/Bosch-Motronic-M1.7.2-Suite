@@ -1,0 +1,1894 @@
+{
+  "scope": "limited static CFG and stock instruction fragments; no exclusive ADC grant, independent clock or physical RAM proven",
+  "adc_competitor_fragment_cases": 6144,
+  "competitor_starts_while_modeled_busy": 3072,
+  "stock_adc_completions_ownership_bit_remains_set": 1024,
+  "timer0_reinitialization_and_stop_cases": 512,
+  "timer1_ISR_reload_cases": 1536,
+  "shared_countdown_overwrite_cases": 512,
+  "resource_scans": [
+    {
+      "variant": "stock",
+      "decoded_instruction_starts": 15559,
+      "direct_or_bit_observed_IRAM_bytes": 119,
+      "indirect_IRAM_instruction_sites": 495,
+      "stack_base_literal_writes": [
+        {
+          "pc": "232B",
+          "value": "D5"
+        },
+        {
+          "pc": "60E8",
+          "value": "D5"
+        },
+        {
+          "pc": "640C",
+          "value": "D5"
+        },
+        {
+          "pc": "7C51",
+          "value": "52"
+        }
+      ],
+      "possible_stack_range_conservative_exclusion": "53-FF",
+      "prior_synthetic_menu_ABI": [
+        {
+          "address": "60",
+          "direct_or_bit_references": 2,
+          "first_references": [
+            {
+              "pc": "31ED",
+              "access": "R"
+            },
+            {
+              "pc": "6F5E",
+              "access": "W"
+            }
+          ],
+          "possible_stack_range": true
+        },
+        {
+          "address": "61",
+          "direct_or_bit_references": 4,
+          "first_references": [
+            {
+              "pc": "2F36",
+              "access": "R"
+            },
+            {
+              "pc": "2F39",
+              "access": "W"
+            },
+            {
+              "pc": "2F59",
+              "access": "R"
+            },
+            {
+              "pc": "2F5C",
+              "access": "W"
+            }
+          ],
+          "possible_stack_range": true
+        },
+        {
+          "address": "62",
+          "direct_or_bit_references": 5,
+          "first_references": [
+            {
+              "pc": "2F31",
+              "access": "R"
+            },
+            {
+              "pc": "2F53",
+              "access": "R"
+            },
+            {
+              "pc": "6F77",
+              "access": "W"
+            },
+            {
+              "pc": "6F89",
+              "access": "W"
+            },
+            {
+              "pc": "6F92",
+              "access": "W"
+            }
+          ],
+          "possible_stack_range": true
+        },
+        {
+          "address": "63",
+          "direct_or_bit_references": 13,
+          "first_references": [
+            {
+              "pc": "2E29",
+              "access": "R"
+            },
+            {
+              "pc": "2E2E",
+              "access": "W"
+            },
+            {
+              "pc": "2E33",
+              "access": "W"
+            },
+            {
+              "pc": "2E3A",
+              "access": "W"
+            },
+            {
+              "pc": "2EB1",
+              "access": "R"
+            }
+          ],
+          "possible_stack_range": true
+        },
+        {
+          "address": "64",
+          "direct_or_bit_references": 2,
+          "first_references": [
+            {
+              "pc": "263F",
+              "access": "R"
+            },
+            {
+              "pc": "6CE7",
+              "access": "W"
+            }
+          ],
+          "possible_stack_range": true
+        },
+        {
+          "address": "68",
+          "direct_or_bit_references": 14,
+          "first_references": [
+            {
+              "pc": "00CE",
+              "access": "W"
+            },
+            {
+              "pc": "0102",
+              "access": "W"
+            },
+            {
+              "pc": "1CE5",
+              "access": "W"
+            },
+            {
+              "pc": "2628",
+              "access": "RW"
+            },
+            {
+              "pc": "3523",
+              "access": "W"
+            }
+          ],
+          "possible_stack_range": true
+        },
+        {
+          "address": "69",
+          "direct_or_bit_references": 3,
+          "first_references": [
+            {
+              "pc": "263F",
+              "access": "W"
+            },
+            {
+              "pc": "2650",
+              "access": "W"
+            },
+            {
+              "pc": "2660",
+              "access": "R"
+            }
+          ],
+          "possible_stack_range": true
+        },
+        {
+          "address": "6A",
+          "direct_or_bit_references": 3,
+          "first_references": [
+            {
+              "pc": "2642",
+              "access": "W"
+            },
+            {
+              "pc": "2653",
+              "access": "W"
+            },
+            {
+              "pc": "2663",
+              "access": "R"
+            }
+          ],
+          "possible_stack_range": true
+        },
+        {
+          "address": "6B",
+          "direct_or_bit_references": 3,
+          "first_references": [
+            {
+              "pc": "2677",
+              "access": "R"
+            },
+            {
+              "pc": "2693",
+              "access": "W"
+            },
+            {
+              "pc": "613A",
+              "access": "W"
+            }
+          ],
+          "possible_stack_range": true
+        },
+        {
+          "address": "6C",
+          "direct_or_bit_references": 6,
+          "first_references": [
+            {
+              "pc": "323D",
+              "access": "R"
+            },
+            {
+              "pc": "32C5",
+              "access": "R"
+            },
+            {
+              "pc": "683E",
+              "access": "R"
+            },
+            {
+              "pc": "688F",
+              "access": "R"
+            },
+            {
+              "pc": "68D1",
+              "access": "R"
+            }
+          ],
+          "possible_stack_range": true
+        },
+        {
+          "address": "6D",
+          "direct_or_bit_references": 22,
+          "first_references": [
+            {
+              "pc": "07BF",
+              "access": "R"
+            },
+            {
+              "pc": "07EA",
+              "access": "R"
+            },
+            {
+              "pc": "07F3",
+              "access": "R"
+            },
+            {
+              "pc": "08AC",
+              "access": "R"
+            },
+            {
+              "pc": "0997",
+              "access": "R"
+            }
+          ],
+          "possible_stack_range": true
+        },
+        {
+          "address": "6E",
+          "direct_or_bit_references": 12,
+          "first_references": [
+            {
+              "pc": "278E",
+              "access": "R"
+            },
+            {
+              "pc": "38C6",
+              "access": "R"
+            },
+            {
+              "pc": "38EB",
+              "access": "R"
+            },
+            {
+              "pc": "6437",
+              "access": "W"
+            },
+            {
+              "pc": "947E",
+              "access": "R"
+            }
+          ],
+          "possible_stack_range": true
+        },
+        {
+          "address": "6F",
+          "direct_or_bit_references": 4,
+          "first_references": [
+            {
+              "pc": "2501",
+              "access": "W"
+            },
+            {
+              "pc": "31D1",
+              "access": "W"
+            },
+            {
+              "pc": "31DE",
+              "access": "R"
+            },
+            {
+              "pc": "32BC",
+              "access": "R"
+            }
+          ],
+          "possible_stack_range": true
+        }
+      ],
+      "rc39_IRAM_reads": [],
+      "not_excluded_by_limited_scan": [
+        "39"
+      ],
+      "unexcluded_5_byte_windows": [],
+      "unexcluded_8_byte_windows": [],
+      "timer_related_direct_references": {
+        "88": [
+          {
+            "pc": "60DC",
+            "access": "W"
+          },
+          {
+            "pc": "63D3",
+            "access": "RW"
+          }
+        ],
+        "89": [
+          {
+            "pc": "60D9",
+            "access": "W"
+          },
+          {
+            "pc": "63CA",
+            "access": "W"
+          }
+        ],
+        "CA": [
+          {
+            "pc": "00C9",
+            "access": "W"
+          },
+          {
+            "pc": "22E0",
+            "access": "R"
+          },
+          {
+            "pc": "2388",
+            "access": "R"
+          },
+          {
+            "pc": "251D",
+            "access": "R"
+          },
+          {
+            "pc": "6263",
+            "access": "R"
+          }
+        ],
+        "CB": [
+          {
+            "pc": "22E3",
+            "access": "R"
+          },
+          {
+            "pc": "22E8",
+            "access": "R"
+          },
+          {
+            "pc": "238E",
+            "access": "R"
+          },
+          {
+            "pc": "2520",
+            "access": "R"
+          },
+          {
+            "pc": "2525",
+            "access": "R"
+          },
+          {
+            "pc": "2675",
+            "access": "R"
+          },
+          {
+            "pc": "2693",
+            "access": "R"
+          },
+          {
+            "pc": "613A",
+            "access": "R"
+          },
+          {
+            "pc": "6266",
+            "access": "R"
+          },
+          {
+            "pc": "626B",
+            "access": "R"
+          }
+        ],
+        "CD": [
+          {
+            "pc": "22EA",
+            "access": "R"
+          },
+          {
+            "pc": "22EE",
+            "access": "R"
+          },
+          {
+            "pc": "2527",
+            "access": "R"
+          },
+          {
+            "pc": "252B",
+            "access": "R"
+          },
+          {
+            "pc": "626D",
+            "access": "R"
+          },
+          {
+            "pc": "6271",
+            "access": "R"
+          },
+          {
+            "pc": "7C48",
+            "access": "W"
+          },
+          {
+            "pc": "7C97",
+            "access": "W"
+          },
+          {
+            "pc": "7D05",
+            "access": "W"
+          },
+          {
+            "pc": "7D0E",
+            "access": "R"
+          },
+          {
+            "pc": "7E56",
+            "access": "R"
+          },
+          {
+            "pc": "7F6F",
+            "access": "W"
+          }
+        ],
+        "8A": [
+          {
+            "pc": "2350",
+            "access": "W"
+          },
+          {
+            "pc": "2369",
+            "access": "W"
+          },
+          {
+            "pc": "2A58",
+            "access": "W"
+          },
+          {
+            "pc": "2AE5",
+            "access": "W"
+          },
+          {
+            "pc": "2DAC",
+            "access": "W"
+          },
+          {
+            "pc": "2DBB",
+            "access": "W"
+          },
+          {
+            "pc": "61D9",
+            "access": "W"
+          }
+        ],
+        "8C": [
+          {
+            "pc": "2353",
+            "access": "W"
+          },
+          {
+            "pc": "236C",
+            "access": "W"
+          },
+          {
+            "pc": "2A5B",
+            "access": "W"
+          },
+          {
+            "pc": "2AE8",
+            "access": "W"
+          },
+          {
+            "pc": "2DAF",
+            "access": "W"
+          },
+          {
+            "pc": "2DBE",
+            "access": "W"
+          },
+          {
+            "pc": "61D7",
+            "access": "W"
+          }
+        ],
+        "8D": [
+          {
+            "pc": "2639",
+            "access": "W"
+          },
+          {
+            "pc": "264A",
+            "access": "W"
+          },
+          {
+            "pc": "2660",
+            "access": "W"
+          }
+        ],
+        "8B": [
+          {
+            "pc": "263C",
+            "access": "W"
+          },
+          {
+            "pc": "264D",
+            "access": "W"
+          },
+          {
+            "pc": "2663",
+            "access": "W"
+          }
+        ],
+        "C0": [
+          {
+            "pc": "60D6",
+            "access": "W"
+          }
+        ],
+        "C8": [
+          {
+            "pc": "60DF",
+            "access": "W"
+          },
+          {
+            "pc": "63CD",
+            "access": "RW"
+          },
+          {
+            "pc": "63D0",
+            "access": "RW"
+          },
+          {
+            "pc": "7C4C",
+            "access": "W"
+          }
+        ],
+        "CC": [
+          {
+            "pc": "7C4A",
+            "access": "W"
+          }
+        ]
+      },
+      "selected_bit_references": {
+        "C2": [
+          {
+            "pc": "007E",
+            "access": "W"
+          },
+          {
+            "pc": "00D1",
+            "access": "R"
+          },
+          {
+            "pc": "013C",
+            "access": "R"
+          },
+          {
+            "pc": "0180",
+            "access": "R"
+          },
+          {
+            "pc": "01B4",
+            "access": "R"
+          },
+          {
+            "pc": "01C0",
+            "access": "R"
+          },
+          {
+            "pc": "61B8",
+            "access": "W"
+          },
+          {
+            "pc": "61D0",
+            "access": "R"
+          },
+          {
+            "pc": "6200",
+            "access": "W"
+          },
+          {
+            "pc": "6227",
+            "access": "R"
+          },
+          {
+            "pc": "6235",
+            "access": "W"
+          },
+          {
+            "pc": "625C",
+            "access": "R"
+          },
+          {
+            "pc": "7F03",
+            "access": "W"
+          },
+          {
+            "pc": "85E1",
+            "access": "R"
+          },
+          {
+            "pc": "8634",
+            "access": "R"
+          }
+        ],
+        "2D": [
+          {
+            "pc": "0080",
+            "access": "R"
+          },
+          {
+            "pc": "0083",
+            "access": "W"
+          },
+          {
+            "pc": "2645",
+            "access": "W"
+          },
+          {
+            "pc": "2656",
+            "access": "W"
+          },
+          {
+            "pc": "3562",
+            "access": "R"
+          },
+          {
+            "pc": "3565",
+            "access": "W"
+          },
+          {
+            "pc": "61BA",
+            "access": "R"
+          },
+          {
+            "pc": "61BD",
+            "access": "W"
+          },
+          {
+            "pc": "61E0",
+            "access": "R"
+          },
+          {
+            "pc": "61E3",
+            "access": "W"
+          },
+          {
+            "pc": "620C",
+            "access": "R"
+          },
+          {
+            "pc": "620F",
+            "access": "W"
+          },
+          {
+            "pc": "6241",
+            "access": "R"
+          },
+          {
+            "pc": "6244",
+            "access": "W"
+          },
+          {
+            "pc": "631F",
+            "access": "R"
+          },
+          {
+            "pc": "656A",
+            "access": "RW"
+          },
+          {
+            "pc": "8620",
+            "access": "R"
+          },
+          {
+            "pc": "8623",
+            "access": "W"
+          }
+        ],
+        "2A": [
+          {
+            "pc": "0C5D",
+            "access": "W"
+          },
+          {
+            "pc": "0C65",
+            "access": "R"
+          },
+          {
+            "pc": "2743",
+            "access": "W"
+          },
+          {
+            "pc": "64B1",
+            "access": "W"
+          },
+          {
+            "pc": "64BA",
+            "access": "R"
+          },
+          {
+            "pc": "654D",
+            "access": "W"
+          },
+          {
+            "pc": "6553",
+            "access": "R"
+          },
+          {
+            "pc": "656E",
+            "access": "W"
+          },
+          {
+            "pc": "6578",
+            "access": "R"
+          },
+          {
+            "pc": "7E03",
+            "access": "R"
+          },
+          {
+            "pc": "8CB8",
+            "access": "W"
+          },
+          {
+            "pc": "8CC5",
+            "access": "R"
+          },
+          {
+            "pc": "8CC9",
+            "access": "W"
+          },
+          {
+            "pc": "8CD3",
+            "access": "R"
+          },
+          {
+            "pc": "8CF8",
+            "access": "W"
+          },
+          {
+            "pc": "8D05",
+            "access": "R"
+          },
+          {
+            "pc": "8D4B",
+            "access": "W"
+          },
+          {
+            "pc": "8D55",
+            "access": "R"
+          },
+          {
+            "pc": "8D6A",
+            "access": "W"
+          },
+          {
+            "pc": "8D74",
+            "access": "R"
+          },
+          {
+            "pc": "90EA",
+            "access": "W"
+          },
+          {
+            "pc": "90FB",
+            "access": "R"
+          },
+          {
+            "pc": "912D",
+            "access": "W"
+          },
+          {
+            "pc": "9137",
+            "access": "R"
+          },
+          {
+            "pc": "9155",
+            "access": "W"
+          },
+          {
+            "pc": "915F",
+            "access": "R"
+          },
+          {
+            "pc": "9BC3",
+            "access": "W"
+          },
+          {
+            "pc": "9BD7",
+            "access": "W"
+          },
+          {
+            "pc": "9D06",
+            "access": "W"
+          },
+          {
+            "pc": "9D18",
+            "access": "R"
+          }
+        ],
+        "8C": [
+          {
+            "pc": "2012",
+            "access": "W"
+          },
+          {
+            "pc": "2341",
+            "access": "R"
+          },
+          {
+            "pc": "2346",
+            "access": "W"
+          },
+          {
+            "pc": "2402",
+            "access": "W"
+          },
+          {
+            "pc": "28ED",
+            "access": "R"
+          },
+          {
+            "pc": "295A",
+            "access": "R"
+          },
+          {
+            "pc": "3501",
+            "access": "W"
+          },
+          {
+            "pc": "61DE",
+            "access": "W"
+          },
+          {
+            "pc": "61F6",
+            "access": "W"
+          }
+        ],
+        "8D": [
+          {
+            "pc": "2348",
+            "access": "W"
+          },
+          {
+            "pc": "61DC",
+            "access": "W"
+          },
+          {
+            "pc": "61F3",
+            "access": "R"
+          },
+          {
+            "pc": "61F8",
+            "access": "W"
+          }
+        ],
+        "8E": [
+          {
+            "pc": "6141",
+            "access": "W"
+          }
+        ],
+        "8F": [
+          {
+            "pc": "6145",
+            "access": "W"
+          }
+        ],
+        "DC": [
+          {
+            "pc": "7D3D",
+            "access": "R"
+          },
+          {
+            "pc": "9BCE",
+            "access": "R"
+          },
+          {
+            "pc": "9BE2",
+            "access": "R"
+          },
+          {
+            "pc": "9D13",
+            "access": "R"
+          }
+        ]
+      },
+      "qualified_IRAM_bytes": 0
+    },
+    {
+      "variant": "RC39 model",
+      "decoded_instruction_starts": 15631,
+      "direct_or_bit_observed_IRAM_bytes": 119,
+      "indirect_IRAM_instruction_sites": 496,
+      "stack_base_literal_writes": [
+        {
+          "pc": "232B",
+          "value": "D5"
+        },
+        {
+          "pc": "60E8",
+          "value": "D5"
+        },
+        {
+          "pc": "640C",
+          "value": "D5"
+        },
+        {
+          "pc": "7C51",
+          "value": "52"
+        }
+      ],
+      "possible_stack_range_conservative_exclusion": "53-FF",
+      "prior_synthetic_menu_ABI": [
+        {
+          "address": "60",
+          "direct_or_bit_references": 2,
+          "first_references": [
+            {
+              "pc": "31ED",
+              "access": "R"
+            },
+            {
+              "pc": "6F5E",
+              "access": "W"
+            }
+          ],
+          "possible_stack_range": true
+        },
+        {
+          "address": "61",
+          "direct_or_bit_references": 4,
+          "first_references": [
+            {
+              "pc": "2F36",
+              "access": "R"
+            },
+            {
+              "pc": "2F39",
+              "access": "W"
+            },
+            {
+              "pc": "2F59",
+              "access": "R"
+            },
+            {
+              "pc": "2F5C",
+              "access": "W"
+            }
+          ],
+          "possible_stack_range": true
+        },
+        {
+          "address": "62",
+          "direct_or_bit_references": 5,
+          "first_references": [
+            {
+              "pc": "2F31",
+              "access": "R"
+            },
+            {
+              "pc": "2F53",
+              "access": "R"
+            },
+            {
+              "pc": "6F77",
+              "access": "W"
+            },
+            {
+              "pc": "6F89",
+              "access": "W"
+            },
+            {
+              "pc": "6F92",
+              "access": "W"
+            }
+          ],
+          "possible_stack_range": true
+        },
+        {
+          "address": "63",
+          "direct_or_bit_references": 13,
+          "first_references": [
+            {
+              "pc": "2E29",
+              "access": "R"
+            },
+            {
+              "pc": "2E2E",
+              "access": "W"
+            },
+            {
+              "pc": "2E33",
+              "access": "W"
+            },
+            {
+              "pc": "2E3A",
+              "access": "W"
+            },
+            {
+              "pc": "2EB1",
+              "access": "R"
+            }
+          ],
+          "possible_stack_range": true
+        },
+        {
+          "address": "64",
+          "direct_or_bit_references": 2,
+          "first_references": [
+            {
+              "pc": "263F",
+              "access": "R"
+            },
+            {
+              "pc": "6CE7",
+              "access": "W"
+            }
+          ],
+          "possible_stack_range": true
+        },
+        {
+          "address": "68",
+          "direct_or_bit_references": 14,
+          "first_references": [
+            {
+              "pc": "00CE",
+              "access": "W"
+            },
+            {
+              "pc": "0102",
+              "access": "W"
+            },
+            {
+              "pc": "1CE5",
+              "access": "W"
+            },
+            {
+              "pc": "2628",
+              "access": "RW"
+            },
+            {
+              "pc": "3523",
+              "access": "W"
+            }
+          ],
+          "possible_stack_range": true
+        },
+        {
+          "address": "69",
+          "direct_or_bit_references": 3,
+          "first_references": [
+            {
+              "pc": "263F",
+              "access": "W"
+            },
+            {
+              "pc": "2650",
+              "access": "W"
+            },
+            {
+              "pc": "2660",
+              "access": "R"
+            }
+          ],
+          "possible_stack_range": true
+        },
+        {
+          "address": "6A",
+          "direct_or_bit_references": 3,
+          "first_references": [
+            {
+              "pc": "2642",
+              "access": "W"
+            },
+            {
+              "pc": "2653",
+              "access": "W"
+            },
+            {
+              "pc": "2663",
+              "access": "R"
+            }
+          ],
+          "possible_stack_range": true
+        },
+        {
+          "address": "6B",
+          "direct_or_bit_references": 3,
+          "first_references": [
+            {
+              "pc": "2677",
+              "access": "R"
+            },
+            {
+              "pc": "2693",
+              "access": "W"
+            },
+            {
+              "pc": "613A",
+              "access": "W"
+            }
+          ],
+          "possible_stack_range": true
+        },
+        {
+          "address": "6C",
+          "direct_or_bit_references": 6,
+          "first_references": [
+            {
+              "pc": "323D",
+              "access": "R"
+            },
+            {
+              "pc": "32C5",
+              "access": "R"
+            },
+            {
+              "pc": "683E",
+              "access": "R"
+            },
+            {
+              "pc": "688F",
+              "access": "R"
+            },
+            {
+              "pc": "68D1",
+              "access": "R"
+            }
+          ],
+          "possible_stack_range": true
+        },
+        {
+          "address": "6D",
+          "direct_or_bit_references": 22,
+          "first_references": [
+            {
+              "pc": "07BF",
+              "access": "R"
+            },
+            {
+              "pc": "07EA",
+              "access": "R"
+            },
+            {
+              "pc": "07F3",
+              "access": "R"
+            },
+            {
+              "pc": "08AC",
+              "access": "R"
+            },
+            {
+              "pc": "0997",
+              "access": "R"
+            }
+          ],
+          "possible_stack_range": true
+        },
+        {
+          "address": "6E",
+          "direct_or_bit_references": 12,
+          "first_references": [
+            {
+              "pc": "278E",
+              "access": "R"
+            },
+            {
+              "pc": "38C6",
+              "access": "R"
+            },
+            {
+              "pc": "38EB",
+              "access": "R"
+            },
+            {
+              "pc": "6437",
+              "access": "W"
+            },
+            {
+              "pc": "947E",
+              "access": "R"
+            }
+          ],
+          "possible_stack_range": true
+        },
+        {
+          "address": "6F",
+          "direct_or_bit_references": 4,
+          "first_references": [
+            {
+              "pc": "2501",
+              "access": "W"
+            },
+            {
+              "pc": "31D1",
+              "access": "W"
+            },
+            {
+              "pc": "31DE",
+              "access": "R"
+            },
+            {
+              "pc": "32BC",
+              "access": "R"
+            }
+          ],
+          "possible_stack_range": true
+        }
+      ],
+      "rc39_IRAM_reads": [
+        "3B",
+        "3C",
+        "40",
+        "43",
+        "39",
+        "3A",
+        "36",
+        "37",
+        "38",
+        "50",
+        "5B",
+        "5C",
+        "A4",
+        "B3",
+        "10",
+        "11",
+        "77",
+        "87",
+        "88",
+        "89",
+        "8A"
+      ],
+      "not_excluded_by_limited_scan": [],
+      "unexcluded_5_byte_windows": [],
+      "unexcluded_8_byte_windows": [],
+      "timer_related_direct_references": {
+        "88": [
+          {
+            "pc": "60DC",
+            "access": "W"
+          },
+          {
+            "pc": "63D3",
+            "access": "RW"
+          }
+        ],
+        "89": [
+          {
+            "pc": "60D9",
+            "access": "W"
+          },
+          {
+            "pc": "63CA",
+            "access": "W"
+          }
+        ],
+        "CA": [
+          {
+            "pc": "00C9",
+            "access": "W"
+          },
+          {
+            "pc": "22E0",
+            "access": "R"
+          },
+          {
+            "pc": "2388",
+            "access": "R"
+          },
+          {
+            "pc": "251D",
+            "access": "R"
+          },
+          {
+            "pc": "6263",
+            "access": "R"
+          }
+        ],
+        "CB": [
+          {
+            "pc": "22E3",
+            "access": "R"
+          },
+          {
+            "pc": "22E8",
+            "access": "R"
+          },
+          {
+            "pc": "238E",
+            "access": "R"
+          },
+          {
+            "pc": "2520",
+            "access": "R"
+          },
+          {
+            "pc": "2525",
+            "access": "R"
+          },
+          {
+            "pc": "2675",
+            "access": "R"
+          },
+          {
+            "pc": "2693",
+            "access": "R"
+          },
+          {
+            "pc": "613A",
+            "access": "R"
+          },
+          {
+            "pc": "6266",
+            "access": "R"
+          },
+          {
+            "pc": "626B",
+            "access": "R"
+          }
+        ],
+        "CD": [
+          {
+            "pc": "22EA",
+            "access": "R"
+          },
+          {
+            "pc": "22EE",
+            "access": "R"
+          },
+          {
+            "pc": "2527",
+            "access": "R"
+          },
+          {
+            "pc": "252B",
+            "access": "R"
+          },
+          {
+            "pc": "626D",
+            "access": "R"
+          },
+          {
+            "pc": "6271",
+            "access": "R"
+          },
+          {
+            "pc": "7C48",
+            "access": "W"
+          },
+          {
+            "pc": "7C97",
+            "access": "W"
+          },
+          {
+            "pc": "7D05",
+            "access": "W"
+          },
+          {
+            "pc": "7D0E",
+            "access": "R"
+          },
+          {
+            "pc": "7E56",
+            "access": "R"
+          },
+          {
+            "pc": "7F6F",
+            "access": "W"
+          }
+        ],
+        "8A": [
+          {
+            "pc": "2350",
+            "access": "W"
+          },
+          {
+            "pc": "2369",
+            "access": "W"
+          },
+          {
+            "pc": "2A58",
+            "access": "W"
+          },
+          {
+            "pc": "2AE5",
+            "access": "W"
+          },
+          {
+            "pc": "2DAC",
+            "access": "W"
+          },
+          {
+            "pc": "2DBB",
+            "access": "W"
+          },
+          {
+            "pc": "61D9",
+            "access": "W"
+          }
+        ],
+        "8C": [
+          {
+            "pc": "2353",
+            "access": "W"
+          },
+          {
+            "pc": "236C",
+            "access": "W"
+          },
+          {
+            "pc": "2A5B",
+            "access": "W"
+          },
+          {
+            "pc": "2AE8",
+            "access": "W"
+          },
+          {
+            "pc": "2DAF",
+            "access": "W"
+          },
+          {
+            "pc": "2DBE",
+            "access": "W"
+          },
+          {
+            "pc": "61D7",
+            "access": "W"
+          }
+        ],
+        "8D": [
+          {
+            "pc": "2639",
+            "access": "W"
+          },
+          {
+            "pc": "264A",
+            "access": "W"
+          },
+          {
+            "pc": "2660",
+            "access": "W"
+          }
+        ],
+        "8B": [
+          {
+            "pc": "263C",
+            "access": "W"
+          },
+          {
+            "pc": "264D",
+            "access": "W"
+          },
+          {
+            "pc": "2663",
+            "access": "W"
+          }
+        ],
+        "C0": [
+          {
+            "pc": "60D6",
+            "access": "W"
+          }
+        ],
+        "C8": [
+          {
+            "pc": "60DF",
+            "access": "W"
+          },
+          {
+            "pc": "63CD",
+            "access": "RW"
+          },
+          {
+            "pc": "63D0",
+            "access": "RW"
+          },
+          {
+            "pc": "7C4C",
+            "access": "W"
+          }
+        ],
+        "CC": [
+          {
+            "pc": "7C4A",
+            "access": "W"
+          }
+        ]
+      },
+      "selected_bit_references": {
+        "C2": [
+          {
+            "pc": "007E",
+            "access": "W"
+          },
+          {
+            "pc": "00D1",
+            "access": "R"
+          },
+          {
+            "pc": "013C",
+            "access": "R"
+          },
+          {
+            "pc": "0180",
+            "access": "R"
+          },
+          {
+            "pc": "01B4",
+            "access": "R"
+          },
+          {
+            "pc": "01C0",
+            "access": "R"
+          },
+          {
+            "pc": "61B8",
+            "access": "W"
+          },
+          {
+            "pc": "61D0",
+            "access": "R"
+          },
+          {
+            "pc": "6200",
+            "access": "W"
+          },
+          {
+            "pc": "6227",
+            "access": "R"
+          },
+          {
+            "pc": "6235",
+            "access": "W"
+          },
+          {
+            "pc": "625C",
+            "access": "R"
+          },
+          {
+            "pc": "7F03",
+            "access": "W"
+          },
+          {
+            "pc": "85E1",
+            "access": "R"
+          },
+          {
+            "pc": "8634",
+            "access": "R"
+          }
+        ],
+        "2D": [
+          {
+            "pc": "0080",
+            "access": "R"
+          },
+          {
+            "pc": "0083",
+            "access": "W"
+          },
+          {
+            "pc": "2645",
+            "access": "W"
+          },
+          {
+            "pc": "2656",
+            "access": "W"
+          },
+          {
+            "pc": "3562",
+            "access": "R"
+          },
+          {
+            "pc": "3565",
+            "access": "W"
+          },
+          {
+            "pc": "61BA",
+            "access": "R"
+          },
+          {
+            "pc": "61BD",
+            "access": "W"
+          },
+          {
+            "pc": "61E0",
+            "access": "R"
+          },
+          {
+            "pc": "61E3",
+            "access": "W"
+          },
+          {
+            "pc": "620C",
+            "access": "R"
+          },
+          {
+            "pc": "620F",
+            "access": "W"
+          },
+          {
+            "pc": "6241",
+            "access": "R"
+          },
+          {
+            "pc": "6244",
+            "access": "W"
+          },
+          {
+            "pc": "631F",
+            "access": "R"
+          },
+          {
+            "pc": "656A",
+            "access": "RW"
+          },
+          {
+            "pc": "8620",
+            "access": "R"
+          },
+          {
+            "pc": "8623",
+            "access": "W"
+          }
+        ],
+        "2A": [
+          {
+            "pc": "0C5D",
+            "access": "W"
+          },
+          {
+            "pc": "0C65",
+            "access": "R"
+          },
+          {
+            "pc": "2743",
+            "access": "W"
+          },
+          {
+            "pc": "64B1",
+            "access": "W"
+          },
+          {
+            "pc": "64BA",
+            "access": "R"
+          },
+          {
+            "pc": "654D",
+            "access": "W"
+          },
+          {
+            "pc": "6553",
+            "access": "R"
+          },
+          {
+            "pc": "656E",
+            "access": "W"
+          },
+          {
+            "pc": "6578",
+            "access": "R"
+          },
+          {
+            "pc": "7E03",
+            "access": "R"
+          },
+          {
+            "pc": "8CB8",
+            "access": "W"
+          },
+          {
+            "pc": "8CC5",
+            "access": "R"
+          },
+          {
+            "pc": "8CC9",
+            "access": "W"
+          },
+          {
+            "pc": "8CD3",
+            "access": "R"
+          },
+          {
+            "pc": "8CF8",
+            "access": "W"
+          },
+          {
+            "pc": "8D05",
+            "access": "R"
+          },
+          {
+            "pc": "8D4B",
+            "access": "W"
+          },
+          {
+            "pc": "8D55",
+            "access": "R"
+          },
+          {
+            "pc": "8D6A",
+            "access": "W"
+          },
+          {
+            "pc": "8D74",
+            "access": "R"
+          },
+          {
+            "pc": "90EA",
+            "access": "W"
+          },
+          {
+            "pc": "90FB",
+            "access": "R"
+          },
+          {
+            "pc": "912D",
+            "access": "W"
+          },
+          {
+            "pc": "9137",
+            "access": "R"
+          },
+          {
+            "pc": "9155",
+            "access": "W"
+          },
+          {
+            "pc": "915F",
+            "access": "R"
+          },
+          {
+            "pc": "9BC3",
+            "access": "W"
+          },
+          {
+            "pc": "9BD7",
+            "access": "W"
+          },
+          {
+            "pc": "9D06",
+            "access": "W"
+          },
+          {
+            "pc": "9D18",
+            "access": "R"
+          }
+        ],
+        "8C": [
+          {
+            "pc": "2012",
+            "access": "W"
+          },
+          {
+            "pc": "2341",
+            "access": "R"
+          },
+          {
+            "pc": "2346",
+            "access": "W"
+          },
+          {
+            "pc": "2402",
+            "access": "W"
+          },
+          {
+            "pc": "28ED",
+            "access": "R"
+          },
+          {
+            "pc": "295A",
+            "access": "R"
+          },
+          {
+            "pc": "3501",
+            "access": "W"
+          },
+          {
+            "pc": "61DE",
+            "access": "W"
+          },
+          {
+            "pc": "61F6",
+            "access": "W"
+          }
+        ],
+        "8D": [
+          {
+            "pc": "2348",
+            "access": "W"
+          },
+          {
+            "pc": "61DC",
+            "access": "W"
+          },
+          {
+            "pc": "61F3",
+            "access": "R"
+          },
+          {
+            "pc": "61F8",
+            "access": "W"
+          }
+        ],
+        "8E": [
+          {
+            "pc": "6141",
+            "access": "W"
+          }
+        ],
+        "8F": [
+          {
+            "pc": "6145",
+            "access": "W"
+          }
+        ],
+        "DC": [
+          {
+            "pc": "7D3D",
+            "access": "R"
+          },
+          {
+            "pc": "9BCE",
+            "access": "R"
+          },
+          {
+            "pc": "9BE2",
+            "access": "R"
+          },
+          {
+            "pc": "9D13",
+            "access": "R"
+          }
+        ]
+      },
+      "qualified_IRAM_bytes": 0
+    }
+  ],
+  "qualified_physical_RAM_bytes": 0,
+  "qualified_clock": false,
+  "qualified_ADC_handoff": false,
+  "all_passed": true,
+  "firmware_changed": false
+}

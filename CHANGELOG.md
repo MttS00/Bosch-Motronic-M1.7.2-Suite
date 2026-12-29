@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-29 - SW914 MapSwitch 0.13 wait-context execution and passive phase discriminator
+
+- Exercised the four later wait fragments with actual stock diagnostic CPU code on stock and RC39; 2,048 exact ADC04 replies preserve bit44, 64 fast RC39 records, and 64 no-latch cases. No autonomous conversion observed in these scenarios. No complete boot or hardware timing simulated.
+- Executed 6,144 stock ADC competitor prefixes, 1,024 normal ADC returns, 512 timer0 reload/stop, 1,536 timer1 reload and 512 countdown reload cases. The stock ownership bit is not an exclusive idle grant; the examined counters and timers are not a qualified independent clock.
+- Conservative direct/bit/stack/RC39 signal audit: no qualified physical RAM or unexcluded five-/eight-byte windows. Phase-specific liveness and XDATA decoding remain open. No resident code or new BIN.
+- The existing Windows RAM-only CLI can capture IRAM28 bit44 alongside cache/RPM/speed/countdown without invoking ADC04. Four mock-pipe scenarios pass after syncing Claude's selector-prompt removal; passive field discriminator proposed, no new logger runtime or APK.
+
 ## 2026-12-29 — SW914 MapSwitch 0.12 RC39 alignment and bounded ADC contract
 
 - Aligned with RC39 (26 signals, Unico Android 0.1.6), including read-only comparison of the local injector-corrected candidate against the repository model and checksum. No observed overlap with previously nominated MapSwitch intervals; 498 bytes remain in the prior arithmetic union before the unplaced 49-byte observer. No merge or physical-space guarantee.

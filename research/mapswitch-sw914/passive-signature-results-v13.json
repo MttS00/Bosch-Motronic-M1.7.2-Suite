@@ -1,0 +1,44 @@
+{
+  "scope": "existing passive Windows CLI, synthetic RAM and simulated transport only",
+  "tests": [
+    {
+      "variant": "stock",
+      "mode": "passive synthetic bit44 pattern",
+      "rows": 10,
+      "read_requests": 40,
+      "adc_requests": 0,
+      "wake_attempts": 1,
+      "exit_code": 0
+    },
+    {
+      "variant": "stock",
+      "mode": "timeout, no retry",
+      "rows": 1,
+      "read_requests": 5,
+      "adc_requests": 0,
+      "wake_attempts": 1,
+      "exit_code": 1
+    },
+    {
+      "variant": "RC39 model",
+      "mode": "passive synthetic bit44 pattern",
+      "rows": 10,
+      "read_requests": 40,
+      "adc_requests": 0,
+      "wake_attempts": 1,
+      "exit_code": 0
+    },
+    {
+      "variant": "RC39 model",
+      "mode": "timeout, no retry",
+      "rows": 1,
+      "read_requests": 5,
+      "adc_requests": 0,
+      "wake_attempts": 1,
+      "exit_code": 1
+    }
+  ],
+  "all_passed": true,
+  "physical_test_performed": false,
+  "logger_runtime_changed": false
+}

@@ -1,7 +1,7 @@
 # SW914 MapSwitch — development research
 
 Target: BMW E36 M43B16, Bosch 0 261 203 276, external software 1267357914
-(SW914; 32 KiB). **Current milestone: 0.12, RC39 alignment and offline bounded ADC contract; no MapSwitch firmware release.**
+(SW914; 32 KiB). **Current milestone: 0.13, wait-context execution and passive phase discriminator; no MapSwitch firmware release.**
 
 **DO NOT PROGRAM AN ECU WITH THIS RESEARCH.** No modified EPROM BIN is
 provided. The prototypes operate on analysis buffers, not on a vehicle.
@@ -27,6 +27,7 @@ original firmware. A physical implementation requires further validation.
 | 0.10 marked field evidence | [Marked ADC04 capture](V0.10_FIELD_ADC04_MARKED.md) | 76 complete rows; pedal-state correlation supported; offline classifier candidates, firmware gates open |
 | 0.11 | [ADC context and virtual return observer](V0.11_ADC_CONTEXT_AND_OBSERVER.md) | [CPU model tests](adc-observer-results-v11.json); autonomous later-wait producer and clock still open |
 | 0.12 | [RC39 alignment and bounded ADC contract](V0.12_RC39_ALIGNMENT_AND_ADC_CONTRACT.md) | [RC39 interval audit](rc39-compatibility-v12.json), [logger cross-regressions](logger-alignment-results-v12.json), [observer replay](observer-rc39-results-v12.json), [producer model](adc-producer-results-v12.json) |
+| 0.13 | [Real wait-context diagnostics, resource exclusions and passive phase discriminator](V0.13_WAIT_CONTEXT_AND_PASSIVE_SIGNATURE.md) | [Wait-context tests](wait-context-results-v13.json), [resource audit](resource-audit-results-v13.json), [passive logger](passive-signature-results-v13.json) |
 | Next | [Hardware boundaries and integration gates](FIRMWARE_BOUNDARIES.md) | Pending bench evidence |
 
 The original ECU ROM/EPROM files have not been modified. All experiments
@@ -73,6 +74,8 @@ python audit_lifetime_v06.py
 python audit_retention_v07.py
 python test_session_contract_v07.py
 ```
+
+The v0.13 offline tests are `node test_wait_context_v13.js`, `node audit_resources_v13.js` and `node test_passive_signature_v13.js <compiled-Windows-console-exe>`. The [passive RAM-only field discriminator](V0.13_WAIT_CONTEXT_AND_PASSIVE_SIGNATURE.md) uses the already working firmware/logger.
 
 The v0.12 Node.js 18+ alignment/contract tests run separately: `node audit_rc39_v12.js`, `node test_observer_rc39_v12.js`, `node test_adc_producer_v12.js`. All are offline; no physical allocation or firmware output.
 

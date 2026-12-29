@@ -17,8 +17,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "size_bytes": 24911,
-      "sha256": "61d2bdccc3f9ba440be67f397dc67eb20ce8c98c4253a408afc3ed64e1588319"
+      "size_bytes": 26039,
+      "sha256": "4d9779206542f78607ae7d2ffa25ea5e999dd23e1ba91f9b523bd4e232101961"
     },
     {
       "path": "LICENSE",
@@ -57,8 +57,8 @@
     },
     {
       "path": "docs/RELEASES.md",
-      "size_bytes": 5389,
-      "sha256": "396a62fb1bdf116264610a74b668f474216e729e34c6b301110fc21bd52cc4ae"
+      "size_bytes": 5417,
+      "sha256": "11b17536da0153363015a2b299ad94ecc1b0d0613ed7bfae8d95391588f826d5"
     },
     {
       "path": "docs/ROM_READER_ENGLISH.md",
@@ -441,6 +441,11 @@
       "sha256": "a31e318315196fd2b7c7cd5413d0ad7a4d31b6c41884fa5116f7e99cc84d01b8"
     },
     {
+      "path": "research/extended-logging-sw914/inpa-kdcan/README.md",
+      "size_bytes": 2422,
+      "sha256": "e0afeb3f75e5a68650d24ac4de1cc9990ce8410d81d1ecde60524bac9f93d414"
+    },
+    {
       "path": "research/extended-logging-sw914/kline-capture-results-v03.json",
       "size_bytes": 179,
       "sha256": "1a2e0435450936acfab9f36f11be12504175285ecc6db544b91c67d7037cc9dc"
@@ -517,13 +522,13 @@
     },
     {
       "path": "research/extended-logging-sw914/logger-android/src/it/mappab16/logger/LogEngine.java",
-      "size_bytes": 12017,
-      "sha256": "e18a5d6eb62e46844469d8533c52919a92edf4d229e6999167ae6240fc7e876d"
+      "size_bytes": 11997,
+      "sha256": "609368a3fe113717055c3ed4b51f8724f306e3024c038665a32cec67bfa0cfb9"
     },
     {
       "path": "research/extended-logging-sw914/logger-android/src/it/mappab16/logger/LoggerService.java",
-      "size_bytes": 6982,
-      "sha256": "5191ccd29389b193f405d277f6b668594c6fe71270e945dc4bb5be57c5ccc4ae"
+      "size_bytes": 6902,
+      "sha256": "8761dce64e4f8056dc0b6201bb75ecd3af71c5cc752f5b0adb9aea27db247e22"
     },
     {
       "path": "research/extended-logging-sw914/logger-android/src/it/mappab16/logger/MainActivity.java",
@@ -547,13 +552,13 @@
     },
     {
       "path": "research/extended-logging-sw914/logger-rc35/Engine.cs",
-      "size_bytes": 21835,
-      "sha256": "c508e7c7bf890431b5e3ada5d97d98d8c65964a0a92d0d3dbbc570b2c913fb6b"
+      "size_bytes": 21815,
+      "sha256": "844220d347614e1e3838f216392520d8d83196d938fc48f6742e4d6df8a585ba"
     },
     {
       "path": "research/extended-logging-sw914/logger-rc35/Gui.cs",
-      "size_bytes": 15146,
-      "sha256": "a15321c3863f5346396fb217aa6622cbae9f303e58360b10b1c549caac95318b"
+      "size_bytes": 14986,
+      "sha256": "c21d088377e278ba3fa1ccb2809569253b38b7cbf986efcaaf6bf888c5919064"
     },
     {
       "path": "research/extended-logging-sw914/logger-rc35/KLine.cs",
@@ -562,8 +567,8 @@
     },
     {
       "path": "research/extended-logging-sw914/logger-rc35/Program.cs",
-      "size_bytes": 3829,
-      "sha256": "b37a3e34f731b7c1e416dc7c1a0dac97d510c5c065e8395ba3a4f550f3e55ea7"
+      "size_bytes": 3765,
+      "sha256": "9e5de12a26192f83f8b87ac48b906d207423f83ac2f6c678f5f3667b2b37a78e"
     },
     {
       "path": "research/extended-logging-sw914/logger-rc35/README.md",
@@ -997,8 +1002,8 @@
     },
     {
       "path": "research/mapswitch-sw914/README.md",
-      "size_bytes": 7443,
-      "sha256": "53774bdb1697ad56b96689ce8afbdef94d0a9e94172b4c539a0de1059e2c2fb2"
+      "size_bytes": 8045,
+      "sha256": "72cc819f8452376c677b1c8eac135e00239e7e142b7eefd138fa05017da1bebc"
     },
     {
       "path": "research/mapswitch-sw914/V0.10_FIELD_ADC04_20261229.md",
@@ -1024,6 +1029,11 @@
       "path": "research/mapswitch-sw914/V0.12_RC39_ALIGNMENT_AND_ADC_CONTRACT.md",
       "size_bytes": 8001,
       "sha256": "67122adcbee42f384e997c6ffe6c10e9866dc770bef868abc8798c5ba6260a40"
+    },
+    {
+      "path": "research/mapswitch-sw914/V0.13_WAIT_CONTEXT_AND_PASSIVE_SIGNATURE.md",
+      "size_bytes": 7996,
+      "sha256": "ba961021094421a6e96e7deeeb2182a603b052ff787893b73ea490a4841348d5"
     },
     {
       "path": "research/mapswitch-sw914/V0.1_POC.md",
@@ -1134,6 +1144,11 @@
       "path": "research/mapswitch-sw914/audit_rc39_v12.js",
       "size_bytes": 5854,
       "sha256": "e106c9b0d55d801772a2fba678a2779ccd9d59f6717ecc816bc129c2127e5659"
+    },
+    {
+      "path": "research/mapswitch-sw914/audit_resources_v13.js",
+      "size_bytes": 8844,
+      "sha256": "333c7b6b43bf1299ad54605288d5a845415f116b6c194e079a6cac53a10b89e4"
     },
     {
       "path": "research/mapswitch-sw914/audit_retention_v07.py",
@@ -1251,6 +1266,11 @@
       "sha256": "3f46d4b36a2c98b57cb2e7ee27e774412c609e881b1092b98f8a36d9414199c8"
     },
     {
+      "path": "research/mapswitch-sw914/passive-signature-results-v13.json",
+      "size_bytes": 998,
+      "sha256": "68ecedd1cbfd3ef3909b49d679afc24f522dacf444470fc02046cdd8682c6578"
+    },
+    {
       "path": "research/mapswitch-sw914/prestart-audit-v05.json",
       "size_bytes": 2611,
       "sha256": "714798174ffe99fc4a786dda2fe19bc6011af0eba048e9bb3c29d0d283dbee5f"
@@ -1264,6 +1284,11 @@
       "path": "research/mapswitch-sw914/rc39-compatibility-v12.json",
       "size_bytes": 3587,
       "sha256": "1ab78b359ea983d90020d067403ed7adcd0298f601a0c8cb9ecdbd9be560f876"
+    },
+    {
+      "path": "research/mapswitch-sw914/resource-audit-results-v13.json",
+      "size_bytes": 38272,
+      "sha256": "fa3e9cfa33ed8e7e77de0e2cf69ab51917b3b8fe73e916a7ff10737e5fd87572"
     },
     {
       "path": "research/mapswitch-sw914/results-v02.json",
@@ -1351,6 +1376,11 @@
       "sha256": "1531046df6604bf65cef390a02764b0f4e7a7a1a15bfd85ad0c34f83d8f7981b"
     },
     {
+      "path": "research/mapswitch-sw914/test_passive_signature_v13.js",
+      "size_bytes": 5352,
+      "sha256": "56c045db87421fd5902063dc02c5f36a898e77423676dbe70354b42ce9f47500"
+    },
+    {
       "path": "research/mapswitch-sw914/test_session_contract_v07.py",
       "size_bytes": 2984,
       "sha256": "76d28a9e7fb2ceba53658c48f8e83cde456ef275fcb41a292a3556de25c5f25e"
@@ -1359,6 +1389,16 @@
       "path": "research/mapswitch-sw914/test_stock_adc_v09.js",
       "size_bytes": 3144,
       "sha256": "0a7f9d5ac9807db01f6eaa7f578b825d45d683197861441a699d300632e62acb"
+    },
+    {
+      "path": "research/mapswitch-sw914/test_wait_context_v13.js",
+      "size_bytes": 7438,
+      "sha256": "2727a41535f70a36709f42d76985d0f289780dc867f4f12537cea2be580107e2"
+    },
+    {
+      "path": "research/mapswitch-sw914/wait-context-results-v13.json",
+      "size_bytes": 3943,
+      "sha256": "4f58ecd93f6c3e4a4d348d250047f0ba8f39e72b706cdd16ec13635d0db197c8"
     },
     {
       "path": "research/rom-sw914-v1.3/.gitignore",
