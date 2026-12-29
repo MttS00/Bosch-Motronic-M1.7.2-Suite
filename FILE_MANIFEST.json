@@ -917,13 +917,18 @@
     },
     {
       "path": "research/mapswitch-sw914/README.md",
-      "size_bytes": 6261,
-      "sha256": "1e09e1dcf8b7f5dbefec43986fd0d8f4febe380e376fd92c6f1eb4ba471af2d6"
+      "size_bytes": 6512,
+      "sha256": "d2005ffb7bee5910b44e3bbf3a1150801752043489ddde465adba8ad4763f8f4"
     },
     {
       "path": "research/mapswitch-sw914/V0.10_FIELD_ADC04_20261229.md",
       "size_bytes": 3018,
       "sha256": "3c6afe04660ea2d27fa631d64f904e5e9edcb97a652b7878d27aa18b981523c0"
+    },
+    {
+      "path": "research/mapswitch-sw914/V0.10_FIELD_ADC04_MARKED.md",
+      "size_bytes": 3217,
+      "sha256": "35cfff8cbcfbd2849b423e6c175fd6a101650afdf88d57d77125f70ccc959185"
     },
     {
       "path": "research/mapswitch-sw914/V0.10_KDCAN_ADC04_LOGGER.md",

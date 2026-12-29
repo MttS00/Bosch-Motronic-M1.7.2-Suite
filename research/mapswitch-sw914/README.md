@@ -24,6 +24,7 @@ original firmware. A physical implementation requires further validation.
 | 0.9 | [Vehicle K+DCAN capture and stock ADC04 model](V0.9_KDCAN_CAPTURE_AND_ADC04.md) | [Aggregate observations](kdcan-observations-v09.json), [CSV tests](kdcan-analysis-test-results-v09.json), [ADC04 model](stock-adc-model-results-v09.json) |
 | 0.10 | [Experimental Windows/Android ADC04 host capture](V0.10_KDCAN_ADC04_LOGGER.md) | [Windows protocol tests](../extended-logging-sw914/mapswitch-logger-windows-results.json), [Android protocol tests](../extended-logging-sw914/mapswitch-logger-android-results.json) |
 | 0.10 field evidence | [First on-car ADC04 capture](V0.10_FIELD_ADC04_20261229.md) | 36 complete rows; repeatable direct ADC04 excursion; explicit pedal markers and firmware gates pending |
+| 0.10 marked field evidence | [Marked ADC04 capture](V0.10_FIELD_ADC04_MARKED.md) | 76 complete rows; pedal-state correlation supported; offline classifier candidates, firmware gates open |
 | Next | [Hardware boundaries and integration gates](FIRMWARE_BOUNDARIES.md) | Pending bench evidence |
 
 The original ECU ROM/EPROM files have not been modified. All experiments
@@ -39,7 +40,7 @@ The eventual programmable image is intended to be **only the external
   to confirm. Owner-approved permanent restriction: ignition on, engine
   stopped, vehicle stationary. No switching at idle, during cranking or
   while driving. See the [control contract](CONTROL_CONTRACT.md); raw
-  TPS, RPM, vehicle speed, freshness and cadence still require validation.
+  TPS correlation is supported by marked field evidence; independent RPM/motion, validity, freshness and internal cadence remain open.
 - Preserve the original diagnostic services, original corrections
   and normal engine operation.
 - Future XDF, diagnostics and the separate SW914X Extended Logging
