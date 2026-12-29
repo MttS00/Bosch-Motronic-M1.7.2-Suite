@@ -2,7 +2,7 @@
 
 ## Android logger 0.1.0 (2026-12-29)
 
-- [Android logger](logger-android/README.md): Java port of the protocol, tested against the emulated ECU; app code written but not yet compiled.
+- [Android logger](logger-android/README.md): Java port of the protocol, tested against the emulated ECU; APK builds; not yet run on a phone or in the car.
 
 ## Fast stream prototype (2026-12-28)
 

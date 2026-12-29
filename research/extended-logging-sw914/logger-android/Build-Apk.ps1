@@ -21,10 +21,11 @@ function Invoke-Step([string]$Program, [string[]]$Arguments) {
     if ($LASTEXITCODE -ne 0) { throw "Compilazione non riuscita: $Program" }
 }
 
+# I file .bat del kit non reggono percorsi con spazi: si richiamano direttamente i .jar.
 $sources = (Get-ChildItem "$PSScriptRoot\src" -Recurse -Filter *.java).FullName
 Invoke-Step "$jdk\bin\javac.exe" (@('-encoding', 'UTF-8', '--release', '8', '-Xlint:-options', '-classpath', $androidJar, '-d', $classes) + $sources)
 Invoke-Step "$jdk\bin\jar.exe" @('--create', '--file', "$output\classes.jar", '-C', $classes, '.')
-Invoke-Step "$buildTools\d8.bat" @('--min-api', '29', '--lib', $androidJar, '--output', $output, "$output\classes.jar")
+Invoke-Step "$jdk\bin\java.exe" @('-cp', "$buildTools\lib\d8.jar", 'com.android.tools.r8.D8', '--min-api', '29', '--lib', $androidJar, '--output', $output, "$output\classes.jar")
 Invoke-Step "$buildTools\aapt2.exe" @('link', '--manifest', "$PSScriptRoot\AndroidManifest.xml", '-I', $androidJar, '-o', "$output\unsigned.apk")
 Invoke-Step "$jdk\bin\jar.exe" @('--update', '--file', "$output\unsigned.apk", '-C', $output, 'classes.dex')
 Invoke-Step "$buildTools\zipalign.exe" @('-f', '4', "$output\unsigned.apk", "$output\aligned.apk")
@@ -36,6 +37,6 @@ if (-not (Test-Path $keystore)) {
         '-alias', 'sw914', '-keyalg', 'RSA', '-keysize', '2048', '-validity', '10000', '-dname', 'CN=SW914 Logger')
 }
 $apk = Join-Path $output 'SW914-Logger.apk'
-Invoke-Step "$buildTools\apksigner.bat" @('sign', '--ks', $keystore, '--ks-pass', 'pass:android', '--out', $apk, "$output\aligned.apk")
-Invoke-Step "$buildTools\apksigner.bat" @('verify', $apk)
+Invoke-Step "$jdk\bin\java.exe" @('-jar', "$buildTools\lib\apksigner.jar", 'sign', '--ks', $keystore, '--ks-pass', 'pass:android', '--out', $apk, "$output\aligned.apk")
+Invoke-Step "$jdk\bin\java.exe" @('-jar', "$buildTools\lib\apksigner.jar", 'verify', $apk)
 Write-Host "Creato $apk"
