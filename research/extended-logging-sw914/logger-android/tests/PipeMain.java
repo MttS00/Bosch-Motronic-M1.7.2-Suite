@@ -19,13 +19,19 @@ public final class PipeMain {
         List<Signals.ReadRange> ranges = new ArrayList<>();
         String output = null;
         int samples = 0;
+        boolean mapSwitch = false;
         for (int i = 1; i < args.length; i++) {
             String value = args[i + 1];
             switch (args[i]) {
                 case "--samples": samples = Integer.parseInt(value); break;
                 case "--out": output = value; break;
-                case "--profile": ranges.addAll(Signals.profile(value)); break;
+                case "--profile":
+                    if (mapSwitch || (value.equals("mapswitch") && !ranges.isEmpty()))
+                        throw new IllegalArgumentException("MapSwitch non combinabile con altre letture.");
+                    mapSwitch = value.equals("mapswitch");
+                    ranges.addAll(Signals.profile(value)); break;
                 case "--read":
+                    if (mapSwitch) throw new IllegalArgumentException("MapSwitch non combinabile con altre letture.");
                     String[] parts = value.split(":");
                     ranges.add(new Signals.ReadRange(Integer.parseInt(parts[0], 16), Integer.parseInt(parts[1]), false));
                     break;
@@ -63,7 +69,7 @@ public final class PipeMain {
         StringWriter trace = new StringWriter();
         boolean completed;
         try (Writer csv = new OutputStreamWriter(Files.newOutputStream(Paths.get(output)), StandardCharsets.UTF_8)) {
-            completed = engine.run(link, ranges, samples, 5, csv, trace);
+            completed = engine.run(link, ranges, mapSwitch, samples, 5, csv, trace);
         }
         if (trace.getBuffer().length() > 0)
             Files.write(Paths.get(output.replaceAll("\\.csv$", ".trace.txt")), trace.toString().getBytes(StandardCharsets.UTF_8));

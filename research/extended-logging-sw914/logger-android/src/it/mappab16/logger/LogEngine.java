@@ -39,10 +39,14 @@ final class LogEngine {
     }
 
     /** Restituisce vero se la registrazione termina regolarmente. maximumSamples 0 = senza limite. */
-    boolean run(ByteLink link, List<Signals.ReadRange> ranges, int maximumSamples, int retries,
+    boolean run(ByteLink link, List<Signals.ReadRange> ranges, boolean mapSwitch, int maximumSamples, int retries,
             Writer csv, Writer trace) throws IOException {
+        if (mapSwitch && (ranges.size() != 2 || ranges.get(0).address != 0x39 || ranges.get(0).count != 4 ||
+                ranges.get(0).slow || ranges.get(1).address != 0xA4 || ranges.get(1).count != 1 || ranges.get(1).slow))
+            throw new IllegalArgumentException("Profilo MapSwitch non valido.");
         TracingLink traced = new TracingLink(link);
-        csv.write(header(ranges) + "\n");
+        csv.write(header(ranges, mapSwitch) + "\n");
+        csv.flush();
         long start = System.nanoTime();
         int samples = 0, failures = 0, session = 0, echoMismatches = 0;
         List<Signals.ReadRange> slow = new ArrayList<>();
@@ -59,15 +63,29 @@ final class LogEngine {
                 Map<Integer, Integer> values = new HashMap<>();
                 int cycle = 0;
                 while (!finished(maximumSamples, samples)) {
+                    int markStart = marker;
+                    long rpmTime = -1, speedTime = -1, adcTime = -1;
                     for (Signals.ReadRange range : ranges) {
                         // Il primo campione legge tutto, i successivi un solo intervallo lento.
                         if (range.slow && cycle > 0 && range != slow.get((cycle - 1) % slow.size())) continue;
                         int[] data = diagnostic.readRam(range.address, range.count);
+                        if (mapSwitch) {
+                            if (range.address == 0x39) rpmTime = (System.nanoTime() - start) / 1000000L;
+                            else if (range.address == 0xA4) speedTime = (System.nanoTime() - start) / 1000000L;
+                        }
                         for (int i = 0; i < data.length; i++) values.put(range.address + i, data[i]);
+                    }
+                    if (mapSwitch) {
+                        if (stopRequested) break;
+                        // Zero diagnostico non dimostra l'arresto fisico.
+                        if (values.get(0x3B) != 0 || values.get(0x3C) != 0 || values.get(0xA4) != 0)
+                            throw new DiagnosticException("MapSwitch: giri o velocità non a zero. Prova interrotta prima della lettura ADC04.");
+                        values.put(Signals.DIRECT_ADC04_KEY, diagnostic.readThrottleAdc04());
+                        adcTime = (System.nanoTime() - start) / 1000000L;
                     }
                     cycle++;
                     long millis = (System.nanoTime() - start) / 1000000L;
-                    csv.write(row(millis, session, ranges, values) + "\n");
+                    csv.write(row(millis, session, ranges, values, mapSwitch, rpmTime, speedTime, adcTime, markStart) + "\n");
                     csv.flush();
                     samples++;
                     failures = 0;
@@ -77,6 +95,10 @@ final class LogEngine {
                 failures++;
                 listener.message("Collegamento interrotto: " + e.getMessage());
                 traced.save(trace, "Collegamento interrotto dopo " + samples + " campioni: " + e.getMessage());
+                if (mapSwitch) {
+                    listener.message("MapSwitch: prova interrotta, nessuna riconnessione automatica.");
+                    return false;
+                }
                 if (failures > retries) {
                     listener.message("Troppi tentativi falliti. Controlla quadro acceso, motore fermo e selettore in posizione 2.");
                     return false;
@@ -99,7 +121,7 @@ final class LogEngine {
         return stopRequested || (maximumSamples > 0 && samples >= maximumSamples);
     }
 
-    private static String header(List<Signals.ReadRange> ranges) {
+    private static String header(List<Signals.ReadRange> ranges, boolean mapSwitch) {
         StringBuilder header = new StringBuilder("time_ms,session");
         for (Signals.ReadRange range : ranges)
             for (int i = 0; i < range.count; i++) {
@@ -107,10 +129,12 @@ final class LogEngine {
                 header.append(",ram_").append(String.format(Locale.US, address < 0x100 ? "%02X" : "%04X", address));
             }
         for (Signals.Channel channel : Signals.CHANNELS) header.append(',').append(channel.name);
+        if (mapSwitch) header.append(",adc04_raw,adc04_v_prg,rpm_time_ms,speed_time_ms,adc04_time_ms,mark_end");
         return header.append(",mark").toString();
     }
 
-    private String row(long millis, int session, List<Signals.ReadRange> ranges, Map<Integer, Integer> values) {
+    private String row(long millis, int session, List<Signals.ReadRange> ranges, Map<Integer, Integer> values,
+            boolean mapSwitch, long rpmTime, long speedTime, long adcTime, int markStart) {
         StringBuilder row = new StringBuilder();
         row.append(millis).append(',').append(session);
         for (Signals.ReadRange range : ranges)
@@ -120,7 +144,13 @@ final class LogEngine {
             row.append(',');
             if (value != null) row.append(format.format(value.doubleValue()));
         }
-        return row.append(',').append(marker).toString();
+        int markEnd = marker;
+        if (mapSwitch) {
+            int raw = values.get(Signals.DIRECT_ADC04_KEY);
+            row.append(',').append(raw).append(',').append(format.format(raw * 0.0196))
+                .append(',').append(rpmTime).append(',').append(speedTime).append(',').append(adcTime).append(',').append(markEnd);
+        }
+        return row.append(',').append(mapSwitch ? markStart : markEnd).toString();
     }
 
     /** Conserva in memoria gli ultimi byte scambiati e li salva solo dopo un errore. */

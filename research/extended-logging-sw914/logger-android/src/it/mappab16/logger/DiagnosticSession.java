@@ -3,7 +3,7 @@ package it.mappab16.logger;
 import java.io.IOException;
 import java.util.Arrays;
 
-/** Protocollo diagnostico originale SW914. Invia solo conferme (09) e letture RAM (01). */
+/** Protocollo originale SW914: solo ACK (09), RAM (01) e lettura diretta ADC04 (08, 04). */
 final class DiagnosticSession {
     // La risposta parte da XDATA B1 e il firmware a motore acceso scrive da C2 in poi:
     // oltre 13 byte il terminatore del blocco viene sovrascritto (visto in auto il 29/12/2026).
@@ -12,6 +12,8 @@ final class DiagnosticSession {
     private static final int ACK_TITLE = 0x09;
     private static final int READ_RAM_TITLE = 0x01;
     private static final int RAM_REPLY_TITLE = 0xFE;
+    private static final int READ_ADC_TITLE = 0x08;
+    private static final int ADC_REPLY_TITLE = 0xFB;
     private static final int IDENTIFICATION_TITLE = 0xF6;
     private static final int BLOCK_END = 0x03;
     private static final int BYTE_TIMEOUT_MILLIS = 500;
@@ -79,9 +81,24 @@ final class DiagnosticSession {
         return Arrays.copyOfRange(reply, 3, reply.length - 1);
     }
 
+    int readThrottleAdc04() throws IOException, DiagnosticException {
+        sendBlock(READ_ADC_TITLE, new int[] { 0x04 });
+        int[] reply = receiveBlock();
+        if (reply.length != 6 || reply[2] != ADC_REPLY_TITLE || reply[3] != 0)
+            throw new DiagnosticException("Risposta ADC04 non valida (attesi FB, 00 e un byte).");
+        sendBlock(ACK_TITLE, new int[0]);
+        int[] ack = receiveBlock();
+        if (ack.length != 4 || ack[2] != ACK_TITLE)
+            throw new DiagnosticException("Conferma ADC04 non valida.");
+        return reply[4];
+    }
+
     private void sendBlock(int title, int[] data) throws IOException, DiagnosticException {
         // Vincolo di sola lettura: nessun altro servizio può uscire da questo programma.
-        if (title != ACK_TITLE && title != READ_RAM_TITLE) throw new IllegalStateException("Servizio non consentito.");
+        boolean allowed = (title == ACK_TITLE && data.length == 0) ||
+            (title == READ_RAM_TITLE && data.length == 3 && isReadable((data[1] << 8) | data[2], data[0])) ||
+            (title == READ_ADC_TITLE && data.length == 1 && data[0] == 0x04);
+        if (!allowed) throw new IllegalStateException("Servizio non consentito.");
         counter = (counter + 1) & 0xFF;
         int[] block = new int[data.length + 4];
         block[0] = data.length + 3;

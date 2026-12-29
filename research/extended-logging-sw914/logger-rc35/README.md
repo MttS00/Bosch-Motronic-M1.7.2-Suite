@@ -1,17 +1,19 @@
-# SW914 K-Line logger (RC35)
+# SW914 K-Line logger (RC35 + ADC04 capture)
 
-Read-only logger for the **unmodified** SW914 diagnostic protocol. First car sessions worked with the engine stopped; no data has been captured with the engine running (see section 5 of the qualification). Console messages are in Italian. Background and evidence: [RC35 qualification](../V1.0_RC35_QUALIFICATION.md).
+Read-only logger for the **unmodified** SW914 diagnostic protocol. Previous RAM profiles have been used on the car with the engine stopped and running; the new MapSwitch ADC04 profile has only been checked in the stock CPU model. Console messages are in Italian. Background and evidence: [RC35 qualification](../V1.0_RC35_QUALIFICATION.md), [ADC04 capture](../../mapswitch-sw914/V0.10_KDCAN_ADC04_LOGGER.md).
 
 ## Window version
 
 `SW914-Logger.exe` starts with a double click. Choose the cable and the COM port, then press **Avvia**; **Ferma** ends the recording. Logs go to the `Log SW914` folder next to the program.
 
-- **K+DCAN**: reads the ECU itself, with the same engine as the command line (`Engine.cs`). Checked against the emulated firmware; not yet used on the car.
+- **K+DCAN**: reads the ECU itself, with the same engine as the command line (`Engine.cs`). Prior RAM-only versions were used on the car; direct ADC04 is experimental.
 - **ADS**: writes the chosen port to `ADS-Port.txt` and starts the existing [EDIABAS logger](../../../src/logger/README.md). The first time it asks for its `Start-Logger.cmd`. That logger still needs its own `Api32.dll` and `DME13_4.prg`. Direct reading over ADS is not implemented.
 
 ## Profiles
 
-`--profile fast|complete|dump`, or the list in the window. See [live signals](../SW914_LIVE_SIGNALS.md) and the [car test sheet](../PROVE_IN_AUTO.md). **Segna passo** writes a step number in the `mark` column.
+`--profile fast|complete|dump|mapswitch`, or the list in the window. See [live signals](../SW914_LIVE_SIGNALS.md) and the [car test sheet](../PROVE_IN_AUTO.md). **Segna passo** writes a step number in the `mark` column.
+
+**MapSwitch ADC04** is a separate, read-only experimental capture profile, only for a secured, stationary vehicle, ignition on and engine off. Never crank or start the engine during this profile. It sends RAM reads 39:4 and A4:1 before the fixed ADC04 read, verifies the exact FB reply plus ACK, and stops on a nonzero raw RPM/speed or any diagnostic error without attempting reconnect. Diagnostic zeros are not a physical interlock. It logs direct `adc04_raw`, `adc04_v_prg` (provisional voltage scale), independent host completion times and both start/end markers, without replacing `throttle_v_prg` (RAM cache). It does not change any calibration or enable a MapSwitch. See the [specific test procedure](../../mapswitch-sw914/V0.10_KDCAN_ADC04_LOGGER.md).
 
 ## Build
 

@@ -17,8 +17,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "size_bytes": 22018,
-      "sha256": "6f515f812e32e0afb101f68bf3455b571c2e724850ac01dffff85048dddd0d9a"
+      "size_bytes": 22763,
+      "sha256": "efd5f1267c1980a6696f6a32df2949d2e4de9ad3b701a591c82e8ec42b59b023"
     },
     {
       "path": "LICENSE",
@@ -57,8 +57,8 @@
     },
     {
       "path": "docs/RELEASES.md",
-      "size_bytes": 4883,
-      "sha256": "659307e793374f04a4e8e91dfaa128d39b877bdd17ff5a74871b00c4f3287089"
+      "size_bytes": 5271,
+      "sha256": "758797e9fa656d478420fb56c9faf7de505dc452503e9977a68403726cfe3479"
     },
     {
       "path": "docs/ROM_READER_ENGLISH.md",
@@ -331,6 +331,11 @@
       "sha256": "c970b47dbe37598fcd038d011861ec777fd2a6863a5a4267f0d401c29b43b466"
     },
     {
+      "path": "research/extended-logging-sw914/CHANGELOG.md",
+      "size_bytes": 25163,
+      "sha256": "a8a44af36744f5a75968d05ee7e57283623149cdae3f5572bda357dbeb0df22f"
+    },
+    {
       "path": "research/extended-logging-sw914/Inspect-KDcanAdapter.ps1",
       "size_bytes": 1925,
       "sha256": "c0856e0b5233ddbb8f8d57e209e3656577d8023f1d73979f8cec2daf2149afef"
@@ -454,6 +459,81 @@
       "path": "research/extended-logging-sw914/kline_session_v03.js",
       "size_bytes": 5771,
       "sha256": "268e67b8fd2269f56767e499d0936e371dd9d7e402015cb134b7d6f7ce0398c5"
+    },
+    {
+      "path": "research/extended-logging-sw914/legacy-regression-android-adc04.json",
+      "size_bytes": 969,
+      "sha256": "617398596dc4999d454cf6a1e1af49ee8da6c34b1727a6eb02b12094f3436e10"
+    },
+    {
+      "path": "research/extended-logging-sw914/legacy-regression-windows-adc04.json",
+      "size_bytes": 969,
+      "sha256": "617398596dc4999d454cf6a1e1af49ee8da6c34b1727a6eb02b12094f3436e10"
+    },
+    {
+      "path": "research/extended-logging-sw914/logger-android/AndroidManifest.xml",
+      "size_bytes": 1321,
+      "sha256": "2d179ae75f21decd21e1fcc50ca697295f919bf29d50332da0189333c5dd9694"
+    },
+    {
+      "path": "research/extended-logging-sw914/logger-android/README.md",
+      "size_bytes": 2077,
+      "sha256": "98071ff4e4bc0fbc08ff757658a467db14205b8f4552e76403016b4697b6db30"
+    },
+    {
+      "path": "research/extended-logging-sw914/logger-android/src/it/mappab16/logger/DiagnosticSession.java",
+      "size_bytes": 6558,
+      "sha256": "e68f241a958a305e0c5bff1ef429c427bce32c1f2497000eb97c9d26f7024a13"
+    },
+    {
+      "path": "research/extended-logging-sw914/logger-android/src/it/mappab16/logger/LogEngine.java",
+      "size_bytes": 9633,
+      "sha256": "b4ca828ceedb1474db854f2b507d751fa3bc6ae27acce6d335d31e752b8af291"
+    },
+    {
+      "path": "research/extended-logging-sw914/logger-android/src/it/mappab16/logger/LoggerService.java",
+      "size_bytes": 6839,
+      "sha256": "8e76a853882307c7ccf0e23cffb779484c0bc90a9fab19b8263df2375ea22bfa"
+    },
+    {
+      "path": "research/extended-logging-sw914/logger-android/src/it/mappab16/logger/MainActivity.java",
+      "size_bytes": 8097,
+      "sha256": "f0f41a568697b12c8f2f3db3e007731cb020de5f5daca9a55fc0fdadf606fe2a"
+    },
+    {
+      "path": "research/extended-logging-sw914/logger-android/src/it/mappab16/logger/Signals.java",
+      "size_bytes": 5230,
+      "sha256": "9e23ea4db839b571f625882cd574711276d901e4dc846fc30058a27161a7416a"
+    },
+    {
+      "path": "research/extended-logging-sw914/logger-android/tests/PipeMain.java",
+      "size_bytes": 3828,
+      "sha256": "4a306ed3b7b1c816a78125217728c2f9ac4e9f75ff5c7e846e0e98635b7c31ab"
+    },
+    {
+      "path": "research/extended-logging-sw914/logger-rc35/Engine.cs",
+      "size_bytes": 17468,
+      "sha256": "ff1277689a0b7495d099f5ceb35bac02f8f60b5d93c24e7edf171fe52ac2c7f5"
+    },
+    {
+      "path": "research/extended-logging-sw914/logger-rc35/Gui.cs",
+      "size_bytes": 14961,
+      "sha256": "5bbb64abc9340ff715a2771dc84f36ec27f50acbe915f421d51c43dabf9d7efa"
+    },
+    {
+      "path": "research/extended-logging-sw914/logger-rc35/KLine.cs",
+      "size_bytes": 13779,
+      "sha256": "376687270ce7a7201ad16401f7f643007975f1de69c8300916a2bd12ccae4bd3"
+    },
+    {
+      "path": "research/extended-logging-sw914/logger-rc35/Program.cs",
+      "size_bytes": 3817,
+      "sha256": "871b0313b2224faf32868d36a6b3fb95c22da7fea714019a1194edbf307ac1ad"
+    },
+    {
+      "path": "research/extended-logging-sw914/logger-rc35/README.md",
+      "size_bytes": 4555,
+      "sha256": "92ddaf85cc463166f4ad4ba72abb9bdcc4ed9443705a3d07283a5b9b8369a62f"
     },
     {
       "path": "research/extended-logging-sw914/logger-v06/Build-Logger.ps1",
@@ -731,6 +811,16 @@
       "sha256": "bb56e0969ec2c9622551ffb4c65a4931ba5d9915906860bb36647110f37054a5"
     },
     {
+      "path": "research/extended-logging-sw914/mapswitch-logger-android-results.json",
+      "size_bytes": 1854,
+      "sha256": "39f9ceb37b4c105c8f487b27b16309bbf75a46de01fdaeb9a6db5799765cd734"
+    },
+    {
+      "path": "research/extended-logging-sw914/mapswitch-logger-windows-results.json",
+      "size_bytes": 1851,
+      "sha256": "11156db04c54d30cad3e93b5e6523056bb665cddf7aff3f5053eab34e9c63d70"
+    },
+    {
       "path": "research/extended-logging-sw914/serial-audit.json",
       "size_bytes": 15545,
       "sha256": "44e876eea9110f2d9bd876e1ff9acdb74306b731347b803c90f0b0cfd8a95988"
@@ -781,6 +871,11 @@
       "sha256": "141a3bfcb50c60426e4e745da1452d34e8c6806daa4361abcc19ce3a4e0ea28f"
     },
     {
+      "path": "research/extended-logging-sw914/test_mapswitch_logger.js",
+      "size_bytes": 7272,
+      "sha256": "34f054dddd304985c9feb924de4ba6eb5e1455a5a388dd1bbfa6abed29fcfb1d"
+    },
+    {
       "path": "research/extended-logging-sw914/test_snapshot.js",
       "size_bytes": 1761,
       "sha256": "595c7ddc10cb629bb59aeebede43398d296e87205178121dda75d62462db9be0"
@@ -822,8 +917,13 @@
     },
     {
       "path": "research/mapswitch-sw914/README.md",
-      "size_bytes": 5791,
-      "sha256": "ea767868a8d864588cd32609075519afef9ca05f904cb08c74f8aa2f521e5abb"
+      "size_bytes": 6070,
+      "sha256": "7bdd061826f5a55c0e027f44e23768ea995b230e381ed822e389476f06fe68b5"
+    },
+    {
+      "path": "research/mapswitch-sw914/V0.10_KDCAN_ADC04_LOGGER.md",
+      "size_bytes": 6380,
+      "sha256": "0e2dcc293439f2bb0f0067926ea425895d23aa2df5d3243326a07df6c4fb3456"
     },
     {
       "path": "research/mapswitch-sw914/V0.1_POC.md",

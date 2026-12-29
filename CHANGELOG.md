@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-29 — SW914 MapSwitch 0.10 experimental ADC04 host logger
+
+- Added a dedicated MapSwitch ADC04 profile to the existing Windows K+DCAN logger and Android 0.1.2. Fixed stock service 08/04 only, exact FB reply and ACK, raw ADC and provisional voltage alongside cache, separate host completion timestamps and markers. Stop before ADC on nonzero diagnostic RPM or speed and on first error; no automatic reconnect in this profile. No physical interlock claim.
+- Both compiled protocol implementations pass 15 new scenarios and six existing RC35 regression scenarios each. Windows GUI/console and Android APK built; APK signature verifies. Direct ADC04 remains physically unvalidated; no EPROM changes or programmable MapSwitch candidate.
+
 ## 2026-12-29 — SW914 MapSwitch 0.9 K+DCAN vehicle observations and stock ADC04 model
 
 - Audited 11 owner CSVs (2,663 completed rows) and 9 failure-only traces without publishing private raw data. All 995 raw-zero-RPM rows have TPS39 and five other ADC caches zero; 1,668 nonzero-RPM rows have TPS39=36–117. No physical gesture thresholds or stop/crank gate qualified.

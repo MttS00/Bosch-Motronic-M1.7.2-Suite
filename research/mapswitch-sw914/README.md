@@ -1,7 +1,7 @@
 # SW914 MapSwitch — development research
 
 Target: BMW E36 M43B16, Bosch 0 261 203 276, external software 1267357914
-(SW914; 32 KiB). **Current milestone: 0.9, research only; vehicle observations concern stock diagnostic reads.**
+(SW914; 32 KiB). **Current milestone: 0.10, experimental read-only ADC04 host logger; no MapSwitch firmware release.**
 
 **DO NOT PROGRAM AN ECU WITH THIS RESEARCH.** No modified EPROM BIN is
 provided. The prototypes operate on analysis buffers, not on a vehicle.
@@ -22,6 +22,7 @@ original firmware. A physical implementation requires further validation.
 | 0.7 | [Powered-session provenance and retention](V0.7_POWER_SESSION_RETENTION.md) | [XDATA/marker audit](retention-audit-v07.json), [host lifetime contract tests](session-contract-results-v07.json) |
 | 0.8 | [Stock ADS capture preparation and RC36 coordination](V0.8_ADS_CAPTURE_AND_RC36.md) | [Synthetic analyzer tests](ads-analysis-test-results-v08.json), [RC36 interval audit](rc36-compatibility-v08.json) |
 | 0.9 | [Vehicle K+DCAN capture and stock ADC04 model](V0.9_KDCAN_CAPTURE_AND_ADC04.md) | [Aggregate observations](kdcan-observations-v09.json), [CSV tests](kdcan-analysis-test-results-v09.json), [ADC04 model](stock-adc-model-results-v09.json) |
+| 0.10 | [Experimental Windows/Android ADC04 host capture](V0.10_KDCAN_ADC04_LOGGER.md) | [Windows protocol tests](../extended-logging-sw914/mapswitch-logger-windows-results.json), [Android protocol tests](../extended-logging-sw914/mapswitch-logger-android-results.json) |
 | Next | [Hardware boundaries and integration gates](FIRMWARE_BOUNDARIES.md) | Pending bench evidence |
 
 The original ECU ROM/EPROM files have not been modified. All experiments

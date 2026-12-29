@@ -1,0 +1,64 @@
+{
+  "normal": {
+    "wakes": 1,
+    "samples": 100,
+    "bytesWritten": 4872,
+    "columns": 35,
+    "corrupted": 0,
+    "sessions": [
+      "1"
+    ]
+  },
+  "widest": {
+    "wakes": 1,
+    "samples": 20,
+    "bytesWritten": 1232,
+    "columns": 45,
+    "corrupted": 0,
+    "sessions": [
+      "1"
+    ]
+  },
+  "recovered": {
+    "wakes": 2,
+    "samples": 20,
+    "bytesWritten": 1144,
+    "columns": 35,
+    "corrupted": 0,
+    "sessions": [
+      "1",
+      "2"
+    ]
+  },
+  "noisy": {
+    "wakes": 1,
+    "samples": 40,
+    "bytesWritten": 1992,
+    "columns": 35,
+    "corrupted": 53,
+    "sessions": [
+      "1"
+    ]
+  },
+  "complete": {
+    "wakes": 1,
+    "samples": 10,
+    "bytesWritten": 702,
+    "columns": 50,
+    "corrupted": 0,
+    "sessions": [
+      "1"
+    ]
+  },
+  "dump": {
+    "wakes": 1,
+    "samples": 2,
+    "bytesWritten": 3852,
+    "columns": 789,
+    "corrupted": 0,
+    "sessions": [
+      "1"
+    ]
+  },
+  "physicalTestPerformed": false
+}

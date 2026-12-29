@@ -6,6 +6,8 @@ import java.util.Map;
 
 /** Canali convertiti e profili di lettura: stessi nomi e formule del logger per PC. */
 final class Signals {
+    // Chiave esclusivamente host per mostrare il dato ADC, NON un indirizzo RAM.
+    static final int DIRECT_ADC04_KEY = 0x10000;
     static final class Channel {
         final String name;
         final int address;
@@ -78,7 +80,16 @@ final class Signals {
         new Channel("idle_air_kgh_prg", 0x0248, 0.2, 0.0)
     };
 
-    /** Profili fast, complete e dump. */
+    static Double converted(String name, Map<Integer, Integer> values) {
+        if (name.equals("adc04_raw") || name.equals("adc04_v_prg")) {
+            Integer raw = values.get(DIRECT_ADC04_KEY);
+            return raw == null ? null : name.equals("adc04_raw") ? raw.doubleValue() : raw * 0.0196;
+        }
+        for (Channel channel : CHANNELS) if (channel.name.equals(name)) return channel.convert(values);
+        return null;
+    }
+
+    /** Profili fast, complete, dump e mapswitch. */
     static List<ReadRange> profile(String name) {
         List<ReadRange> ranges = new ArrayList<>();
         if (name.equals("fast")) {
@@ -89,6 +100,9 @@ final class Signals {
                 { 0x0201, 7 }, { 0x0211, 1 }, { 0x0248, 1 }, { 0x0262, 1 }, { 0x42, 2 } };
             // Il primo blocco (giri, farfalla, lambda, carico) si legge a ogni campione.
             for (int i = 0; i < items.length; i++) ranges.add(new ReadRange(items[i][0], items[i][1], i > 0));
+        } else if (name.equals("mapswitch")) {
+            ranges.add(new ReadRange(0x39, 4, false));
+            ranges.add(new ReadRange(0xA4, 1, false));
         } else if (name.equals("dump")) {
             for (int page : new int[] { 0x0000, 0x0200, 0x0500 })
                 for (int start = 0; start < 0x100; start += DiagnosticSession.MAXIMUM_READ_COUNT)

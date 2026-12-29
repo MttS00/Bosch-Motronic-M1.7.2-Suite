@@ -1,0 +1,105 @@
+{
+  "scope": "compiled logger over pipe, stock CPU, mocked ADC readiness/value and injected faults",
+  "platform": "Windows C# console",
+  "test_cases": 15,
+  "all_passed": true,
+  "physicalTestPerformed": false,
+  "results": [
+    {
+      "mode": "normal",
+      "rows": 40,
+      "calls": 40,
+      "ramReads": 80,
+      "wakes": 1,
+      "exit_code": 0
+    },
+    {
+      "mode": "bad_title",
+      "rows": 0,
+      "calls": 1,
+      "ramReads": 2,
+      "wakes": 1,
+      "exit_code": 1
+    },
+    {
+      "mode": "bad_high",
+      "rows": 0,
+      "calls": 1,
+      "ramReads": 2,
+      "wakes": 1,
+      "exit_code": 1
+    },
+    {
+      "mode": "bad_length",
+      "rows": 0,
+      "calls": 1,
+      "ramReads": 2,
+      "wakes": 1,
+      "exit_code": 1
+    },
+    {
+      "mode": "bad_counter",
+      "rows": 0,
+      "calls": 1,
+      "ramReads": 2,
+      "wakes": 1,
+      "exit_code": 1
+    },
+    {
+      "mode": "bad_terminator",
+      "rows": 0,
+      "calls": 1,
+      "ramReads": 2,
+      "wakes": 1,
+      "exit_code": 1
+    },
+    {
+      "mode": "bad_ack",
+      "rows": 0,
+      "calls": 1,
+      "ramReads": 2,
+      "wakes": 1,
+      "exit_code": 1
+    },
+    {
+      "mode": "timeout",
+      "rows": 0,
+      "calls": 1,
+      "ramReads": 2,
+      "wakes": 1,
+      "exit_code": 1
+    },
+    {
+      "mode": "bad_after_sample",
+      "rows": 1,
+      "calls": 2,
+      "ramReads": 4,
+      "wakes": 1,
+      "exit_code": 1
+    },
+    {
+      "mode": "rpm3b",
+      "rows": 0,
+      "calls": 0,
+      "ramReads": 2,
+      "wakes": 1,
+      "exit_code": 1
+    },
+    {
+      "mode": "rpm3c",
+      "rows": 0,
+      "calls": 0,
+      "ramReads": 2,
+      "wakes": 1,
+      "exit_code": 1
+    },
+    {
+      "mode": "speed",
+      "rows": 0,
+      "calls": 0,
+      "ramReads": 2,
+      "wakes": 1,
+      "exit_code": 1
+    }
+  ]
+}

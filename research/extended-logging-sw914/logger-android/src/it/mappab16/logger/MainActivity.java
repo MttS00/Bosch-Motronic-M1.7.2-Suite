@@ -1,6 +1,7 @@
 package it.mappab16.logger;
 
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.app.PendingIntent;
 import android.content.Intent;
 import android.hardware.usb.UsbDevice;
@@ -24,14 +25,15 @@ import java.util.Locale;
 
 /** Schermata unica: profilo, avvio, valori principali, segna passo e messaggi. */
 public final class MainActivity extends Activity {
-    private static final String[] PROFILES = { "fast", "complete", "dump" };
+    private static final String[] PROFILES = { "fast", "complete", "dump", "mapswitch" };
     private static final String[][] GAUGES = {
         { "rpm_wide", "Giri motore", "%.0f" }, { "battery_v", "Batteria V", "%.1f" },
         { "coolant_c_prg", "Acqua °C *", "%.0f" }, { "intake_c_prg", "Aria °C *", "%.0f" },
-        { "throttle_v_prg", "Farfalla V *", "%.2f" }, { "lmm_v_prg", "Debimetro V *", "%.2f" },
+        { "throttle_v_prg", "Farfalla RAM V *", "%.2f" }, { "lmm_v_prg", "Debimetro V *", "%.2f" },
         { "load_ms_prg", "Carico ms *", "%.2f" }, { "injection_ms_est", "Iniezione ms *", "%.2f" },
         { "ignition_deg_prg", "Anticipo ° *", "%.1f" }, { "lambda_v_prg", "Sonda lambda V *", "%.2f" },
-        { "lambda_int_prg", "Correzione lambda *", "%.0f" }, { "speed_kmh_prg", "Velocità km/h *", "%.0f" }
+        { "lambda_int_prg", "Correzione lambda *", "%.0f" }, { "speed_kmh_prg", "Velocità km/h *", "%.0f" },
+        { "adc04_raw", "ADC04 diretto", "%.0f" }, { "adc04_v_prg", "ADC04 V *", "%.2f" }
     };
 
     private final Handler handler = new Handler(Looper.getMainLooper());
@@ -41,6 +43,7 @@ public final class MainActivity extends Activity {
     private TextView status, counters, log;
     /** Cavo per il quale si sta aspettando il permesso USB. */
     private UsbDevice waiting;
+    private String waitingProfile;
 
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
@@ -54,7 +57,7 @@ public final class MainActivity extends Activity {
 
         profile = new Spinner(this);
         profile.setAdapter(new ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item,
-                new String[] { "Veloce", "Completo", "Tutta la RAM" }));
+                new String[] { "Veloce", "Completo", "Tutta la RAM", "MapSwitch ADC04" }));
         profile.setSelection(1);
         root.addView(profile);
         start = new Button(this);
@@ -117,13 +120,31 @@ public final class MainActivity extends Activity {
             if (LoggerService.engine != null) LoggerService.engine.requestStop();
             return;
         }
+        if (waiting != null) {
+            waiting = null;
+            waitingProfile = null;
+            LoggerService.status = "Attesa permesso USB annullata.";
+            return;
+        }
+        if ("mapswitch".equals(PROFILES[profile.getSelectedItemPosition()])) {
+            new AlertDialog.Builder(this).setTitle("MapSwitch ADC04")
+                .setMessage("Prova sperimentale: veicolo immobilizzato, quadro acceso, motore spento. Non avviare il motore.")
+                .setPositiveButton("Continua", (dialog, which) -> connect())
+                .setNegativeButton("Annulla", null).show();
+        } else connect();
+    }
+
+    private void connect() {
+        String selectedProfile = PROFILES[profile.getSelectedItemPosition()];
         UsbManager manager = getSystemService(UsbManager.class);
         for (UsbDevice device : manager.getDeviceList().values()) {
             if (device.getVendorId() != FtdiLink.VENDOR_ID || device.getProductId() != FtdiLink.PRODUCT_ID) continue;
             if (manager.hasPermission(device)) {
-                begin(device);
+                begin(device, selectedProfile);
             } else {
                 waiting = device;
+                waitingProfile = selectedProfile;
+                LoggerService.status = "In attesa del permesso USB.";
                 int flags = Build.VERSION.SDK_INT >= 31 ? PendingIntent.FLAG_MUTABLE : 0;
                 Intent reply = new Intent("it.mappab16.logger.USB").setPackage(getPackageName());
                 manager.requestPermission(device, PendingIntent.getBroadcast(this, 0, reply, flags));
@@ -133,27 +154,26 @@ public final class MainActivity extends Activity {
         LoggerService.status = "Cavo non trovato. Serve un K+DCAN con chip FTDI FT232R (0403:6001) e adattatore OTG.";
     }
 
-    private void begin(UsbDevice device) {
+    private void begin(UsbDevice device, String selectedProfile) {
         waiting = null;
+        waitingProfile = null;
         startForegroundService(new Intent(this, LoggerService.class)
                 .putExtra(LoggerService.EXTRA_DEVICE, device)
-                .putExtra(LoggerService.EXTRA_PROFILE, PROFILES[profile.getSelectedItemPosition()]));
+                .putExtra(LoggerService.EXTRA_PROFILE, selectedProfile));
     }
 
     private final Runnable refresh = new Runnable() {
         @Override public void run() {
             boolean running = LoggerService.running;
-            if (waiting != null && getSystemService(UsbManager.class).hasPermission(waiting)) begin(waiting);
-            start.setText(running ? "Ferma" : "Avvia");
-            profile.setEnabled(!running);
+            if (waiting != null && getSystemService(UsbManager.class).hasPermission(waiting)) begin(waiting, waitingProfile);
+            start.setText(running ? "Ferma" : waiting != null ? "Annulla attesa" : "Avvia");
+            profile.setEnabled(!running && waiting == null);
             mark.setVisibility(running ? View.VISIBLE : View.GONE);
             status.setText(LoggerService.status);
             counters.setText(String.format(Locale.ITALY, "Campioni: %d   Al secondo: %.1f",
                     LoggerService.samples, LoggerService.rate));
             for (int i = 0; i < GAUGES.length; i++) {
-                Double value = null;
-                for (Signals.Channel channel : Signals.CHANNELS)
-                    if (channel.name.equals(GAUGES[i][0])) value = channel.convert(LoggerService.values);
+                Double value = Signals.converted(GAUGES[i][0], LoggerService.values);
                 gaugeValues[i].setText(value == null ? "–" : String.format(Locale.ITALY, GAUGES[i][2], value));
             }
             log.setText(LoggerService.messageText());

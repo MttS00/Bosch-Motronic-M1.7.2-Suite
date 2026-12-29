@@ -46,11 +46,14 @@ internal sealed class Options
     public bool Rts;
     public int Samples;
     public int Retries = 5;
+    public bool MapSwitch;
     public List<ReadRange> Ranges = new List<ReadRange>();
 }
 
 internal sealed class LogEngine
 {
+    // Chiave esclusivamente host per mostrare il dato ADC, NON un indirizzo RAM.
+    private const int DirectAdc04Key = 0x10000;
     private static readonly Channel[] Channels =
     {
         new Channel("rpm_prg", 0x3C, 10.0, 0.0),
@@ -94,6 +97,13 @@ internal sealed class LogEngine
     /// <summary>Valore convertito del canale indicato; falso se il suo byte non è stato letto.</summary>
     public static bool TryConvert(Dictionary<int, byte> values, string name, out double result)
     {
+        if (name == "adc04_raw" || name == "adc04_v_prg")
+        {
+            byte raw;
+            bool present = values.TryGetValue(DirectAdc04Key, out raw);
+            result = name == "adc04_raw" ? raw : raw * 0.0196;
+            return present;
+        }
         foreach (Channel channel in Channels)
             if (channel.Name == name) return TryConvert(values, channel, out result);
         result = 0;
@@ -136,8 +146,10 @@ internal sealed class LogEngine
                 case "--out": options.OutputPath = Value(args, ref i); break;
                 case "--samples": options.Samples = int.Parse(Value(args, ref i), CultureInfo.InvariantCulture); break;
                 case "--retries": options.Retries = int.Parse(Value(args, ref i), CultureInfo.InvariantCulture); break;
-                case "--read": options.Ranges.Add(ParseRange(Value(args, ref i))); break;
-                case "--profile": AddProfile(options.Ranges, Value(args, ref i)); break;
+                case "--read":
+                    if (options.MapSwitch) throw new ArgumentException("MapSwitch non combinabile con altre letture.");
+                    options.Ranges.Add(ParseRange(Value(args, ref i))); break;
+                case "--profile": ConfigureProfile(options, Value(args, ref i)); break;
                 default: throw new ArgumentException("opzione sconosciuta " + args[i]);
             }
         }
@@ -154,6 +166,14 @@ internal sealed class LogEngine
         return args[index];
     }
 
+    public static void ConfigureProfile(Options options, string profile)
+    {
+        if (options.MapSwitch || (profile == "mapswitch" && options.Ranges.Count != 0))
+            throw new ArgumentException("MapSwitch non combinabile con altre letture.");
+        options.MapSwitch = profile == "mapswitch";
+        AddProfile(options.Ranges, profile);
+    }
+
     /// <summary>Aggiunge gli intervalli di un profilo: fast, complete oppure dump.</summary>
     public static void AddProfile(List<ReadRange> ranges, string profile)
     {
@@ -161,6 +181,8 @@ internal sealed class LogEngine
         if (profile == "fast") items = new[] { "36:12", "42:2" };
         else if (profile == "complete")
             items = new[] { "36:12", "50:1", "5B:2", "A4:1", "B3:1", "0201:7", "0211:1", "0248:1", "0262:1", "42:2" };
+        else if (profile == "mapswitch")
+            items = new[] { "39:4", "A4:1" };
         else if (profile == "dump")
         {
             // Tutta la RAM interna più le pagine 0 e 3 di quella esterna, per riconoscere nuovi segnali.
@@ -193,13 +215,18 @@ internal sealed class LogEngine
 
     public int Run(IByteLink link, Options options)
     {
+        if (options.MapSwitch && (options.Ranges.Count != 2 ||
+            options.Ranges[0].Address != 0x39 || options.Ranges[0].Count != 4 || options.Ranges[0].Slow ||
+            options.Ranges[1].Address != 0xA4 || options.Ranges[1].Count != 1 || options.Ranges[1].Slow))
+            throw new ArgumentException("Profilo MapSwitch non valido.");
         string path = options.OutputPath ??
             ("sw914-log-" + DateTime.Now.ToString("yyyyMMdd-HHmmss", CultureInfo.InvariantCulture) + ".csv");
         string tracePath = Path.ChangeExtension(path, ".trace.txt");
         TraceLink trace = new TraceLink(link, tracePath);
         using (StreamWriter csv = new StreamWriter(path, false, new UTF8Encoding(false)))
         {
-            csv.WriteLine(Header(options.Ranges));
+            csv.WriteLine(Header(options.Ranges, options.MapSwitch));
+            csv.Flush();
             Stopwatch clock = Stopwatch.StartNew();
             int samples = 0;
             int failures = 0;
@@ -221,19 +248,43 @@ internal sealed class LogEngine
                     int cycle = 0;
                     while (!Finished(options, samples))
                     {
+                        int markStart = Marker;
+                        long rpmTime = -1, speedTime = -1, adcTime = -1;
                         foreach (ReadRange range in options.Ranges)
                         {
                             // Il primo campione legge tutto, i successivi un solo intervallo lento.
                             if (range.Slow && cycle > 0 && range != slow[(cycle - 1) % slow.Count]) continue;
                             byte[] data = diagnostic.ReadRam(range.Address, range.Count);
+                            if (options.MapSwitch)
+                            {
+                                if (range.Address == 0x39) rpmTime = clock.ElapsedMilliseconds;
+                                else if (range.Address == 0xA4) speedTime = clock.ElapsedMilliseconds;
+                            }
                             for (int i = 0; i < data.Length; i++) values[range.Address + i] = data[i];
+                        }
+                        if (options.MapSwitch)
+                        {
+                            if (stopRequested) break;
+                            // Uno zero diagnostico non dimostra l'arresto fisico; l'operatore deve
+                            // immobilizzare il veicolo e non avviare il motore durante la prova.
+                            if (values[0x3B] != 0 || values[0x3C] != 0 || values[0xA4] != 0)
+                                throw new DiagnosticException("MapSwitch: giri o velocità non a zero. Prova interrotta prima della lettura ADC04.");
+                            values[DirectAdc04Key] = diagnostic.ReadThrottleAdc04();
+                            adcTime = clock.ElapsedMilliseconds;
                         }
                         cycle++;
                         StringBuilder raw = new StringBuilder();
                         foreach (ReadRange range in options.Ranges)
                             for (int i = 0; i < range.Count; i++)
                                 raw.Append(',').Append(values[range.Address + i].ToString(CultureInfo.InvariantCulture));
-                        csv.WriteLine(Row(clock.ElapsedMilliseconds, session, raw.ToString(), values) + "," + Marker.ToString(CultureInfo.InvariantCulture));
+                        string line = Row(clock.ElapsedMilliseconds, session, raw.ToString(), values);
+                        int markEnd = Marker;
+                        if (options.MapSwitch)
+                            line += "," + values[DirectAdc04Key].ToString(CultureInfo.InvariantCulture) + "," +
+                                (values[DirectAdc04Key] * 0.0196).ToString("0.###", CultureInfo.InvariantCulture) + "," +
+                                rpmTime.ToString(CultureInfo.InvariantCulture) + "," + speedTime.ToString(CultureInfo.InvariantCulture) + "," +
+                                adcTime.ToString(CultureInfo.InvariantCulture) + "," + markEnd.ToString(CultureInfo.InvariantCulture);
+                        csv.WriteLine(line + "," + (options.MapSwitch ? markStart : markEnd).ToString(CultureInfo.InvariantCulture));
                         csv.Flush();
                         samples++;
                         failures = 0;
@@ -246,6 +297,11 @@ internal sealed class LogEngine
                     Message("Collegamento interrotto: " + e.Message);
                     trace.Save("Collegamento interrotto dopo " + samples + " campioni: " + e.Message);
                     Message("Traccia salvata in " + tracePath);
+                    if (options.MapSwitch)
+                    {
+                        Message("MapSwitch: prova interrotta, nessuna riconnessione automatica.");
+                        return 1;
+                    }
                     if (failures > options.Retries)
                     {
                         Message("Troppi tentativi falliti. Controlla quadro acceso, motore fermo e selettore in posizione 2.");
@@ -276,7 +332,7 @@ internal sealed class LogEngine
         return stopRequested || (options.Samples > 0 && samples >= options.Samples);
     }
 
-    private static string Header(List<ReadRange> ranges)
+    private static string Header(List<ReadRange> ranges, bool mapSwitch)
     {
         StringBuilder header = new StringBuilder("time_ms,session");
         HashSet<int> addresses = new HashSet<int>();
@@ -290,6 +346,7 @@ internal sealed class LogEngine
             }
         }
         foreach (Channel channel in Channels) header.Append(',').Append(channel.Name);
+        if (mapSwitch) header.Append(",adc04_raw,adc04_v_prg,rpm_time_ms,speed_time_ms,adc04_time_ms,mark_end");
         header.Append(",mark");
         return header.ToString();
     }

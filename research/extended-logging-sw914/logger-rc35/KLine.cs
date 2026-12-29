@@ -1,4 +1,4 @@
-// Trasporto e protocollo diagnostico stock SW914 su K-Line. Invia solo ACK (09) e lettura RAM (01).
+// Trasporto stock SW914: solo ACK (09), RAM (01) e lettura diretta ADC04 (08, 04).
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -241,6 +241,8 @@ internal sealed class DiagnosticSession
     private const byte AckTitle = 0x09;
     private const byte ReadRamTitle = 0x01;
     private const byte RamReplyTitle = 0xFE;
+    private const byte ReadAdcTitle = 0x08;
+    private const byte AdcReplyTitle = 0xFB;
     private const byte IdentificationTitle = 0xF6;
     private const byte BlockEnd = 0x03;
     private const int ByteTimeoutMilliseconds = 500;
@@ -309,6 +311,20 @@ internal sealed class DiagnosticSession
         return Payload(reply);
     }
 
+    // Servizio originale, esclusivamente il canale TPS 04: nessun accesso ADC generico.
+    public byte ReadThrottleAdc04()
+    {
+        SendBlock(ReadAdcTitle, new byte[] { 0x04 });
+        byte[] reply = ReceiveBlock();
+        if (reply.Length != 6 || reply[2] != AdcReplyTitle || reply[3] != 0)
+            throw new DiagnosticException("Risposta ADC04 non valida (attesi FB, 00 e un byte).");
+        SendBlock(AckTitle, new byte[0]);
+        byte[] ack = ReceiveBlock();
+        if (ack.Length != 4 || ack[2] != AckTitle)
+            throw new DiagnosticException("Conferma ADC04 non valida.");
+        return reply[4];
+    }
+
     private static byte[] Payload(byte[] block)
     {
         byte[] data = new byte[block.Length - 4];
@@ -319,7 +335,10 @@ internal sealed class DiagnosticSession
     private void SendBlock(byte title, byte[] data)
     {
         // Vincolo di sola lettura: nessun altro servizio può uscire da questo programma.
-        if (title != AckTitle && title != ReadRamTitle) throw new InvalidOperationException("Servizio non consentito.");
+        bool allowed = (title == AckTitle && data.Length == 0) ||
+            (title == ReadRamTitle && data.Length == 3 && IsReadable((data[1] << 8) | data[2], data[0])) ||
+            (title == ReadAdcTitle && data.Length == 1 && data[0] == 0x04);
+        if (!allowed) throw new InvalidOperationException("Servizio non consentito.");
         counter = (counter + 1) & 0xFF;
         byte[] block = new byte[data.Length + 4];
         block[0] = (byte)(data.Length + 3);

@@ -17,14 +17,16 @@ internal sealed class MainForm : Form
         new[] { "battery_v", "Batteria", "0.0", "V" },
         new[] { "coolant_c_prg", "Acqua *", "0", "°C" },
         new[] { "intake_c_prg", "Aria aspirata *", "0", "°C" },
-        new[] { "throttle_v_prg", "Farfalla *", "0.00", "V" },
+        new[] { "throttle_v_prg", "Farfalla RAM *", "0.00", "V" },
         new[] { "lmm_v_prg", "Debimetro *", "0.00", "V" },
         new[] { "load_ms_prg", "Carico *", "0.00", "ms" },
         new[] { "injection_ms_est", "Iniezione (stima) *", "0.00", "ms" },
         new[] { "ignition_deg_prg", "Anticipo *", "0.0", "°" },
         new[] { "lambda_v_prg", "Sonda lambda *", "0.00", "V" },
         new[] { "lambda_int_prg", "Correzione lambda *", "0", "" },
-        new[] { "speed_kmh_prg", "Velocità *", "0", "km/h" }
+        new[] { "speed_kmh_prg", "Velocità *", "0", "km/h" },
+        new[] { "adc04_raw", "ADC04 diretto", "0", "" },
+        new[] { "adc04_v_prg", "ADC04 V *", "0.00", "V" }
     };
 
     private readonly ComboBox cableList = new ComboBox();
@@ -48,7 +50,7 @@ internal sealed class MainForm : Form
         this.automaticOptions = automaticOptions;
         Text = "SW914 K-Line Logger (sola lettura)";
         Font = new Font("Segoe UI", 9f);
-        ClientSize = new Size(620, 578);
+        ClientSize = new Size(620, 662);
         MinimumSize = Size;
 
         AddControl(new Label { Text = "Cavo:", AutoSize = true }, 12, 17, 0, 0);
@@ -62,7 +64,7 @@ internal sealed class MainForm : Form
         AddControl(portList, 188, 13, 80, 24);
         portList.DropDown += delegate { RefreshPorts(); };
         profileList.DropDownStyle = ComboBoxStyle.DropDownList;
-        profileList.Items.AddRange(new object[] { "Veloce", "Completo", "Tutta la RAM" });
+        profileList.Items.AddRange(new object[] { "Veloce", "Completo", "Tutta la RAM", "MapSwitch ADC04" });
         profileList.SelectedIndex = 1;
         AddControl(profileList, 278, 13, 110, 24);
         startButton.Text = "Avvia";
@@ -91,11 +93,11 @@ internal sealed class MainForm : Form
             gaugeValues[Gauges[i][0]] = value;
         }
 
-        AddControl(new Label { Text = "* non ancora verificato sulla vettura", AutoSize = true, ForeColor = Color.DimGray }, 12, 354, 0, 0);
+        AddControl(new Label { Text = "* non ancora verificato sulla vettura", AutoSize = true, ForeColor = Color.DimGray }, 12, 438, 0, 0);
         markButton.Text = "Segna passo";
         markButton.Enabled = false;
         markButton.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
-        AddControl(markButton, 448, 540, 160, 28);
+        AddControl(markButton, 448, 624, 160, 28);
         markButton.Click += delegate
         {
             engine.Marker++;
@@ -103,15 +105,15 @@ internal sealed class MainForm : Form
         };
         counters.Anchor = AnchorStyles.Top | AnchorStyles.Right;
         counters.TextAlign = ContentAlignment.TopRight;
-        AddControl(counters, 308, 354, 300, 20);
+        AddControl(counters, 308, 438, 300, 20);
         messages.Multiline = true;
         messages.ReadOnly = true;
         messages.ScrollBars = ScrollBars.Vertical;
         messages.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-        AddControl(messages, 12, 378, 596, 154);
+        AddControl(messages, 12, 462, 596, 154);
         folderButton.Text = "Apri cartella dei log";
         folderButton.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
-        AddControl(folderButton, 12, 540, 160, 28);
+        AddControl(folderButton, 12, 624, 160, 28);
         folderButton.Click += delegate
         {
             Directory.CreateDirectory(LogDirectory());
@@ -218,8 +220,11 @@ internal sealed class MainForm : Form
                 return;
             }
             options = new Options { Command = "log", PortName = port, Retries = 1000 };
-            string[] profiles = { "fast", "complete", "dump" };
-            LogEngine.AddProfile(options.Ranges, profiles[profileList.SelectedIndex]);
+            string[] profiles = { "fast", "complete", "dump", "mapswitch" };
+            LogEngine.ConfigureProfile(options, profiles[profileList.SelectedIndex]);
+            if (options.MapSwitch && MessageBox.Show(this,
+                "Prova ADC04 sperimentale: veicolo immobilizzato, quadro acceso, motore spento. Non avviare il motore. Continuare?",
+                "MapSwitch ADC04", MessageBoxButtons.OKCancel, MessageBoxIcon.Warning) != DialogResult.OK) return;
             try
             {
                 Directory.CreateDirectory(LogDirectory());
