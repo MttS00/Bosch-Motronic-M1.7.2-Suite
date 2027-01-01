@@ -1,0 +1,205 @@
+{
+  "scope": "synthetic staged machine code and host journal; no physical selector",
+  "compact_menu_bytes": 402,
+  "staged_menu_bytes": 405,
+  "prior_candidate_interval_bytes": 403,
+  "interval_shortfall_bytes": 2,
+  "journal_bytes": 3,
+  "transient_request_bytes": 1,
+  "menu": {
+    "tick_comparisons": 5474,
+    "request_witnesses": 16,
+    "reset_cases": 256
+  },
+  "journal": {
+    "qualification": 144,
+    "cuts": 108,
+    "inactive_byte": 1024,
+    "pointer_byte": 1024,
+    "publication_mismatch": 3060,
+    "phase_guard": 136,
+    "bit_fault": 96,
+    "valid_alias_negative_controls": 8
+  },
+  "variants": [
+    {
+      "variant": "RC40 reproducible model",
+      "stages": [
+        {
+          "stage": "verified_new_power",
+          "slot": 1,
+          "cases": 16
+        },
+        {
+          "stage": "pending_gesture",
+          "slot": 1,
+          "cases": 16
+        },
+        {
+          "stage": "request_only",
+          "slot": 1,
+          "cases": 16
+        },
+        {
+          "stage": "inactive_bank_written",
+          "slot": 1,
+          "cases": 16
+        },
+        {
+          "stage": "warm_reset_before_pointer",
+          "slot": 1,
+          "cases": 16
+        },
+        {
+          "stage": "after_pointer_publication",
+          "slot": 2,
+          "cases": 16
+        },
+        {
+          "stage": "cranking",
+          "slot": 2,
+          "cases": 16
+        },
+        {
+          "stage": "running",
+          "slot": 2,
+          "cases": 16
+        },
+        {
+          "stage": "warm_reset_after_pointer",
+          "slot": 2,
+          "cases": 16
+        },
+        {
+          "stage": "confirmation_without_change",
+          "slot": 2,
+          "cases": 16
+        },
+        {
+          "stage": "reverse_inactive_written",
+          "slot": 2,
+          "cases": 16
+        },
+        {
+          "stage": "reverse_pointer",
+          "slot": 1,
+          "cases": 16
+        },
+        {
+          "stage": "unknown_session",
+          "slot": null,
+          "cases": 0
+        },
+        {
+          "stage": "independently_reverified_session",
+          "slot": 1,
+          "cases": 16
+        },
+        {
+          "stage": "next_verified_power",
+          "slot": 1,
+          "cases": 16
+        },
+        {
+          "stage": "corrupt_record",
+          "slot": null,
+          "cases": 0
+        }
+      ],
+      "dispatcher_cases": 224,
+      "fault_sequences": 19
+    },
+    {
+      "variant": "optional local owner RC40 (read only)",
+      "stages": [
+        {
+          "stage": "verified_new_power",
+          "slot": 1,
+          "cases": 16
+        },
+        {
+          "stage": "pending_gesture",
+          "slot": 1,
+          "cases": 16
+        },
+        {
+          "stage": "request_only",
+          "slot": 1,
+          "cases": 16
+        },
+        {
+          "stage": "inactive_bank_written",
+          "slot": 1,
+          "cases": 16
+        },
+        {
+          "stage": "warm_reset_before_pointer",
+          "slot": 1,
+          "cases": 16
+        },
+        {
+          "stage": "after_pointer_publication",
+          "slot": 2,
+          "cases": 16
+        },
+        {
+          "stage": "cranking",
+          "slot": 2,
+          "cases": 16
+        },
+        {
+          "stage": "running",
+          "slot": 2,
+          "cases": 16
+        },
+        {
+          "stage": "warm_reset_after_pointer",
+          "slot": 2,
+          "cases": 16
+        },
+        {
+          "stage": "confirmation_without_change",
+          "slot": 2,
+          "cases": 16
+        },
+        {
+          "stage": "reverse_inactive_written",
+          "slot": 2,
+          "cases": 16
+        },
+        {
+          "stage": "reverse_pointer",
+          "slot": 1,
+          "cases": 16
+        },
+        {
+          "stage": "unknown_session",
+          "slot": null,
+          "cases": 0
+        },
+        {
+          "stage": "independently_reverified_session",
+          "slot": 1,
+          "cases": 16
+        },
+        {
+          "stage": "next_verified_power",
+          "slot": 1,
+          "cases": 16
+        },
+        {
+          "stage": "corrupt_record",
+          "slot": null,
+          "cases": 0
+        }
+      ],
+      "dispatcher_cases": 224,
+      "fault_sequences": 19
+    }
+  ],
+  "physical_ram_qualified": false,
+  "physical_provenance_qualified": false,
+  "atomic_byte_store_qualified": false,
+  "programming_image": false,
+  "field_log_required": true
+}

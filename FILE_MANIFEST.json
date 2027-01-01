@@ -1012,8 +1012,8 @@
     },
     {
       "path": "research/mapswitch-sw914/README.md",
-      "size_bytes": 8548,
-      "sha256": "6aa221c70f75c49c63b2f7da15d8b172668ce0aa6a77d62cf6a24dab55edfe22"
+      "size_bytes": 8957,
+      "sha256": "4d0b5514ea8c959e5b96eacb469f80c03f7f50d6b798c3b328c5fe4778d4f9b1"
     },
     {
       "path": "research/mapswitch-sw914/V0.10_FIELD_ADC04_20261229.md",
@@ -1049,6 +1049,11 @@
       "path": "research/mapswitch-sw914/V0.14_CALIBRATION_OWNERSHIP_AND_RC40.md",
       "size_bytes": 9031,
       "sha256": "448ddaf6045a8c2e413071d90ca83a82637178c28d0e2fc34be1a77a7887651c"
+    },
+    {
+      "path": "research/mapswitch-sw914/V0.15_STAGED_SELECTOR_AND_SESSION_TRANSACTION.md",
+      "size_bytes": 5949,
+      "sha256": "e00a2031cdfad6caaf59a81af149f7099230160c4266410889e13ebc10826e60"
     },
     {
       "path": "research/mapswitch-sw914/V0.1_POC.md",
@@ -1346,6 +1351,11 @@
       "sha256": "7b1cf0a337ec99ef87d950291411cc4119115fb42ba02d253ec6b26ae6caa521"
     },
     {
+      "path": "research/mapswitch-sw914/session-bridge-results-v15.json",
+      "size_bytes": 4493,
+      "sha256": "2a46a3705ce11e3489319c3373675e054b92f487cec862b5565a3457d6e68bae"
+    },
+    {
       "path": "research/mapswitch-sw914/session-contract-results-v07.json",
       "size_bytes": 502,
       "sha256": "bc9654073bb23ec6e7a57848217ddbd1babe6fc7a3fd8312abb3fa5bff879afc"
@@ -1354,6 +1364,16 @@
       "path": "research/mapswitch-sw914/session_contract_v07.py",
       "size_bytes": 2519,
       "sha256": "a09cf9300b28f0009589f5f7911a4c7280db4dccf30097024404cb92c8216660"
+    },
+    {
+      "path": "research/mapswitch-sw914/session_journal_v15.py",
+      "size_bytes": 3236,
+      "sha256": "beee79fbcc23c4a3bf6d6d0581b3129eeac701bf0fc15da28a2e23275644a31c"
+    },
+    {
+      "path": "research/mapswitch-sw914/staged_menu_v15.py",
+      "size_bytes": 1188,
+      "sha256": "a1b3b292563042afb418f466f1a6a318b9d9a7f5346ab50cab8c5551c165821b"
     },
     {
       "path": "research/mapswitch-sw914/stock-adc-model-results-v09.json",
@@ -1414,6 +1434,11 @@
       "path": "research/mapswitch-sw914/test_passive_signature_v13.js",
       "size_bytes": 5352,
       "sha256": "56c045db87421fd5902063dc02c5f36a898e77423676dbe70354b42ce9f47500"
+    },
+    {
+      "path": "research/mapswitch-sw914/test_session_bridge_v15.py",
+      "size_bytes": 19048,
+      "sha256": "a0dac763b09940f74aa9453da8eb35a615a03f1bf0e18666ab8437bfc7b6c66c"
     },
     {
       "path": "research/mapswitch-sw914/test_session_contract_v07.py",
