@@ -1,5 +1,12 @@
 # Changelog
 
+## 2027-01-01 - SW914 MapSwitch 0.14 calibration ownership and RC40 reconciliation
+
+- Reconciled the existing RC40 model and read-only local injector-corrected candidate. RC40 wake reference tests pass for 256 raw speed values and 255 non-target addresses on each variant; all 15 existing Windows MapSwitch pipe cases pass on the local candidate. No physical test or new APK.
+- Pinned the v30 XDF, decoded 16 original main table geometries and audited 277 addressed definitions. Explicit v0.3b ownership: 12 Map 1 physical tables (1,104 cells), four Map 2 physical tables (396 cells), 16 logical modes per slot; four slot-1 aliases and per-group slot-2 sharing. Memory-only XDF descriptor, no editable XDF or BIN.
+- Actual virtual-dispatcher tests on RC40 and existing local candidate: 6,000 selected-cell output-change witnesses and 6,000 opposite-slot isolation checks, 6,000 unchanged comparisons, 1,024 cross-mode and 2,048 auxiliary passthrough cases. Rejected 1,923 source-byte mutations, four source-XDF, eight draft-XDF and four dispatcher-collision controls.
+- Deferred the passive capture at owner's request. No physical RAM, timer, ADC, selector, powered-session retention or complete calibration-consumer qualification; no hardware action or purchase.
+
 ## 2026-12-29 - SW914 MapSwitch 0.13 wait-context execution and passive phase discriminator
 
 - Exercised the four later wait fragments with actual stock diagnostic CPU code on stock and RC39; 2,048 exact ADC04 replies preserve bit44, 64 fast RC39 records, and 64 no-latch cases. No autonomous conversion observed in these scenarios. No complete boot or hardware timing simulated.

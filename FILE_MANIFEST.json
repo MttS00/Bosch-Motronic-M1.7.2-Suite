@@ -17,8 +17,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "size_bytes": 26039,
-      "sha256": "4d9779206542f78607ae7d2ffa25ea5e999dd23e1ba91f9b523bd4e232101961"
+      "size_bytes": 27304,
+      "sha256": "a0b07f6155cd5ae61d5542a1923dfbb04ce473531cb263245661f1c14705738b"
     },
     {
       "path": "LICENSE",
@@ -57,8 +57,8 @@
     },
     {
       "path": "docs/RELEASES.md",
-      "size_bytes": 5417,
-      "sha256": "11b17536da0153363015a2b299ad94ecc1b0d0613ed7bfae8d95391588f826d5"
+      "size_bytes": 5566,
+      "sha256": "b694d230ebadf764f05f642b9089e726bbad3ef051383f3997eef11fbfdc8b08"
     },
     {
       "path": "docs/ROM_READER_ENGLISH.md",
@@ -871,6 +871,11 @@
       "sha256": "50073a437d9e706984107cee7820aef780ade7d17dd149980e10638ed4f0b2aa"
     },
     {
+      "path": "research/extended-logging-sw914/rc40_image.js",
+      "size_bytes": 694,
+      "sha256": "1749c291d807f2a7b173dd20e0443328ebc48cdfd3514bc489e10a316f8993b0"
+    },
+    {
       "path": "research/extended-logging-sw914/serial-audit.json",
       "size_bytes": 15545,
       "sha256": "44e876eea9110f2d9bd876e1ff9acdb74306b731347b803c90f0b0cfd8a95988"
@@ -951,6 +956,11 @@
       "sha256": "f5cd822c014f40c7126d549209512b0072ef92348bc067b252de6d9be01b52ca"
     },
     {
+      "path": "research/extended-logging-sw914/test_rc40.js",
+      "size_bytes": 1185,
+      "sha256": "839395903e8a52681807edcf14284367f54070c993d81893a1c9f786b4eb923a"
+    },
+    {
       "path": "research/extended-logging-sw914/test_rewake_after_drop.js",
       "size_bytes": 4863,
       "sha256": "6d8439451f9b30e163355ceecfa40e58ec0e4a68632e5154846faeaf9bc6a6b5"
@@ -1002,8 +1012,8 @@
     },
     {
       "path": "research/mapswitch-sw914/README.md",
-      "size_bytes": 8045,
-      "sha256": "72cc819f8452376c677b1c8eac135e00239e7e142b7eefd138fa05017da1bebc"
+      "size_bytes": 8548,
+      "sha256": "6aa221c70f75c49c63b2f7da15d8b172668ce0aa6a77d62cf6a24dab55edfe22"
     },
     {
       "path": "research/mapswitch-sw914/V0.10_FIELD_ADC04_20261229.md",
@@ -1034,6 +1044,11 @@
       "path": "research/mapswitch-sw914/V0.13_WAIT_CONTEXT_AND_PASSIVE_SIGNATURE.md",
       "size_bytes": 7996,
       "sha256": "ba961021094421a6e96e7deeeb2182a603b052ff787893b73ea490a4841348d5"
+    },
+    {
+      "path": "research/mapswitch-sw914/V0.14_CALIBRATION_OWNERSHIP_AND_RC40.md",
+      "size_bytes": 9031,
+      "sha256": "448ddaf6045a8c2e413071d90ca83a82637178c28d0e2fc34be1a77a7887651c"
     },
     {
       "path": "research/mapswitch-sw914/V0.1_POC.md",
@@ -1161,6 +1176,16 @@
       "sha256": "9a4ee69fdf825f67f9110d693348080356ad2a3d48ad84b25a9065e14ae03355"
     },
     {
+      "path": "research/mapswitch-sw914/calibration-layout-results-v14.json",
+      "size_bytes": 20071,
+      "sha256": "094384cde491d9a7255b1666f7a154f4a4101f3a492cae03817842456328de73"
+    },
+    {
+      "path": "research/mapswitch-sw914/calibration_layout_v14.py",
+      "size_bytes": 13514,
+      "sha256": "917c9b002635f165128b9cfef254fd057aa544fd37862346543e66d1c05ffb3d"
+    },
+    {
       "path": "research/mapswitch-sw914/controls-audit-v04.json",
       "size_bytes": 3091,
       "sha256": "330d74d1877308ce640765122ee3193ca20f38e95915832a9c475096cf2aebbd"
@@ -1286,6 +1311,11 @@
       "sha256": "1ab78b359ea983d90020d067403ed7adcd0298f601a0c8cb9ecdbd9be560f876"
     },
     {
+      "path": "research/mapswitch-sw914/rc40-mapswitch-logger-results-v14.json",
+      "size_bytes": 2254,
+      "sha256": "dd9cbf7fbe8f8f8b5fec078623985d77fbac9f6d8312da6fbd1481b43fc9ed52"
+    },
+    {
       "path": "research/mapswitch-sw914/resource-audit-results-v13.json",
       "size_bytes": 38272,
       "sha256": "fa3e9cfa33ed8e7e77de0e2cf69ab51917b3b8fe73e916a7ff10737e5fd87572"
@@ -1349,6 +1379,11 @@
       "path": "research/mapswitch-sw914/test_ads_v08.js",
       "size_bytes": 9835,
       "sha256": "974dbb908dc09617b00bbbfd4654c4d99f019e9fc3681eeacd5ecbe45051df93"
+    },
+    {
+      "path": "research/mapswitch-sw914/test_calibration_layout_v14.py",
+      "size_bytes": 13636,
+      "sha256": "5962a06bc203231d7fbb1af57424e5202fa98df6e84bc3637015a1748b2cbe1a"
     },
     {
       "path": "research/mapswitch-sw914/test_frame_guard_v05.py",

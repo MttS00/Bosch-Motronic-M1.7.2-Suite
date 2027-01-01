@@ -1,0 +1,894 @@
+{
+  "scope": "isolated virtual selector and in-memory cell/XDF descriptor audit only",
+  "source_xdf_git_blob": "c60b9b65a7864a23b6bb23e57cc32627f8115945",
+  "source_xdf_addressed_definitions": 277,
+  "source_main_table_count": 16,
+  "draft_cell_table_count": 16,
+  "draft_map1_physical_tables": 12,
+  "draft_map2_physical_tables": 4,
+  "draft_map1_cells": 1104,
+  "draft_map2_cells": 396,
+  "logical_table_modes_per_slot": 16,
+  "main_layout": [
+    {
+      "slot": 1,
+      "group": "Injection high load",
+      "header": "56E0",
+      "eprom_cell_start": "56F7",
+      "eprom_cell_end_inclusive": "574A",
+      "rows": 12,
+      "columns": 7,
+      "cells": 84,
+      "raw_load_axis": [
+        104,
+        116,
+        130,
+        140,
+        152,
+        180,
+        200
+      ],
+      "raw_speed_axis": [
+        20,
+        26,
+        34,
+        39,
+        54,
+        68,
+        75,
+        91,
+        105,
+        115,
+        130,
+        153
+      ],
+      "source_title": "56E0 - Injection factor I1 - load above threshold",
+      "cell_units_source_candidate": "nominal multiplier",
+      "cell_equation_source_candidate": "X/128",
+      "logical_original_headers": [
+        "56E0"
+      ],
+      "logical_original_titles": [
+        "56E0 - Injection factor I1 - load above threshold"
+      ],
+      "original_pointer_entries": [
+        "46AE"
+      ]
+    },
+    {
+      "slot": 1,
+      "group": "Injection high load",
+      "header": "5872",
+      "eprom_cell_start": "5889",
+      "eprom_cell_end_inclusive": "58DC",
+      "rows": 12,
+      "columns": 7,
+      "cells": 84,
+      "raw_load_axis": [
+        104,
+        116,
+        130,
+        140,
+        152,
+        180,
+        200
+      ],
+      "raw_speed_axis": [
+        20,
+        26,
+        34,
+        39,
+        54,
+        68,
+        75,
+        91,
+        105,
+        115,
+        130,
+        153
+      ],
+      "source_title": "5872 - Injection factor I3 - load above threshold",
+      "cell_units_source_candidate": "nominal multiplier",
+      "cell_equation_source_candidate": "X/128",
+      "logical_original_headers": [
+        "57A9",
+        "5872"
+      ],
+      "logical_original_titles": [
+        "57A9 - Injection factor I2 - load above threshold",
+        "5872 - Injection factor I3 - load above threshold"
+      ],
+      "original_pointer_entries": [
+        "46B2",
+        "46B6"
+      ]
+    },
+    {
+      "slot": 1,
+      "group": "Injection high load",
+      "header": "593B",
+      "eprom_cell_start": "5952",
+      "eprom_cell_end_inclusive": "59A5",
+      "rows": 12,
+      "columns": 7,
+      "cells": 84,
+      "raw_load_axis": [
+        104,
+        116,
+        130,
+        140,
+        152,
+        180,
+        200
+      ],
+      "raw_speed_axis": [
+        20,
+        26,
+        34,
+        39,
+        54,
+        68,
+        75,
+        91,
+        105,
+        115,
+        130,
+        153
+      ],
+      "source_title": "593B - Injection factor I4 - load above threshold",
+      "cell_units_source_candidate": "nominal multiplier",
+      "cell_equation_source_candidate": "X/128",
+      "logical_original_headers": [
+        "593B"
+      ],
+      "logical_original_titles": [
+        "593B - Injection factor I4 - load above threshold"
+      ],
+      "original_pointer_entries": [
+        "46BA"
+      ]
+    },
+    {
+      "slot": 1,
+      "group": "Injection high load",
+      "header": "5A04",
+      "eprom_cell_start": "5A1B",
+      "eprom_cell_end_inclusive": "5A6E",
+      "rows": 12,
+      "columns": 7,
+      "cells": 84,
+      "raw_load_axis": [
+        104,
+        116,
+        130,
+        140,
+        152,
+        180,
+        200
+      ],
+      "raw_speed_axis": [
+        20,
+        26,
+        34,
+        39,
+        54,
+        68,
+        75,
+        91,
+        105,
+        115,
+        130,
+        153
+      ],
+      "source_title": "5A04 - Injection factor I5 - load above threshold",
+      "cell_units_source_candidate": "nominal multiplier",
+      "cell_equation_source_candidate": "X/128",
+      "logical_original_headers": [
+        "5A04"
+      ],
+      "logical_original_titles": [
+        "5A04 - Injection factor I5 - load above threshold"
+      ],
+      "original_pointer_entries": [
+        "46BE"
+      ]
+    },
+    {
+      "slot": 1,
+      "group": "Injection low load",
+      "header": "574B",
+      "eprom_cell_start": "5761",
+      "eprom_cell_end_inclusive": "57A8",
+      "rows": 12,
+      "columns": 6,
+      "cells": 72,
+      "raw_load_axis": [
+        26,
+        44,
+        56,
+        70,
+        92,
+        104
+      ],
+      "raw_speed_axis": [
+        20,
+        26,
+        34,
+        39,
+        54,
+        68,
+        75,
+        91,
+        105,
+        115,
+        130,
+        153
+      ],
+      "source_title": "574B - Injection factor I1 - load at or below threshold",
+      "cell_units_source_candidate": "nominal multiplier",
+      "cell_equation_source_candidate": "X/128",
+      "logical_original_headers": [
+        "574B"
+      ],
+      "logical_original_titles": [
+        "574B - Injection factor I1 - load at or below threshold"
+      ],
+      "original_pointer_entries": [
+        "46B0"
+      ]
+    },
+    {
+      "slot": 1,
+      "group": "Injection low load",
+      "header": "58DD",
+      "eprom_cell_start": "58F3",
+      "eprom_cell_end_inclusive": "593A",
+      "rows": 12,
+      "columns": 6,
+      "cells": 72,
+      "raw_load_axis": [
+        26,
+        44,
+        56,
+        70,
+        92,
+        104
+      ],
+      "raw_speed_axis": [
+        20,
+        26,
+        34,
+        39,
+        54,
+        68,
+        75,
+        91,
+        105,
+        115,
+        130,
+        153
+      ],
+      "source_title": "58DD - Injection factor I3 - load at or below threshold",
+      "cell_units_source_candidate": "nominal multiplier",
+      "cell_equation_source_candidate": "X/128",
+      "logical_original_headers": [
+        "5814",
+        "58DD"
+      ],
+      "logical_original_titles": [
+        "5814 - Injection factor I2 - load at or below threshold",
+        "58DD - Injection factor I3 - load at or below threshold"
+      ],
+      "original_pointer_entries": [
+        "46B4",
+        "46B8"
+      ]
+    },
+    {
+      "slot": 1,
+      "group": "Injection low load",
+      "header": "59A6",
+      "eprom_cell_start": "59BC",
+      "eprom_cell_end_inclusive": "5A03",
+      "rows": 12,
+      "columns": 6,
+      "cells": 72,
+      "raw_load_axis": [
+        26,
+        44,
+        56,
+        70,
+        92,
+        104
+      ],
+      "raw_speed_axis": [
+        20,
+        26,
+        34,
+        39,
+        54,
+        68,
+        75,
+        91,
+        105,
+        115,
+        130,
+        153
+      ],
+      "source_title": "59A6 - Injection factor I4 - load at or below threshold",
+      "cell_units_source_candidate": "nominal multiplier",
+      "cell_equation_source_candidate": "X/128",
+      "logical_original_headers": [
+        "59A6"
+      ],
+      "logical_original_titles": [
+        "59A6 - Injection factor I4 - load at or below threshold"
+      ],
+      "original_pointer_entries": [
+        "46BC"
+      ]
+    },
+    {
+      "slot": 1,
+      "group": "Injection low load",
+      "header": "5A6F",
+      "eprom_cell_start": "5A85",
+      "eprom_cell_end_inclusive": "5ACC",
+      "rows": 12,
+      "columns": 6,
+      "cells": 72,
+      "raw_load_axis": [
+        26,
+        44,
+        56,
+        70,
+        92,
+        104
+      ],
+      "raw_speed_axis": [
+        20,
+        26,
+        34,
+        39,
+        54,
+        68,
+        75,
+        91,
+        105,
+        115,
+        130,
+        153
+      ],
+      "source_title": "5A6F - Injection factor I5 - load at or below threshold",
+      "cell_units_source_candidate": "nominal multiplier",
+      "cell_equation_source_candidate": "X/128",
+      "logical_original_headers": [
+        "5A6F"
+      ],
+      "logical_original_titles": [
+        "5A6F - Injection factor I5 - load at or below threshold"
+      ],
+      "original_pointer_entries": [
+        "46C0"
+      ]
+    },
+    {
+      "slot": 1,
+      "group": "Spark high load",
+      "header": "5BF4",
+      "eprom_cell_start": "5C11",
+      "eprom_cell_end_inclusive": "5CA0",
+      "rows": 16,
+      "columns": 9,
+      "cells": 144,
+      "raw_load_axis": [
+        80,
+        90,
+        100,
+        110,
+        120,
+        130,
+        140,
+        145,
+        155
+      ],
+      "raw_speed_axis": [
+        18,
+        23,
+        31,
+        41,
+        50,
+        60,
+        69,
+        81,
+        100,
+        105,
+        107,
+        114,
+        125,
+        131,
+        138,
+        150
+      ],
+      "source_title": "5BF4 - Spark correction S2 - load above threshold",
+      "cell_units_source_candidate": "deg relative (candidate)",
+      "cell_equation_source_candidate": "0.75*(X-60)",
+      "logical_original_headers": [
+        "5BF4"
+      ],
+      "logical_original_titles": [
+        "5BF4 - Spark correction S2 - load above threshold"
+      ],
+      "original_pointer_entries": [
+        "46C6"
+      ]
+    },
+    {
+      "slot": 1,
+      "group": "Spark high load",
+      "header": "5D1B",
+      "eprom_cell_start": "5D38",
+      "eprom_cell_end_inclusive": "5DC7",
+      "rows": 16,
+      "columns": 9,
+      "cells": 144,
+      "raw_load_axis": [
+        80,
+        90,
+        100,
+        110,
+        120,
+        130,
+        140,
+        145,
+        155
+      ],
+      "raw_speed_axis": [
+        18,
+        23,
+        31,
+        41,
+        50,
+        60,
+        69,
+        81,
+        100,
+        105,
+        107,
+        114,
+        125,
+        131,
+        138,
+        150
+      ],
+      "source_title": "5D1B - Spark correction S3 - load above threshold",
+      "cell_units_source_candidate": "deg relative (candidate)",
+      "cell_equation_source_candidate": "0.75*(X-60)",
+      "logical_original_headers": [
+        "5ACD",
+        "5D1B"
+      ],
+      "logical_original_titles": [
+        "5ACD - Spark correction S1 - load above threshold",
+        "5D1B - Spark correction S3 - load above threshold"
+      ],
+      "original_pointer_entries": [
+        "46C2",
+        "46CA"
+      ]
+    },
+    {
+      "slot": 1,
+      "group": "Spark low load",
+      "header": "5B7A",
+      "eprom_cell_start": "5B94",
+      "eprom_cell_end_inclusive": "5BF3",
+      "rows": 16,
+      "columns": 6,
+      "cells": 96,
+      "raw_load_axis": [
+        35,
+        45,
+        55,
+        65,
+        73,
+        80
+      ],
+      "raw_speed_axis": [
+        18,
+        23,
+        31,
+        41,
+        50,
+        60,
+        69,
+        81,
+        100,
+        105,
+        107,
+        114,
+        125,
+        131,
+        138,
+        150
+      ],
+      "source_title": "5B7A - Spark correction S1 - load at or below threshold",
+      "cell_units_source_candidate": "deg relative (candidate)",
+      "cell_equation_source_candidate": "0.75*(X-60)",
+      "logical_original_headers": [
+        "5B7A"
+      ],
+      "logical_original_titles": [
+        "5B7A - Spark correction S1 - load at or below threshold"
+      ],
+      "original_pointer_entries": [
+        "46C4"
+      ]
+    },
+    {
+      "slot": 1,
+      "group": "Spark low load",
+      "header": "5DC8",
+      "eprom_cell_start": "5DE2",
+      "eprom_cell_end_inclusive": "5E41",
+      "rows": 16,
+      "columns": 6,
+      "cells": 96,
+      "raw_load_axis": [
+        35,
+        45,
+        55,
+        65,
+        73,
+        80
+      ],
+      "raw_speed_axis": [
+        18,
+        23,
+        31,
+        41,
+        50,
+        60,
+        69,
+        81,
+        100,
+        105,
+        107,
+        114,
+        125,
+        131,
+        138,
+        150
+      ],
+      "source_title": "5DC8 - Spark correction S3 - load at or below threshold",
+      "cell_units_source_candidate": "deg relative (candidate)",
+      "cell_equation_source_candidate": "0.75*(X-60)",
+      "logical_original_headers": [
+        "5CA1",
+        "5DC8"
+      ],
+      "logical_original_titles": [
+        "5CA1 - Spark correction S2 - load at or below threshold",
+        "5DC8 - Spark correction S3 - load at or below threshold"
+      ],
+      "original_pointer_entries": [
+        "46C8",
+        "46CC"
+      ]
+    },
+    {
+      "slot": 2,
+      "group": "Injection high load",
+      "header": "57A9",
+      "eprom_cell_start": "57C0",
+      "eprom_cell_end_inclusive": "5813",
+      "rows": 12,
+      "columns": 7,
+      "cells": 84,
+      "raw_load_axis": [
+        104,
+        116,
+        130,
+        140,
+        152,
+        180,
+        200
+      ],
+      "raw_speed_axis": [
+        20,
+        26,
+        34,
+        39,
+        54,
+        68,
+        75,
+        91,
+        105,
+        115,
+        130,
+        153
+      ],
+      "source_title": "57A9 - Injection factor I2 - load above threshold",
+      "cell_units_source_candidate": "nominal multiplier",
+      "cell_equation_source_candidate": "X/128",
+      "logical_original_headers": [
+        "56E0",
+        "57A9",
+        "5872",
+        "593B",
+        "5A04"
+      ],
+      "logical_original_titles": [
+        "56E0 - Injection factor I1 - load above threshold",
+        "57A9 - Injection factor I2 - load above threshold",
+        "5872 - Injection factor I3 - load above threshold",
+        "593B - Injection factor I4 - load above threshold",
+        "5A04 - Injection factor I5 - load above threshold"
+      ],
+      "original_pointer_entries": [
+        "46AE",
+        "46B2",
+        "46B6",
+        "46BA",
+        "46BE"
+      ]
+    },
+    {
+      "slot": 2,
+      "group": "Injection low load",
+      "header": "5814",
+      "eprom_cell_start": "582A",
+      "eprom_cell_end_inclusive": "5871",
+      "rows": 12,
+      "columns": 6,
+      "cells": 72,
+      "raw_load_axis": [
+        26,
+        44,
+        56,
+        70,
+        92,
+        104
+      ],
+      "raw_speed_axis": [
+        20,
+        26,
+        34,
+        39,
+        54,
+        68,
+        75,
+        91,
+        105,
+        115,
+        130,
+        153
+      ],
+      "source_title": "5814 - Injection factor I2 - load at or below threshold",
+      "cell_units_source_candidate": "nominal multiplier",
+      "cell_equation_source_candidate": "X/128",
+      "logical_original_headers": [
+        "574B",
+        "5814",
+        "58DD",
+        "59A6",
+        "5A6F"
+      ],
+      "logical_original_titles": [
+        "574B - Injection factor I1 - load at or below threshold",
+        "5814 - Injection factor I2 - load at or below threshold",
+        "58DD - Injection factor I3 - load at or below threshold",
+        "59A6 - Injection factor I4 - load at or below threshold",
+        "5A6F - Injection factor I5 - load at or below threshold"
+      ],
+      "original_pointer_entries": [
+        "46B0",
+        "46B4",
+        "46B8",
+        "46BC",
+        "46C0"
+      ]
+    },
+    {
+      "slot": 2,
+      "group": "Spark high load",
+      "header": "5ACD",
+      "eprom_cell_start": "5AEA",
+      "eprom_cell_end_inclusive": "5B79",
+      "rows": 16,
+      "columns": 9,
+      "cells": 144,
+      "raw_load_axis": [
+        80,
+        90,
+        100,
+        110,
+        120,
+        130,
+        140,
+        145,
+        155
+      ],
+      "raw_speed_axis": [
+        18,
+        23,
+        31,
+        41,
+        50,
+        60,
+        69,
+        81,
+        100,
+        105,
+        107,
+        114,
+        125,
+        131,
+        138,
+        150
+      ],
+      "source_title": "5ACD - Spark correction S1 - load above threshold",
+      "cell_units_source_candidate": "deg relative (candidate)",
+      "cell_equation_source_candidate": "0.75*(X-60)",
+      "logical_original_headers": [
+        "5ACD",
+        "5BF4",
+        "5D1B"
+      ],
+      "logical_original_titles": [
+        "5ACD - Spark correction S1 - load above threshold",
+        "5BF4 - Spark correction S2 - load above threshold",
+        "5D1B - Spark correction S3 - load above threshold"
+      ],
+      "original_pointer_entries": [
+        "46C2",
+        "46C6",
+        "46CA"
+      ]
+    },
+    {
+      "slot": 2,
+      "group": "Spark low load",
+      "header": "5CA1",
+      "eprom_cell_start": "5CBB",
+      "eprom_cell_end_inclusive": "5D1A",
+      "rows": 16,
+      "columns": 6,
+      "cells": 96,
+      "raw_load_axis": [
+        35,
+        45,
+        55,
+        65,
+        73,
+        80
+      ],
+      "raw_speed_axis": [
+        18,
+        23,
+        31,
+        41,
+        50,
+        60,
+        69,
+        81,
+        100,
+        105,
+        107,
+        114,
+        125,
+        131,
+        138,
+        150
+      ],
+      "source_title": "5CA1 - Spark correction S2 - load at or below threshold",
+      "cell_units_source_candidate": "deg relative (candidate)",
+      "cell_equation_source_candidate": "0.75*(X-60)",
+      "logical_original_headers": [
+        "5B7A",
+        "5CA1",
+        "5DC8"
+      ],
+      "logical_original_titles": [
+        "5B7A - Spark correction S1 - load at or below threshold",
+        "5CA1 - Spark correction S2 - load at or below threshold",
+        "5DC8 - Spark correction S3 - load at or below threshold"
+      ],
+      "original_pointer_entries": [
+        "46C4",
+        "46C8",
+        "46CC"
+      ]
+    }
+  ],
+  "negative_controls": {
+    "source_single_byte_rejections": 1923,
+    "source_xdf_negative_controls": 4,
+    "draft_xdf_negative_controls": 8,
+    "dispatcher_conflict_negative_controls": 4
+  },
+  "variants": [
+    {
+      "variant": "RC40 in-memory model",
+      "source_maps_exact_stock": true,
+      "logical_cell_cases": 1500,
+      "baseline_equivalence_comparisons": 3000,
+      "selected_cell_read_witnesses": 3000,
+      "single_cell_output_change_witnesses": 3000,
+      "opposite_slot_isolation_checks": 3000,
+      "cross_mode_cell_checks": 512,
+      "cross_mode_expected_changes": 32,
+      "auxiliary_passthrough_checks": 1024,
+      "max_isolated_stack_bytes": 8,
+      "virtual_dispatcher_delta_bytes": 132,
+      "virtual_dispatcher_regions": [
+        {
+          "name": "compact alternate pointer pairs",
+          "start": "9D1C",
+          "end": "9D3B"
+        },
+        {
+          "name": "dispatcher prefix 1",
+          "start": "3FE9",
+          "end": "3FFE"
+        },
+        {
+          "name": "dispatcher prefix 2",
+          "start": "9D3C",
+          "end": "9D47"
+        },
+        {
+          "name": "descriptor gate (virtual bit)",
+          "start": "7FBA",
+          "end": "7FF0"
+        }
+      ],
+      "physical_RAM_qualified": false
+    },
+    {
+      "variant": "verified local injector-corrected RC40",
+      "source_maps_exact_stock": true,
+      "logical_cell_cases": 1500,
+      "baseline_equivalence_comparisons": 3000,
+      "selected_cell_read_witnesses": 3000,
+      "single_cell_output_change_witnesses": 3000,
+      "opposite_slot_isolation_checks": 3000,
+      "cross_mode_cell_checks": 512,
+      "cross_mode_expected_changes": 32,
+      "auxiliary_passthrough_checks": 1024,
+      "max_isolated_stack_bytes": 8,
+      "virtual_dispatcher_delta_bytes": 132,
+      "virtual_dispatcher_regions": [
+        {
+          "name": "compact alternate pointer pairs",
+          "start": "9D1C",
+          "end": "9D3B"
+        },
+        {
+          "name": "dispatcher prefix 1",
+          "start": "3FE9",
+          "end": "3FFE"
+        },
+        {
+          "name": "dispatcher prefix 2",
+          "start": "9D3C",
+          "end": "9D47"
+        },
+        {
+          "name": "descriptor gate (virtual bit)",
+          "start": "7FBA",
+          "end": "7FF0"
+        }
+      ],
+      "physical_RAM_qualified": false
+    }
+  ],
+  "rc40_single_byte_relative_to_rc39_verified": true,
+  "local_candidate_checksum_and_existing_injector_correction_verified": true,
+  "stock_rom_and_eprom_unchanged": true,
+  "physical_test_performed": false,
+  "flashable_image_exported": false,
+  "xdf_exported": false,
+  "tunerpro_ui_tested": false,
+  "all_passed": true
+}
