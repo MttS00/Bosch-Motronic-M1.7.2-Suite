@@ -1,0 +1,256 @@
+{
+  "scope": "offline branch relaxation and isolated placement audit; no programming image",
+  "previous_menu_bytes": 405,
+  "compact_menu_bytes": 379,
+  "saved_bytes": 26,
+  "transformation_counts": {
+    "inverse_branch": 2,
+    "direct_cjne_shared_jump": 3,
+    "jump_to_next": 2,
+    "inverse_branch_shared_jump": 3
+  },
+  "new_opcodes": 0,
+  "additional_menu_ram_bytes": 0,
+  "additional_stack_bytes": 0,
+  "equivalence": [
+    {
+      "isolated_base": "9D52",
+      "comparisons": {
+        "boundary": 172032,
+        "total": 189576,
+        "requests": 60,
+        "confirm_raw_zone": 1024,
+        "raw_pack": 512,
+        "raw_active": 512,
+        "raw_flags": 1024,
+        "raw_activity_byte": 5120,
+        "sequence_wrap_and_fault": 4096,
+        "raw_reset": 256,
+        "mixed_faults": 5000
+      },
+      "executed_instruction_totals": {
+        "v15": 8125656,
+        "v16": 8125244
+      },
+      "max_instructions_eliminated_per_case": 2,
+      "raw_zone_partitions": 4
+    },
+    {
+      "isolated_base": "A000",
+      "comparisons": {
+        "boundary": 2688,
+        "total": 16232,
+        "requests": 60,
+        "confirm_raw_zone": 1024,
+        "raw_pack": 512,
+        "raw_active": 512,
+        "raw_flags": 1024,
+        "raw_activity_byte": 5120,
+        "sequence_wrap_and_fault": 4096,
+        "raw_reset": 256,
+        "mixed_faults": 1000
+      },
+      "executed_instruction_totals": {
+        "v15": 510931,
+        "v16": 510519
+      },
+      "max_instructions_eliminated_per_case": 2
+    }
+  ],
+  "layout": [
+    {
+      "variant": "RC40 reproducible model",
+      "candidate_begin": "9D52",
+      "arithmetic_end_inclusive": "9ECC",
+      "prior_interval_bytes": 403,
+      "bytes_in_fragment": 379,
+      "arithmetic_tail_bytes": 24,
+      "observed_dispatcher_overlap": 0,
+      "observed_rc_delta_overlap": 0,
+      "candidate_interval_ff_in_all_readonly_buffers": true,
+      "physical_code_ownership_proven": false
+    }
+  ],
+  "lifecycle_replays": [
+    {
+      "variant": "RC40 reproducible model / candidate-address isolated",
+      "stages": [
+        {
+          "stage": "verified_new_power",
+          "slot": 1,
+          "cases": 16
+        },
+        {
+          "stage": "pending_gesture",
+          "slot": 1,
+          "cases": 16
+        },
+        {
+          "stage": "request_only",
+          "slot": 1,
+          "cases": 16
+        },
+        {
+          "stage": "inactive_bank_written",
+          "slot": 1,
+          "cases": 16
+        },
+        {
+          "stage": "warm_reset_before_pointer",
+          "slot": 1,
+          "cases": 16
+        },
+        {
+          "stage": "after_pointer_publication",
+          "slot": 2,
+          "cases": 16
+        },
+        {
+          "stage": "cranking",
+          "slot": 2,
+          "cases": 16
+        },
+        {
+          "stage": "running",
+          "slot": 2,
+          "cases": 16
+        },
+        {
+          "stage": "warm_reset_after_pointer",
+          "slot": 2,
+          "cases": 16
+        },
+        {
+          "stage": "confirmation_without_change",
+          "slot": 2,
+          "cases": 16
+        },
+        {
+          "stage": "reverse_inactive_written",
+          "slot": 2,
+          "cases": 16
+        },
+        {
+          "stage": "reverse_pointer",
+          "slot": 1,
+          "cases": 16
+        },
+        {
+          "stage": "unknown_session",
+          "slot": null,
+          "cases": 0
+        },
+        {
+          "stage": "independently_reverified_session",
+          "slot": 1,
+          "cases": 16
+        },
+        {
+          "stage": "next_verified_power",
+          "slot": 1,
+          "cases": 16
+        },
+        {
+          "stage": "corrupt_record",
+          "slot": null,
+          "cases": 0
+        }
+      ],
+      "dispatcher_cases": 224,
+      "fault_sequences": 19
+    },
+    {
+      "variant": "RC40 reproducible model / virtual relocation",
+      "stages": [
+        {
+          "stage": "verified_new_power",
+          "slot": 1,
+          "cases": 16
+        },
+        {
+          "stage": "pending_gesture",
+          "slot": 1,
+          "cases": 16
+        },
+        {
+          "stage": "request_only",
+          "slot": 1,
+          "cases": 16
+        },
+        {
+          "stage": "inactive_bank_written",
+          "slot": 1,
+          "cases": 16
+        },
+        {
+          "stage": "warm_reset_before_pointer",
+          "slot": 1,
+          "cases": 16
+        },
+        {
+          "stage": "after_pointer_publication",
+          "slot": 2,
+          "cases": 16
+        },
+        {
+          "stage": "cranking",
+          "slot": 2,
+          "cases": 16
+        },
+        {
+          "stage": "running",
+          "slot": 2,
+          "cases": 16
+        },
+        {
+          "stage": "warm_reset_after_pointer",
+          "slot": 2,
+          "cases": 16
+        },
+        {
+          "stage": "confirmation_without_change",
+          "slot": 2,
+          "cases": 16
+        },
+        {
+          "stage": "reverse_inactive_written",
+          "slot": 2,
+          "cases": 16
+        },
+        {
+          "stage": "reverse_pointer",
+          "slot": 1,
+          "cases": 16
+        },
+        {
+          "stage": "unknown_session",
+          "slot": null,
+          "cases": 0
+        },
+        {
+          "stage": "independently_reverified_session",
+          "slot": 1,
+          "cases": 16
+        },
+        {
+          "stage": "next_verified_power",
+          "slot": 1,
+          "cases": 16
+        },
+        {
+          "stage": "corrupt_record",
+          "slot": null,
+          "cases": 0
+        }
+      ],
+      "dispatcher_cases": 224,
+      "fault_sequences": 19
+    }
+  ],
+  "physical_code_ownership_proven": false,
+  "physical_ram_qualified": false,
+  "physical_provenance_qualified": false,
+  "hardware_timing_qualified": false,
+  "programming_image_created": false,
+  "field_log_required": true
+}

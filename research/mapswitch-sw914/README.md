@@ -1,7 +1,7 @@
 # SW914 MapSwitch — development research
 
 Target: BMW E36 M43B16, Bosch 0 261 203 276, external software 1267357914
-(SW914; 32 KiB). **Current milestone: 0.15, staged selector and powered-session transaction; no MapSwitch firmware release.**
+(SW914; 32 KiB). **Current milestone: 0.16, compact staged menu and read-only code-room audit; no MapSwitch firmware release.**
 
 **DO NOT PROGRAM AN ECU WITH THIS RESEARCH.** No modified EPROM BIN is
 provided. The prototypes operate on analysis buffers, not on a vehicle.
@@ -30,6 +30,7 @@ original firmware. A physical implementation requires further validation.
 | 0.13 | [Real wait-context diagnostics, resource exclusions and passive phase discriminator](V0.13_WAIT_CONTEXT_AND_PASSIVE_SIGNATURE.md) | [Wait-context tests](wait-context-results-v13.json), [resource audit](resource-audit-results-v13.json), [passive logger](passive-signature-results-v13.json) |
 | 0.14 | [Calibration ownership and RC40 reconciliation](V0.14_CALIBRATION_OWNERSHIP_AND_RC40.md) | [Cell-isolation/layout results](calibration-layout-results-v14.json), [RC40 logger regression](rc40-mapswitch-logger-results-v14.json) |
 | 0.15 | [Staged selector and powered-session transaction](V0.15_STAGED_SELECTOR_AND_SESSION_TRANSACTION.md) | [Request-only menu and lifecycle results](session-bridge-results-v15.json) |
+| 0.16 | [Branch compaction and code-room audit](V0.16_BRANCH_COMPACTION_AND_CODE_ROOM.md) | [Compact menu/lifecycle results](compact-menu-results-v16.json), [read-only room audit](room-audit-results-v16.json) |
 | Next | [Hardware boundaries and integration gates](FIRMWARE_BOUNDARIES.md) | Pending bench evidence |
 
 The original ECU ROM/EPROM files have not been modified. All experiments
@@ -76,6 +77,8 @@ python audit_lifetime_v06.py
 python audit_retention_v07.py
 python test_session_contract_v07.py
 ```
+
+The v0.16 compact menu and read-only CODE-room qualification runs with Python and Node.js: `python test_compact_menu_v16.py` and `python audit_room_v16.py`. The [partitioned alternative](V0.16_BRANCH_COMPACTION_AND_CODE_ROOM.md) uses shorter foreground tests. The 379-byte fragment fits arithmetically, but no real CODE/RAM ownership is established and no BIN is emitted.
 
 The v0.15 staged menu/journal and RC40 lifecycle bridge runs with Python and Node.js: `python test_session_bridge_v15.py`. This host-only transaction does not allocate actual RAM, prove atomic stores or emit firmware.
 

@@ -1012,8 +1012,8 @@
     },
     {
       "path": "research/mapswitch-sw914/README.md",
-      "size_bytes": 8957,
-      "sha256": "4d0b5514ea8c959e5b96eacb469f80c03f7f50d6b798c3b328c5fe4778d4f9b1"
+      "size_bytes": 9544,
+      "sha256": "b1d41bb7e132cd8828a564450a29e80a9b69e5b26568218313218d2edd18c460"
     },
     {
       "path": "research/mapswitch-sw914/V0.10_FIELD_ADC04_20261229.md",
@@ -1054,6 +1054,11 @@
       "path": "research/mapswitch-sw914/V0.15_STAGED_SELECTOR_AND_SESSION_TRANSACTION.md",
       "size_bytes": 5949,
       "sha256": "e00a2031cdfad6caaf59a81af149f7099230160c4266410889e13ebc10826e60"
+    },
+    {
+      "path": "research/mapswitch-sw914/V0.16_BRANCH_COMPACTION_AND_CODE_ROOM.md",
+      "size_bytes": 5649,
+      "sha256": "d520ddc34fe8ab32ce5db59006bb042943e1252981cef9814ae2bdea903a859b"
     },
     {
       "path": "research/mapswitch-sw914/V0.1_POC.md",
@@ -1176,6 +1181,11 @@
       "sha256": "1f49cf83e251bb859773b39a5b362bdf8f677ba561087948b763d781f4b44022"
     },
     {
+      "path": "research/mapswitch-sw914/audit_room_v16.py",
+      "size_bytes": 3915,
+      "sha256": "5c37c556a78fdb50a627716afa97fac1b87302bc0128ad3524464bbeef63ea1a"
+    },
+    {
       "path": "research/mapswitch-sw914/audit_v03.py",
       "size_bytes": 6026,
       "sha256": "9a4ee69fdf825f67f9110d693348080356ad2a3d48ad84b25a9065e14ae03355"
@@ -1189,6 +1199,16 @@
       "path": "research/mapswitch-sw914/calibration_layout_v14.py",
       "size_bytes": 13514,
       "sha256": "917c9b002635f165128b9cfef254fd057aa544fd37862346543e66d1c05ffb3d"
+    },
+    {
+      "path": "research/mapswitch-sw914/compact-menu-results-v16.json",
+      "size_bytes": 5961,
+      "sha256": "28d3c64f2cfd4f34041704c35f36825e5cfc0ea2b7481f8e45e2345d9fd50633"
+    },
+    {
+      "path": "research/mapswitch-sw914/compact_menu_v16.py",
+      "size_bytes": 6683,
+      "sha256": "96685db7960ed4cf4bad3015c63f7a06bf529011b6f7d224cb1f4c5cf81c46bc"
     },
     {
       "path": "research/mapswitch-sw914/controls-audit-v04.json",
@@ -1351,6 +1371,11 @@
       "sha256": "7b1cf0a337ec99ef87d950291411cc4119115fb42ba02d253ec6b26ae6caa521"
     },
     {
+      "path": "research/mapswitch-sw914/room-audit-results-v16.json",
+      "size_bytes": 2132,
+      "sha256": "c2f88e973c85ed8bf756311723069ea17582459553cb50ac5e646876777ca859"
+    },
+    {
       "path": "research/mapswitch-sw914/session-bridge-results-v15.json",
       "size_bytes": 4493,
       "sha256": "2a46a3705ce11e3489319c3373675e054b92f487cec862b5565a3457d6e68bae"
@@ -1404,6 +1429,11 @@
       "path": "research/mapswitch-sw914/test_calibration_layout_v14.py",
       "size_bytes": 13636,
       "sha256": "5962a06bc203231d7fbb1af57424e5202fa98df6e84bc3637015a1748b2cbe1a"
+    },
+    {
+      "path": "research/mapswitch-sw914/test_compact_menu_v16.py",
+      "size_bytes": 12816,
+      "sha256": "c6743203229f6cc292f8205fa761c1130a6fe11c5e5e3528c85dcb7fe50dfd21"
     },
     {
       "path": "research/mapswitch-sw914/test_frame_guard_v05.py",

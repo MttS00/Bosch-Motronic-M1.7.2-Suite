@@ -1,0 +1,65 @@
+{
+  "scope": "only earlier nominated FF regions; not an allocation or hardware claim",
+  "stock_and_rc40_original_buffers_unmodified": true,
+  "candidate_menu_bytes": 379,
+  "menu_tail_bytes": 24,
+  "nominated_regions": [
+    {
+      "nominated_parent_bytes": 318,
+      "remaining_contiguous_run_lengths": [
+        295,
+        1
+      ],
+      "arithmetic_bytes_remaining": 296,
+      "stock_recursive_decoded_bytes": 0,
+      "rc40_recursive_decoded_bytes": 0,
+      "stock_observed_incoming_edges": 0,
+      "rc40_observed_incoming_edges": 0,
+      "stock_observed_DPTR_immediates": 0,
+      "rc40_observed_DPTR_immediates": 0,
+      "stock_raw_absolute_matches": 0,
+      "rc40_raw_absolute_matches": 0
+    },
+    {
+      "nominated_parent_bytes": 70,
+      "remaining_contiguous_run_lengths": [
+        15
+      ],
+      "arithmetic_bytes_remaining": 15,
+      "stock_recursive_decoded_bytes": 0,
+      "rc40_recursive_decoded_bytes": 0,
+      "stock_observed_incoming_edges": 0,
+      "rc40_observed_incoming_edges": 0,
+      "stock_observed_DPTR_immediates": 0,
+      "rc40_observed_DPTR_immediates": 0,
+      "stock_raw_absolute_matches": 12,
+      "rc40_raw_absolute_matches": 12
+    },
+    {
+      "nominated_parent_bytes": 457,
+      "remaining_contiguous_run_lengths": [
+        10,
+        24
+      ],
+      "arithmetic_bytes_remaining": 34,
+      "stock_recursive_decoded_bytes": 0,
+      "rc40_recursive_decoded_bytes": 0,
+      "stock_observed_incoming_edges": 0,
+      "rc40_observed_incoming_edges": 0,
+      "stock_observed_DPTR_immediates": 0,
+      "rc40_observed_DPTR_immediates": 0,
+      "stock_raw_absolute_matches": 0,
+      "rc40_raw_absolute_matches": 0
+    }
+  ],
+  "remaining_ff_run_bytes_total": 345,
+  "largest_remaining_ff_run_bytes": 295,
+  "earlier_observer_bytes": 49,
+  "menu_tail_can_fit_earlier_observer": false,
+  "runs_that_can_fit_earlier_observer_by_length_only": 1,
+  "stock_unresolved_indirect_jumps": 4,
+  "rc40_unresolved_indirect_jumps": 4,
+  "physical_code_ownership_proven": false,
+  "physical_observer_placement_selected": false,
+  "observer_producer_and_ram_qualified": false
+}
